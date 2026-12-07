@@ -1,0 +1,46 @@
+{
+  "identifier" : "4B7E5A10-0001-0000-0000-00000000C0DE",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "6.99",
+      "familyShareable" : false,
+      "internalID" : "4B7E5A10-0002-0000-0000-00000000C0DE",
+      "localizations" : [
+        {
+          "description" : "All three acts, endless mode, daily run, every merchant, crate and curio. No ads.",
+          "displayName" : "Krempel Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Alle drei Akte, Endlosmodus, Tageslauf, alle Händler, Kisten und Kuriositäten. Ohne Werbung.",
+          "displayName" : "Krempel Pro",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "de.appsjedewoche.krempel.pro",
+      "referenceName" : "Krempel Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "0000000031",
+    "_developerTeamID" : "0000000000",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,4 @@
+/* Krempel — Info.plist, English */
+"CFBundleDisplayName" = "Krempel";
+"CFBundleName" = "Krempel";
+"NSUserTrackingUsageDescription" = "Only for ads in the free version, and only if you chose “match me”: Unity LevelPlay may then show ads that fit you. Your game stays on your device, and Krempel Pro has no ads.";

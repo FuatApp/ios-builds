@@ -1,0 +1,2562 @@
+{
+ "note": "Erzeugt von tools/krempel_sim.py --fixture (RULES.md §10). runs.act/day = Stand beim Laufende (won: nach Zahlung der Akt-3-Miete, act 3 day 4). trace = [act, day, cash, earned] je endDay vor der Miete.",
+ "rng": [
+  {
+   "seed": 0,
+   "first": [
+    "16294208416658607535",
+    "7960286522194355700",
+    "487617019471545679",
+    "17909611376780542444",
+    "1961750202426094747"
+   ]
+  },
+  {
+   "seed": 1,
+   "first": [
+    "10451216379200822465",
+    "13757245211066428519",
+    "17911839290282890590",
+    "8196980753821780235",
+    "8195237237126968761"
+   ]
+  },
+  {
+   "seed": 42,
+   "first": [
+    "13679457532755275413",
+    "2949826092126892291",
+    "5139283748462763858",
+    "6349198060258255764",
+    "701532786141963250"
+   ]
+  },
+  {
+   "seed": 20261207,
+   "first": [
+    "5136735609204658477",
+    "1869922193014852869",
+    "8459770011048550429",
+    "468231056947439353",
+    "7274293669673171288"
+   ]
+  },
+  {
+   "seed": "18446744073709551615",
+   "first": [
+    "16490336266968443936",
+    "16834447057089888969",
+    "4048727598324417001",
+    "7862637804313477842",
+    "13015481187462834606"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "act": 1,
+   "curios": [],
+   "cells": [
+    {
+     "item": "vinyl.single",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.brassband",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.jazz",
+     "cond": "chipped"
+    },
+    {
+     "item": "porcelain.cup",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.picturedisc",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.shellac",
+     "cond": "mint"
+    },
+    null,
+    null,
+    {
+     "item": "vinyl.firstpress",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.signedlp",
+     "cond": "chipped"
+    },
+    {
+     "item": "vinyl.danceband",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.storyrecord",
+     "cond": "mint"
+    }
+   ],
+   "values": [
+    12,
+    20,
+    18,
+    5,
+    19,
+    22,
+    null,
+    null,
+    78,
+    54,
+    18,
+    18
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "sleeves"
+   ],
+   "cells": [
+    {
+     "item": "vinyl.single",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.brassband",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.jazz",
+     "cond": "chipped"
+    },
+    {
+     "item": "porcelain.cup",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.picturedisc",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.shellac",
+     "cond": "mint"
+    },
+    null,
+    null,
+    {
+     "item": "vinyl.firstpress",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.signedlp",
+     "cond": "chipped"
+    },
+    {
+     "item": "vinyl.danceband",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.storyrecord",
+     "cond": "mint"
+    }
+   ],
+   "values": [
+    12,
+    20,
+    18,
+    5,
+    28,
+    33,
+    null,
+    null,
+    78,
+    54,
+    18,
+    18
+   ]
+  },
+  {
+   "act": 2,
+   "curios": [
+    "sleeves",
+    "turntable"
+   ],
+   "cells": [
+    {
+     "item": "vinyl.single",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.brassband",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.jazz",
+     "cond": "chipped"
+    },
+    {
+     "item": "porcelain.cup",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.picturedisc",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.shellac",
+     "cond": "mint"
+    },
+    null,
+    null,
+    {
+     "item": "vinyl.firstpress",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.signedlp",
+     "cond": "chipped"
+    },
+    {
+     "item": "vinyl.danceband",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.storyrecord",
+     "cond": "mint"
+    }
+   ],
+   "values": [
+    38,
+    66,
+    56,
+    10,
+    87,
+    103,
+    null,
+    null,
+    234,
+    164,
+    54,
+    56
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "cabinet"
+   ],
+   "cells": [
+    {
+     "item": "books.atlas",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "porcelain.cup",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.teapot",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.figurine",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "porcelain.grandvase",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.eggcup",
+     "cond": "good"
+    },
+    null,
+    null
+   ],
+   "values": [
+    7,
+    null,
+    null,
+    null,
+    12,
+    78,
+    39,
+    null,
+    117,
+    12,
+    null,
+    null
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "chalkboard",
+    "toytrain"
+   ],
+   "cells": [
+    {
+     "item": "toys.marbles",
+     "cond": "good"
+    },
+    {
+     "item": "toys.tinrobot",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.rockinghorse",
+     "cond": "chipped"
+    },
+    {
+     "item": "books.comic",
+     "cond": "good"
+    },
+    {
+     "item": "toys.teddy",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "toys.duck",
+     "cond": "mint"
+    },
+    null,
+    null,
+    null
+   ],
+   "values": [
+    14,
+    79,
+    76,
+    7,
+    24,
+    null,
+    null,
+    null,
+    16,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "solderiron"
+   ],
+   "cells": [
+    {
+     "item": "tools.hammer",
+     "cond": "good"
+    },
+    {
+     "item": "tools.anvil",
+     "cond": "mint"
+    },
+    {
+     "item": "clocks.alarmclock",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "tools.plane",
+     "cond": "chipped"
+    },
+    {
+     "item": "clocks.pocketwatch",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    null,
+    {
+     "item": "clocks.pendulum",
+     "cond": "mint"
+    }
+   ],
+   "values": [
+    11,
+    155,
+    7,
+    null,
+    null,
+    21,
+    20,
+    null,
+    null,
+    null,
+    null,
+    146
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "loupe",
+    "cuckoo"
+   ],
+   "cells": [
+    {
+     "item": "clocks.mantelclock",
+     "cond": "good"
+    },
+    {
+     "item": "books.paperback",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "clocks.stopwatch",
+     "cond": "mint"
+    },
+    {
+     "item": "kitsch.gnome",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "clocks.wristwatch",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "clocks.pendulum",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    164,
+    3,
+    null,
+    null,
+    null,
+    48,
+    6,
+    null,
+    null,
+    20,
+    null,
+    196
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "loupe"
+   ],
+   "cells": [
+    {
+     "item": "clocks.mantelclock",
+     "cond": "good"
+    },
+    {
+     "item": "books.paperback",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "clocks.stopwatch",
+     "cond": "mint"
+    },
+    {
+     "item": "kitsch.gnome",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "clocks.wristwatch",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "clocks.pendulum",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    82,
+    3,
+    null,
+    null,
+    null,
+    48,
+    6,
+    null,
+    null,
+    10,
+    null,
+    196
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "giltframe"
+   ],
+   "cells": [
+    {
+     "item": "art.sketch",
+     "cond": "good"
+    },
+    {
+     "item": "kitsch.huladoll",
+     "cond": "chipped"
+    },
+    null,
+    null,
+    {
+     "item": "kitsch.gnome",
+     "cond": "mint"
+    },
+    {
+     "item": "kitsch.goldcat",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "art.bronze",
+     "cond": "good"
+    },
+    {
+     "item": "art.oilpainting",
+     "cond": "mint"
+    },
+    {
+     "item": "art.giltlandscape",
+     "cond": "chipped"
+    },
+    {
+     "item": "kitsch.stag",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    5,
+    27,
+    null,
+    null,
+    13,
+    66,
+    null,
+    null,
+    66,
+    45,
+    46,
+    15
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "pricetag",
+    "shopcat"
+   ],
+   "cells": [
+    {
+     "item": "art.sketch",
+     "cond": "good"
+    },
+    {
+     "item": "kitsch.huladoll",
+     "cond": "chipped"
+    },
+    null,
+    null,
+    {
+     "item": "kitsch.gnome",
+     "cond": "mint"
+    },
+    {
+     "item": "kitsch.goldcat",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "art.bronze",
+     "cond": "good"
+    },
+    {
+     "item": "art.oilpainting",
+     "cond": "mint"
+    },
+    {
+     "item": "art.giltlandscape",
+     "cond": "chipped"
+    },
+    {
+     "item": "kitsch.stag",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    7,
+    37,
+    null,
+    null,
+    18,
+    85,
+    null,
+    null,
+    88,
+    60,
+    62,
+    24
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "readinglamp"
+   ],
+   "cells": [
+    {
+     "item": "books.paperback",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "books.firstedition",
+     "cond": "mint"
+    },
+    null,
+    {
+     "item": "books.oldmap",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "books.diary",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "books.atlas",
+     "cond": "good"
+    },
+    {
+     "item": "toys.top",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    5,
+    null,
+    null,
+    109,
+    null,
+    41,
+    null,
+    28,
+    null,
+    null,
+    12,
+    6
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [],
+   "cells": [
+    {
+     "item": "art.artcard",
+     "cond": "chipped"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "item": "books.oldmap",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "values": [
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    39,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "act": 2,
+   "curios": [
+    "appraisal",
+    "wax"
+   ],
+   "cells": [
+    {
+     "item": "tools.anvil",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.figurine",
+     "cond": "mint"
+    },
+    {
+     "item": "books.diary",
+     "cond": "mint"
+    },
+    {
+     "item": "clocks.travelclock",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "art.bronze",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "kitsch.flamingo",
+     "cond": "mint"
+    },
+    null,
+    null
+   ],
+   "values": [
+    264,
+    216,
+    66,
+    31,
+    null,
+    null,
+    null,
+    78,
+    null,
+    56,
+    null,
+    null
+   ]
+  },
+  {
+   "act": 3,
+   "curios": [
+    "duster",
+    "giltframe"
+   ],
+   "cells": [
+    {
+     "item": "art.watercolor",
+     "cond": "chipped"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "tools.level",
+     "cond": "chipped"
+    },
+    null,
+    null,
+    null,
+    {
+     "item": "art.relief",
+     "cond": "chipped"
+    },
+    {
+     "item": "toys.windupcar",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.creamer",
+     "cond": "mint"
+    },
+    null
+   ],
+   "values": [
+    61,
+    null,
+    null,
+    null,
+    31,
+    null,
+    null,
+    null,
+    216,
+    156,
+    46,
+    null
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "bargainbin"
+   ],
+   "cells": [
+    null,
+    null,
+    {
+     "item": "books.paperback",
+     "cond": "good"
+    },
+    null,
+    null,
+    {
+     "item": "books.paperback",
+     "cond": "good"
+    },
+    null,
+    {
+     "item": "toys.blocks",
+     "cond": "mint"
+    },
+    null,
+    {
+     "item": "clocks.eggtimer",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "porcelain.cup",
+     "cond": "chipped"
+    }
+   ],
+   "values": [
+    null,
+    null,
+    6,
+    null,
+    null,
+    3,
+    null,
+    9,
+    null,
+    3,
+    null,
+    3
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "bargainbin"
+   ],
+   "cells": [
+    {
+     "item": "porcelain.cup",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.eggcup",
+     "cond": "good"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "item": "tools.pliers",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    7,
+    7,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    10
+   ]
+  },
+  {
+   "act": 4,
+   "curios": [
+    "turntable",
+    "loupe",
+    "bargainbin"
+   ],
+   "cells": [
+    {
+     "item": "vinyl.single",
+     "cond": "chipped"
+    },
+    {
+     "item": "vinyl.firstpress",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.teapot",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.blocks",
+     "cond": "chipped"
+    },
+    {
+     "item": "tools.hammer",
+     "cond": "good"
+    },
+    {
+     "item": "tools.anvil",
+     "cond": "mint"
+    },
+    {
+     "item": "clocks.stopwatch",
+     "cond": "chipped"
+    },
+    {
+     "item": "art.oilpainting",
+     "cond": "good"
+    },
+    {
+     "item": "kitsch.noddingdog",
+     "cond": "mint"
+    },
+    {
+     "item": "books.paperback",
+     "cond": "chipped"
+    },
+    {
+     "item": "books.firstedition",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.picturedisc",
+     "cond": "mint"
+    }
+   ],
+   "values": [
+    40,
+    420,
+    196,
+    54,
+    57,
+    715,
+    144,
+    149,
+    84,
+    34,
+    328,
+    315
+   ]
+  },
+  {
+   "act": 5,
+   "curios": [
+    "wax",
+    "duster",
+    "sleeves",
+    "cuckoo",
+    "pricetag"
+   ],
+   "cells": [
+    {
+     "item": "vinyl.danceband",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.teapot",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.windupcar",
+     "cond": "chipped"
+    },
+    {
+     "item": "clocks.alarmclock",
+     "cond": "good"
+    },
+    {
+     "item": "art.linocut",
+     "cond": "mint"
+    },
+    {
+     "item": "kitsch.flamingo",
+     "cond": "chipped"
+    },
+    {
+     "item": "books.diary",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.signedlp",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.top",
+     "cond": "chipped"
+    },
+    {
+     "item": "tools.pliers",
+     "cond": "good"
+    },
+    {
+     "item": "clocks.travelclock",
+     "cond": "mint"
+    },
+    {
+     "item": "art.bronze",
+     "cond": "chipped"
+    }
+   ],
+   "values": [
+    117,
+    470,
+    1010,
+    101,
+    234,
+    185,
+    218,
+    1212,
+    84,
+    83,
+    404,
+    1144
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "loupe"
+   ],
+   "cells": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "act": 2,
+   "curios": [
+    "chalkboard",
+    "appraisal",
+    "turntable",
+    "bargainbin",
+    "readinglamp"
+   ],
+   "cells": [
+    {
+     "item": "toys.windupcar",
+     "cond": "good"
+    },
+    {
+     "item": "kitsch.gnome",
+     "cond": "good"
+    },
+    {
+     "item": "kitsch.snowglobe",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.top",
+     "cond": "chipped"
+    },
+    {
+     "item": "vinyl.jazz",
+     "cond": "good"
+    },
+    {
+     "item": "vinyl.firstpress",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.single",
+     "cond": "good"
+    },
+    {
+     "item": "books.atlas",
+     "cond": "good"
+    },
+    {
+     "item": "art.linocut",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.teapot",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.cup",
+     "cond": "good"
+    },
+    {
+     "item": "clocks.pendulum",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    262,
+    22,
+    26,
+    30,
+    98,
+    525,
+    38,
+    15,
+    36,
+    81,
+    15,
+    147
+   ]
+  },
+  {
+   "act": 3,
+   "curios": [
+    "sleeves"
+   ],
+   "cells": [
+    {
+     "item": "porcelain.cup",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.firstpress",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.sugarbowl",
+     "cond": "good"
+    },
+    {
+     "item": "tools.pliers",
+     "cond": "chipped"
+    },
+    {
+     "item": "vinyl.firstpress",
+     "cond": "mint"
+    },
+    {
+     "item": "tools.hammer",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.firstpress",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.shellac",
+     "cond": "chipped"
+    },
+    {
+     "item": "porcelain.grandvase",
+     "cond": "good"
+    },
+    {
+     "item": "books.diary",
+     "cond": "chipped"
+    },
+    {
+     "item": "books.oldmap",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.dollroom",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    30,
+    234,
+    31,
+    12,
+    234,
+    39,
+    351,
+    55,
+    197,
+    44,
+    257,
+    83
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "duster",
+    "appraisal",
+    "loupe",
+    "wax"
+   ],
+   "cells": [
+    {
+     "item": "books.fairytales",
+     "cond": "good"
+    },
+    {
+     "item": "kitsch.shelllamp",
+     "cond": "mint"
+    },
+    null,
+    {
+     "item": "tools.handdrill",
+     "cond": "chipped"
+    },
+    {
+     "item": "tools.handdrill",
+     "cond": "chipped"
+    },
+    {
+     "item": "books.encyclopedia",
+     "cond": "good"
+    },
+    null,
+    {
+     "item": "clocks.alarmclock",
+     "cond": "mint"
+    },
+    null,
+    {
+     "item": "art.giltlandscape",
+     "cond": "chipped"
+    },
+    {
+     "item": "toys.top",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.cup",
+     "cond": "mint"
+    }
+   ],
+   "values": [
+    16,
+    32,
+    null,
+    18,
+    15,
+    14,
+    null,
+    28,
+    null,
+    156,
+    6,
+    10
+   ]
+  },
+  {
+   "act": 5,
+   "curios": [
+    "toytrain",
+    "cuckoo"
+   ],
+   "cells": [
+    {
+     "item": "books.paperback",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.signedlp",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "vinyl.signedlp",
+     "cond": "chipped"
+    },
+    {
+     "item": "clocks.wristwatch",
+     "cond": "mint"
+    },
+    {
+     "item": "kitsch.souvenirplate",
+     "cond": "good"
+    },
+    {
+     "item": "clocks.pendulum",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "porcelain.teapot",
+     "cond": "good"
+    },
+    {
+     "item": "clocks.alarmclock",
+     "cond": "chipped"
+    },
+    {
+     "item": "art.relief",
+     "cond": "good"
+    },
+    null
+   ],
+   "values": [
+    75,
+    363,
+    null,
+    363,
+    175,
+    67,
+    383,
+    null,
+    235,
+    60,
+    470,
+    null
+   ]
+  },
+  {
+   "act": 4,
+   "curios": [],
+   "cells": [
+    {
+     "item": "art.studiobowl",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.grandvase",
+     "cond": "good"
+    },
+    null,
+    {
+     "item": "art.giltlandscape",
+     "cond": "good"
+    },
+    {
+     "item": "art.watercolor",
+     "cond": "chipped"
+    },
+    {
+     "item": "toys.tinrobot",
+     "cond": "chipped"
+    },
+    {
+     "item": "tools.level",
+     "cond": "chipped"
+    },
+    {
+     "item": "toys.teddy",
+     "cond": "good"
+    },
+    {
+     "item": "toys.marbles",
+     "cond": "good"
+    },
+    {
+     "item": "clocks.pocketwatch",
+     "cond": "chipped"
+    },
+    {
+     "item": "books.atlas",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.shellac",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    181,
+    355,
+    null,
+    374,
+    44,
+    84,
+    33,
+    112,
+    37,
+    89,
+    84,
+    112
+   ]
+  },
+  {
+   "act": 5,
+   "curios": [
+    "sleeves",
+    "solderiron",
+    "wax"
+   ],
+   "cells": [
+    {
+     "item": "art.studiobowl",
+     "cond": "chipped"
+    },
+    {
+     "item": "toys.rockinghorse",
+     "cond": "good"
+    },
+    {
+     "item": "clocks.mantelclock",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.single",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.creamer",
+     "cond": "good"
+    },
+    {
+     "item": "porcelain.cup",
+     "cond": "chipped"
+    },
+    {
+     "item": "toys.top",
+     "cond": "mint"
+    },
+    {
+     "item": "clocks.pendulum",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.collectorcup",
+     "cond": "chipped"
+    },
+    null,
+    null,
+    {
+     "item": "kitsch.goldcat",
+     "cond": "good"
+    }
+   ],
+   "values": [
+    130,
+    1212,
+    1076,
+    168,
+    202,
+    60,
+    168,
+    1278,
+    195,
+    null,
+    null,
+    437
+   ]
+  },
+  {
+   "act": 1,
+   "curios": [
+    "cabinet"
+   ],
+   "cells": [
+    {
+     "item": "tools.blowtorch",
+     "cond": "good"
+    },
+    null,
+    {
+     "item": "vinyl.storyrecord",
+     "cond": "chipped"
+    },
+    null,
+    {
+     "item": "toys.marbles",
+     "cond": "mint"
+    },
+    {
+     "item": "vinyl.danceband",
+     "cond": "mint"
+    },
+    {
+     "item": "porcelain.sugarbowl",
+     "cond": "mint"
+    },
+    null,
+    {
+     "item": "toys.blocks",
+     "cond": "good"
+    },
+    {
+     "item": "books.fairytales",
+     "cond": "mint"
+    },
+    {
+     "item": "clocks.stopwatch",
+     "cond": "mint"
+    },
+    {
+     "item": "toys.dollroom",
+     "cond": "chipped"
+    }
+   ],
+   "values": [
+    16,
+    null,
+    3,
+    null,
+    7,
+    13,
+    14,
+    null,
+    6,
+    22,
+    24,
+    12
+   ]
+  }
+ ],
+ "rents": [
+  {
+   "act": 1,
+   "difficulty": 1,
+   "curios": [],
+   "rent": 110
+  },
+  {
+   "act": 1,
+   "difficulty": 1,
+   "curios": [
+    "lease"
+   ],
+   "rent": 99
+  },
+  {
+   "act": 1,
+   "difficulty": 2,
+   "curios": [],
+   "rent": 123
+  },
+  {
+   "act": 1,
+   "difficulty": 2,
+   "curios": [
+    "lease"
+   ],
+   "rent": 110
+  },
+  {
+   "act": 1,
+   "difficulty": 5,
+   "curios": [],
+   "rent": 162
+  },
+  {
+   "act": 1,
+   "difficulty": 5,
+   "curios": [
+    "lease"
+   ],
+   "rent": 145
+  },
+  {
+   "act": 1,
+   "difficulty": 10,
+   "curios": [],
+   "rent": 228
+  },
+  {
+   "act": 1,
+   "difficulty": 10,
+   "curios": [
+    "lease"
+   ],
+   "rent": 205
+  },
+  {
+   "act": 2,
+   "difficulty": 1,
+   "curios": [],
+   "rent": 300
+  },
+  {
+   "act": 2,
+   "difficulty": 1,
+   "curios": [
+    "lease"
+   ],
+   "rent": 270
+  },
+  {
+   "act": 2,
+   "difficulty": 2,
+   "curios": [],
+   "rent": 336
+  },
+  {
+   "act": 2,
+   "difficulty": 2,
+   "curios": [
+    "lease"
+   ],
+   "rent": 302
+  },
+  {
+   "act": 2,
+   "difficulty": 5,
+   "curios": [],
+   "rent": 444
+  },
+  {
+   "act": 2,
+   "difficulty": 5,
+   "curios": [
+    "lease"
+   ],
+   "rent": 399
+  },
+  {
+   "act": 2,
+   "difficulty": 10,
+   "curios": [],
+   "rent": 624
+  },
+  {
+   "act": 2,
+   "difficulty": 10,
+   "curios": [
+    "lease"
+   ],
+   "rent": 561
+  },
+  {
+   "act": 3,
+   "difficulty": 1,
+   "curios": [],
+   "rent": 950
+  },
+  {
+   "act": 3,
+   "difficulty": 1,
+   "curios": [
+    "lease"
+   ],
+   "rent": 855
+  },
+  {
+   "act": 3,
+   "difficulty": 2,
+   "curios": [],
+   "rent": 1064
+  },
+  {
+   "act": 3,
+   "difficulty": 2,
+   "curios": [
+    "lease"
+   ],
+   "rent": 957
+  },
+  {
+   "act": 3,
+   "difficulty": 5,
+   "curios": [],
+   "rent": 1406
+  },
+  {
+   "act": 3,
+   "difficulty": 5,
+   "curios": [
+    "lease"
+   ],
+   "rent": 1265
+  },
+  {
+   "act": 3,
+   "difficulty": 10,
+   "curios": [],
+   "rent": 1976
+  },
+  {
+   "act": 3,
+   "difficulty": 10,
+   "curios": [
+    "lease"
+   ],
+   "rent": 1778
+  },
+  {
+   "act": 4,
+   "difficulty": 1,
+   "curios": [],
+   "rent": 2090
+  },
+  {
+   "act": 4,
+   "difficulty": 1,
+   "curios": [
+    "lease"
+   ],
+   "rent": 1881
+  },
+  {
+   "act": 4,
+   "difficulty": 2,
+   "curios": [],
+   "rent": 2340
+  },
+  {
+   "act": 4,
+   "difficulty": 2,
+   "curios": [
+    "lease"
+   ],
+   "rent": 2106
+  },
+  {
+   "act": 4,
+   "difficulty": 5,
+   "curios": [],
+   "rent": 3093
+  },
+  {
+   "act": 4,
+   "difficulty": 5,
+   "curios": [
+    "lease"
+   ],
+   "rent": 2783
+  },
+  {
+   "act": 4,
+   "difficulty": 10,
+   "curios": [],
+   "rent": 4347
+  },
+  {
+   "act": 4,
+   "difficulty": 10,
+   "curios": [
+    "lease"
+   ],
+   "rent": 3912
+  },
+  {
+   "act": 5,
+   "difficulty": 1,
+   "curios": [],
+   "rent": 4598
+  },
+  {
+   "act": 5,
+   "difficulty": 1,
+   "curios": [
+    "lease"
+   ],
+   "rent": 4138
+  },
+  {
+   "act": 5,
+   "difficulty": 2,
+   "curios": [],
+   "rent": 5149
+  },
+  {
+   "act": 5,
+   "difficulty": 2,
+   "curios": [
+    "lease"
+   ],
+   "rent": 4634
+  },
+  {
+   "act": 5,
+   "difficulty": 5,
+   "curios": [],
+   "rent": 6805
+  },
+  {
+   "act": 5,
+   "difficulty": 5,
+   "curios": [
+    "lease"
+   ],
+   "rent": 6124
+  },
+  {
+   "act": 5,
+   "difficulty": 10,
+   "curios": [],
+   "rent": 9563
+  },
+  {
+   "act": 5,
+   "difficulty": 10,
+   "curios": [
+    "lease"
+   ],
+   "rent": 8606
+  },
+  {
+   "act": 6,
+   "difficulty": 1,
+   "curios": [],
+   "rent": 10115
+  },
+  {
+   "act": 6,
+   "difficulty": 1,
+   "curios": [
+    "lease"
+   ],
+   "rent": 9103
+  },
+  {
+   "act": 6,
+   "difficulty": 2,
+   "curios": [],
+   "rent": 11328
+  },
+  {
+   "act": 6,
+   "difficulty": 2,
+   "curios": [
+    "lease"
+   ],
+   "rent": 10195
+  },
+  {
+   "act": 6,
+   "difficulty": 5,
+   "curios": [],
+   "rent": 14970
+  },
+  {
+   "act": 6,
+   "difficulty": 5,
+   "curios": [
+    "lease"
+   ],
+   "rent": 13473
+  },
+  {
+   "act": 6,
+   "difficulty": 10,
+   "curios": [],
+   "rent": 21039
+  },
+  {
+   "act": 6,
+   "difficulty": 10,
+   "curios": [
+    "lease"
+   ],
+   "rent": 18935
+  }
+ ],
+ "haggles": [
+  {
+   "v": 30,
+   "budget": 20,
+   "customer": "student",
+   "curios": [],
+   "offer": 14,
+   "walk": 85
+  },
+  {
+   "v": 10,
+   "budget": 20,
+   "customer": "student",
+   "curios": [],
+   "offer": 7,
+   "walk": 35
+  },
+  {
+   "v": 50,
+   "budget": 50,
+   "customer": "collector",
+   "curios": [],
+   "offer": 40,
+   "walk": 20
+  },
+  {
+   "v": 120,
+   "budget": 40,
+   "customer": "collector",
+   "curios": [],
+   "offer": 32,
+   "walk": 95
+  },
+  {
+   "v": 1,
+   "budget": 1,
+   "customer": "bargainer",
+   "curios": [],
+   "offer": 1,
+   "walk": 45
+  },
+  {
+   "v": 7,
+   "budget": 6,
+   "customer": "bargainer",
+   "curios": [
+    "hagglebook"
+   ],
+   "offer": 3,
+   "walk": 46
+  },
+  {
+   "v": 15,
+   "budget": 30,
+   "customer": "tourist",
+   "curios": [
+    "hagglebook"
+   ],
+   "offer": 13,
+   "walk": 5
+  },
+  {
+   "v": 31,
+   "budget": 30,
+   "customer": "tourist",
+   "curios": [],
+   "offer": 27,
+   "walk": 18
+  },
+  {
+   "v": 200,
+   "budget": 21,
+   "customer": "dealer",
+   "curios": [],
+   "offer": 13,
+   "walk": 95
+  },
+  {
+   "v": 25,
+   "budget": 24,
+   "customer": "family",
+   "curios": [
+    "hagglebook"
+   ],
+   "offer": 18,
+   "walk": 19
+  },
+  {
+   "v": 44,
+   "budget": 13,
+   "customer": "retiree",
+   "curios": [],
+   "offer": 10,
+   "walk": 95
+  },
+  {
+   "v": 13,
+   "budget": 12,
+   "customer": "tinkerer",
+   "curios": [],
+   "offer": 9,
+   "walk": 38
+  },
+  {
+   "v": 45,
+   "budget": 45,
+   "customer": "dealer",
+   "curios": [
+    "hagglebook"
+   ],
+   "offer": 29,
+   "walk": 25
+  },
+  {
+   "v": 3,
+   "budget": 100,
+   "customer": "retiree",
+   "curios": [],
+   "offer": 2,
+   "walk": 25
+  }
+ ],
+ "runs": [
+  {
+   "seed": 1,
+   "merchant": "hilde",
+   "difficulty": 1,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 2,
+   "earned": 77,
+   "outcome": "evicted",
+   "curios": [
+    "giltframe",
+    "hagglebook",
+    "toytrain",
+    "businesscard"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     5,
+     32
+    ],
+    [
+     1,
+     2,
+     2,
+     77
+    ],
+    [
+     1,
+     3,
+     2,
+     77
+    ],
+    [
+     1,
+     4,
+     2,
+     77
+    ]
+   ]
+  },
+  {
+   "seed": 2,
+   "merchant": "hilde",
+   "difficulty": 1,
+   "pro": false,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 5,
+   "earned": 91,
+   "outcome": "evicted",
+   "curios": [
+    "cabinet",
+    "umbrella",
+    "regular",
+    "duster",
+    "chalkboard"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     8,
+     37
+    ],
+    [
+     1,
+     2,
+     11,
+     79
+    ],
+    [
+     1,
+     3,
+     5,
+     91
+    ],
+    [
+     1,
+     4,
+     5,
+     91
+    ]
+   ]
+  },
+  {
+   "seed": 42,
+   "merchant": "kalle",
+   "difficulty": 1,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 15,
+   "earned": 82,
+   "outcome": "evicted",
+   "curios": [
+    "turntable",
+    "appraisal",
+    "gavel",
+    "hagglebook"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     6,
+     55
+    ],
+    [
+     1,
+     2,
+     9,
+     58
+    ],
+    [
+     1,
+     3,
+     15,
+     82
+    ],
+    [
+     1,
+     4,
+     15,
+     82
+    ]
+   ]
+  },
+  {
+   "seed": 7,
+   "merchant": "mira",
+   "difficulty": 1,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 0,
+   "earned": 79,
+   "outcome": "evicted",
+   "curios": [
+    "earlybird",
+    "cabinet",
+    "sunhat",
+    "giltframe",
+    "tin"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     17,
+     40
+    ],
+    [
+     1,
+     2,
+     5,
+     63
+    ],
+    [
+     1,
+     3,
+     0,
+     79
+    ],
+    [
+     1,
+     4,
+     0,
+     79
+    ]
+   ]
+  },
+  {
+   "seed": 20261207,
+   "merchant": "hilde",
+   "difficulty": 1,
+   "pro": false,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 5,
+   "earned": 71,
+   "outcome": "evicted",
+   "curios": [
+    "cabinet",
+    "duster",
+    "bell",
+    "chalkboard"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     10,
+     16
+    ],
+    [
+     1,
+     2,
+     1,
+     49
+    ],
+    [
+     1,
+     3,
+     1,
+     67
+    ],
+    [
+     1,
+     4,
+     5,
+     71
+    ]
+   ]
+  },
+  {
+   "seed": 99,
+   "merchant": "hilde",
+   "difficulty": 3,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 9,
+   "earned": 93,
+   "outcome": "evicted",
+   "curios": [
+    "bell",
+    "shopcat",
+    "gavel",
+    "loupe"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     2,
+     59
+    ],
+    [
+     1,
+     2,
+     6,
+     90
+    ],
+    [
+     1,
+     3,
+     9,
+     93
+    ],
+    [
+     1,
+     4,
+     9,
+     93
+    ]
+   ]
+  },
+  {
+   "seed": 12345,
+   "merchant": "kalle",
+   "difficulty": 5,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 14,
+   "earned": 70,
+   "outcome": "evicted",
+   "curios": [
+    "turntable",
+    "readinglamp",
+    "bell",
+    "toytrain"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     4,
+     60
+    ],
+    [
+     1,
+     2,
+     14,
+     70
+    ],
+    [
+     1,
+     3,
+     14,
+     70
+    ],
+    [
+     1,
+     4,
+     14,
+     70
+    ]
+   ]
+  },
+  {
+   "seed": 555,
+   "merchant": "mira",
+   "difficulty": 10,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 0,
+   "earned": 73,
+   "outcome": "evicted",
+   "curios": [
+    "earlybird",
+    "hagglebook",
+    "bargainbin",
+    "giltframe",
+    "shopcat"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     1,
+     35
+    ],
+    [
+     1,
+     2,
+     5,
+     60
+    ],
+    [
+     1,
+     3,
+     0,
+     73
+    ],
+    [
+     1,
+     4,
+     0,
+     73
+    ]
+   ]
+  },
+  {
+   "seed": 31337,
+   "merchant": "hilde",
+   "difficulty": 1,
+   "pro": false,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 12,
+   "earned": 68,
+   "outcome": "evicted",
+   "curios": [
+    "chalkboard",
+    "hagglebook",
+    "duster"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     2,
+     44
+    ],
+    [
+     1,
+     2,
+     15,
+     57
+    ],
+    [
+     1,
+     3,
+     1,
+     57
+    ],
+    [
+     1,
+     4,
+     12,
+     68
+    ]
+   ]
+  },
+  {
+   "seed": 8,
+   "merchant": "hilde",
+   "difficulty": 2,
+   "pro": true,
+   "upgrades": [
+    "awning",
+    "cashbox",
+    "lights"
+   ],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 15,
+   "earned": 69,
+   "outcome": "evicted",
+   "curios": [
+    "sleeves",
+    "solderiron",
+    "appraisal"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     14,
+     35
+    ],
+    [
+     1,
+     2,
+     4,
+     58
+    ],
+    [
+     1,
+     3,
+     14,
+     68
+    ],
+    [
+     1,
+     4,
+     15,
+     69
+    ]
+   ]
+  },
+  {
+   "seed": 2024,
+   "merchant": "kalle",
+   "difficulty": 1,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 7,
+   "earned": 86,
+   "outcome": "evicted",
+   "curios": [
+    "turntable",
+    "coupon",
+    "ledger",
+    "sunhat"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     12,
+     34
+    ],
+    [
+     1,
+     2,
+     1,
+     80
+    ],
+    [
+     1,
+     3,
+     7,
+     86
+    ],
+    [
+     1,
+     4,
+     7,
+     86
+    ]
+   ]
+  },
+  {
+   "seed": 77,
+   "merchant": "hilde",
+   "difficulty": 1,
+   "pro": true,
+   "upgrades": [],
+   "script": "greedy",
+   "act": 1,
+   "day": 4,
+   "cash": 13,
+   "earned": 131,
+   "outcome": "evicted",
+   "curios": [
+    "cuckoo",
+    "sunhat",
+    "cratecutter",
+    "gavel",
+    "shopcat"
+   ],
+   "trace": [
+    [
+     1,
+     1,
+     23,
+     35
+    ],
+    [
+     1,
+     2,
+     7,
+     86
+    ],
+    [
+     1,
+     3,
+     9,
+     127
+    ],
+    [
+     1,
+     4,
+     13,
+     131
+    ]
+   ]
+  }
+ ]
+}

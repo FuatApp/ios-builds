@@ -1,0 +1,4 @@
+/* Krempel — Info.plist, Deutsch */
+"CFBundleDisplayName" = "Krempel";
+"CFBundleName" = "Krempel";
+"NSUserTrackingUsageDescription" = "Nur für Werbung in der Gratisversion und nur, wenn du „passend zu mir“ gewählt hast: Unity LevelPlay darf dir dann Anzeigen zeigen, die zu dir passen. Dein Spielstand bleibt auf deinem Gerät, und Krempel Pro ist ohne Werbung.";

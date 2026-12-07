@@ -1,0 +1,4 @@
+/* Fingra, EN */
+"CFBundleDisplayName" = "Fingra";
+"NSCameraUsageDescription" = "Fingra reads your handshape live on your iPhone to show you corrections. No images are stored or sent.";
+"NSUserTrackingUsageDescription" = "Only for ads in the free version, and only if you chose “match me”: Unity LevelPlay may then show ads that fit you. Your camera image never leaves your iPhone, and Fingra Pro has no ads.";

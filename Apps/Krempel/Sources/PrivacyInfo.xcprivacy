@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Krempel 1.0: Die Gratisversion zeigt Werbung über Unity LevelPlay SDK 9.5.0 (Netzwerk ironSource Ads):
+         Banner auf Start und Sammelbuch, Interstitial nur auf dem Laufende-Screen, freiwilliges Rewarded-Video.
+         Datentypen nach Unity-Doku zum Apple-Datenschutz-Fragebogen: Geräte-ID (Tracking, nur mit ATT-Erlaubnis),
+         Produktinteraktion, Werbedaten, Leistungsdaten, jeweils Werbung durch Dritte, nicht mit der Identität
+         verknüpft. Krempel Pro: das Werbe-SDK startet nie. Spielstand und Sammelbuch liegen nur lokal (JSON). -->
+    <!-- NSPrivacyTracking=false ohne NSPrivacyTrackingDomains: true mit leerer Domain-Liste ist laut Apple
+         TN3181 ungültig (ITMS-91064). LevelPlay 9.5.0 deklariert selbst kein Tracking und keine Domains;
+         Krempel spricht keinen eigenen Server an. Tracking bleibt über ATT und die App-Store-Angaben deklariert. -->
+    <key>NSPrivacyTracking</key>
+    <false/>
+    <key>NSPrivacyCollectedDataTypes</key>
+    <array>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeDeviceID</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <true/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeProductInteraction</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeAdvertisingData</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypePerformanceData</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+            </array>
+        </dict>
+    </array>
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array>
+        <dict>
+            <!-- DiskSpace: aus dem PrivacyInfo des statisch gelinkten IronSource.framework 9.5.0 (wird bei
+                 statischen Frameworks nicht ins App-Bundle kopiert, daher hier deklariert). -->
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>E174.1</string>
+            </array>
+        </dict>
+        <dict>
+            <!-- UserDefaults: Schriftgröße, Haptik, Ton, Antwort auf die Werbe-Frage, Werbe-Takt
+                 (Läufe seit dem letzten Vollbild, Zeitpunkt). Nur App-eigene Werte. -->
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>CA92.1</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

@@ -1,0 +1,108 @@
+# Release-Build fuer jede App: signieren, IPA bauen, nach App Store Connect hochladen.
+# Gleiche Schritte wie die Codemagic-Release-Workflows (codemagic-cli-tools), aber im
+# kostenlosen GitHub-Actions-Kontingent. Nur manueller Start.
+# Secrets: APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID,
+#          APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY
+name: app-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_dir:
+        description: "Ordner, z. B. Apps/Gluecksguss"
+        required: true
+      scheme:
+        description: "Xcode-Scheme = Projektname, z. B. Gluecksguss"
+        required: true
+      bundle_id:
+        description: "Bundle-ID der App"
+        required: true
+      widget:
+        description: "Widget-Extension mitsignieren (<bundle>.widget)"
+        type: boolean
+        default: false
+      metal:
+        description: "Metal-Toolchain laden (SceneKit/Metal-Apps)"
+        type: boolean
+        default: false
+      xcodegen_env:
+        description: "Zusatz-Umgebung fuer xcodegen, z. B. GLUECKSGUSS_LEVELPLAY=true"
+        required: false
+        default: ""
+      require_in_project:
+        description: "Text, der im pbxproj stehen muss (z. B. LevelPlay-Swift-Package), sonst Abbruch"
+        required: false
+        default: ""
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      CERTIFICATE_PRIVATE_KEY: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+      APP_DIR: ${{ inputs.app_dir }}
+      SCHEME: ${{ inputs.scheme }}
+      BUNDLE_ID: ${{ inputs.bundle_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: |
+          brew install xcodegen librsvg imagemagick
+          pipx install codemagic-cli-tools
+          xcodebuild -version
+
+      - name: Metal-Toolchain
+        if: ${{ inputs.metal }}
+        run: xcodebuild -downloadComponent MetalToolchain
+
+      - name: Icon und Projekt
+        run: |
+          set -e
+          bash ./tools/generate-icon.sh "$APP_DIR"
+          cd "$APP_DIR"
+          if [ -n "${{ inputs.xcodegen_env }}" ]; then export ${{ inputs.xcodegen_env }}; fi
+          xcodegen generate
+          if [ -n "${{ inputs.require_in_project }}" ]; then
+            grep -q "${{ inputs.require_in_project }}" "$SCHEME.xcodeproj/project.pbxproj" \
+              || { echo "${{ inputs.require_in_project }} fehlt im Release-Projekt"; exit 1; }
+          fi
+
+      - name: Signieren
+        run: |
+          set -e
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          if [ "${{ inputs.widget }}" = "true" ]; then
+            app-store-connect fetch-signing-files "$BUNDLE_ID.widget" --type IOS_APP_STORE --create
+          fi
+          keychain add-certificates
+          cd "$APP_DIR"
+          xcode-project use-profiles --project "$SCHEME.xcodeproj"
+
+      - name: IPA bauen
+        run: |
+          set -e
+          cd "$APP_DIR"
+          xcode-project build-ipa --project "$SCHEME.xcodeproj" --scheme "$SCHEME"
+          ls -la build/ios/ipa/
+
+      - name: Hochladen nach App Store Connect
+        run: |
+          set -e
+          cd "$APP_DIR"
+          app-store-connect publish --path "build/ios/ipa/*.ipa"
+
+      - name: Logs sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-logs
+          path: |
+            /tmp/xcodebuild_logs/*.log
+            ${{ inputs.app_dir }}/build/ios/ipa/*.ipa
+          retention-days: 7
+          if-no-files-found: ignore

@@ -1,0 +1,1523 @@
+{
+ "tags": [
+  {
+   "id": "vinyl",
+   "de": "Schallplatten",
+   "en": "Vinyl"
+  },
+  {
+   "id": "porcelain",
+   "de": "Porzellan",
+   "en": "Porcelain"
+  },
+  {
+   "id": "toys",
+   "de": "Spielzeug",
+   "en": "Toys"
+  },
+  {
+   "id": "tools",
+   "de": "Werkzeug",
+   "en": "Tools"
+  },
+  {
+   "id": "clocks",
+   "de": "Uhren",
+   "en": "Clocks"
+  },
+  {
+   "id": "art",
+   "de": "Kunst",
+   "en": "Art"
+  },
+  {
+   "id": "kitsch",
+   "de": "Kitsch",
+   "en": "Kitsch"
+  },
+  {
+   "id": "books",
+   "de": "Bücher",
+   "en": "Books"
+  }
+ ],
+ "items": [
+  {
+   "id": "vinyl.single",
+   "de": "Schlager-Single",
+   "en": "Pop Single",
+   "tag": "vinyl",
+   "rarity": "common",
+   "base": 5,
+   "free": true
+  },
+  {
+   "id": "vinyl.brassband",
+   "de": "Blasmusik-LP",
+   "en": "Brass Band LP",
+   "tag": "vinyl",
+   "rarity": "common",
+   "base": 6,
+   "free": true
+  },
+  {
+   "id": "vinyl.storyrecord",
+   "de": "Hörspielplatte",
+   "en": "Story Record",
+   "tag": "vinyl",
+   "rarity": "common",
+   "base": 5,
+   "free": false
+  },
+  {
+   "id": "vinyl.danceband",
+   "de": "Tanzorchester-LP",
+   "en": "Dance Band LP",
+   "tag": "vinyl",
+   "rarity": "common",
+   "base": 7,
+   "free": false
+  },
+  {
+   "id": "vinyl.jazz",
+   "de": "Jazz-Pressung",
+   "en": "Jazz Pressing",
+   "tag": "vinyl",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": true
+  },
+  {
+   "id": "vinyl.picturedisc",
+   "de": "Bunte Bildplatte",
+   "en": "Picture Disc",
+   "tag": "vinyl",
+   "rarity": "uncommon",
+   "base": 15,
+   "free": false
+  },
+  {
+   "id": "vinyl.shellac",
+   "de": "Schellackplatte",
+   "en": "Shellac Record",
+   "tag": "vinyl",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": false
+  },
+  {
+   "id": "vinyl.firstpress",
+   "de": "Erstpressung",
+   "en": "First Pressing",
+   "tag": "vinyl",
+   "rarity": "rare",
+   "base": 30,
+   "free": true
+  },
+  {
+   "id": "vinyl.signedlp",
+   "de": "Signierte LP",
+   "en": "Signed LP",
+   "tag": "vinyl",
+   "rarity": "rare",
+   "base": 36,
+   "free": false
+  },
+  {
+   "id": "porcelain.cup",
+   "de": "Kaffeetasse",
+   "en": "Coffee Cup",
+   "tag": "porcelain",
+   "rarity": "common",
+   "base": 4,
+   "free": true
+  },
+  {
+   "id": "porcelain.eggcup",
+   "de": "Eierbecher",
+   "en": "Egg Cup",
+   "tag": "porcelain",
+   "rarity": "common",
+   "base": 4,
+   "free": true
+  },
+  {
+   "id": "porcelain.sugarbowl",
+   "de": "Zuckerdose",
+   "en": "Sugar Bowl",
+   "tag": "porcelain",
+   "rarity": "common",
+   "base": 6,
+   "free": false
+  },
+  {
+   "id": "porcelain.creamer",
+   "de": "Milchkännchen",
+   "en": "Creamer",
+   "tag": "porcelain",
+   "rarity": "common",
+   "base": 6,
+   "free": false
+  },
+  {
+   "id": "porcelain.onionplate",
+   "de": "Zwiebelmuster-Teller",
+   "en": "Blue Onion Plate",
+   "tag": "porcelain",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": true
+  },
+  {
+   "id": "porcelain.teapot",
+   "de": "Teekanne",
+   "en": "Teapot",
+   "tag": "porcelain",
+   "rarity": "uncommon",
+   "base": 14,
+   "free": false
+  },
+  {
+   "id": "porcelain.collectorcup",
+   "de": "Sammeltasse",
+   "en": "Collector's Cup",
+   "tag": "porcelain",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": false
+  },
+  {
+   "id": "porcelain.figurine",
+   "de": "Porzellanfigur",
+   "en": "Porcelain Figurine",
+   "tag": "porcelain",
+   "rarity": "rare",
+   "base": 28,
+   "free": true
+  },
+  {
+   "id": "porcelain.grandvase",
+   "de": "Prunkvase",
+   "en": "Grand Vase",
+   "tag": "porcelain",
+   "rarity": "rare",
+   "base": 38,
+   "free": false
+  },
+  {
+   "id": "toys.marbles",
+   "de": "Murmelbeutel",
+   "en": "Bag of Marbles",
+   "tag": "toys",
+   "rarity": "common",
+   "base": 4,
+   "free": true
+  },
+  {
+   "id": "toys.top",
+   "de": "Kreisel",
+   "en": "Spinning Top",
+   "tag": "toys",
+   "rarity": "common",
+   "base": 5,
+   "free": true
+  },
+  {
+   "id": "toys.duck",
+   "de": "Holzente",
+   "en": "Pull-along Duck",
+   "tag": "toys",
+   "rarity": "common",
+   "base": 6,
+   "free": false
+  },
+  {
+   "id": "toys.blocks",
+   "de": "Bauklötze",
+   "en": "Wooden Blocks",
+   "tag": "toys",
+   "rarity": "common",
+   "base": 5,
+   "free": false
+  },
+  {
+   "id": "toys.tinrobot",
+   "de": "Blechroboter",
+   "en": "Tin Robot",
+   "tag": "toys",
+   "rarity": "uncommon",
+   "base": 15,
+   "free": true
+  },
+  {
+   "id": "toys.teddy",
+   "de": "Alter Teddy",
+   "en": "Old Teddy",
+   "tag": "toys",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": false
+  },
+  {
+   "id": "toys.dollroom",
+   "de": "Puppenstube",
+   "en": "Dollhouse Room",
+   "tag": "toys",
+   "rarity": "uncommon",
+   "base": 16,
+   "free": false
+  },
+  {
+   "id": "toys.windupcar",
+   "de": "Aufziehauto",
+   "en": "Wind-up Car",
+   "tag": "toys",
+   "rarity": "rare",
+   "base": 30,
+   "free": true
+  },
+  {
+   "id": "toys.rockinghorse",
+   "de": "Schaukelpferd",
+   "en": "Rocking Horse",
+   "tag": "toys",
+   "rarity": "rare",
+   "base": 36,
+   "free": false
+  },
+  {
+   "id": "tools.screwdriver",
+   "de": "Schraubendreher",
+   "en": "Screwdriver",
+   "tag": "tools",
+   "rarity": "common",
+   "base": 4,
+   "free": true
+  },
+  {
+   "id": "tools.hammer",
+   "de": "Hammer",
+   "en": "Hammer",
+   "tag": "tools",
+   "rarity": "common",
+   "base": 5,
+   "free": true
+  },
+  {
+   "id": "tools.level",
+   "de": "Wasserwaage",
+   "en": "Spirit Level",
+   "tag": "tools",
+   "rarity": "common",
+   "base": 6,
+   "free": false
+  },
+  {
+   "id": "tools.pliers",
+   "de": "Zange",
+   "en": "Pliers",
+   "tag": "tools",
+   "rarity": "common",
+   "base": 4,
+   "free": false
+  },
+  {
+   "id": "tools.handdrill",
+   "de": "Handbohrer",
+   "en": "Hand Drill",
+   "tag": "tools",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": true
+  },
+  {
+   "id": "tools.plane",
+   "de": "Hobel",
+   "en": "Wood Plane",
+   "tag": "tools",
+   "rarity": "uncommon",
+   "base": 14,
+   "free": false
+  },
+  {
+   "id": "tools.blowtorch",
+   "de": "Lötlampe",
+   "en": "Blowtorch",
+   "tag": "tools",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": false
+  },
+  {
+   "id": "tools.toolchest",
+   "de": "Werkzeugkiste",
+   "en": "Tool Chest",
+   "tag": "tools",
+   "rarity": "rare",
+   "base": 28,
+   "free": true
+  },
+  {
+   "id": "tools.anvil",
+   "de": "Amboss",
+   "en": "Anvil",
+   "tag": "tools",
+   "rarity": "rare",
+   "base": 34,
+   "free": false
+  },
+  {
+   "id": "clocks.alarmclock",
+   "de": "Wecker",
+   "en": "Alarm Clock",
+   "tag": "clocks",
+   "rarity": "common",
+   "base": 6,
+   "free": true
+  },
+  {
+   "id": "clocks.kitchenclock",
+   "de": "Küchenuhr",
+   "en": "Kitchen Clock",
+   "tag": "clocks",
+   "rarity": "common",
+   "base": 5,
+   "free": true
+  },
+  {
+   "id": "clocks.eggtimer",
+   "de": "Eieruhr",
+   "en": "Egg Timer",
+   "tag": "clocks",
+   "rarity": "common",
+   "base": 4,
+   "free": false
+  },
+  {
+   "id": "clocks.wristwatch",
+   "de": "Armbanduhr",
+   "en": "Wristwatch",
+   "tag": "clocks",
+   "rarity": "common",
+   "base": 7,
+   "free": false
+  },
+  {
+   "id": "clocks.pocketwatch",
+   "de": "Taschenuhr",
+   "en": "Pocket Watch",
+   "tag": "clocks",
+   "rarity": "uncommon",
+   "base": 16,
+   "free": true
+  },
+  {
+   "id": "clocks.travelclock",
+   "de": "Reisewecker",
+   "en": "Travel Clock",
+   "tag": "clocks",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": false
+  },
+  {
+   "id": "clocks.stopwatch",
+   "de": "Stoppuhr",
+   "en": "Stopwatch",
+   "tag": "clocks",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": false
+  },
+  {
+   "id": "clocks.mantelclock",
+   "de": "Kaminuhr",
+   "en": "Mantel Clock",
+   "tag": "clocks",
+   "rarity": "rare",
+   "base": 32,
+   "free": true
+  },
+  {
+   "id": "clocks.pendulum",
+   "de": "Pendeluhr",
+   "en": "Pendulum Clock",
+   "tag": "clocks",
+   "rarity": "rare",
+   "base": 38,
+   "free": false
+  },
+  {
+   "id": "art.artcard",
+   "de": "Kunstpostkarte",
+   "en": "Art Postcard",
+   "tag": "art",
+   "rarity": "common",
+   "base": 4,
+   "free": true
+  },
+  {
+   "id": "art.sketch",
+   "de": "Bleistiftskizze",
+   "en": "Pencil Sketch",
+   "tag": "art",
+   "rarity": "common",
+   "base": 6,
+   "free": true
+  },
+  {
+   "id": "art.linocut",
+   "de": "Linolschnitt",
+   "en": "Linocut",
+   "tag": "art",
+   "rarity": "common",
+   "base": 7,
+   "free": false
+  },
+  {
+   "id": "art.watercolor",
+   "de": "Aquarell",
+   "en": "Watercolor",
+   "tag": "art",
+   "rarity": "common",
+   "base": 8,
+   "free": false
+  },
+  {
+   "id": "art.oilpainting",
+   "de": "Ölbild",
+   "en": "Oil Painting",
+   "tag": "art",
+   "rarity": "uncommon",
+   "base": 16,
+   "free": true
+  },
+  {
+   "id": "art.relief",
+   "de": "Holzrelief",
+   "en": "Wood Relief",
+   "tag": "art",
+   "rarity": "uncommon",
+   "base": 14,
+   "free": false
+  },
+  {
+   "id": "art.studiobowl",
+   "de": "Töpferschale",
+   "en": "Studio Bowl",
+   "tag": "art",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": false
+  },
+  {
+   "id": "art.bronze",
+   "de": "Bronzefigur",
+   "en": "Bronze Statuette",
+   "tag": "art",
+   "rarity": "rare",
+   "base": 34,
+   "free": true
+  },
+  {
+   "id": "art.giltlandscape",
+   "de": "Landschaft im Goldrahmen",
+   "en": "Gilt-framed Landscape",
+   "tag": "art",
+   "rarity": "rare",
+   "base": 40,
+   "free": false
+  },
+  {
+   "id": "kitsch.gnome",
+   "de": "Gartenzwerg",
+   "en": "Garden Gnome",
+   "tag": "kitsch",
+   "rarity": "common",
+   "base": 5,
+   "free": true
+  },
+  {
+   "id": "kitsch.snowglobe",
+   "de": "Schneekugel",
+   "en": "Snow Globe",
+   "tag": "kitsch",
+   "rarity": "common",
+   "base": 4,
+   "free": true
+  },
+  {
+   "id": "kitsch.noddingdog",
+   "de": "Wackeldackel",
+   "en": "Nodding Dog",
+   "tag": "kitsch",
+   "rarity": "common",
+   "base": 6,
+   "free": false
+  },
+  {
+   "id": "kitsch.souvenirplate",
+   "de": "Andenkenteller",
+   "en": "Souvenir Plate",
+   "tag": "kitsch",
+   "rarity": "common",
+   "base": 4,
+   "free": false
+  },
+  {
+   "id": "kitsch.flamingo",
+   "de": "Plastikflamingo",
+   "en": "Plastic Flamingo",
+   "tag": "kitsch",
+   "rarity": "uncommon",
+   "base": 11,
+   "free": true
+  },
+  {
+   "id": "kitsch.shelllamp",
+   "de": "Muschellampe",
+   "en": "Seashell Lamp",
+   "tag": "kitsch",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": false
+  },
+  {
+   "id": "kitsch.stag",
+   "de": "Röhrender Hirsch",
+   "en": "Stag Painting",
+   "tag": "kitsch",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": false
+  },
+  {
+   "id": "kitsch.goldcat",
+   "de": "Goldene Winkekatze",
+   "en": "Golden Waving Cat",
+   "tag": "kitsch",
+   "rarity": "rare",
+   "base": 26,
+   "free": false
+  },
+  {
+   "id": "kitsch.huladoll",
+   "de": "Wackel-Hulafigur",
+   "en": "Hula Dashboard Doll",
+   "tag": "kitsch",
+   "rarity": "rare",
+   "base": 24,
+   "free": false
+  },
+  {
+   "id": "books.paperback",
+   "de": "Taschenbuch",
+   "en": "Paperback",
+   "tag": "books",
+   "rarity": "common",
+   "base": 3,
+   "free": true
+  },
+  {
+   "id": "books.cookbook",
+   "de": "Kochbuch",
+   "en": "Cookbook",
+   "tag": "books",
+   "rarity": "common",
+   "base": 5,
+   "free": true
+  },
+  {
+   "id": "books.atlas",
+   "de": "Atlas",
+   "en": "Atlas",
+   "tag": "books",
+   "rarity": "common",
+   "base": 6,
+   "free": false
+  },
+  {
+   "id": "books.comic",
+   "de": "Comicheft",
+   "en": "Comic Book",
+   "tag": "books",
+   "rarity": "common",
+   "base": 5,
+   "free": false
+  },
+  {
+   "id": "books.encyclopedia",
+   "de": "Lexikonband",
+   "en": "Encyclopedia Volume",
+   "tag": "books",
+   "rarity": "uncommon",
+   "base": 10,
+   "free": true
+  },
+  {
+   "id": "books.fairytales",
+   "de": "Märchenbuch",
+   "en": "Fairy Tale Book",
+   "tag": "books",
+   "rarity": "uncommon",
+   "base": 12,
+   "free": false
+  },
+  {
+   "id": "books.diary",
+   "de": "Ledertagebuch",
+   "en": "Leather Diary",
+   "tag": "books",
+   "rarity": "uncommon",
+   "base": 13,
+   "free": false
+  },
+  {
+   "id": "books.firstedition",
+   "de": "Erstausgabe",
+   "en": "First Edition",
+   "tag": "books",
+   "rarity": "rare",
+   "base": 32,
+   "free": false
+  },
+  {
+   "id": "books.oldmap",
+   "de": "Handkolorierte Karte",
+   "en": "Hand-colored Map",
+   "tag": "books",
+   "rarity": "rare",
+   "base": 30,
+   "free": false
+  }
+ ],
+ "curios": [
+  {
+   "id": "loupe",
+   "de": "Lupe",
+   "en": "Loupe",
+   "descDE": "Uhren ×2",
+   "descEN": "Clocks ×2",
+   "price": 45,
+   "free": true,
+   "effect": {
+    "kind": "tagMult",
+    "tag": "clocks",
+    "pct": 200
+   }
+  },
+  {
+   "id": "umbrella",
+   "de": "Regenschirm",
+   "en": "Umbrella",
+   "descDE": "Regen kostet keine Kundschaft",
+   "descEN": "Rain costs you no customers",
+   "price": 25,
+   "free": true,
+   "effect": {
+    "kind": "weatherShield",
+    "weather": "rain"
+   }
+  },
+  {
+   "id": "regular",
+   "de": "Stammkundin",
+   "en": "Regular",
+   "descDE": "Die erste Kundschaft des Tages zahlt immer den vollen Preis",
+   "descEN": "The first customer each day always pays full price",
+   "price": 35,
+   "free": true,
+   "effect": {
+    "kind": "firstFullPay"
+   }
+  },
+  {
+   "id": "turntable",
+   "de": "Plattenspieler",
+   "en": "Turntable",
+   "descDE": "Schallplatten +50 %",
+   "descEN": "Vinyl +50%",
+   "price": 30,
+   "free": true,
+   "effect": {
+    "kind": "tagPct",
+    "tag": "vinyl",
+    "pct": 50
+   }
+  },
+  {
+   "id": "duster",
+   "de": "Staubwedel",
+   "en": "Feather Duster",
+   "descDE": "Macke zählt wie gut",
+   "descEN": "Chipped counts as good",
+   "price": 30,
+   "free": true,
+   "effect": {
+    "kind": "conditionUpgrade"
+   }
+  },
+  {
+   "id": "cabinet",
+   "de": "Vitrine",
+   "en": "Display Cabinet",
+   "descDE": "Porzellan +40 %",
+   "descEN": "Porcelain +40%",
+   "price": 30,
+   "free": true,
+   "effect": {
+    "kind": "tagPct",
+    "tag": "porcelain",
+    "pct": 40
+   }
+  },
+  {
+   "id": "bell",
+   "de": "Ladenglocke",
+   "en": "Shop Bell",
+   "descDE": "+2 Kundschaft pro Tag",
+   "descEN": "+2 customers per day",
+   "price": 40,
+   "free": true,
+   "effect": {
+    "kind": "customers",
+    "delta": 2
+   }
+  },
+  {
+   "id": "chalkboard",
+   "de": "Kreidetafel",
+   "en": "Chalkboard",
+   "descDE": "Vordere Reihe +25 %",
+   "descEN": "Front row +25%",
+   "price": 30,
+   "free": true,
+   "effect": {
+    "kind": "frontRowPct",
+    "pct": 25
+   }
+  },
+  {
+   "id": "tin",
+   "de": "Blechdose",
+   "en": "Tip Tin",
+   "descDE": "+2 Taler bei jedem Verkauf",
+   "descEN": "+2 coins on every sale",
+   "price": 35,
+   "free": true,
+   "effect": {
+    "kind": "saleFlat",
+    "amount": 2
+   }
+  },
+  {
+   "id": "hagglebook",
+   "de": "Feilschfibel",
+   "en": "Haggling Primer",
+   "descDE": "Absprung beim Nachlegen −15 Punkte",
+   "descEN": "Walk-away chance −15 points when you insist",
+   "price": 30,
+   "free": true,
+   "effect": {
+    "kind": "walkReduce",
+    "points": 15
+   }
+  },
+  {
+   "id": "ledger",
+   "de": "Kassenbuch",
+   "en": "Ledger",
+   "descDE": "Abends 10 % Zinsen auf die Kasse (höchstens 30)",
+   "descEN": "10% interest on your cash each evening (max 30)",
+   "price": 50,
+   "free": false,
+   "effect": {
+    "kind": "interest",
+    "pct": 10,
+    "cap": 30
+   }
+  },
+  {
+   "id": "shopcat",
+   "de": "Ladenkatze",
+   "en": "Shop Cat",
+   "descDE": "Kitsch +60 %",
+   "descEN": "Kitsch +60%",
+   "price": 30,
+   "free": false,
+   "effect": {
+    "kind": "tagPct",
+    "tag": "kitsch",
+    "pct": 60
+   }
+  },
+  {
+   "id": "solderiron",
+   "de": "Lötkolben",
+   "en": "Soldering Iron",
+   "descDE": "Werkzeug +60 %",
+   "descEN": "Tools +60%",
+   "price": 30,
+   "free": false,
+   "effect": {
+    "kind": "tagPct",
+    "tag": "tools",
+    "pct": 60
+   }
+  },
+  {
+   "id": "giltframe",
+   "de": "Goldrahmen",
+   "en": "Gilt Frame",
+   "descDE": "Kunst +50 %",
+   "descEN": "Art +50%",
+   "price": 35,
+   "free": false,
+   "effect": {
+    "kind": "tagPct",
+    "tag": "art",
+    "pct": 50
+   }
+  },
+  {
+   "id": "readinglamp",
+   "de": "Leselampe",
+   "en": "Reading Lamp",
+   "descDE": "Bücher: +10 % mehr je weiteres Buch",
+   "descEN": "Books: +10% more per other book",
+   "price": 35,
+   "free": false,
+   "effect": {
+    "kind": "bookPctPer",
+    "pct": 10
+   }
+  },
+  {
+   "id": "appraisal",
+   "de": "Gutachten",
+   "en": "Appraisal Letter",
+   "descDE": "Seltenes ×1,5",
+   "descEN": "Rare items ×1.5",
+   "price": 55,
+   "free": false,
+   "effect": {
+    "kind": "rarityMult",
+    "rarity": "rare",
+    "pct": 150
+   }
+  },
+  {
+   "id": "businesscard",
+   "de": "Sammlerkärtchen",
+   "en": "Collector's Card",
+   "descDE": "Kundschaft bringt 20 % mehr Budget",
+   "descEN": "Customers bring 20% more budget",
+   "price": 50,
+   "free": false,
+   "effect": {
+    "kind": "budgetPct",
+    "pct": 20
+   }
+  },
+  {
+   "id": "thermos",
+   "de": "Thermoskanne",
+   "en": "Thermos",
+   "descDE": "Frost senkt kein Budget",
+   "descEN": "Frost lowers no budgets",
+   "price": 20,
+   "free": false,
+   "effect": {
+    "kind": "weatherShield",
+    "weather": "frost"
+   }
+  },
+  {
+   "id": "sunhat",
+   "de": "Sonnenhut",
+   "en": "Sun Hat",
+   "descDE": "Sonnentag: +2 Kundschaft",
+   "descEN": "Sunny day: +2 customers",
+   "price": 25,
+   "free": false,
+   "effect": {
+    "kind": "customersIfWeather",
+    "weather": "sun",
+    "delta": 2
+   }
+  },
+  {
+   "id": "cratecutter",
+   "de": "Kistenmesser",
+   "en": "Box Cutter",
+   "descDE": "Jede Kiste +1 Stück",
+   "descEN": "Every crate +1 item",
+   "price": 60,
+   "free": false,
+   "effect": {
+    "kind": "crateExtra",
+    "count": 1
+   }
+  },
+  {
+   "id": "coupon",
+   "de": "Rabattmarke",
+   "en": "Coupon",
+   "descDE": "Kisten 20 % billiger",
+   "descEN": "Crates 20% cheaper",
+   "price": 45,
+   "free": false,
+   "effect": {
+    "kind": "cratePricePct",
+    "pct": 80
+   }
+  },
+  {
+   "id": "gavel",
+   "de": "Auktionshammer",
+   "en": "Gavel",
+   "descDE": "Gegenbieter-Spanne −15 %",
+   "descEN": "Rival bidder range −15%",
+   "price": 35,
+   "free": false,
+   "effect": {
+    "kind": "rivalPct",
+    "pct": 85
+   }
+  },
+  {
+   "id": "toytrain",
+   "de": "Spielzeugbahn",
+   "en": "Toy Train",
+   "descDE": "Spielzeug +60 %",
+   "descEN": "Toys +60%",
+   "price": 30,
+   "free": false,
+   "effect": {
+    "kind": "tagPct",
+    "tag": "toys",
+    "pct": 60
+   }
+  },
+  {
+   "id": "cuckoo",
+   "de": "Kuckuck",
+   "en": "Cuckoo",
+   "descDE": "Uhren-Ruhe gilt auch mit einem Nachbarn",
+   "descEN": "Clock calm also works with one neighbour",
+   "price": 40,
+   "free": false,
+   "effect": {
+    "kind": "clockNeighbor1"
+   }
+  },
+  {
+   "id": "sleeves",
+   "de": "Plattenhüllen",
+   "en": "Record Sleeves",
+   "descDE": "Schallplatten-Reihe ab 2 (×1,5)",
+   "descEN": "Vinyl rows count from 2 (×1.5)",
+   "price": 40,
+   "free": false,
+   "effect": {
+    "kind": "vinylPairs"
+   }
+  },
+  {
+   "id": "pricetag",
+   "de": "Preisschild",
+   "en": "Price Tag",
+   "descDE": "Kitsch schadet der Kunst nicht",
+   "descEN": "Kitsch no longer hurts art",
+   "price": 25,
+   "free": false,
+   "effect": {
+    "kind": "kitschSafe"
+   }
+  },
+  {
+   "id": "earlybird",
+   "de": "Frühaufsteher",
+   "en": "Early Bird",
+   "descDE": "Die ersten 2 Kunden bringen 50 % mehr Budget",
+   "descEN": "First 2 customers bring 50% more budget",
+   "price": 35,
+   "free": false,
+   "effect": {
+    "kind": "earlyBudget",
+    "count": 2,
+    "pct": 50
+   }
+  },
+  {
+   "id": "wax",
+   "de": "Patina-Wachs",
+   "en": "Patina Wax",
+   "descDE": "Neuwertig zählt ×2 statt ×1,5",
+   "descEN": "Mint counts ×2 instead of ×1.5",
+   "price": 50,
+   "free": false,
+   "effect": {
+    "kind": "mintPct",
+    "pct": 200
+   }
+  },
+  {
+   "id": "lease",
+   "de": "Mietvertrag",
+   "en": "Lease",
+   "descDE": "Standmiete −10 %",
+   "descEN": "Stall rent −10%",
+   "price": 60,
+   "free": false,
+   "effect": {
+    "kind": "rentPct",
+    "pct": 90
+   }
+  },
+  {
+   "id": "bargainbin",
+   "de": "Wühltisch",
+   "en": "Bargain Bin",
+   "descDE": "Das billigste Stück am Stand +100 %",
+   "descEN": "Cheapest item on the stall +100%",
+   "price": 30,
+   "free": false,
+   "effect": {
+    "kind": "lowestBoost",
+    "pct": 100
+   }
+  }
+ ],
+ "crates": [
+  {
+   "id": "cellar",
+   "de": "Keller",
+   "en": "Cellar",
+   "price": 14,
+   "count": 3,
+   "minAct": 1,
+   "weight": 34,
+   "tagOdds": [
+    [
+     "tools",
+     40
+    ],
+    [
+     "books",
+     30
+    ],
+    [
+     "vinyl",
+     30
+    ]
+   ],
+   "rarityOdds": [
+    [
+     "common",
+     75
+    ],
+    [
+     "uncommon",
+     22
+    ],
+    [
+     "rare",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "attic",
+   "de": "Dachboden",
+   "en": "Attic",
+   "price": 16,
+   "count": 3,
+   "minAct": 1,
+   "weight": 33,
+   "tagOdds": [
+    [
+     "toys",
+     35
+    ],
+    [
+     "kitsch",
+     35
+    ],
+    [
+     "books",
+     30
+    ]
+   ],
+   "rarityOdds": [
+    [
+     "common",
+     75
+    ],
+    [
+     "uncommon",
+     22
+    ],
+    [
+     "rare",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "estate",
+   "de": "Nachlass",
+   "en": "Estate",
+   "price": 24,
+   "count": 3,
+   "minAct": 1,
+   "weight": 33,
+   "tagOdds": [
+    [
+     "porcelain",
+     40
+    ],
+    [
+     "clocks",
+     30
+    ],
+    [
+     "art",
+     30
+    ]
+   ],
+   "rarityOdds": [
+    [
+     "common",
+     65
+    ],
+    [
+     "uncommon",
+     28
+    ],
+    [
+     "rare",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "records",
+   "de": "Plattenkiste",
+   "en": "Record Crate",
+   "price": 40,
+   "count": 4,
+   "minAct": 2,
+   "weight": 20,
+   "tagOdds": [
+    [
+     "vinyl",
+     70
+    ],
+    [
+     "kitsch",
+     30
+    ]
+   ],
+   "rarityOdds": [
+    [
+     "common",
+     60
+    ],
+    [
+     "uncommon",
+     30
+    ],
+    [
+     "rare",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "workshop",
+   "de": "Werkstatt-Räumung",
+   "en": "Workshop Clearance",
+   "price": 45,
+   "count": 4,
+   "minAct": 2,
+   "weight": 20,
+   "tagOdds": [
+    [
+     "tools",
+     50
+    ],
+    [
+     "clocks",
+     50
+    ]
+   ],
+   "rarityOdds": [
+    [
+     "common",
+     60
+    ],
+    [
+     "uncommon",
+     30
+    ],
+    [
+     "rare",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "atelier",
+   "de": "Atelier-Auflösung",
+   "en": "Studio Clearance",
+   "price": 80,
+   "count": 4,
+   "minAct": 3,
+   "weight": 15,
+   "tagOdds": [
+    [
+     "art",
+     60
+    ],
+    [
+     "porcelain",
+     20
+    ],
+    [
+     "kitsch",
+     20
+    ]
+   ],
+   "rarityOdds": [
+    [
+     "common",
+     50
+    ],
+    [
+     "uncommon",
+     35
+    ],
+    [
+     "rare",
+     15
+    ]
+   ]
+  }
+ ],
+ "customers": [
+  {
+   "id": "collector",
+   "de": "Sammlerin",
+   "en": "Collector",
+   "weight": 10,
+   "wish": [
+    "clocks",
+    "art",
+    "porcelain"
+   ],
+   "budgetMin": 25,
+   "budgetMax": 60,
+   "offerPct": 80,
+   "walkBase": 20
+  },
+  {
+   "id": "student",
+   "de": "Student",
+   "en": "Student",
+   "weight": 15,
+   "wish": [
+    "vinyl",
+    "books",
+    "toys"
+   ],
+   "budgetMin": 8,
+   "budgetMax": 20,
+   "offerPct": 70,
+   "walkBase": 35
+  },
+  {
+   "id": "retiree",
+   "de": "Rentner",
+   "en": "Retiree",
+   "weight": 15,
+   "wish": [
+    "porcelain",
+    "clocks",
+    "books"
+   ],
+   "budgetMin": 12,
+   "budgetMax": 30,
+   "offerPct": 80,
+   "walkBase": 25
+  },
+  {
+   "id": "bargainer",
+   "de": "Schnäppchenjägerin",
+   "en": "Bargain Hunter",
+   "weight": 15,
+   "wish": [],
+   "budgetMin": 6,
+   "budgetMax": 18,
+   "offerPct": 60,
+   "walkBase": 45
+  },
+  {
+   "id": "dealer",
+   "de": "Händlerkollege",
+   "en": "Fellow Dealer",
+   "weight": 10,
+   "wish": [
+    "vinyl",
+    "porcelain",
+    "toys",
+    "tools",
+    "clocks",
+    "art",
+    "kitsch",
+    "books"
+   ],
+   "budgetMin": 20,
+   "budgetMax": 45,
+   "offerPct": 65,
+   "walkBase": 40
+  },
+  {
+   "id": "tourist",
+   "de": "Touristin",
+   "en": "Tourist",
+   "weight": 10,
+   "wish": [
+    "kitsch",
+    "art",
+    "toys"
+   ],
+   "budgetMin": 15,
+   "budgetMax": 35,
+   "offerPct": 90,
+   "walkBase": 15
+  },
+  {
+   "id": "family",
+   "de": "Familie",
+   "en": "Family",
+   "weight": 15,
+   "wish": [
+    "toys",
+    "kitsch",
+    "books"
+   ],
+   "budgetMin": 10,
+   "budgetMax": 25,
+   "offerPct": 75,
+   "walkBase": 30
+  },
+  {
+   "id": "tinkerer",
+   "de": "Bastler",
+   "en": "Tinkerer",
+   "weight": 10,
+   "wish": [
+    "tools",
+    "clocks",
+    "vinyl"
+   ],
+   "budgetMin": 12,
+   "budgetMax": 30,
+   "offerPct": 75,
+   "walkBase": 30
+  }
+ ],
+ "merchants": [
+  {
+   "id": "hilde",
+   "de": "Hilde",
+   "en": "Hilde",
+   "free": true,
+   "startCash": 50,
+   "startCurio": null,
+   "perkDE": "Startet mit 50 statt 40 Talern",
+   "perkEN": "Starts with 50 coins instead of 40"
+  },
+  {
+   "id": "kalle",
+   "de": "Kalle",
+   "en": "Kalle",
+   "free": false,
+   "startCash": 40,
+   "startCurio": "turntable",
+   "perkDE": "Startet mit dem Plattenspieler",
+   "perkEN": "Starts with the Turntable"
+  },
+  {
+   "id": "mira",
+   "de": "Mira",
+   "en": "Mira",
+   "free": false,
+   "startCash": 40,
+   "startCurio": "earlybird",
+   "perkDE": "Startet mit dem Frühaufsteher",
+   "perkEN": "Starts with the Early Bird"
+  }
+ ],
+ "weathers": [
+  {
+   "id": "sun",
+   "de": "Sonne",
+   "en": "Sunny",
+   "weight": 30,
+   "customersDelta": 2,
+   "budgetPct": 100
+  },
+  {
+   "id": "cloudy",
+   "de": "Bewölkt",
+   "en": "Cloudy",
+   "weight": 40,
+   "customersDelta": 0,
+   "budgetPct": 100
+  },
+  {
+   "id": "rain",
+   "de": "Regen",
+   "en": "Rain",
+   "weight": 20,
+   "customersDelta": -3,
+   "budgetPct": 100
+  },
+  {
+   "id": "frost",
+   "de": "Frost",
+   "en": "Frost",
+   "weight": 10,
+   "customersDelta": 0,
+   "budgetPct": 80
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "awning",
+   "de": "Markise",
+   "en": "Awning",
+   "stamps": 15,
+   "descDE": "Regen kostet nur 1 Kundschaft",
+   "descEN": "Rain costs only 1 customer"
+  },
+  {
+   "id": "cashbox",
+   "de": "Alte Geldkassette",
+   "en": "Old Cash Box",
+   "stamps": 35,
+   "descDE": "+15 Taler zum Start",
+   "descEN": "+15 coins at the start"
+  },
+  {
+   "id": "lights",
+   "de": "Lichterkette",
+   "en": "String Lights",
+   "stamps": 55,
+   "descDE": "+1 Kundschaft pro Tag",
+   "descEN": "+1 customer per day"
+  }
+ ]
+}

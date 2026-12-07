@@ -1,0 +1,143 @@
+name: Krempel
+options:
+  bundleIdPrefix: de.appsjedewoche
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+
+# Eigenes Spiel-Kernpaket (Regeln, Zufall, Spielstand; nur Foundation). Kein StudioKit, kein Modul
+# aus anderen Apps (4.3-Abgrenzung, docs/krempel/SPEC.md).
+packages:
+  KrempelCore:
+    path: Core
+
+# Werbung der Gratisversion: Unity LevelPlay 9.5.0 (Banner, Interstitial, Rewarded). Das SDK wird NUR
+# verlinkt, wenn KREMPEL_LEVELPLAY=true gesetzt ist (Release, generate.sh). CI/Screenshots bauen mit
+# KREMPEL_LEVELPLAY=false: im Testprozess läuft kein Werbe-Code. Swift-Code per `#if canImport(IronSource)`.
+include:
+  - path: levelplay.yml
+    enable: ${KREMPEL_LEVELPLAY}
+
+targets:
+  # ---------------------------------------------------------------- App
+  Krempel:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Info.plist"
+      - Resources
+    dependencies:
+      - package: KrempelCore
+        product: KrempelCore
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Krempel
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        LSHasLocalizedDisplayName: true
+        UILaunchScreen:
+          UIColorName: LaunchColor
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # iPad: alle Ausrichtungen (Multitasking-Pflicht beim Upload), Layout passt sich an.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
+        # Pixel-Schrift (OFL) für Zahlen und Titel; Datei liefert Resources/Fonts/.
+        UIAppFonts:
+          - PixelifySans-Variable.ttf
+        # App-Tracking-Transparenz: nur Gratisversion und erst nach „Ja, passend zu mir“ am Bannerplatz
+        # (HoardingDesk.answer). DE in de.lproj/InfoPlist.strings.
+        NSUserTrackingUsageDescription: "Only for ads in the free version, and only if you chose “match me”: Unity LevelPlay may then show ads that fit you. Your game stays on your device, and Krempel Pro has no ads."
+        # Werbe-Schalter (HoardingSetup): KrempelStall = levelplay | off. "off", leer oder Platzhalter
+        # = werbefrei, das SDK startet nie.
+        KrempelStall: "levelplay"
+        KrempelStallAppKey: "2a4eeaffd"
+        KrempelStallBannerUnit: "iv5efpxuf1eg6e5r"
+        KrempelStallInterstitialUnit: "4j4kbyfgvq6y4svx"
+        KrempelStallRewardedUnit: "1b7czjoc7cm5kuk7"
+        # LevelPlay-Doku: Anzeigen kommen teils per HTTP. Krempel selbst lädt nichts aus dem Netz.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # ironSource Ads, das einzige aktive Netzwerk der LevelPlay-App.
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.krempel
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        # App-Schicht im Swift-5-Sprachmodus; das Kern-Paket läuft in Swift 6.
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+
+  # -------------------------------------------------------------- Tests
+  # App-Regeln (App*.swift) und Kern-Parität (Core*.swift); Fixtures (parity.json) liegen als Ressource
+  # flach im Test-Bundle.
+  KrempelTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Krempel
+      - package: KrempelCore
+        product: KrempelCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.krempel.tests
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        GENERATE_INFOPLIST_FILE: YES
+
+  # ---------------------------------------------------- UI-Smoke-Tests
+  # Startet die App mit -krempelUITest (leerer Spielstand, fester Seed, ohne Werbe-SDK).
+  KrempelUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Krempel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.krempel.uitests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Krempel
+
+schemes:
+  Krempel:
+    build:
+      targets:
+        Krempel: all
+    run:
+      config: Debug
+      storeKitConfiguration: Krempel.storekit
+    test:
+      config: Debug
+      targets:
+        - KrempelTests
+        - KrempelUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

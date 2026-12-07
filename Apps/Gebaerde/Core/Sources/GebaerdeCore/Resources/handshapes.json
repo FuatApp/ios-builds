@@ -1,0 +1,2229 @@
+{
+ "version": 1,
+ "generated_by": "tools/gebaerde_check.py (aus Gelenkraum-Beschreibungen, nicht von Hand editieren)",
+ "constants": {
+  "r_straight": {
+   "index": 1.74,
+   "middle": 1.8,
+   "ring": 1.78,
+   "little": 1.65
+  },
+  "r_fist": 0.72,
+  "min_width": 0.2,
+  "spread_norm_deg": 45.0,
+  "pass_score": 0.75,
+  "pass_max_z": 2.0,
+  "z_cap": 4.0,
+  "motion_tol": 0.35,
+  "min_confidence": 0.3
+ },
+ "defaults": {
+  "curl_index": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 1.0
+  },
+  "curl_middle": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 1.0
+  },
+  "curl_ring": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 1.0
+  },
+  "curl_little": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 1.0
+  },
+  "thumb_lat": {
+   "v": 0,
+   "tol": 0.15,
+   "w": 0.9
+  },
+  "thumb_h": {
+   "v": 0,
+   "tol": 0.15,
+   "w": 0.9
+  },
+  "spread_im": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 0.7
+  },
+  "spread_mr": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 0.7
+  },
+  "spread_rl": {
+   "v": 0,
+   "tol": 0.22,
+   "w": 0.5
+  },
+  "cross_im": {
+   "v": 0,
+   "tol": 0.07,
+   "w": 1.0
+  },
+  "tip_ti": {
+   "v": 0,
+   "tol": 0.15,
+   "w": 0.3
+  },
+  "tip_tm": {
+   "v": 0,
+   "tol": 0.15,
+   "w": 0.3
+  },
+  "orient": {
+   "v": 0,
+   "tol": 0.12,
+   "w": 1.0
+  },
+  "palm_width": {
+   "v": 0,
+   "tol": 0.2,
+   "w": 0.3
+  }
+ },
+ "alphabets": {
+  "asl": {
+   "name": "American Sign Language",
+   "title_de": "ASL-Fingeralphabet",
+   "letters": [
+    {
+     "id": "asl.A",
+     "glyph": "A",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen gestreckt seitlich am Zeigefinger",
+     "description_en": "Fist, thumb straight along the side of the index finger",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.14,
+      "thumb_h": 0.8,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.182,
+       "w": 1.2
+      },
+      "tip_tm": 0.367,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.B",
+     "glyph": "B",
+     "certainty": "hoch",
+     "description_de": "Flache Hand, Finger geschlossen, Daumen in die Handfläche",
+     "description_en": "Flat hand, fingers together, thumb folded across the palm",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.016,
+      "curl_little": 0.071,
+      "thumb_lat": 0.22,
+      "thumb_h": 0.5,
+      "spread_im": 0.0,
+      "spread_mr": 0.0,
+      "spread_rl": 0.0,
+      "cross_im": 0.0,
+      "tip_ti": 1.191,
+      "tip_tm": 1.3,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.C",
+     "glyph": "C",
+     "certainty": "hoch",
+     "description_de": "Finger und Daumen bilden ein C, Hand seitlich",
+     "description_en": "Fingers and thumb form a C, hand turned sideways",
+     "targets": {
+      "curl_index": 0.299,
+      "curl_middle": 0.351,
+      "curl_ring": 0.385,
+      "curl_little": 0.431,
+      "thumb_lat": -0.45,
+      "thumb_h": 0.799,
+      "spread_im": 0.012,
+      "spread_mr": 0.021,
+      "spread_rl": 0.005,
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.45,
+      "tip_tm": 0.541,
+      "orient": 0.0,
+      "palm_width": 0.344
+     }
+    },
+    {
+     "id": "asl.D",
+     "glyph": "D",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger hoch, übrige Finger bilden mit dem Daumen einen Kreis",
+     "description_en": "Index finger up, other fingers form a circle with the thumb",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.749,
+      "curl_ring": 0.737,
+      "curl_little": 0.705,
+      "thumb_lat": 0.22,
+      "thumb_h": 0.971,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.744,
+      "tip_tm": {
+       "v": 0.02,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.E",
+     "glyph": "E",
+     "certainty": "hoch",
+     "description_de": "Finger gekrümmt, Kuppen über dem eingeklappten Daumen",
+     "description_en": "Fingers curled, fingertips resting above the tucked thumb",
+     "targets": {
+      "curl_index": 0.707,
+      "curl_middle": 0.717,
+      "curl_ring": 0.706,
+      "curl_little": 0.678,
+      "thumb_lat": 0.22,
+      "thumb_h": 0.55,
+      "spread_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.473,
+      "tip_tm": 0.475,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Variante mit offenen Kuppen über dem Daumen; die geschlossene Variante (Kuppen auf dem Daumen) ist ebenfalls verbreitet."
+    },
+    {
+     "id": "asl.F",
+     "glyph": "F",
+     "certainty": "hoch",
+     "description_de": "Daumen und Zeigefinger bilden einen Kreis, übrige Finger gestreckt und gespreizt",
+     "description_en": "Thumb and index finger form a circle, other fingers straight and spread",
+     "targets": {
+      "curl_index": 0.736,
+      "curl_middle": 0.0,
+      "curl_ring": 0.009,
+      "curl_little": 0.042,
+      "thumb_lat": 0.001,
+      "thumb_h": 0.92,
+      "spread_im": {
+       "v": 3.978,
+       "w": 0.0
+      },
+      "spread_mr": 0.178,
+      "spread_rl": 0.178,
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.02,
+       "w": 1.2
+      },
+      "tip_tm": 0.9,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.G",
+     "glyph": "G",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger und Daumen parallel zur Seite",
+     "description_en": "Index finger and thumb parallel, pointing sideways",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.2,
+      "thumb_h": 1.25,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.449,
+      "tip_tm": 0.67,
+      "orient": 0.5,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.H",
+     "glyph": "H",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger geschlossen zur Seite",
+     "description_en": "Index and middle finger together, pointing sideways",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.0,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.075,
+      "tip_tm": 1.156,
+      "orient": 0.5,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.I",
+     "glyph": "I",
+     "certainty": "hoch",
+     "description_de": "Kleiner Finger hoch, Faust, Daumen vor den Fingern",
+     "description_en": "Little finger up, fist, thumb across the fingers",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.051,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.889,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.241,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.J",
+     "glyph": "J",
+     "certainty": "hoch",
+     "description_de": "I-Handform, kleiner Finger zeichnet ein J",
+     "description_en": "I handshape, little finger draws a J",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.051,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.889,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.241,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "motion": {
+      "track": "littleTip",
+      "path": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0.35
+       ],
+       [
+        -0.12,
+        0.08
+       ],
+       [
+        -0.4,
+        0
+       ],
+       [
+        -0.6,
+        0.12
+       ]
+      ],
+      "min_extent": 0.6,
+      "hint_de": "Mit dem kleinen Finger ein J nach unten zeichnen",
+      "hint_en": "Draw a J downward with your little finger"
+     }
+    },
+    {
+     "id": "asl.K",
+     "glyph": "K",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger hoch, Mittelfinger nach vorn, Daumen am Mittelfinger",
+     "description_en": "Index finger up, middle finger forward, thumb at the middle finger",
+     "targets": {
+      "curl_index": 0.003,
+      "curl_middle": 0.101,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.253,
+      "thumb_h": 1.319,
+      "spread_im": 0.311,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 0.494,
+      "tip_tm": 0.372,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.L",
+     "glyph": "L",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger hoch, Daumen abgespreizt (L)",
+     "description_en": "Index finger up, thumb out (L shape)",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.63,
+      "thumb_h": 0.5,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 1.311,
+      "tip_tm": 0.88,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.M",
+     "glyph": "M",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen unter Zeige-, Mittel- und Ringfinger",
+     "description_en": "Fist, thumb tucked under index, middle and ring finger",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.51,
+      "thumb_h": 0.86,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.522,
+      "tip_tm": 0.319,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "A/S/T/N/M/E unterscheiden sich nur durch die Daumenlage; im 2D-Bild knapp, Schwellen im Betatest an echten Händen nachkalibrieren."
+    },
+    {
+     "id": "asl.N",
+     "glyph": "N",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen unter Zeige- und Mittelfinger",
+     "description_en": "Fist, thumb tucked under index and middle finger",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.32,
+      "thumb_h": 0.9,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.365,
+      "tip_tm": {
+       "v": 0.199,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "A/S/T/N/M/E unterscheiden sich nur durch die Daumenlage; im 2D-Bild knapp, Schwellen im Betatest an echten Händen nachkalibrieren."
+    },
+    {
+     "id": "asl.O",
+     "glyph": "O",
+     "certainty": "hoch",
+     "description_de": "Alle Fingerspitzen berühren den Daumen (O), Hand seitlich",
+     "description_en": "All fingertips touch the thumb (O), hand turned sideways",
+     "targets": {
+      "curl_index": 0.58,
+      "curl_middle": 0.641,
+      "curl_ring": 0.681,
+      "curl_little": 0.725,
+      "thumb_lat": -0.446,
+      "thumb_h": 0.92,
+      "spread_im": {
+       "v": 0.007,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.02,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.018,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.02,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.105,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.344
+     }
+    },
+    {
+     "id": "asl.P",
+     "glyph": "P",
+     "certainty": "hoch",
+     "description_de": "Wie K, Hand nach unten gekippt",
+     "description_en": "Like K, hand tipped downward",
+     "targets": {
+      "curl_index": 0.003,
+      "curl_middle": 0.101,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.253,
+      "thumb_h": 1.319,
+      "spread_im": 0.311,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 0.494,
+      "tip_tm": 0.372,
+      "orient": 0.833,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.Q",
+     "glyph": "Q",
+     "certainty": "hoch",
+     "description_de": "Wie G, Zeigefinger und Daumen nach unten",
+     "description_en": "Like G, index finger and thumb pointing down",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.2,
+      "thumb_h": 1.25,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.449,
+      "tip_tm": 0.67,
+      "orient": 0.944,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.R",
+     "glyph": "R",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger gekreuzt",
+     "description_en": "Index and middle finger crossed",
+     "targets": {
+      "curl_index": 0.048,
+      "curl_middle": 0.012,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": {
+       "v": 0.622,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 3.622,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.148,
+      "tip_ti": 1.012,
+      "tip_tm": 1.169,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.S",
+     "glyph": "S",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen quer vor den Fingern",
+     "description_en": "Fist, thumb across the front of the fingers",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.241,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "A/S/T/N/M/E unterscheiden sich nur durch die Daumenlage; im 2D-Bild knapp, Schwellen im Betatest an echten Händen nachkalibrieren."
+    },
+    {
+     "id": "asl.T",
+     "glyph": "T",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen zwischen Zeige- und Mittelfinger",
+     "description_en": "Fist, thumb between index and middle finger",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.11,
+      "thumb_h": 0.92,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.239,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.221,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "A/S/T/N/M/E unterscheiden sich nur durch die Daumenlage; im 2D-Bild knapp, Schwellen im Betatest an echten Händen nachkalibrieren."
+    },
+    {
+     "id": "asl.U",
+     "glyph": "U",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger geschlossen hoch",
+     "description_en": "Index and middle finger together, pointing up",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.0,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.075,
+      "tip_tm": 1.156,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.V",
+     "glyph": "V",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger gespreizt (V)",
+     "description_en": "Index and middle finger spread (V)",
+     "targets": {
+      "curl_index": 0.002,
+      "curl_middle": 0.009,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.533,
+      "spread_mr": {
+       "v": 3.8,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.117,
+      "tip_tm": 1.133,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.W",
+     "glyph": "W",
+     "certainty": "hoch",
+     "description_de": "Zeige-, Mittel- und Ringfinger gespreizt, Daumen hält den kleinen Finger",
+     "description_en": "Index, middle and ring finger spread, thumb holds the little finger",
+     "targets": {
+      "curl_index": 0.002,
+      "curl_middle": 0.0,
+      "curl_ring": 0.007,
+      "curl_little": 0.91,
+      "thumb_lat": 0.573,
+      "thumb_h": 0.668,
+      "spread_im": 0.267,
+      "spread_mr": 0.267,
+      "spread_rl": {
+       "v": 3.911,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.223,
+      "tip_tm": 1.186,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.X",
+     "glyph": "X",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger zum Haken gekrümmt",
+     "description_en": "Index finger bent into a hook",
+     "targets": {
+      "curl_index": 0.6,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.519,
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.Y",
+     "glyph": "Y",
+     "certainty": "hoch",
+     "description_de": "Daumen und kleiner Finger abgespreizt (Y)",
+     "description_en": "Thumb and little finger extended (Y)",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.036,
+      "thumb_lat": -0.63,
+      "thumb_h": 0.5,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.511,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.674,
+      "tip_tm": 0.88,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "asl.Z",
+     "glyph": "Z",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger zeichnet ein Z",
+     "description_en": "Index finger draws a Z",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 1.085,
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "motion": {
+      "track": "indexTip",
+      "path": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "min_extent": 0.8,
+      "hint_de": "Mit der Zeigefingerspitze ein Z in die Luft zeichnen",
+      "hint_en": "Draw a Z in the air with your index fingertip"
+     }
+    }
+   ]
+  },
+  "dgs": {
+   "name": "Deutsche Gebärdensprache",
+   "title_de": "DGS-Fingeralphabet",
+   "letters": [
+    {
+     "id": "dgs.A",
+     "glyph": "A",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen gestreckt seitlich am Zeigefinger",
+     "description_en": "Fist, thumb straight along the side of the index finger",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.14,
+      "thumb_h": 0.8,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.182,
+       "w": 1.2
+      },
+      "tip_tm": 0.367,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.B",
+     "glyph": "B",
+     "certainty": "hoch",
+     "description_de": "Flache Hand, Finger geschlossen, Daumen in die Handfläche",
+     "description_en": "Flat hand, fingers together, thumb folded across the palm",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.016,
+      "curl_little": 0.071,
+      "thumb_lat": 0.22,
+      "thumb_h": 0.5,
+      "spread_im": 0.0,
+      "spread_mr": 0.0,
+      "spread_rl": 0.0,
+      "cross_im": 0.0,
+      "tip_ti": 1.191,
+      "tip_tm": 1.3,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.C",
+     "glyph": "C",
+     "certainty": "hoch",
+     "description_de": "Finger und Daumen bilden ein C, Hand seitlich",
+     "description_en": "Fingers and thumb form a C, hand turned sideways",
+     "targets": {
+      "curl_index": 0.299,
+      "curl_middle": 0.351,
+      "curl_ring": 0.385,
+      "curl_little": 0.431,
+      "thumb_lat": -0.45,
+      "thumb_h": 0.799,
+      "spread_im": 0.012,
+      "spread_mr": 0.021,
+      "spread_rl": 0.005,
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.45,
+      "tip_tm": 0.541,
+      "orient": 0.0,
+      "palm_width": 0.344
+     }
+    },
+    {
+     "id": "dgs.D",
+     "glyph": "D",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger hoch, übrige Finger bilden mit dem Daumen einen Kreis",
+     "description_en": "Index finger up, other fingers form a circle with the thumb",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.749,
+      "curl_ring": 0.737,
+      "curl_little": 0.705,
+      "thumb_lat": 0.22,
+      "thumb_h": 0.971,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.744,
+      "tip_tm": {
+       "v": 0.02,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.E",
+     "glyph": "E",
+     "certainty": "mittel",
+     "description_de": "Finger gekrümmt, Kuppen über dem eingeklappten Daumen",
+     "description_en": "Fingers curled, fingertips resting above the tucked thumb",
+     "targets": {
+      "curl_index": 0.707,
+      "curl_middle": 0.717,
+      "curl_ring": 0.706,
+      "curl_little": 0.678,
+      "thumb_lat": 0.22,
+      "thumb_h": 0.55,
+      "spread_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.473,
+      "tip_tm": 0.475,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Variante mit offenen Kuppen über dem Daumen; die geschlossene Variante (Kuppen auf dem Daumen) ist ebenfalls verbreitet."
+    },
+    {
+     "id": "dgs.F",
+     "glyph": "F",
+     "certainty": "niedrig",
+     "description_de": "Daumen, Zeige- und Mittelfinger gestreckt, Ring- und kleiner Finger gebeugt",
+     "description_en": "Thumb, index and middle finger extended, ring and little finger bent",
+     "targets": {
+      "curl_index": 0.002,
+      "curl_middle": 0.004,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.48,
+      "thumb_h": 0.75,
+      "spread_im": 0.4,
+      "spread_mr": {
+       "v": 3.889,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 0.976,
+      "tip_tm": 1.321,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Unsicher: Quellen zeigen die DGS-F-Handform mit unterschiedlicher Ausrichtung; vor Release von gehörloser DGS-Lehrkraft bestätigen lassen."
+    },
+    {
+     "id": "dgs.G",
+     "glyph": "G",
+     "certainty": "mittel",
+     "description_de": "Zeigefinger und Daumen parallel zur Seite",
+     "description_en": "Index finger and thumb parallel, pointing sideways",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.2,
+      "thumb_h": 1.25,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.449,
+      "tip_tm": 0.67,
+      "orient": 0.5,
+      "palm_width": 0.6
+     },
+     "note": "Aus ASL-gleicher Beschreibung übernommen; DGS-Abweichung in der Ausrichtung möglich."
+    },
+    {
+     "id": "dgs.H",
+     "glyph": "H",
+     "certainty": "mittel",
+     "description_de": "Zeige- und Mittelfinger geschlossen zur Seite",
+     "description_en": "Index and middle finger together, pointing sideways",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.0,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.075,
+      "tip_tm": 1.156,
+      "orient": 0.5,
+      "palm_width": 0.6
+     },
+     "note": "Aus ASL-gleicher Beschreibung übernommen; DGS-Abweichung in der Ausrichtung möglich."
+    },
+    {
+     "id": "dgs.I",
+     "glyph": "I",
+     "certainty": "hoch",
+     "description_de": "Kleiner Finger hoch, Faust, Daumen vor den Fingern",
+     "description_en": "Little finger up, fist, thumb across the fingers",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.051,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.889,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.241,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.J",
+     "glyph": "J",
+     "certainty": "hoch",
+     "description_de": "I-Handform, kleiner Finger zeichnet ein J",
+     "description_en": "I handshape, little finger draws a J",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.051,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.889,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.241,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "motion": {
+      "track": "littleTip",
+      "path": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0.35
+       ],
+       [
+        -0.12,
+        0.08
+       ],
+       [
+        -0.4,
+        0
+       ],
+       [
+        -0.6,
+        0.12
+       ]
+      ],
+      "min_extent": 0.6,
+      "hint_de": "Mit dem kleinen Finger ein J nach unten zeichnen",
+      "hint_en": "Draw a J downward with your little finger"
+     }
+    },
+    {
+     "id": "dgs.K",
+     "glyph": "K",
+     "certainty": "mittel",
+     "description_de": "Zeigefinger hoch, Mittelfinger nach vorn, Daumen am Mittelfinger",
+     "description_en": "Index finger up, middle finger forward, thumb at the middle finger",
+     "targets": {
+      "curl_index": 0.003,
+      "curl_middle": 0.101,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.253,
+      "thumb_h": 1.319,
+      "spread_im": 0.311,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 0.494,
+      "tip_tm": 0.372,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Aus ASL-gleicher Beschreibung übernommen; DGS-Abweichung in der Ausrichtung möglich."
+    },
+    {
+     "id": "dgs.L",
+     "glyph": "L",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger hoch, Daumen abgespreizt (L)",
+     "description_en": "Index finger up, thumb out (L shape)",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.63,
+      "thumb_h": 0.5,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 1.311,
+      "tip_tm": 0.88,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.M",
+     "glyph": "M",
+     "certainty": "mittel",
+     "description_de": "Zeige-, Mittel- und Ringfinger hängen nach unten über den Daumen",
+     "description_en": "Index, middle and ring finger hang down over the thumb",
+     "targets": {
+      "curl_index": 0.669,
+      "curl_middle": 0.681,
+      "curl_ring": 0.678,
+      "curl_little": 0.91,
+      "thumb_lat": 0.2,
+      "thumb_h": 0.6,
+      "spread_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.822,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.454,
+      "tip_tm": 0.465,
+      "orient": 1.0,
+      "palm_width": 0.6
+     },
+     "note": "Ausrichtung nach unten laut gängigen DGS-Tafeln; Neigung variiert."
+    },
+    {
+     "id": "dgs.N",
+     "glyph": "N",
+     "certainty": "mittel",
+     "description_de": "Zeige- und Mittelfinger hängen nach unten über den Daumen",
+     "description_en": "Index and middle finger hang down over the thumb",
+     "targets": {
+      "curl_index": 0.669,
+      "curl_middle": 0.681,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.2,
+      "thumb_h": 0.6,
+      "spread_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.454,
+      "tip_tm": 0.465,
+      "orient": 1.0,
+      "palm_width": 0.6
+     },
+     "note": "Ausrichtung nach unten laut gängigen DGS-Tafeln; Neigung variiert."
+    },
+    {
+     "id": "dgs.O",
+     "glyph": "O",
+     "certainty": "hoch",
+     "description_de": "Alle Fingerspitzen berühren den Daumen (O), Hand seitlich",
+     "description_en": "All fingertips touch the thumb (O), hand turned sideways",
+     "targets": {
+      "curl_index": 0.58,
+      "curl_middle": 0.641,
+      "curl_ring": 0.681,
+      "curl_little": 0.725,
+      "thumb_lat": -0.446,
+      "thumb_h": 0.92,
+      "spread_im": {
+       "v": 0.007,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.02,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.018,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.02,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.105,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.344
+     }
+    },
+    {
+     "id": "dgs.P",
+     "glyph": "P",
+     "certainty": "mittel",
+     "description_de": "Wie K, Hand nach unten gekippt",
+     "description_en": "Like K, hand tipped downward",
+     "targets": {
+      "curl_index": 0.003,
+      "curl_middle": 0.101,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.253,
+      "thumb_h": 1.319,
+      "spread_im": 0.311,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 0.494,
+      "tip_tm": 0.372,
+      "orient": 0.833,
+      "palm_width": 0.6
+     },
+     "note": "Aus ASL-gleicher Beschreibung übernommen; DGS-Abweichung in der Ausrichtung möglich."
+    },
+    {
+     "id": "dgs.Q",
+     "glyph": "Q",
+     "certainty": "mittel",
+     "description_de": "Wie G, Zeigefinger und Daumen nach unten",
+     "description_en": "Like G, index finger and thumb pointing down",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.2,
+      "thumb_h": 1.25,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.449,
+      "tip_tm": 0.67,
+      "orient": 0.944,
+      "palm_width": 0.6
+     },
+     "note": "Aus ASL-gleicher Beschreibung übernommen; DGS-Abweichung in der Ausrichtung möglich."
+    },
+    {
+     "id": "dgs.R",
+     "glyph": "R",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger gekreuzt",
+     "description_en": "Index and middle finger crossed",
+     "targets": {
+      "curl_index": 0.048,
+      "curl_middle": 0.012,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": {
+       "v": 0.622,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 3.622,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.148,
+      "tip_ti": 1.012,
+      "tip_tm": 1.169,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.S",
+     "glyph": "S",
+     "certainty": "hoch",
+     "description_de": "Faust, Daumen quer vor den Fingern",
+     "description_en": "Fist, thumb across the front of the fingers",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.241,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "A/S/T/N/M/E unterscheiden sich nur durch die Daumenlage; im 2D-Bild knapp, Schwellen im Betatest an echten Händen nachkalibrieren."
+    },
+    {
+     "id": "dgs.T",
+     "glyph": "T",
+     "certainty": "niedrig",
+     "description_de": "Faust, Daumen zwischen Zeige- und Mittelfinger",
+     "description_en": "Fist, thumb between index and middle finger",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.11,
+      "thumb_h": 0.92,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.239,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.221,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Unsicher: DGS-T wird in Tafeln unterschiedlich gezeigt (Daumen zwischen Zeige- und Mittelfinger vs. Zeigefinger über dem Daumen). Prüfung durch DGS-Lehrkraft nötig."
+    },
+    {
+     "id": "dgs.U",
+     "glyph": "U",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger geschlossen hoch",
+     "description_en": "Index and middle finger together, pointing up",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.0,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.075,
+      "tip_tm": 1.156,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.V",
+     "glyph": "V",
+     "certainty": "hoch",
+     "description_de": "Zeige- und Mittelfinger gespreizt (V)",
+     "description_en": "Index and middle finger spread (V)",
+     "targets": {
+      "curl_index": 0.002,
+      "curl_middle": 0.009,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.533,
+      "spread_mr": {
+       "v": 3.8,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.117,
+      "tip_tm": 1.133,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.W",
+     "glyph": "W",
+     "certainty": "hoch",
+     "description_de": "Zeige-, Mittel- und Ringfinger gespreizt, Daumen hält den kleinen Finger",
+     "description_en": "Index, middle and ring finger spread, thumb holds the little finger",
+     "targets": {
+      "curl_index": 0.002,
+      "curl_middle": 0.0,
+      "curl_ring": 0.007,
+      "curl_little": 0.91,
+      "thumb_lat": 0.573,
+      "thumb_h": 0.668,
+      "spread_im": 0.267,
+      "spread_mr": 0.267,
+      "spread_rl": {
+       "v": 3.911,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.223,
+      "tip_tm": 1.186,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.X",
+     "glyph": "X",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger zum Haken gekrümmt",
+     "description_en": "Index finger bent into a hook",
+     "targets": {
+      "curl_index": 0.6,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.519,
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.Y",
+     "glyph": "Y",
+     "certainty": "hoch",
+     "description_de": "Daumen und kleiner Finger abgespreizt (Y)",
+     "description_en": "Thumb and little finger extended (Y)",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.036,
+      "thumb_lat": -0.63,
+      "thumb_h": 0.5,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 3.511,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.674,
+      "tip_tm": 0.88,
+      "orient": 0.0,
+      "palm_width": 0.6
+     }
+    },
+    {
+     "id": "dgs.Z",
+     "glyph": "Z",
+     "certainty": "hoch",
+     "description_de": "Zeigefinger zeichnet ein Z",
+     "description_en": "Index finger draws a Z",
+     "targets": {
+      "curl_index": 0.008,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.24,
+      "thumb_h": 0.62,
+      "spread_im": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 1.085,
+      "tip_tm": {
+       "v": 0.11,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "motion": {
+      "track": "indexTip",
+      "path": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "min_extent": 0.8,
+      "hint_de": "Mit der Zeigefingerspitze ein Z in die Luft zeichnen",
+      "hint_en": "Draw a Z in the air with your index fingertip"
+     }
+    },
+    {
+     "id": "dgs.Ä",
+     "glyph": "Ä",
+     "certainty": "niedrig",
+     "description_de": "A-Handform mit kurzer Schüttelbewegung",
+     "description_en": "A handshape with a short shake",
+     "targets": {
+      "curl_index": 0.97,
+      "curl_middle": 0.992,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": -0.14,
+      "thumb_h": 0.8,
+      "spread_im": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.067,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.182,
+       "w": 1.2
+      },
+      "tip_tm": 0.367,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Unsicher: Bewegungsart der Umlaute (Schütteln vs. kurzer Ruck) vor Release prüfen lassen.",
+     "motion": {
+      "track": "middleMCP",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "min_extent": 0.25,
+      "hint_de": "Handform halten und kurz seitlich schütteln",
+      "hint_en": "Hold the handshape and give it a short sideways shake"
+     }
+    },
+    {
+     "id": "dgs.Ö",
+     "glyph": "Ö",
+     "certainty": "niedrig",
+     "description_de": "O-Handform mit kurzer Schüttelbewegung",
+     "description_en": "O handshape with a short shake",
+     "targets": {
+      "curl_index": 0.58,
+      "curl_middle": 0.641,
+      "curl_ring": 0.681,
+      "curl_little": 0.725,
+      "thumb_lat": -0.446,
+      "thumb_h": 0.92,
+      "spread_im": {
+       "v": 0.007,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.02,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.018,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": {
+       "v": 0.02,
+       "w": 1.2
+      },
+      "tip_tm": {
+       "v": 0.105,
+       "w": 1.2
+      },
+      "orient": 0.0,
+      "palm_width": 0.344
+     },
+     "note": "Unsicher: Bewegungsart der Umlaute (Schütteln vs. kurzer Ruck) vor Release prüfen lassen.",
+     "motion": {
+      "track": "middleMCP",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "min_extent": 0.25,
+      "hint_de": "Handform halten und kurz seitlich schütteln",
+      "hint_en": "Hold the handshape and give it a short sideways shake"
+     }
+    },
+    {
+     "id": "dgs.Ü",
+     "glyph": "Ü",
+     "certainty": "niedrig",
+     "description_de": "U-Handform mit kurzer Schüttelbewegung",
+     "description_en": "U handshape with a short shake",
+     "targets": {
+      "curl_index": 0.012,
+      "curl_middle": 0.0,
+      "curl_ring": 0.981,
+      "curl_little": 0.91,
+      "thumb_lat": 0.34,
+      "thumb_h": 0.65,
+      "spread_im": 0.0,
+      "spread_mr": {
+       "v": 3.933,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.111,
+       "w": 0.0
+      },
+      "cross_im": 0.0,
+      "tip_ti": 1.075,
+      "tip_tm": 1.156,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Unsicher: Bewegungsart der Umlaute (Schütteln vs. kurzer Ruck) vor Release prüfen lassen.",
+     "motion": {
+      "track": "middleMCP",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "min_extent": 0.25,
+      "hint_de": "Handform halten und kurz seitlich schütteln",
+      "hint_en": "Hold the handshape and give it a short sideways shake"
+     }
+    },
+    {
+     "id": "dgs.SCH",
+     "glyph": "SCH",
+     "certainty": "niedrig",
+     "description_de": "Finger gespreizt und gekrümmt (Krallenhand)",
+     "description_en": "Fingers spread and curved (claw hand)",
+     "targets": {
+      "curl_index": 0.662,
+      "curl_middle": 0.672,
+      "curl_ring": 0.661,
+      "curl_little": 0.638,
+      "thumb_lat": -0.23,
+      "thumb_h": 0.75,
+      "spread_im": {
+       "v": 0.178,
+       "w": 0.0
+      },
+      "spread_mr": {
+       "v": 0.178,
+       "w": 0.0
+      },
+      "spread_rl": {
+       "v": 0.133,
+       "w": 0.0
+      },
+      "cross_im": {
+       "v": 0.0,
+       "w": 0.0
+      },
+      "tip_ti": 0.343,
+      "tip_tm": 0.554,
+      "orient": 0.0,
+      "palm_width": 0.6
+     },
+     "note": "Unsicher: Handform für SCH aus dem Gedächtnis kodiert; zwingend von gehörloser DGS-Lehrkraft bestätigen lassen."
+    }
+   ]
+  }
+ }
+}

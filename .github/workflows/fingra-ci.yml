@@ -1,0 +1,67 @@
+# Fingra — CI auf GitHub Actions (Alternative zu Codemagic fingra-ci).
+# Nur manueller Start (workflow_dispatch), damit kein Push Mac-Minuten verbraucht.
+# Privates Repo: macOS-Minuten zählen zehnfach gegen das Gratis-Kontingent.
+name: fingra-ci
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: fingra-ci
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      APP_DIR: Apps/Gebaerde
+      XCODE_SCHEME: Fingra
+      # Werbe-SDK in Test-/Screenshot-Läufen nie verlinken (Lehre Glücksguss: UI-Test hing).
+      FINGRA_LEVELPLAY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: brew install xcodegen librsvg imagemagick xcbeautify
+
+      - name: Core package tests (Parität zum Python-Spiegel)
+        run: |
+          set -o pipefail
+          cd "$APP_DIR/Core"
+          swift test 2>&1 | tee ../raw-swifttest.log
+
+      - name: Generate icon & Xcode project
+        run: |
+          set -e
+          bash ./tools/generate-icon.sh "$APP_DIR"
+          cd "$APP_DIR"
+          xcodegen generate
+
+      - name: Build & test on Simulator (no signing)
+        run: |
+          set -o pipefail
+          cd "$APP_DIR"
+          xcodebuild \
+            -project "Fingra.xcodeproj" \
+            -scheme "$XCODE_SCHEME" \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -derivedDataPath build \
+            -resultBundlePath build/Fingra.xcresult \
+            -skip-testing:FingraUITests/ScreenshotTests \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 240 \
+            -maximum-test-execution-time-allowance 300 \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build test 2>&1 | tee raw-xcodebuild.log | xcbeautify
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fingra-ci-logs
+          retention-days: 7
+          path: |
+            ${{ env.APP_DIR }}/raw-xcodebuild.log
+            ${{ env.APP_DIR }}/raw-swifttest.log
+            ${{ env.APP_DIR }}/build/Fingra.xcresult

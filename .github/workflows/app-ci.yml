@@ -1,0 +1,80 @@
+# CI fuer jede App: Build + Unit- + UI-Smoke-Tests im Simulator, ohne Signing.
+# Gleiche Schritte wie die *-ci-Workflows in codemagic.yaml, aber im kostenlosen
+# GitHub-Actions-Kontingent. Nur manueller Start.
+name: app-ci
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_dir:
+        description: "Ordner, z. B. Apps/Doughy"
+        required: true
+      scheme:
+        description: "Xcode-Scheme = Projektname, z. B. Doughy"
+        required: true
+      xcodegen_env:
+        description: "Zusatz-Umgebung fuer xcodegen, z. B. DOUGHY_LEVELPLAY=false"
+        required: false
+        default: ""
+      metal:
+        description: "Metal-Toolchain laden"
+        type: boolean
+        default: false
+
+jobs:
+  ci:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      APP_DIR: ${{ inputs.app_dir }}
+      SCHEME: ${{ inputs.scheme }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: |
+          brew install xcodegen librsvg imagemagick xcbeautify
+          xcodebuild -version
+
+      - name: Metal-Toolchain
+        if: ${{ inputs.metal }}
+        run: xcodebuild -downloadComponent MetalToolchain
+
+      - name: Strings pruefen
+        run: python3 tools/validate_strings.py
+
+      - name: Icon und Projekt
+        run: |
+          set -e
+          bash ./tools/generate-icon.sh "$APP_DIR"
+          cd "$APP_DIR"
+          if [ -n "${{ inputs.xcodegen_env }}" ]; then export ${{ inputs.xcodegen_env }}; fi
+          xcodegen generate
+
+      - name: Build und Tests im Simulator
+        run: |
+          set -o pipefail
+          cd "$APP_DIR"
+          xcodebuild \
+            -project "$SCHEME.xcodeproj" \
+            -scheme "$SCHEME" \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -derivedDataPath build \
+            -resultBundlePath build/tests.xcresult \
+            -skip-testing:"${SCHEME}UITests/ScreenshotTests" \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 240 \
+            -maximum-test-execution-time-allowance 300 \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build test 2>&1 | tee raw-xcodebuild.log | xcbeautify
+
+      - name: Logs sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs
+          path: |
+            ${{ inputs.app_dir }}/raw-xcodebuild.log
+            ${{ inputs.app_dir }}/build/tests.xcresult
+          retention-days: 7
+          if-no-files-found: ignore

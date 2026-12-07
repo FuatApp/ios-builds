@@ -1,0 +1,18 @@
+# Krempel-Palette: 16 feste Farben. Ein Zeichen = ein Index, "." = transparent.
+# Format: <zeichen> <#hex> <name>
+0 #2a1a14 kontur-dunkelbraun
+1 #5c3a28 holz-dunkel
+2 #8f5d38 holz
+3 #c48f5a holz-hell
+4 #ecd3a0 sand-glanz
+5 #f2e6c8 zeitungspapier
+6 #c8b898 papier-schatten
+7 #7f7568 grau-druckerschwaerze
+8 #b0413a markise-rot
+9 #e27d43 orange
+a #f0c24c gold
+b #6b8f4e moosgruen
+c #4f7fa0 blau
+d #2f3a4c schiefer
+e #ebb08d haut
+f #fffaee glanzweiss

@@ -1,0 +1,17 @@
+# Wird nur eingebunden, wenn FINGRA_LEVELPLAY=true (siehe include in project.yml).
+# XcodeGen hängt das Paket an das App-Target und führt die Settings mit project.yml zusammen.
+# Unity LevelPlay 9.5.0, Repository ironsource-mobile/LevelPlay-Swift-Package, Tag 9.5.0.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Fingra:
+    dependencies:
+      # Produkt UnityMediationSDK liefert das Swift-Modul IronSource (statische Bibliothek).
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # LevelPlay braucht -ObjC; ein Swift-Paket kann dieses Linker-Flag nicht selbst setzen.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
