@@ -37,7 +37,7 @@ targets:
       properties:
         CFBundleDisplayName: Fingra
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "2"
+        CFBundleVersion: "3"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         UILaunchScreen:
@@ -49,9 +49,9 @@ targets:
         # Kamera: Frontkamera für den Handform-Coach. Ausgewertet wird nur auf dem Gerät, nichts wird
         # gespeichert oder gesendet. DE-Text in de.lproj/InfoPlist.strings.
         NSCameraUsageDescription: "Fingra reads your handshape live on your iPhone to show you corrections. No images are stored or sent."
-        # App-Tracking-Transparenz: nur Gratisversion, und erst nachdem die Person am Bannerplatz
-        # „passend zu mir“ gewählt hat (PlacardBoard.answer). DE in InfoPlist.strings.
-        NSUserTrackingUsageDescription: "Only for ads in the free version, and only if you chose “match me”: Unity LevelPlay may then show ads that fit you. Your camera image never leaves your iPhone, and Fingra Pro has no ads."
+        # App-Tracking-Transparenz: nur Gratisversion; ausgelöst vom einzigen Knopf „Weiter“ der
+        # Info-Karte am Bannerplatz (PlacardBoard.proceed), keine eigene Vorfrage. DE in InfoPlist.strings.
+        NSUserTrackingUsageDescription: "Only for ads in the free version: Unity LevelPlay may then show ads that match your interests. If you don't allow this, you get general ads without tracking. Your camera image never leaves your iPhone, and Fingra Pro has no ads."
         # Werbe-Schalter (PlacardSetup): FingraPlacard = levelplay | off. "off", leer oder Platzhalter
         # = werbefrei, das SDK startet nie. LevelPlay-App „Fingra: Learn Sign Language“ (iOS, COPPA 0),
         # per Platform-API angelegt 07.12.2026; Banner-Unit automatisch mit angelegt.
@@ -68,7 +68,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.fingra
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: NO
         # App-Schicht im Swift-5-Sprachmodus (wie Masche); das Kern-Paket läuft in Swift 6.
         SWIFT_VERSION: "5.0"

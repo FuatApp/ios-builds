@@ -142,13 +142,14 @@ final class SmokeTests: XCTestCase {
         return app
     }
 
-    /// Gratisversion: Frage, dann Banner NUR auf der Startseite; nie in der Kamera-Übung oder Paywall.
+    /// Gratisversion: Info-Karte mit „Weiter“, dann Banner NUR auf der Startseite; nie in der Kamera-Übung oder Paywall.
     @MainActor
     func testFreeVersionShowsAdSpaceOnlyOnHome() throws {
         let app = launchAdCheck(pro: false)
-        XCTAssertTrue(el(app, "placard.shelf").waitForExistence(timeout: 10), "Werbe-Frage fehlt auf der Startseite")
-        tap(app, "placard.ask.plain")
-        XCTAssertTrue(el(app, "placard.banner").waitForExistence(timeout: 5), "Bannerplatz fehlt nach der Antwort")
+        XCTAssertTrue(el(app, "placard.shelf").waitForExistence(timeout: 10), "Werbe-Info-Karte fehlt auf der Startseite")
+        XCTAssertFalse(el(app, "placard.ask.plain").exists, "Keine eigene Vorfrage vor ATT (5.1.1(iv))")
+        tap(app, "placard.info.next")
+        XCTAssertTrue(el(app, "placard.banner").waitForExistence(timeout: 5), "Bannerplatz fehlt nach „Weiter“")
 
         tap(app, "trail.letter.A")
         XCTAssertTrue(el(app, "practice.root").waitForExistence(timeout: 10))
@@ -166,18 +167,18 @@ final class SmokeTests: XCTestCase {
         if !el(app, "prefs.placard.tailored").waitForExistence(timeout: 3) {
             app.swipeUp()
         }
-        XCTAssertTrue(el(app, "prefs.placard.tailored").waitForExistence(timeout: 5), "Werbe-Schalter fehlt")
+        XCTAssertTrue(el(app, "prefs.placard.tailored").waitForExistence(timeout: 5), "Werbe-Status fehlt")
         tap(app, "prefs.close")
     }
 
-    /// Pro: kein Werbeplatz, keine Frage, kein Werbe-Schalter.
+    /// Pro: kein Werbeplatz, keine Info-Karte, kein Werbe-Status.
     @MainActor
     func testProVersionHasNoAdSpace() throws {
         let app = launchAdCheck(pro: true)
-        XCTAssertFalse(el(app, "placard.shelf").waitForExistence(timeout: 3), "Pro darf keine Werbe-Frage sehen")
+        XCTAssertFalse(el(app, "placard.shelf").waitForExistence(timeout: 3), "Pro darf keine Werbe-Info-Karte sehen")
         XCTAssertFalse(el(app, "placard.banner").exists, "Pro darf keinen Bannerplatz sehen")
         tap(app, "trail.settings")
         XCTAssertTrue(el(app, "prefs.root").waitForExistence(timeout: 5))
-        XCTAssertFalse(el(app, "prefs.placard.tailored").exists, "Pro darf keinen Werbe-Schalter sehen")
+        XCTAssertFalse(el(app, "prefs.placard.tailored").exists, "Pro darf keinen Werbe-Status sehen")
     }
 }

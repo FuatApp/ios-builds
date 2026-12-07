@@ -4,12 +4,14 @@ import Foundation
 // Nie in einer Kamera-Übung, beim Buchstabieren, Lesen, Kalibrieren, im Onboarding, in der Paywall
 // oder im Kauf. Diese Datei kennt weder SDK noch Oberfläche: reine Regeln, per Unit-Test prüfbar.
 
-/// Antwort auf die Werbe-Frage, die einmalig am späteren Bannerplatz steht.
-enum PlacardChoice: String, Equatable {
-    /// Anzeigen dürfen zu den Interessen passen; danach fragt iOS per App-Tracking-Transparenz.
-    case tailored
-    /// Nur allgemeine Anzeigen ohne Tracking.
-    case plain
+/// Status der iOS-Tracking-Erlaubnis (App-Tracking-Transparenz). Einzige Quelle für
+/// personalisierte Werbung: es gibt keine eigene Vorfrage, nur eine Info-Karte mit „Weiter“,
+/// die immer die System-Abfrage auslöst (Guideline 5.1.1(iv)).
+enum TrackingState: Equatable {
+    case undetermined
+    case authorized
+    case denied
+    case restricted
 }
 
 /// Einrichtung aus der Info.plist: `FingraPlacard` (Anbieter), `FingraPlacardAppKey`, `FingraPlacardUnit`.
@@ -64,13 +66,13 @@ struct PlacardRun: Equatable {
 
 enum PlacardRules {
     /// Das SDK startet nur für geprüfte Gratisnutzer, nie in Testläufen, nur mit Einrichtung
-    /// und erst, wenn die Werbe-Frage beantwortet ist.
+    /// und erst, wenn die Info-Karte mit „Weiter“ bestätigt ist.
     static func maySpinUp(pro: Bool, ownershipChecked: Bool, automated: Bool,
-                          setup: PlacardSetup?, choice: PlacardChoice?) -> Bool {
-        ownershipChecked && !pro && !automated && setup != nil && choice != nil
+                          setup: PlacardSetup?, informed: Bool) -> Bool {
+        ownershipChecked && !pro && !automated && setup != nil && informed
     }
 
-    /// Ob am Bannerplatz überhaupt etwas erscheint (Frage, Banner oder Test-Platzhalter).
+    /// Ob am Bannerplatz überhaupt etwas erscheint (Info-Karte, Banner oder Test-Platzhalter).
     static func holdsSpace(pro: Bool, ownershipChecked: Bool, automated: Bool,
                            servable: Bool, showsDummy: Bool) -> Bool {
         guard ownershipChecked, !pro else { return false }
@@ -78,8 +80,8 @@ enum PlacardRules {
         return servable && !automated
     }
 
-    /// Personalisiert wird nur bei „passend“ UND iOS-Erlaubnis (ATT .authorized).
-    static func tailoredAllowed(choice: PlacardChoice?, trackingAuthorized: Bool) -> Bool {
-        choice == .tailored && trackingAuthorized
+    /// Personalisiert wird ausschließlich bei iOS-Erlaubnis (ATT .authorized).
+    static func tailoredAllowed(_ tracking: TrackingState) -> Bool {
+        tracking == .authorized
     }
 }

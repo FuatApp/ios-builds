@@ -1,7 +1,8 @@
 import SwiftUI
+import UIKit
 
-/// Bannerplatz unten auf der Startseite (Gratisversion). Vor der ersten Antwort steht hier die
-/// Werbe-Frage, danach das Banner; in Pro nichts. `suspended` = über der Startseite liegt gerade
+/// Bannerplatz unten auf der Startseite (Gratisversion). Zuerst steht hier eine Info-Karte mit
+/// „Weiter“ (danach die iOS-Tracking-Abfrage), dann das Banner; in Pro nichts. `suspended` = über der Startseite liegt gerade
 /// eine Übung, ein Werkzeug, die Paywall oder die Einstellungen: dann wird das Banner abgebaut,
 /// damit nie eine Anzeige unsichtbar im Hintergrund lädt.
 struct PlacardShelf: View {
@@ -19,8 +20,8 @@ struct PlacardShelf: View {
         switch board.phase {
         case .hidden:
             EmptyView()
-        case .asking:
-            question
+        case .informing:
+            notice
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("placard.shelf")
         case .starting:
@@ -59,37 +60,27 @@ struct PlacardShelf: View {
         #endif
     }
 
-    /// Keine Pop-up-Abfrage: die Frage steht genau dort, wo später das Banner sitzt.
-    private var question: some View {
+    /// Reine Info-Karte genau dort, wo später das Banner sitzt. Keine Auswahl, kein Abbrechen:
+    /// ein einziger Knopf „Weiter“, der immer die iOS-Abfrage (ATT) auslöst (Guideline 5.1.1(iv)).
+    private var notice: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("placard.ask.title")
+            Text("placard.info.title")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(PetrolPaper.graphite)
-            Text("placard.ask.body")
+            Text("placard.info.body")
                 .font(.caption)
                 .foregroundStyle(PetrolPaper.graphiteSoft)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
-                Button {
-                    Task { await board.answer(.tailored) }
-                } label: {
-                    Text("placard.ask.tailored")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("placard.ask.tailored")
-
-                Button {
-                    Task { await board.answer(.plain) }
-                } label: {
-                    Text("placard.ask.plain")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("placard.ask.plain")
+            Button {
+                Task { await board.proceed() }
+            } label: {
+                Text("placard.info.next")
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
+            .buttonStyle(.bordered)
             .font(.caption.weight(.semibold))
             .tint(PetrolPaper.petrol)
+            .accessibilityIdentifier("placard.info.next")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
@@ -100,23 +91,54 @@ struct PlacardShelf: View {
 }
 
 /// Abschnitt „Werbung“ in den Einstellungen: nur in der Gratisversion mit aktiver Einrichtung.
+/// Zeigt den ECHTEN iOS-Status der Tracking-Erlaubnis. Kein eigener Schalter: ändern lässt sich
+/// die Erlaubnis nur über iOS (vor der ersten Abfrage: „Erlauben“ löst die System-Abfrage aus).
 struct PlacardPreference: View {
     @EnvironmentObject private var board: PlacardBoard
 
     var body: some View {
         if board.offersPreference {
             Section {
-                Toggle("prefs.placard.tailored", isOn: Binding(
-                    get: { board.choice == .tailored },
-                    set: { wants in Task { await board.answer(wants ? .tailored : .plain) } }
-                ))
-                .tint(PetrolPaper.petrol)
+                LabeledContent {
+                    Text(statusKey)
+                } label: {
+                    Text("prefs.placard.tailored")
+                }
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("prefs.placard.tailored")
+
+                if board.tracking == .undetermined {
+                    Button {
+                        Task { await board.askTracking() }
+                    } label: {
+                        Text("prefs.placard.ask")
+                    }
+                    .accessibilityIdentifier("prefs.placard.ask")
+                } else {
+                    Link(destination: Self.systemSettings) { Text("prefs.placard.settings") }
+                        .accessibilityIdentifier("prefs.placard.settings")
+                }
             } header: {
                 Text("prefs.placard")
             } footer: {
-                Text("prefs.placard.footer")
+                Text(footerKey)
             }
+            .onAppear { board.refreshTracking() }
+        }
+    }
+
+    /// Eigene Seite der App in den iOS-Einstellungen (dort liegt der Schalter „Tracking erlauben“).
+    static let systemSettings = URL(string: UIApplication.openSettingsURLString)!
+
+    private var statusKey: LocalizedStringKey {
+        board.tracking == .authorized ? "prefs.placard.on" : "prefs.placard.off"
+    }
+
+    private var footerKey: LocalizedStringKey {
+        switch board.tracking {
+        case .authorized: return "prefs.placard.footer.on"
+        case .denied, .restricted: return "prefs.placard.footer.denied"
+        case .undetermined: return "prefs.placard.footer.open"
         }
     }
 }

@@ -131,11 +131,16 @@
 "a11y.band" = "Bereits gezeigte Buchstaben: %@";
 
 /* Werbung in der Gratisversion (Placard) */
-"placard.ask.title" = "Werbung in der Gratisversion";
-"placard.ask.body" = "Ein kleines Banner an dieser Stelle hält Fingra gratis, nie während einer Übung. Sollen die Anzeigen zu deinen Interessen passen? Dann fragt iOS danach nach der Tracking-Erlaubnis. Fingra Pro ist werbefrei.";
-"placard.ask.tailored" = "Ja, passend zu mir";
-"placard.ask.plain" = "Nein, allgemein";
+"placard.info.title" = "Werbung in der Gratisversion";
+"placard.info.body" = "Ein kleines Banner an dieser Stelle hält Fingra gratis, nie während einer Übung. Als Nächstes fragt iOS, ob Anzeigen zu deinen Interessen passen dürfen. Deine Antwort kannst du jederzeit in den iOS-Einstellungen ändern. Fingra Pro ist werbefrei.";
+"placard.info.next" = "Weiter";
 "placard.dummy" = "Werbeplatz (Test)";
 "prefs.placard" = "Werbung";
 "prefs.placard.tailored" = "Personalisierte Werbung";
-"prefs.placard.footer" = "Die Gratisversion zeigt unten auf der Startseite ein kleines Banner, nie in der Kamera-Übung, beim Buchstabieren, Lesen, Kalibrieren oder beim Kauf. Aus = allgemeine Anzeigen ohne Tracking. Die Tracking-Erlaubnis kannst du zusätzlich in den iOS-Einstellungen widerrufen. Fingra Pro ist werbefrei.";
+"prefs.placard.on" = "An";
+"prefs.placard.off" = "Aus";
+"prefs.placard.ask" = "iOS-Abfrage öffnen";
+"prefs.placard.settings" = "In den iOS-Einstellungen ändern";
+"prefs.placard.footer.on" = "Die Gratisversion zeigt unten auf der Startseite ein kleines Banner, nie in der Kamera-Übung, beim Buchstabieren, Lesen, Kalibrieren oder beim Kauf. Du hast Tracking in iOS erlaubt, die Anzeigen dürfen zu deinen Interessen passen. Widerrufen kannst du das jederzeit in den iOS-Einstellungen. Fingra Pro ist werbefrei.";
+"prefs.placard.footer.denied" = "Die Gratisversion zeigt unten auf der Startseite ein kleines Banner, nie in der Kamera-Übung, beim Buchstabieren, Lesen, Kalibrieren oder beim Kauf. Tracking ist in iOS nicht erlaubt, deshalb siehst du nur allgemeine Anzeigen ohne Tracking. Ändern kannst du das in den iOS-Einstellungen unter Fingra. Fingra Pro ist werbefrei.";
+"prefs.placard.footer.open" = "Die Gratisversion zeigt unten auf der Startseite ein kleines Banner, nie in der Kamera-Übung, beim Buchstabieren, Lesen, Kalibrieren oder beim Kauf. iOS hat noch nicht nach der Tracking-Erlaubnis gefragt, bis dahin gibt es nur allgemeine Anzeigen ohne Tracking. Fingra Pro ist werbefrei.";

@@ -7,6 +7,7 @@ struct FingraApp: App {
     @StateObject private var store: FingraPurchases
     /// Werbung der Gratisversion (LevelPlay-Banner auf der Startseite, Pro werbefrei).
     @StateObject private var placard: PlacardBoard
+    @Environment(\.scenePhase) private var scenePhase
     private let container: ModelContainer
 
     init() {
@@ -49,6 +50,10 @@ struct FingraApp: App {
                 }
                 .onChange(of: store.isPro) { _, pro in
                     placard.proChanged(pro)
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    // Tracking-Erlaubnis kann in den iOS-Einstellungen geändert worden sein.
+                    if phase == .active { placard.refreshTracking() }
                 }
         }
         .modelContainer(container)

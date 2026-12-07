@@ -77,9 +77,12 @@ final class FingraPurchases: ObservableObject {
     /// Simulator-UI-Test keine Produkte. Die Werte spiegeln Fingra.storekit; im echten Betrieb
     /// kommt jeder Preis aus `Product.displayPrice`. Kaufen ist hier nicht möglich.
     private func fillAutomationPrices() {
-        let style = Decimal.FormatStyle.Currency(code: Locale.current.currency?.identifier ?? "EUR")
-        let fixture: [(String, String)] = [(Self.yearlyID, "49.99"), (Self.monthlyID, "9.99"),
-                                           (Self.lifetimeID, "129.99")]
+        let currency = Locale.current.currency?.identifier ?? "EUR"
+        let style = Decimal.FormatStyle.Currency(code: currency)
+        // US-Screenshots zeigen die echten US-Preise aus ASC (8,99 / 44,99 / 119,99 $), sonst die EUR-Preise.
+        let fixture: [(String, String)] = currency == "USD"
+            ? [(Self.yearlyID, "44.99"), (Self.monthlyID, "8.99"), (Self.lifetimeID, "119.99")]
+            : [(Self.yearlyID, "49.99"), (Self.monthlyID, "9.99"), (Self.lifetimeID, "129.99")]
         offers = fixture.map { id, raw in
             Offer(id: id, displayPrice: (Decimal(string: raw) ?? 0).formatted(style), product: nil)
         }

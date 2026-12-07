@@ -131,11 +131,16 @@
 "a11y.band" = "Letters you have signed: %@";
 
 /* Werbung in der Gratisversion (Placard) */
-"placard.ask.title" = "Ads in the free version";
-"placard.ask.body" = "One small banner in this spot keeps Fingra free, never during practice. Should the ads match your interests? If so, iOS will ask for tracking permission next. Fingra Pro has no ads.";
-"placard.ask.tailored" = "Yes, match me";
-"placard.ask.plain" = "No, keep them general";
+"placard.info.title" = "Ads in the free version";
+"placard.info.body" = "One small banner in this spot keeps Fingra free, never during practice. Next, iOS will ask whether ads may match your interests. You can change your answer at any time in iOS Settings. Fingra Pro has no ads.";
+"placard.info.next" = "Continue";
 "placard.dummy" = "Ad space (test)";
 "prefs.placard" = "Ads";
 "prefs.placard.tailored" = "Personalized ads";
-"prefs.placard.footer" = "The free version shows one small banner at the bottom of the home screen, never in camera practice, spelling, reading, calibration or while purchasing. Off = general ads without tracking. You can also revoke tracking permission in iOS Settings. Fingra Pro has no ads.";
+"prefs.placard.on" = "On";
+"prefs.placard.off" = "Off";
+"prefs.placard.ask" = "Open iOS prompt";
+"prefs.placard.settings" = "Change in iOS Settings";
+"prefs.placard.footer.on" = "The free version shows one small banner at the bottom of the home screen, never in camera practice, spelling, reading, calibration or while purchasing. You allowed tracking in iOS, so ads may match your interests. You can revoke this at any time in iOS Settings. Fingra Pro has no ads.";
+"prefs.placard.footer.denied" = "The free version shows one small banner at the bottom of the home screen, never in camera practice, spelling, reading, calibration or while purchasing. Tracking is not allowed in iOS, so you only see general ads without tracking. You can change this in iOS Settings under Fingra. Fingra Pro has no ads.";
+"prefs.placard.footer.open" = "The free version shows one small banner at the bottom of the home screen, never in camera practice, spelling, reading, calibration or while purchasing. iOS has not asked for tracking permission yet; until then you only see general ads without tracking. Fingra Pro has no ads.";

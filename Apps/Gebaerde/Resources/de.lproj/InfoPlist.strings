@@ -1,4 +1,4 @@
 /* Fingra, DE */
 "CFBundleDisplayName" = "Fingra";
 "NSCameraUsageDescription" = "Fingra erkennt deine Handform live auf dem iPhone, um dir Korrekturen zu zeigen. Es werden keine Bilder gespeichert oder gesendet.";
-"NSUserTrackingUsageDescription" = "Nur für Werbung in der Gratisversion und nur, wenn du „passend zu mir“ gewählt hast: Unity LevelPlay darf dann Anzeigen zeigen, die zu dir passen. Dein Kamerabild verlässt das iPhone nie, und Fingra Pro ist werbefrei.";
+"NSUserTrackingUsageDescription" = "Nur für Werbung in der Gratisversion: Unity LevelPlay darf dann Anzeigen zeigen, die zu deinen Interessen passen. Ohne Erlaubnis gibt es allgemeine Anzeigen ohne Tracking. Dein Kamerabild verlässt das iPhone nie, und Fingra Pro ist werbefrei.";

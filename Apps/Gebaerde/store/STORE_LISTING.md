@@ -15,7 +15,7 @@ Nicht verwenden: Übersetzer / translator / interpreter, Fremdmarken (Lingvano, 
 Preismodell (SPEC Abschnitt 3): Monat 9,99, Jahr 49,99 (7 Tage gratis, nur Jahr), Lifetime 129,99.
 Kein Wochenabo. Gratis dauerhaft: Coach für A bis I in beiden Alphabeten, Kalibrierung, Lese-Training Stufe 1.
 Werbung (Stand 07.12.2026, Fuat-Regel): Gratisversion mit EINEM LevelPlay-Banner unten auf der Startseite, nie in
-Übungen/Kamera/Kauf; Pro werbefrei. Tracking nur nach „passend zu mir“ + ATT-Erlaubnis. Nirgends „keine Werbung“
+Übungen/Kamera/Kauf; Pro werbefrei. Info-Karte mit einem Knopf „Weiter“ → System-ATT; personalisiert nur bei ATT-Erlaubnis. Nirgends „keine Werbung“
 ohne Pro-Bezug schreiben (submission_audit Werbe-Aussagen-Check).
 
 Release-Gate (nicht im Store-Text): Erst nach Phase A (Fachprüfung durch gehörlose Lehrkräfte) darf der
@@ -150,9 +150,10 @@ YOUR PRIVACY
 FREE AND FINGRA PRO
 Free for good, no time limit: the camera coach for letters A to I in both alphabets, calibration and reading practice level 1.
 Fingra Pro unlocks every letter in the coach, spelling practice, all reading practice and the progress review, with no ads.
-• Monthly 9.99 USD (local price in the App Store) – cancel any time
-• Yearly 49.99 USD – first 7 days free, then it renews automatically
-• One-time 129.99 USD – pay once, keep it
+• Monthly – cancel any time
+• Yearly – first 7 days free, then it renews automatically
+• One-time purchase – pay once, keep it
+Prices are shown in the App Store and in the app in your local currency.
 No weekly plan. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends in your Apple Account settings. Manage or cancel: Settings > Apple Account > Subscriptions. Purchases can be restored in the app.
 
 Requires an iPhone with a front camera.
@@ -179,7 +180,7 @@ How to test: tap "Next" twice, pick an alphabet, tap the first letter (A) and ho
 
 Camera: frames and detected hand points are processed on the device only and are never stored or sent, also not to the ad provider.
 
-Ads (free version only): one Unity LevelPlay banner (ironSource Ads) at the bottom of the home screen (learning path). Never in camera practice, spelling, reading, calibration, onboarding, the paywall or a purchase. Before the ad SDK starts, the banner spot asks once whether ads may match the user's interests. Only after "Yes, match me" does the App Tracking Transparency prompt appear; ads are personalised only if ATT is authorized, otherwise non-personalised. The choice can be changed in Settings > Ads. Fingra Pro (any subscription or the Lifetime unlock) removes the banner and the ad SDK never starts.
+Ads (free version only): one Unity LevelPlay banner (ironSource Ads) at the bottom of the home screen (learning path). Never in camera practice, spelling, reading, calibration, onboarding, the paywall or a purchase. Where to find it: on the home screen (learning path), scroll to the very bottom; the banner spot sits there. Flow: before the ad SDK starts, that spot shows a purely informational card ("Ads in the free version") with a single "Continue" button and no choice. "Continue" always triggers the system App Tracking Transparency prompt directly; there is no custom pre-prompt. Ads are personalised only if ATT is authorized, otherwise non-personalised. Settings > Ads shows the actual ATT status; if tracking was declined, it links to the iOS Settings page of Fingra instead of offering an in-app switch. Fingra Pro (any subscription or the Lifetime unlock) removes the banner and the ad SDK never starts.
 
 Purchases (3.1.2): Fingra Pro monthly (9.99 EUR) and yearly (49.99 EUR, 7-day free trial), both auto-renewable, plus Fingra Lifetime, a non-consumable one-time unlock (129.99 EUR). The paywall shows title, length, price, auto-renewal disclosure, Restore Purchases, and working links to the Terms of Use (Apple standard EULA) and the Privacy Policy. This build submits both subscriptions and the Lifetime purchase together with the binary, each with an App Review screenshot (2.1(b)).
 ```

@@ -14,16 +14,18 @@ protocol PlacardService: AnyObject {
 /// Ablauf der Werbung in Fingra:
 ///  1. `ownershipChecked(pro:)` nach der StoreKit-Prüfung beim Start (ein Pro-Kunde ist nie
 ///     auch nur kurz Gratisnutzer),
-///  2. die Werbe-Frage ist beantwortet,
-///  3. `PlacardRules.maySpinUp` stimmt zu: erst dann startet das SDK.
+///  2. am Bannerplatz steht eine reine Info-Karte mit genau einem Knopf „Weiter“; der löst immer
+///     die iOS-Abfrage (App-Tracking-Transparenz) aus, es gibt keine eigene Vorfrage,
+///  3. `PlacardRules.maySpinUp` stimmt zu: erst dann startet das SDK, personalisiert nur bei
+///     ATT `.authorized`.
 /// Kauf oder Wiederherstellen blendet den Platz sofort aus; der nächste Start bleibt ohne SDK.
 @MainActor
 final class PlacardBoard: ObservableObject {
     enum Display: Equatable {
         /// Kein Platz (Pro, keine Einrichtung, Testlauf oder Käufe ungeprüft).
         case hidden
-        /// Die Frage steht am Bannerplatz.
-        case asking
+        /// Die Info-Karte steht am Bannerplatz.
+        case informing
         /// SDK startet, der Platz bleibt leer.
         case starting
         /// Banner darf geladen werden.
@@ -32,17 +34,19 @@ final class PlacardBoard: ObservableObject {
         case dummy
     }
 
-    static let choiceKey = "fingra.placard.choice"
+    static let informedKey = "fingra.placard.informed"
 
     @Published private(set) var phase: Display = .hidden
-    @Published private(set) var choice: PlacardChoice?
+    @Published private(set) var informed: Bool
+    /// Echter iOS-Status der Tracking-Erlaubnis (Einstellungen zeigen genau diesen).
+    @Published private(set) var tracking: TrackingState
 
     let setup: PlacardSetup?
     private let run: PlacardRun
     private let store: UserDefaults
     private let service: PlacardService?
     private let requestTracking: @MainActor () async -> Void
-    private let trackingAuthorized: @MainActor () -> Bool
+    private let trackingStatus: @MainActor () -> TrackingState
 
     private var checked = false
     private var pro = false
@@ -55,14 +59,15 @@ final class PlacardBoard: ObservableObject {
          store: UserDefaults,
          service: PlacardService?,
          requestTracking: @escaping @MainActor () async -> Void,
-         trackingAuthorized: @escaping @MainActor () -> Bool) {
+         trackingStatus: @escaping @MainActor () -> TrackingState) {
         self.setup = setup
         self.run = run
         self.store = store
         self.service = service
         self.requestTracking = requestTracking
-        self.trackingAuthorized = trackingAuthorized
-        self.choice = store.string(forKey: Self.choiceKey).flatMap(PlacardChoice.init(rawValue:))
+        self.trackingStatus = trackingStatus
+        self.informed = store.bool(forKey: Self.informedKey)
+        self.tracking = trackingStatus()
     }
 
     /// Die echte App: Einrichtung aus der Info.plist, LevelPlay nur wenn verlinkt und kein Testlauf.
@@ -73,9 +78,9 @@ final class PlacardBoard: ObservableObject {
         #if canImport(IronSource)
         if !run.automated { service = LevelPlayPlacard() }
         #endif
-        // Testläufe bekommen frische, eigene Defaults: die Frage erscheint jedes Mal neu.
+        // Testläufe bekommen frische, eigene Defaults: die Info-Karte erscheint jedes Mal neu.
         let store = run.automated ? (UserDefaults(suiteName: "fingra.placard.tests") ?? .standard) : .standard
-        if run.automated { store.removeObject(forKey: choiceKey) }
+        if run.automated { store.removeObject(forKey: informedKey) }
         return PlacardBoard(setup: PlacardSetup(info: Bundle.main.infoDictionary),
                             run: run,
                             store: store,
@@ -86,11 +91,16 @@ final class PlacardBoard: ObservableObject {
                                 _ = await ATTrackingManager.requestTrackingAuthorization()
                                 #endif
                             },
-                            trackingAuthorized: {
+                            trackingStatus: {
                                 #if canImport(AppTrackingTransparency)
-                                return ATTrackingManager.trackingAuthorizationStatus == .authorized
+                                switch ATTrackingManager.trackingAuthorizationStatus {
+                                case .authorized: return .authorized
+                                case .denied: return .denied
+                                case .restricted: return .restricted
+                                default: return .undetermined
+                                }
                                 #else
-                                return false
+                                return .undetermined
                                 #endif
                             })
     }
@@ -118,18 +128,34 @@ final class PlacardBoard: ObservableObject {
         reconsider()
     }
 
-    /// Antwort am Bannerplatz oder Schalter „Personalisierte Werbung“.
-    func answer(_ newChoice: PlacardChoice) async {
-        choice = newChoice
-        store.set(newChoice.rawValue, forKey: Self.choiceKey)
-        if newChoice == .tailored, !run.automated, !effectivePro, setup != nil {
+    /// Knopf „Weiter“ auf der Info-Karte: löst immer die iOS-Abfrage aus (sofern iOS noch fragen
+    /// darf), danach startet das Banner. Personalisiert nur, wenn iOS `.authorized` meldet.
+    func proceed() async {
+        informed = true
+        store.set(true, forKey: Self.informedKey)
+        if !run.automated, !effectivePro, setup != nil {
             await requestTracking()
         }
-        if started {
-            service?.updateConsent(tailored: PlacardRules.tailoredAllowed(choice: newChoice,
-                                                                          trackingAuthorized: trackingAuthorized()))
-        }
+        refreshTracking()
         reconsider()
+    }
+
+    /// Einstellungen, solange iOS noch nicht gefragt hat: dieselbe System-Abfrage.
+    func askTracking() async {
+        guard !run.automated, tracking == .undetermined else { return }
+        await requestTracking()
+        refreshTracking()
+    }
+
+    /// Status neu lesen (App wieder im Vordergrund, Einstellungen geöffnet). Änderungen aus den
+    /// iOS-Einstellungen gehen sofort als Einwilligungs-Signal an das laufende SDK.
+    func refreshTracking() {
+        let now = trackingStatus()
+        guard now != tracking else { return }
+        tracking = now
+        if started {
+            service?.updateConsent(tailored: PlacardRules.tailoredAllowed(now))
+        }
     }
 
     // MARK: Ablauf
@@ -139,8 +165,8 @@ final class PlacardBoard: ObservableObject {
             phase = .hidden
             return
         }
-        guard let choice else {
-            phase = .asking
+        guard informed else {
+            phase = .informing
             return
         }
         if run.showsDummy {
@@ -152,15 +178,15 @@ final class PlacardBoard: ObservableObject {
             return
         }
         phase = failed ? .hidden : .starting
-        startIfAllowed(choice: choice)
+        startIfAllowed()
     }
 
-    private func startIfAllowed(choice: PlacardChoice) {
+    private func startIfAllowed() {
         guard PlacardRules.maySpinUp(pro: effectivePro, ownershipChecked: checked, automated: run.automated,
-                                     setup: setup, choice: choice),
+                                     setup: setup, informed: informed),
               !starting, !started, !failed, let setup, let service else { return }
         starting = true
-        let tailored = PlacardRules.tailoredAllowed(choice: choice, trackingAuthorized: trackingAuthorized())
+        let tailored = PlacardRules.tailoredAllowed(trackingStatus())
         service.start(appKey: setup.appKey, tailored: tailored) { [weak self] ok in
             guard let self else { return }
             self.starting = false
