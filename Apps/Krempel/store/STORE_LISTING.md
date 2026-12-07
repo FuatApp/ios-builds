@@ -23,7 +23,7 @@ Vor Einreichung gegen den gebauten Stand abgleichen, nichts behaupten, was nicht
 **Untertitel** (≤30): `Roguelike: feilschen & handeln`
 
 **Keywords** (≤100, kommagetrennt):
-`laden,simulator,antiquitäten,pfandhaus,shop,handel,spiel,flohmarkt,trödel,offline,kartenspiel`
+`laden,simulator,antiquitäten,pfandhaus,shop,handel,spiel,flohmarkt,trödel,offline,strategie,sammeln`
 
 **Werbetext** (≤170):
 `Kisten kaufen, auspacken, Stand legen, feilschen. Die Quoten stehen offen da, der Fortschritt zählt immer, und ein neuer Lauf startet sofort.`
@@ -82,7 +82,7 @@ Die erste Version von Krempel:
 **Subtitle** (≤30): `Flea market thrift store game`
 
 **Keywords** (≤100, comma-separated):
-`yard,sale,pawn,shop,haggle,merchant,card,deckbuilder,antique,simulator,trading,bargain,offline`
+`yard,sale,pawn,shop,haggle,merchant,strategy,collector,antique,simulator,trading,bargain,offline`
 
 **Promotional Text** (≤170):
 `Buy crates, unpack them, lay out your stall, haggle. The odds are shown, progress always counts, and a new run starts instantly.`
@@ -137,9 +137,9 @@ The first version of Krempel:
 ```
 Krempel is an original single-player roguelite about running a flea-market stall: buy crates (shown with their open category odds), unpack them, arrange items on a 3x4 stall grid with neighbor bonuses, sell to customers with haggling, pay the stall rent at the end of each act. It is not a casino or gambling game: there is no real-money play, no slot machines, scratch cards or card packs, and crates cost in-game coins only. The only in-app purchase is a non-consumable unlock; nothing random is ever sold for real money. No account or login is needed; game state is stored on the device.
 
-How to test: tap New Run, pick the merchant, buy a crate, unpack, place items on the stall, start the market and sell. Act 1 is free; at the end of act 1 the paywall for Krempel Pro appears. It is also reachable any time via Settings.
+How to test: tap New Run, pick the merchant, buy a crate, unpack, place items on the stall, start the market and sell. Act 1 (four market days) is free. When act 1 ends, the run-result screen shows an unlock card ("Act 2 is waiting") with the button "See Krempel Pro", which opens the paywall; with Krempel Pro the same run continues into act 2. The paywall is also reachable any time via "See Krempel Pro" on the start screen and via Settings > Krempel Pro.
 
-Ads (free version only, Unity LevelPlay / ironSource Ads): a banner on the start screen and the collection book only; one interstitial only on the run-result screen, at most every second run and at least 3 minutes after the previous one, never during a market day or at app start; an optional rewarded video ("refill crates", once per market day). Before the ad SDK starts, the app asks once whether ads may match the user's interests. Only after "Yes" does the App Tracking Transparency prompt appear; ads are personalised only if ATT is authorized, otherwise non-personalised. The choice can be changed in Settings > Ads. Krempel Pro removes all ads and the ad SDK never starts.
+Ads (free version only, Unity LevelPlay / ironSource Ads): a banner on the start screen and the collection book only; one interstitial only on the run-result screen, at most every second run and at least 3 minutes after the previous one, never during a market day or at app start; an optional rewarded video ("refill crates", once per market day). Before the ad SDK starts, the banner slot shows a short neutral notice with a single "Continue" button (no own yes/no question); after it, the App Tracking Transparency prompt always appears. Ads are personalised only if ATT is authorized, otherwise non-personalised. Settings > Ads shows the current ATT status and points to iOS Settings > Privacy & Security > Tracking to change it. Krempel Pro removes all ads and the ad SDK never starts. NSAllowsArbitraryLoads is set only because the ad SDK (Unity LevelPlay) loads some ad content over HTTP, as required by its integration guide; Krempel itself makes no network requests.
 
 Purchase (3.1.1/3.1.2): Krempel Pro, 6.99 EUR, a non-consumable one-time unlock (no subscription): all three acts, endless mode, daily run, all merchants, crates and curios, and no ads. The paywall shows the localized price, the wording "one-time purchase", Restore Purchases, and working links to the Terms of Use (Apple standard EULA) and the Privacy Policy. The purchase is submitted together with the binary, with an App Review screenshot (2.1(b)).
 ```

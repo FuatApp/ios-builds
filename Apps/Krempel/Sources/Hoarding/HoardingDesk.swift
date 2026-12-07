@@ -21,7 +21,7 @@ protocol HoardingService: AnyObject {
 
 /// Ablauf der Werbung in Krempel:
 ///  1. `ownershipChecked(pro:)` nach der StoreKit-Prüfung beim Start,
-///  2. die Werbe-Frage ist beantwortet,
+///  2. der neutrale Hinweis am Bannerplatz ist mit „Weiter“ bestätigt, danach kam die iOS-Abfrage (ATT),
 ///  3. `HoardingRules.maySpinUp` stimmt zu: erst dann startet das SDK.
 /// Kauf oder Wiederherstellen blendet alles sofort aus.
 @MainActor
@@ -29,7 +29,7 @@ final class HoardingDesk: ObservableObject {
     enum Display: Equatable {
         /// Kein Platz (Pro, keine Einrichtung, Testlauf oder Käufe ungeprüft).
         case hidden
-        /// Die Frage steht am Bannerplatz.
+        /// Der Hinweis mit „Weiter“ steht am Bannerplatz.
         case asking
         /// SDK startet, der Platz bleibt leer.
         case starting
@@ -39,10 +39,13 @@ final class HoardingDesk: ObservableObject {
         case dummy
     }
 
-    static let choiceKey = "krempel.hoarding.choice"
+    static let noticeKey = "krempel.hoarding.noticeSeen"
 
     @Published private(set) var phase: Display = .hidden
-    @Published private(set) var choice: HoardingChoice?
+    /// Hinweis am Bannerplatz mit „Weiter“ bestätigt (bleibt gespeichert).
+    @Published private(set) var acknowledged: Bool
+    /// Zuletzt gelesener ATT-Status (für die Einstellungen).
+    @Published private(set) var tracking: TrackingState
     @Published private(set) var rewardedReady = false
     @Published private(set) var presenting = false
 
@@ -51,7 +54,7 @@ final class HoardingDesk: ObservableObject {
     private let store: UserDefaults
     private let service: HoardingService?
     private let requestTracking: @MainActor () async -> Void
-    private let trackingAuthorized: @MainActor () -> Bool
+    private let trackingState: @MainActor () -> TrackingState
     private let clock: @MainActor () -> Date
 
     private(set) var ledger: InterstitialLedger
@@ -66,16 +69,17 @@ final class HoardingDesk: ObservableObject {
          store: UserDefaults,
          service: HoardingService?,
          requestTracking: @escaping @MainActor () async -> Void,
-         trackingAuthorized: @escaping @MainActor () -> Bool,
+         trackingState: @escaping @MainActor () -> TrackingState,
          clock: @escaping @MainActor () -> Date = { Date() }) {
         self.setup = setup
         self.run = run
         self.store = store
         self.service = service
         self.requestTracking = requestTracking
-        self.trackingAuthorized = trackingAuthorized
+        self.trackingState = trackingState
         self.clock = clock
-        self.choice = store.string(forKey: Self.choiceKey).flatMap(HoardingChoice.init(rawValue:))
+        self.acknowledged = store.bool(forKey: Self.noticeKey)
+        self.tracking = trackingState()
         self.ledger = InterstitialLedger(store: store)
     }
 
@@ -87,10 +91,10 @@ final class HoardingDesk: ObservableObject {
         #if canImport(IronSource)
         if !run.automated { service = LevelPlayHoarding() }
         #endif
-        // Testläufe bekommen frische, eigene Defaults: die Frage erscheint jedes Mal neu.
+        // Testläufe bekommen frische, eigene Defaults: der Hinweis erscheint jedes Mal neu.
         let store = run.automated ? (UserDefaults(suiteName: "krempel.hoarding.tests") ?? .standard) : .standard
         if run.automated {
-            store.removeObject(forKey: choiceKey)
+            store.removeObject(forKey: noticeKey)
             store.removeObject(forKey: InterstitialLedger.runsKey)
             store.removeObject(forKey: InterstitialLedger.lastKey)
         }
@@ -104,11 +108,17 @@ final class HoardingDesk: ObservableObject {
                                 _ = await ATTrackingManager.requestTrackingAuthorization()
                                 #endif
                             },
-                            trackingAuthorized: {
+                            trackingState: {
                                 #if canImport(AppTrackingTransparency)
-                                return ATTrackingManager.trackingAuthorizationStatus == .authorized
+                                switch ATTrackingManager.trackingAuthorizationStatus {
+                                case .authorized: return .authorized
+                                case .denied: return .denied
+                                case .restricted: return .restricted
+                                case .notDetermined: return .notDetermined
+                                @unknown default: return .denied
+                                }
                                 #else
-                                return false
+                                return .denied
                                 #endif
                             })
     }
@@ -150,19 +160,24 @@ final class HoardingDesk: ObservableObject {
         reconsider()
     }
 
-    /// Antwort am Bannerplatz oder Schalter „Personalisierte Werbung“.
-    func answer(_ newChoice: HoardingChoice) async {
-        choice = newChoice
-        store.set(newChoice.rawValue, forKey: Self.choiceKey)
-        if HoardingRules.asksTracking(after: newChoice, automated: run.automated, pro: effectivePro,
+    /// „Weiter“ am Hinweis: danach immer die iOS-Abfrage (sofern offen), dann startet das SDK.
+    func acknowledge() async {
+        acknowledged = true
+        store.set(true, forKey: Self.noticeKey)
+        if HoardingRules.asksTracking(tracking: trackingState(), automated: run.automated, pro: effectivePro,
                                       configured: setup != nil) {
             await requestTracking()
         }
-        if started {
-            service?.updateConsent(tailored: HoardingRules.tailoredAllowed(choice: newChoice,
-                                                                           trackingAuthorized: trackingAuthorized()))
-        }
+        refreshTracking()
         reconsider()
+    }
+
+    /// ATT-Status neu lesen (Einstellungen geöffnet, App wieder aktiv) und an das SDK weitergeben.
+    func refreshTracking() {
+        tracking = trackingState()
+        if started {
+            service?.updateConsent(tailored: HoardingRules.tailoredAllowed(tracking: tracking))
+        }
     }
 
     /// Ein Lauf ist zu Ende und der Laufende-Screen steht. Zählt den Takt und zeigt ggf. das Vollbild.
@@ -211,7 +226,7 @@ final class HoardingDesk: ObservableObject {
             phase = .hidden
             return
         }
-        guard let choice else {
+        guard acknowledged else {
             phase = .asking
             return
         }
@@ -224,15 +239,16 @@ final class HoardingDesk: ObservableObject {
             return
         }
         phase = failed ? .hidden : .starting
-        startIfAllowed(choice: choice)
+        startIfAllowed()
     }
 
-    private func startIfAllowed(choice: HoardingChoice) {
+    private func startIfAllowed() {
         guard HoardingRules.maySpinUp(pro: effectivePro, ownershipChecked: checked, automated: run.automated,
-                                      setup: setup, choice: choice),
+                                      setup: setup, acknowledged: acknowledged),
               !starting, !started, !failed, let setup, let service else { return }
         starting = true
-        let tailored = HoardingRules.tailoredAllowed(choice: choice, trackingAuthorized: trackingAuthorized())
+        tracking = trackingState()
+        let tailored = HoardingRules.tailoredAllowed(tracking: tracking)
         service.start(appKey: setup.appKey, tailored: tailored) { [weak self] ok in
             guard let self else { return }
             self.starting = false

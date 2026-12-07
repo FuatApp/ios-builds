@@ -6,14 +6,13 @@ import Foundation
 //  - Vollbild (Interstitial) nur auf dem Laufende-Screen, höchstens jeder 2. Lauf, frühestens 3 min
 //    nach dem letzten; nie beim App-Start, nie mitten im Markttag.
 //  - Belohnungsvideo freiwillig: „Kisten nachfüllen“, einmal pro Markttag.
-//  - Vor dem SDK-Start die eigene Frage „Werbung passend zu mir?“; ATT erst nach „Ja“.
+//  - Vor dem SDK-Start ein neutraler Hinweis am Bannerplatz mit EINEM Knopf „Weiter“ (keine eigene
+//    Ja/Nein-Frage, Guideline 5.1.1(iv)); danach immer die iOS-Abfrage (ATT). Personalisiert nur bei
+//    ATT .authorized, sonst allgemeine Anzeigen ohne Werbe-ID.
 
-/// Antwort auf die Werbe-Frage am Bannerplatz.
-enum HoardingChoice: String, Equatable {
-    /// Anzeigen dürfen zu den Interessen passen; danach fragt iOS per App-Tracking-Transparenz.
-    case tailored
-    /// Nur allgemeine Anzeigen ohne Werbe-ID.
-    case plain
+/// Stand der iOS-Tracking-Erlaubnis (Spiegel von `ATTrackingManager.AuthorizationStatus`).
+enum TrackingState: String, Equatable {
+    case notDetermined, authorized, denied, restricted
 }
 
 /// Orte in der App. Nur zwei davon tragen ein Banner, nur einer ein Vollbild.
@@ -97,13 +96,13 @@ enum HoardingRules {
     static let runsPerInterstitial = 2
 
     /// Das SDK startet nur für geprüfte Gratisnutzer, nie in Testläufen, nur mit Einrichtung
-    /// und erst, wenn die Werbe-Frage beantwortet ist.
+    /// und erst, wenn der Hinweis mit „Weiter“ bestätigt ist.
     static func maySpinUp(pro: Bool, ownershipChecked: Bool, automated: Bool,
-                          setup: HoardingSetup?, choice: HoardingChoice?) -> Bool {
-        ownershipChecked && !pro && !automated && setup != nil && choice != nil
+                          setup: HoardingSetup?, acknowledged: Bool) -> Bool {
+        ownershipChecked && !pro && !automated && setup != nil && acknowledged
     }
 
-    /// Ob am Bannerplatz überhaupt etwas erscheint (Frage, Banner oder Test-Platzhalter).
+    /// Ob am Bannerplatz überhaupt etwas erscheint (Hinweis, Banner oder Test-Platzhalter).
     static func holdsSpace(pro: Bool, ownershipChecked: Bool, automated: Bool,
                            servable: Bool, showsDummy: Bool) -> Bool {
         guard ownershipChecked, !pro else { return false }
@@ -116,14 +115,15 @@ enum HoardingRules {
         spot.carriesBanner && holdsSpace
     }
 
-    /// Personalisiert wird nur bei „passend“ UND iOS-Erlaubnis (ATT .authorized).
-    static func tailoredAllowed(choice: HoardingChoice?, trackingAuthorized: Bool) -> Bool {
-        choice == .tailored && trackingAuthorized
+    /// Personalisiert wird allein nach der iOS-Erlaubnis (ATT .authorized).
+    static func tailoredAllowed(tracking: TrackingState) -> Bool {
+        tracking == .authorized
     }
 
-    /// Die iOS-Tracking-Abfrage kommt nur nach „Ja, passend zu mir“, nie in Tests, nie für Pro.
-    static func asksTracking(after choice: HoardingChoice, automated: Bool, pro: Bool, configured: Bool) -> Bool {
-        choice == .tailored && !automated && !pro && configured
+    /// Nach „Weiter“ kommt immer die iOS-Tracking-Abfrage, sofern noch offen; nie in Tests, nie für Pro,
+    /// nie ohne Werbe-Einrichtung.
+    static func asksTracking(tracking: TrackingState, automated: Bool, pro: Bool, configured: Bool) -> Bool {
+        tracking == .notDetermined && !automated && !pro && configured
     }
 
     /// Vollbild-Takt: nur am Laufende, ab dem 2. beendeten Lauf seit dem letzten Vollbild,

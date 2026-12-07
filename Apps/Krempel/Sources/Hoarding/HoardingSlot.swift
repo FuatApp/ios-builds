@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Bannerplatz (nur Start und Sammelbuch). Vor der ersten Antwort steht hier die Werbe-Frage,
+/// Bannerplatz (nur Start und Sammelbuch). Vor dem ersten „Weiter“ steht hier der Werbe-Hinweis,
 /// danach das Banner; in Pro nichts. Andere Orte rendern nichts (HoardingSpot.carriesBanner).
 struct HoardingSlot: View {
     @EnvironmentObject private var desk: HoardingDesk
@@ -56,7 +56,8 @@ struct HoardingSlot: View {
         #endif
     }
 
-    /// Keine Pop-up-Abfrage: die Frage steht genau dort, wo später das Banner sitzt.
+    /// Neutraler Hinweis genau dort, wo später das Banner sitzt. Keine eigene Ja/Nein-Frage
+    /// (Guideline 5.1.1(iv)): ein Knopf „Weiter“, danach fragt iOS selbst (ATT).
     private var question: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("hoarding.ask.title")
@@ -65,23 +66,13 @@ struct HoardingSlot: View {
                 .font(.subheadline)
                 .foregroundStyle(Fleamark.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
-                Button {
-                    Task { await desk.answer(.tailored) }
-                } label: {
-                    Text("hoarding.ask.tailored")
-                }
-                .buttonStyle(.signMoss)
-                .accessibilityIdentifier("hoarding.ask.tailored")
-
-                Button {
-                    Task { await desk.answer(.plain) }
-                } label: {
-                    Text("hoarding.ask.plain")
-                }
-                .buttonStyle(.signQuiet)
-                .accessibilityIdentifier("hoarding.ask.plain")
+            Button {
+                Task { await desk.acknowledge() }
+            } label: {
+                Text("hoarding.ask.continue")
             }
+            .buttonStyle(.signMoss)
+            .accessibilityIdentifier("hoarding.ask.continue")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -92,25 +83,43 @@ struct HoardingSlot: View {
 }
 
 /// Abschnitt „Werbung“ in den Einstellungen: nur in der Gratisversion mit aktiver Einrichtung.
+/// Kein eigener Schalter: zeigt den echten ATT-Status; geändert wird er in den iOS-Einstellungen.
 struct HoardingPreference: View {
     @EnvironmentObject private var desk: HoardingDesk
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         if desk.offersPreference {
             Section {
-                Toggle(isOn: Binding(
-                    get: { desk.choice == .tailored },
-                    set: { wants in Task { await desk.answer(wants ? .tailored : .plain) } }
-                )) {
-                    Text("settings.ads.tailored")
+                LabeledContent {
+                    Text(statusKey)
+                        .accessibilityIdentifier("settings.ads.status.value")
+                } label: {
+                    Text("settings.ads.status")
                 }
-                .tint(Fleamark.moss)
-                .accessibilityIdentifier("settings.ads.tailored")
+                .accessibilityIdentifier("settings.ads.status")
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    Link(destination: url) { Text("settings.ads.open") }
+                        .accessibilityIdentifier("settings.ads.open")
+                }
             } header: {
                 Text("settings.ads")
             } footer: {
                 Text("settings.ads.footer")
             }
+            .onAppear { desk.refreshTracking() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { desk.refreshTracking() }
+            }
+        }
+    }
+
+    private var statusKey: LocalizedStringKey {
+        switch desk.tracking {
+        case .authorized: return "settings.ads.status.authorized"
+        case .denied: return "settings.ads.status.denied"
+        case .restricted: return "settings.ads.status.restricted"
+        case .notDetermined: return "settings.ads.status.notDetermined"
         }
     }
 }

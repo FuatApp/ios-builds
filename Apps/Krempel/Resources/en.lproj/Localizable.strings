@@ -16,10 +16,9 @@
 "coins.a11y" = "%@ coins";
 
 "hoarding.dummy" = "Ad slot (test)";
-"hoarding.ask.title" = "Ads that match you?";
-"hoarding.ask.body" = "The free version shows a banner here. Should ads match your interests? Only if you say yes will iOS ask for permission next. You can change this any time in Settings.";
-"hoarding.ask.tailored" = "Yes, match me";
-"hoarding.ask.plain" = "No, keep them general";
+"hoarding.ask.title" = "Ads in the free version";
+"hoarding.ask.body" = "The free version shows a banner here. Next, iOS will ask whether Krempel may use tracking for ads. If you allow it, ads can match your interests; otherwise you see general ads. You can change this any time in iOS Settings under Privacy & Security > Tracking.";
+"hoarding.ask.continue" = "Continue";
 
 "settings.title" = "Settings";
 "settings.game" = "Game";
@@ -33,9 +32,15 @@
 "settings.pro.owned" = "Krempel Pro is unlocked";
 "settings.pro.open" = "See Krempel Pro";
 "settings.ads" = "Ads";
-"settings.ads.tailored" = "Personalized ads";
-"settings.ads.footer" = "Off: general ads only, without the advertising ID. On: ads that match you, if you allow tracking in iOS. Krempel Pro has no ads.";
+"settings.ads.status" = "Tracking for ads";
+"settings.ads.status.authorized" = "Allowed";
+"settings.ads.status.denied" = "Not allowed";
+"settings.ads.status.restricted" = "Restricted";
+"settings.ads.status.notDetermined" = "Not asked yet";
+"settings.ads.open" = "Change in iOS Settings";
+"settings.ads.footer" = "Personalized ads only if you allow Krempel to track; otherwise general ads without the advertising ID. To change it: iOS Settings > Privacy & Security > Tracking. Krempel Pro has no ads.";
 "settings.legal" = "Legal";
+"settings.font" = "Font: Pixelify Sans (SIL OFL 1.1)";
 "legal.privacy" = "Privacy Policy";
 "legal.terms" = "Terms";
 "legal.eula" = "Terms of Use (EULA)";

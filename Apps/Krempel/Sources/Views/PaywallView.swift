@@ -103,8 +103,9 @@ struct PaywallView: View {
                     .foregroundStyle(Fleamark.moss)
             } else {
                 if let price = shop.displayPrice {
+                    // Systemschrift: Pixelify Sans verformt Währungszeichen (€).
                     Text(price)
-                        .font(Fleamark.pixel(36, relativeTo: .largeTitle))
+                        .font(.system(size: 36, weight: .bold, design: .rounded))
                         .accessibilityIdentifier("paywall.price")
                     Text("paywall.once")
                         .font(.headline)

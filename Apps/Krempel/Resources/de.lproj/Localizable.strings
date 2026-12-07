@@ -16,10 +16,9 @@
 "coins.a11y" = "%@ Taler";
 
 "hoarding.dummy" = "Werbeplatz (Test)";
-"hoarding.ask.title" = "Werbung passend zu dir?";
-"hoarding.ask.body" = "Die Gratisversion zeigt hier ein Banner. Sollen Anzeigen zu deinen Interessen passen? Nur bei Ja fragt iOS danach um Erlaubnis. Ändern kannst du das jederzeit in den Einstellungen.";
-"hoarding.ask.tailored" = "Ja, passend zu mir";
-"hoarding.ask.plain" = "Nein, allgemein";
+"hoarding.ask.title" = "Werbung in der Gratisversion";
+"hoarding.ask.body" = "Die Gratisversion zeigt hier ein Banner. Als Nächstes fragt iOS, ob Krempel Tracking für Werbung nutzen darf. Erlaubst du es, können Anzeigen zu deinen Interessen passen, sonst siehst du allgemeine Anzeigen. Ändern kannst du das jederzeit in den iOS-Einstellungen unter Datenschutz & Sicherheit > Tracking.";
+"hoarding.ask.continue" = "Weiter";
 
 "settings.title" = "Einstellungen";
 "settings.game" = "Spiel";
@@ -33,9 +32,15 @@
 "settings.pro.owned" = "Krempel Pro ist freigeschaltet";
 "settings.pro.open" = "Krempel Pro ansehen";
 "settings.ads" = "Werbung";
-"settings.ads.tailored" = "Personalisierte Werbung";
-"settings.ads.footer" = "Aus: nur allgemeine Anzeigen ohne Werbe-ID. An: Anzeigen passend zu dir, wenn du iOS das Tracking erlaubst. Mit Krempel Pro gibt es keine Werbung.";
+"settings.ads.status" = "Tracking für Werbung";
+"settings.ads.status.authorized" = "Erlaubt";
+"settings.ads.status.denied" = "Nicht erlaubt";
+"settings.ads.status.restricted" = "Eingeschränkt";
+"settings.ads.status.notDetermined" = "Noch nicht gefragt";
+"settings.ads.open" = "In den iOS-Einstellungen ändern";
+"settings.ads.footer" = "Personalisierte Anzeigen nur, wenn du Krempel das Tracking erlaubst; sonst allgemeine Anzeigen ohne Werbe-ID. Ändern: iOS-Einstellungen > Datenschutz & Sicherheit > Tracking. Mit Krempel Pro gibt es keine Werbung.";
 "settings.legal" = "Rechtliches";
+"settings.font" = "Schrift: Pixelify Sans (SIL OFL 1.1)";
 "legal.privacy" = "Datenschutz";
 "legal.terms" = "Nutzungsbedingungen";
 "legal.eula" = "Nutzungsbedingungen (EULA)";

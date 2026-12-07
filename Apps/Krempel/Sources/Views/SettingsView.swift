@@ -67,6 +67,10 @@ struct SettingsView: View {
                         .accessibilityIdentifier("settings.terms")
                     Link(destination: LegalLinks.eula) { Text("legal.eula") }
                         .accessibilityIdentifier("settings.eula")
+                    Text("settings.font")
+                        .font(.footnote)
+                        .foregroundStyle(Fleamark.inkSoft)
+                        .accessibilityIdentifier("settings.font")
                 } header: {
                     Text("settings.legal")
                 } footer: {

@@ -47,7 +47,9 @@ final class AppHoardingTests: XCTestCase {
     private var defaults: UserDefaults!
     private var suite: String!
     private var trackingAsked = 0
-    private var trackingAllowed = false
+    private var tracking: TrackingState = .notDetermined
+    /// Was die Attrappe der iOS-Abfrage als Antwort setzt.
+    private var trackingAnswer: TrackingState = .denied
     private var now = Date(timeIntervalSince1970: 1_800_000_000)
 
     private let setup = HoardingSetup(vendor: "levelplay", appKey: "key1", bannerUnit: "banner1",
@@ -59,7 +61,8 @@ final class AppHoardingTests: XCTestCase {
         suite = "krempel.tests.\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suite)
         trackingAsked = 0
-        trackingAllowed = false
+        tracking = .notDetermined
+        trackingAnswer = .denied
         now = Date(timeIntervalSince1970: 1_800_000_000)
     }
 
@@ -74,8 +77,11 @@ final class AppHoardingTests: XCTestCase {
                             run: run ?? liveRun,
                             store: defaults,
                             service: service,
-                            requestTracking: { [unowned self] in self.trackingAsked += 1 },
-                            trackingAuthorized: { [unowned self] in self.trackingAllowed },
+                            requestTracking: { [unowned self] in
+                                self.trackingAsked += 1
+                                self.tracking = self.trackingAnswer
+                            },
+                            trackingState: { [unowned self] in self.tracking },
                             clock: { [unowned self] in self.now })
     }
 
@@ -105,7 +111,7 @@ final class AppHoardingTests: XCTestCase {
         XCTAssertTrue(run.automated)
         let desk = makeDesk(run: run, service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.tailored)
+        await desk.acknowledge()
         XCTAssertEqual(service.starts, 0)
         XCTAssertEqual(trackingAsked, 0, "In Testläufen nie ATT")
         XCTAssertEqual(desk.phase, .hidden)
@@ -115,7 +121,7 @@ final class AppHoardingTests: XCTestCase {
         let run = HoardingRun(arguments: [], environment: ["XCTestConfigurationFilePath": "/tmp/x"])
         XCTAssertTrue(run.automated)
         XCTAssertFalse(HoardingRules.maySpinUp(pro: false, ownershipChecked: true, automated: true,
-                                               setup: setup, choice: .plain))
+                                               setup: setup, acknowledged: true))
     }
 
     func testDummySlotOnlyWithFlagAndNeverInScreenshots() {
@@ -124,48 +130,60 @@ final class AppHoardingTests: XCTestCase {
         XCTAssertFalse(HoardingRun(arguments: ["-krempelAdSlot"], environment: [:]).showsDummy)
     }
 
-    // MARK: Frage vor ATT
+    // MARK: Hinweis vor ATT (5.1.1(iv): keine eigene Ja/Nein-Frage)
 
-    func testQuestionComesFirstAndSDKWaits() {
+    func testNoticeComesFirstAndSDKWaits() {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
         XCTAssertEqual(desk.phase, .asking)
-        XCTAssertEqual(service.starts, 0, "Ohne Antwort startet kein SDK")
+        XCTAssertEqual(service.starts, 0, "Ohne Weiter startet kein SDK")
+        XCTAssertEqual(trackingAsked, 0, "ATT erst nach Weiter")
     }
 
-    func testTrackingPromptOnlyAfterYes() async {
+    func testContinueAlwaysAsksTracking() async {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.plain)
-        XCTAssertEqual(trackingAsked, 0, "Nein → keine ATT-Abfrage")
+        await desk.acknowledge()
+        XCTAssertEqual(trackingAsked, 1, "Weiter -> immer die iOS-Abfrage")
         XCTAssertEqual(service.starts, 1)
-        XCTAssertEqual(service.startedTailored, false)
-        await desk.answer(.tailored)
-        XCTAssertEqual(trackingAsked, 1, "Ja → ATT-Abfrage")
+        XCTAssertEqual(service.startedTailored, false, "Abgelehnt -> allgemein")
+        await desk.acknowledge()
+        XCTAssertEqual(trackingAsked, 1, "Schon beantwortet -> keine zweite Abfrage")
     }
 
-    func testPersonalizedOnlyWithYesAndATT() async {
+    func testPersonalizedOnlyWhenATTAuthorized() async {
         let service = FakeHoardingService()
+        trackingAnswer = .authorized
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        trackingAllowed = false
-        await desk.answer(.tailored)
-        XCTAssertEqual(service.startedTailored, false, "Ja ohne ATT-Erlaubnis bleibt allgemein")
-        trackingAllowed = true
-        await desk.answer(.tailored)
-        XCTAssertEqual(service.consents.last, true)
-        await desk.answer(.plain)
+        await desk.acknowledge()
+        XCTAssertEqual(service.startedTailored, true, "ATT erlaubt -> personalisiert")
+        XCTAssertEqual(desk.tracking, .authorized)
+        // Später in den iOS-Einstellungen widerrufen.
+        tracking = .denied
+        desk.refreshTracking()
         XCTAssertEqual(service.consents.last, false)
-        XCTAssertFalse(HoardingRules.tailoredAllowed(choice: .plain, trackingAuthorized: true))
-        XCTAssertFalse(HoardingRules.tailoredAllowed(choice: nil, trackingAuthorized: true))
+        XCTAssertEqual(desk.tracking, .denied)
+        XCTAssertTrue(HoardingRules.tailoredAllowed(tracking: .authorized))
+        for state in [TrackingState.denied, .restricted, .notDetermined] {
+            XCTAssertFalse(HoardingRules.tailoredAllowed(tracking: state), "\(state)")
+        }
+    }
+
+    func testTrackingRulesNeverInTestsProOrUnconfigured() {
+        XCTAssertTrue(HoardingRules.asksTracking(tracking: .notDetermined, automated: false, pro: false, configured: true))
+        XCTAssertFalse(HoardingRules.asksTracking(tracking: .denied, automated: false, pro: false, configured: true))
+        XCTAssertFalse(HoardingRules.asksTracking(tracking: .notDetermined, automated: true, pro: false, configured: true))
+        XCTAssertFalse(HoardingRules.asksTracking(tracking: .notDetermined, automated: false, pro: true, configured: true))
+        XCTAssertFalse(HoardingRules.asksTracking(tracking: .notDetermined, automated: false, pro: false, configured: false))
     }
 
     func testNothingBeforeOwnershipCheck() async {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
-        await desk.answer(.plain)
+        await desk.acknowledge()
         XCTAssertEqual(service.starts, 0, "Erst nach der StoreKit-Prüfung")
         XCTAssertEqual(desk.phase, .hidden)
     }
@@ -176,7 +194,7 @@ final class AppHoardingTests: XCTestCase {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: true)
-        await desk.answer(.tailored)
+        await desk.acknowledge()
         XCTAssertEqual(service.starts, 0)
         XCTAssertEqual(trackingAsked, 0, "Pro: keine ATT-Abfrage")
         XCTAssertEqual(desk.phase, .hidden)
@@ -194,7 +212,7 @@ final class AppHoardingTests: XCTestCase {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.plain)
+        await desk.acknowledge()
         XCTAssertTrue(desk.bannerVisible(at: .start))
         desk.proChanged(true)
         XCTAssertEqual(desk.phase, .hidden)
@@ -217,7 +235,7 @@ final class AppHoardingTests: XCTestCase {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.plain)
+        await desk.acknowledge()
         XCTAssertEqual(desk.phase, .showing(unit: "banner1"))
         for spot in HoardingSpot.allCases {
             XCTAssertEqual(desk.bannerVisible(at: spot), spot == .start || spot == .book, "\(spot)")
@@ -239,7 +257,7 @@ final class AppHoardingTests: XCTestCase {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.plain)
+        await desk.acknowledge()
 
         desk.runFinished()
         XCTAssertEqual(service.interstitialShows, 0, "Erster Lauf: kein Vollbild")
@@ -262,11 +280,11 @@ final class AppHoardingTests: XCTestCase {
         let service = FakeHoardingService()
         let first = makeDesk(service: service)
         first.ownershipChecked(pro: false)
-        await first.answer(.plain)
+        await first.acknowledge()
         first.runFinished()
         let second = makeDesk(service: service)
         XCTAssertEqual(second.ledger.runsSinceLast, 1)
-        XCTAssertEqual(second.choice, .plain, "Antwort bleibt gespeichert")
+        XCTAssertTrue(second.acknowledged, "Hinweis bleibt bestätigt")
     }
 
     func testNoInterstitialWithoutReadyAd() async {
@@ -274,7 +292,7 @@ final class AppHoardingTests: XCTestCase {
         service.interstitialReady = false
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.plain)
+        await desk.acknowledge()
         desk.runFinished()
         desk.runFinished()
         XCTAssertEqual(service.interstitialShows, 0)
@@ -297,7 +315,7 @@ final class AppHoardingTests: XCTestCase {
         let service = FakeHoardingService()
         let desk = makeDesk(service: service)
         desk.ownershipChecked(pro: false)
-        await desk.answer(.plain)
+        await desk.acknowledge()
         XCTAssertEqual(desk.refillOffer(shopping: true, rerollUsed: false, pro: false), .video)
         var granted: [Bool] = []
         desk.playRewarded { granted.append($0) }

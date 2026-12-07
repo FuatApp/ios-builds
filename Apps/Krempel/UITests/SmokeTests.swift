@@ -125,9 +125,11 @@ final class SmokeTests: XCTestCase {
     func testAdSlotOnlyOnStartAndBook() throws {
         let app = launch(["-krempelAdSlot"])
         XCTAssertTrue(el(app, "start.root").waitForExistence(timeout: 15))
-        // Erst die eigene Frage am Bannerplatz, kein ATT-Dialog vorher.
+        // Erst der neutrale Hinweis mit nur einem Knopf „Weiter“, keine eigene Ja/Nein-Frage.
         XCTAssertTrue(el(app, "hoarding.ask").waitForExistence(timeout: 5))
-        tap(app, "hoarding.ask.plain")
+        XCTAssertFalse(el(app, "hoarding.ask.tailored").exists, "Keine eigene Ja/Nein-Frage")
+        XCTAssertFalse(el(app, "hoarding.ask.plain").exists, "Keine eigene Ja/Nein-Frage")
+        tap(app, "hoarding.ask.continue")
         XCTAssertTrue(el(app, "hoarding.banner").waitForExistence(timeout: 5), "Banner auf dem Start")
 
         tap(app, "start.book")
@@ -152,7 +154,7 @@ final class SmokeTests: XCTestCase {
         let app = launch(["-krempelAdSlot", "-krempelProPreview"])
         XCTAssertTrue(el(app, "start.root").waitForExistence(timeout: 15))
         sleep(1)
-        XCTAssertFalse(el(app, "hoarding.ask").exists, "Pro: keine Werbe-Frage")
+        XCTAssertFalse(el(app, "hoarding.ask").exists, "Pro: kein Werbe-Hinweis")
         XCTAssertFalse(el(app, "hoarding.banner").exists, "Pro: kein Banner")
         XCTAssertFalse(el(app, "start.pro").exists)
         tap(app, "start.book")

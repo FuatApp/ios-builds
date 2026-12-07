@@ -28,7 +28,7 @@ final class LevelPlayHoarding: HoardingService {
         }
     }
 
-    /// Personalisiert nur mit Ja am Bannerplatz UND ATT-Erlaubnis; sonst DSGVO nein, CCPA „nicht verkaufen“.
+    /// Personalisiert nur mit ATT-Erlaubnis (.authorized); sonst DSGVO nein, CCPA „nicht verkaufen“.
     func updateConsent(tailored: Bool) {
         LPMPrivacySettings.setGDPRConsent(tailored)
         LPMPrivacySettings.setCCPA(!tailored)

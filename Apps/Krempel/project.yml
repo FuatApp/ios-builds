@@ -36,7 +36,7 @@ targets:
       properties:
         CFBundleDisplayName: Krempel
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleVersion: "2"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         LSHasLocalizedDisplayName: true
@@ -54,9 +54,9 @@ targets:
         # Pixel-Schrift (OFL) für Zahlen und Titel; Datei liefert Resources/Fonts/.
         UIAppFonts:
           - PixelifySans-Variable.ttf
-        # App-Tracking-Transparenz: nur Gratisversion und erst nach „Ja, passend zu mir“ am Bannerplatz
-        # (HoardingDesk.answer). DE in de.lproj/InfoPlist.strings.
-        NSUserTrackingUsageDescription: "Only for ads in the free version, and only if you chose “match me”: Unity LevelPlay may then show ads that fit you. Your game stays on your device, and Krempel Pro has no ads."
+        # App-Tracking-Transparenz: nur Gratisversion, nach dem neutralen Hinweis mit „Weiter“ am
+        # Bannerplatz (HoardingDesk.acknowledge). DE in de.lproj/InfoPlist.strings.
+        NSUserTrackingUsageDescription: "Only for ads in the free version: if you allow it, Unity LevelPlay can show ads that match your interests. If not, you see general ads. Your game stays on your device, and Krempel Pro has no ads."
         # Werbe-Schalter (HoardingSetup): KrempelStall = levelplay | off. "off", leer oder Platzhalter
         # = werbefrei, das SDK startet nie.
         KrempelStall: "levelplay"
@@ -64,7 +64,7 @@ targets:
         KrempelStallBannerUnit: "iv5efpxuf1eg6e5r"
         KrempelStallInterstitialUnit: "4j4kbyfgvq6y4svx"
         KrempelStallRewardedUnit: "1b7czjoc7cm5kuk7"
-        # LevelPlay-Doku: Anzeigen kommen teils per HTTP. Krempel selbst lädt nichts aus dem Netz.
+        # LevelPlay-Doku: das Ad-SDK lädt Anzeigen-Inhalte teils per HTTP. Krempel selbst lädt nichts aus dem Netz.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
         # ironSource Ads, das einzige aktive Netzwerk der LevelPlay-App.
@@ -74,7 +74,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.krempel
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         GENERATE_INFOPLIST_FILE: NO
         # App-Schicht im Swift-5-Sprachmodus; das Kern-Paket läuft in Swift 6.
         SWIFT_VERSION: "5.0"
