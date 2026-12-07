@@ -43,17 +43,17 @@ struct FingraApp: App {
                 .environmentObject(store)
                 .environmentObject(placard)
                 .task {
-                    await store.syncOwnership()
+                    await store.reconcileEntitlements()
                     // Erst nach der Kaufprüfung: ein Pro-Kunde sieht nie einen Werbeplatz.
-                    placard.ownershipChecked(pro: store.isPro)
+                    placard.purchasesVerified(hasPro: store.isPro)
                     await store.load()
                 }
                 .onChange(of: store.isPro) { _, pro in
-                    placard.proChanged(pro)
+                    placard.tierMoved(toPro: pro)
                 }
                 .onChange(of: scenePhase) { _, phase in
                     // Tracking-Erlaubnis kann in den iOS-Einstellungen geändert worden sein.
-                    if phase == .active { placard.refreshTracking() }
+                    if phase == .active { placard.resyncConsentGrant() }
                 }
         }
         .modelContainer(container)

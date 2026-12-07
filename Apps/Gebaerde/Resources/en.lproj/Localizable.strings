@@ -105,11 +105,11 @@
 "pass.loading" = "Loading prices…";
 "pass.loadFailed" = "Prices could not be loaded. Check your connection and try again.";
 "pass.retry" = "Try again";
-"purchase.error.unverified" = "The purchase could not be verified.";
-"purchase.error.generic" = "The purchase did not go through. Please try again.";
-"purchase.error.restore" = "Restoring did not work. Please try again.";
-"purchase.restore.none" = "No earlier purchase was found for this Apple Account.";
-"purchase.pending" = "The purchase is waiting for approval.";
+"buy.fail.unverified" = "The purchase could not be verified.";
+"buy.fail.generic" = "The purchase did not go through. Please try again.";
+"buy.fail.restore" = "Restoring did not work. Please try again.";
+"buy.restore.empty" = "No earlier purchase was found for this Apple Account.";
+"buy.waiting" = "The purchase is waiting for approval.";
 "prefs.title" = "Settings";
 "prefs.alphabet" = "Alphabet";
 "prefs.mirror" = "Mirror reference hand";

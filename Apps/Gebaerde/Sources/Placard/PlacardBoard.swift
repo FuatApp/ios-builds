@@ -7,12 +7,12 @@ import AppTrackingTransparency
 /// im Build verlinkt ist (Release). Unit-Tests setzen eine Attrappe ein.
 @MainActor
 protocol PlacardService: AnyObject {
-    func start(appKey: String, tailored: Bool, done: @escaping @MainActor (Bool) -> Void)
-    func updateConsent(tailored: Bool)
+    func boot(key: String, personalized: Bool, finished: @escaping @MainActor (Bool) -> Void)
+    func pushAdPersonalization(_ personalized: Bool)
 }
 
 /// Ablauf der Werbung in Fingra:
-///  1. `ownershipChecked(pro:)` nach der StoreKit-Prüfung beim Start (ein Pro-Kunde ist nie
+///  1. `purchasesVerified(hasPro:)` nach der StoreKit-Prüfung beim Start (ein Pro-Kunde ist nie
 ///     auch nur kurz Gratisnutzer),
 ///  2. am Bannerplatz steht eine reine Info-Karte mit genau einem Knopf „Weiter“; der löst immer
 ///     die iOS-Abfrage (App-Tracking-Transparenz) aus, es gibt keine eigene Vorfrage,
@@ -21,7 +21,7 @@ protocol PlacardService: AnyObject {
 /// Kauf oder Wiederherstellen blendet den Platz sofort aus; der nächste Start bleibt ohne SDK.
 @MainActor
 final class PlacardBoard: ObservableObject {
-    enum Display: Equatable {
+    enum SpotState: Equatable {
         /// Kein Platz (Pro, keine Einrichtung, Testlauf oder Käufe ungeprüft).
         case hidden
         /// Die Info-Karte steht am Bannerplatz.
@@ -36,17 +36,17 @@ final class PlacardBoard: ObservableObject {
 
     static let informedKey = "fingra.placard.informed"
 
-    @Published private(set) var phase: Display = .hidden
+    @Published private(set) var phase: SpotState = .hidden
     @Published private(set) var informed: Bool
     /// Echter iOS-Status der Tracking-Erlaubnis (Einstellungen zeigen genau diesen).
-    @Published private(set) var tracking: TrackingState
+    @Published private(set) var tracking: AdConsentGrant
 
     let setup: PlacardSetup?
     private let run: PlacardRun
     private let store: UserDefaults
     private let service: PlacardService?
     private let requestTracking: @MainActor () async -> Void
-    private let trackingStatus: @MainActor () -> TrackingState
+    private let trackingStatus: @MainActor () -> AdConsentGrant
 
     private var checked = false
     private var pro = false
@@ -59,7 +59,7 @@ final class PlacardBoard: ObservableObject {
          store: UserDefaults,
          service: PlacardService?,
          requestTracking: @escaping @MainActor () async -> Void,
-         trackingStatus: @escaping @MainActor () -> TrackingState) {
+         trackingStatus: @escaping @MainActor () -> AdConsentGrant) {
         self.setup = setup
         self.run = run
         self.store = store
@@ -107,7 +107,7 @@ final class PlacardBoard: ObservableObject {
 
     /// Ob in den Einstellungen der Abschnitt „Werbung“ erscheint.
     var offersPreference: Bool {
-        PlacardRules.holdsSpace(pro: effectivePro, ownershipChecked: checked, automated: run.automated,
+        PlacardRules.occupiesSpot(pro: effectivePro, ownershipChecked: checked, automated: run.automated,
                                 servable: setup != nil && service != nil, showsDummy: run.showsDummy)
     }
 
@@ -116,16 +116,16 @@ final class PlacardBoard: ObservableObject {
     // MARK: Eingänge
 
     /// Einmal nach der Kaufprüfung beim Start.
-    func ownershipChecked(pro: Bool) {
+    func purchasesVerified(hasPro pro: Bool) {
         checked = true
         self.pro = pro
-        reconsider()
+        settleSpot()
     }
 
     /// Spätere Änderung des Pro-Status (Kauf, Wiederherstellen, Ablauf).
-    func proChanged(_ pro: Bool) {
+    func tierMoved(toPro pro: Bool) {
         self.pro = pro
-        reconsider()
+        settleSpot()
     }
 
     /// Knopf „Weiter“ auf der Info-Karte: löst immer die iOS-Abfrage aus (sofern iOS noch fragen
@@ -136,31 +136,31 @@ final class PlacardBoard: ObservableObject {
         if !run.automated, !effectivePro, setup != nil {
             await requestTracking()
         }
-        refreshTracking()
-        reconsider()
+        resyncConsentGrant()
+        settleSpot()
     }
 
     /// Einstellungen, solange iOS noch nicht gefragt hat: dieselbe System-Abfrage.
     func askTracking() async {
         guard !run.automated, tracking == .undetermined else { return }
         await requestTracking()
-        refreshTracking()
+        resyncConsentGrant()
     }
 
     /// Status neu lesen (App wieder im Vordergrund, Einstellungen geöffnet). Änderungen aus den
     /// iOS-Einstellungen gehen sofort als Einwilligungs-Signal an das laufende SDK.
-    func refreshTracking() {
+    func resyncConsentGrant() {
         let now = trackingStatus()
         guard now != tracking else { return }
         tracking = now
         if started {
-            service?.updateConsent(tailored: PlacardRules.tailoredAllowed(now))
+            service?.pushAdPersonalization(PlacardRules.tailoredAllowed(now))
         }
     }
 
     // MARK: Ablauf
 
-    private func reconsider() {
+    private func settleSpot() {
         guard offersPreference else {
             phase = .hidden
             return
@@ -178,21 +178,21 @@ final class PlacardBoard: ObservableObject {
             return
         }
         phase = failed ? .hidden : .starting
-        startIfAllowed()
+        bootWhenPermitted()
     }
 
-    private func startIfAllowed() {
-        guard PlacardRules.maySpinUp(pro: effectivePro, ownershipChecked: checked, automated: run.automated,
+    private func bootWhenPermitted() {
+        guard PlacardRules.mayBoot(pro: effectivePro, ownershipChecked: checked, automated: run.automated,
                                      setup: setup, informed: informed),
               !starting, !started, !failed, let setup, let service else { return }
         starting = true
         let tailored = PlacardRules.tailoredAllowed(trackingStatus())
-        service.start(appKey: setup.appKey, tailored: tailored) { [weak self] ok in
+        service.boot(key: setup.appKey, personalized: tailored) { [weak self] ok in
             guard let self else { return }
             self.starting = false
             self.started = ok
             self.failed = !ok
-            self.reconsider()
+            self.settleSpot()
         }
     }
 }

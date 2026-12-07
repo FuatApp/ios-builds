@@ -29,7 +29,7 @@ struct PlacardShelf: View {
                 .frame(height: 50)
                 .accessibilityHidden(true)
         case .showing(let unit):
-            banner(unit: unit)
+            adView(for: unit)
                 .frame(width: 320, height: 50)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
@@ -52,7 +52,7 @@ struct PlacardShelf: View {
     }
 
     @ViewBuilder
-    private func banner(unit: String) -> some View {
+    private func adView(for unit: String) -> some View {
         #if canImport(IronSource)
         PlacardBannerHost(unit: unit)
         #else
@@ -123,7 +123,7 @@ struct PlacardPreference: View {
             } footer: {
                 Text(footerKey)
             }
-            .onAppear { board.refreshTracking() }
+            .onAppear { board.resyncConsentGrant() }
         }
     }
 

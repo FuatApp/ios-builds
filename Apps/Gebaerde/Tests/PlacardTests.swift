@@ -8,13 +8,13 @@ private final class FakeService: PlacardService {
     var lastTailored: Bool?
     var succeeds = true
 
-    func start(appKey: String, tailored: Bool, done: @escaping @MainActor (Bool) -> Void) {
+    func boot(key appKey: String, personalized tailored: Bool, finished done: @escaping @MainActor (Bool) -> Void) {
         starts += 1
         lastTailored = tailored
         done(succeeds)
     }
 
-    func updateConsent(tailored: Bool) {
+    func pushAdPersonalization(_ tailored: Bool) {
         lastTailored = tailored
     }
 }
@@ -33,7 +33,7 @@ final class PlacardTests: XCTestCase {
     private let setup = PlacardSetup(vendor: "levelplay", appKey: "2a4ebfd9d", bannerUnit: "z07rfn34u0jzru8d")
     private let realRun = PlacardRun(arguments: [], environment: [:])
 
-    private func board(service: PlacardService?, tracking: TrackingState = .undetermined,
+    private func board(service: PlacardService?, tracking: AdConsentGrant = .undetermined,
                        asked: (() -> Void)? = nil, run: PlacardRun? = nil) -> PlacardBoard {
         PlacardBoard(setup: setup, run: run ?? realRun, store: defaults, service: service,
                      requestTracking: { asked?() }, trackingStatus: { tracking })
@@ -71,7 +71,7 @@ final class PlacardTests: XCTestCase {
     func testFreeUserGetsInfoCardThenBanner() async {
         let service = FakeService()
         let b = board(service: service)
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         XCTAssertEqual(b.phase, .informing)
         XCTAssertEqual(service.starts, 0, "SDK startet erst nach „Weiter“")
         await b.proceed()
@@ -83,39 +83,39 @@ final class PlacardTests: XCTestCase {
     func testContinueAlwaysTriggersSystemPrompt() async {
         var asked = 0
         let b = board(service: FakeService(), asked: { asked += 1 })
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         await b.proceed()
         XCTAssertEqual(asked, 1, "„Weiter“ löst immer die iOS-Abfrage aus, keine eigene Vorfrage")
     }
 
     func testTailoredOnlyWhenAuthorized() async {
-        for state in [TrackingState.denied, .restricted, .undetermined] {
+        for state in [AdConsentGrant.denied, .restricted, .undetermined] {
             defaults.removePersistentDomain(forName: "fingra.placard.unit")
             let service = FakeService()
             let b = board(service: service, tracking: state)
-            b.ownershipChecked(pro: false)
+            b.purchasesVerified(hasPro: false)
             await b.proceed()
             XCTAssertEqual(service.lastTailored, false, "ohne ATT .authorized nie personalisiert (\(state))")
         }
         defaults.removePersistentDomain(forName: "fingra.placard.unit")
         let allowed = FakeService()
         let b = board(service: allowed, tracking: .authorized)
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         await b.proceed()
         XCTAssertEqual(allowed.lastTailored, true)
         XCTAssertEqual(b.tracking, .authorized, "Einstellungen zeigen den echten ATT-Status")
     }
 
     func testRefreshFollowsIosSettings() async {
-        var state = TrackingState.authorized
+        var state = AdConsentGrant.authorized
         let service = FakeService()
         let b = PlacardBoard(setup: setup, run: realRun, store: defaults, service: service,
                              requestTracking: {}, trackingStatus: { state })
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         await b.proceed()
         XCTAssertEqual(service.lastTailored, true)
         state = .denied
-        b.refreshTracking()
+        b.resyncConsentGrant()
         XCTAssertEqual(b.tracking, .denied)
         XCTAssertEqual(service.lastTailored, false, "Widerruf in iOS geht sofort ans SDK")
     }
@@ -123,11 +123,11 @@ final class PlacardTests: XCTestCase {
     func testSettingsAskOnlyWhileUndetermined() async {
         var asked = 0
         let denied = board(service: FakeService(), tracking: .denied, asked: { asked += 1 })
-        denied.ownershipChecked(pro: false)
+        denied.purchasesVerified(hasPro: false)
         await denied.askTracking()
         XCTAssertEqual(asked, 0, "abgelehnt: kein Prompt, nur Link zu den iOS-Einstellungen")
         let open = board(service: FakeService(), tracking: .undetermined, asked: { asked += 1 })
-        open.ownershipChecked(pro: false)
+        open.purchasesVerified(hasPro: false)
         await open.askTracking()
         XCTAssertEqual(asked, 1)
     }
@@ -135,26 +135,26 @@ final class PlacardTests: XCTestCase {
     func testProNeverStartsAndPurchaseHidesSpace() async {
         let service = FakeService()
         let pro = board(service: service)
-        pro.ownershipChecked(pro: true)
+        pro.purchasesVerified(hasPro: true)
         XCTAssertEqual(pro.phase, .hidden)
         await pro.proceed()
         XCTAssertEqual(service.starts, 0, "Pro startet das SDK nie")
 
         defaults.removePersistentDomain(forName: "fingra.placard.unit")
         let free = board(service: FakeService())
-        free.ownershipChecked(pro: false)
+        free.purchasesVerified(hasPro: false)
         await free.proceed()
-        free.proChanged(true)
+        free.tierMoved(toPro: true)
         XCTAssertEqual(free.phase, .hidden, "Kauf blendet den Platz sofort aus")
         XCTAssertFalse(free.offersPreference)
     }
 
     func testStoredNoticeSkipsInfoCard() async {
         let first = board(service: FakeService())
-        first.ownershipChecked(pro: false)
+        first.purchasesVerified(hasPro: false)
         await first.proceed()
         let second = board(service: FakeService())
-        second.ownershipChecked(pro: false)
+        second.purchasesVerified(hasPro: false)
         XCTAssertNotEqual(second.phase, .informing)
     }
 
@@ -162,16 +162,16 @@ final class PlacardTests: XCTestCase {
         let service = FakeService()
         service.succeeds = false
         let b = board(service: service)
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         await b.proceed()
-        b.proChanged(false)
+        b.tierMoved(toPro: false)
         XCTAssertEqual(service.starts, 1)
         XCTAssertEqual(b.phase, .hidden)
     }
 
     func testBuildWithoutSdkShowsNothing() {
         let b = board(service: nil)
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         XCTAssertEqual(b.phase, .hidden)
         XCTAssertFalse(b.offersPreference)
     }
@@ -179,7 +179,7 @@ final class PlacardTests: XCTestCase {
     func testAutomationNeverStartsSdk() async {
         let service = FakeService()
         let b = board(service: service, run: PlacardRun(arguments: ["-fingraUITest"], environment: [:]))
-        b.ownershipChecked(pro: false)
+        b.purchasesVerified(hasPro: false)
         XCTAssertEqual(b.phase, .hidden)
         await b.proceed()
         XCTAssertEqual(service.starts, 0)

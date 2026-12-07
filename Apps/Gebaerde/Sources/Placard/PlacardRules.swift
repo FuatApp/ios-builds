@@ -7,7 +7,7 @@ import Foundation
 /// Status der iOS-Tracking-Erlaubnis (App-Tracking-Transparenz). Einzige Quelle für
 /// personalisierte Werbung: es gibt keine eigene Vorfrage, nur eine Info-Karte mit „Weiter“,
 /// die immer die System-Abfrage auslöst (Guideline 5.1.1(iv)).
-enum TrackingState: Equatable {
+enum AdConsentGrant: Equatable {
     case undetermined
     case authorized
     case denied
@@ -20,13 +20,13 @@ struct PlacardSetup: Equatable {
     let appKey: String
     let bannerUnit: String
 
-    static let vendor = "levelplay"
-    private static let unfilled = ["PLATZHALTER", "PLACEHOLDER", "TODO", "XXX", "CHANGEME"]
+    static let provider: String = "levelplay"
+    private static let blankMarkers = ["PLATZHALTER", "PLACEHOLDER", "TODO", "XXX", "CHANGEME"]
 
     init?(vendor: Any?, appKey: Any?, bannerUnit: Any?) {
-        guard Self.scrub(vendor)?.lowercased() == Self.vendor,
-              let key = Self.scrub(appKey),
-              let unit = Self.scrub(bannerUnit) else { return nil }
+        guard Self.settingValue(of: vendor)?.lowercased() == Self.provider,
+              let key = Self.settingValue(of: appKey),
+              let unit = Self.settingValue(of: bannerUnit) else { return nil }
         self.appKey = key
         self.bannerUnit = unit
     }
@@ -38,11 +38,11 @@ struct PlacardSetup: Equatable {
     }
 
     /// Getrimmter, eingetragener Wert oder `nil`.
-    static func scrub(_ raw: Any?) -> String? {
-        guard let text = (raw as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+    static func settingValue(of entry: Any?) -> String? {
+        guard let text = (entry as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
               !text.isEmpty, !text.hasPrefix("$(") else { return nil }
         let upper = text.uppercased()
-        return unfilled.contains(where: { upper.contains($0) }) ? nil : text
+        return blankMarkers.contains(where: { upper.contains($0) }) ? nil : text
     }
 }
 
@@ -67,13 +67,13 @@ struct PlacardRun: Equatable {
 enum PlacardRules {
     /// Das SDK startet nur für geprüfte Gratisnutzer, nie in Testläufen, nur mit Einrichtung
     /// und erst, wenn die Info-Karte mit „Weiter“ bestätigt ist.
-    static func maySpinUp(pro: Bool, ownershipChecked: Bool, automated: Bool,
+    static func mayBoot(pro: Bool, ownershipChecked: Bool, automated: Bool,
                           setup: PlacardSetup?, informed: Bool) -> Bool {
         ownershipChecked && !pro && !automated && setup != nil && informed
     }
 
     /// Ob am Bannerplatz überhaupt etwas erscheint (Info-Karte, Banner oder Test-Platzhalter).
-    static func holdsSpace(pro: Bool, ownershipChecked: Bool, automated: Bool,
+    static func occupiesSpot(pro: Bool, ownershipChecked: Bool, automated: Bool,
                            servable: Bool, showsDummy: Bool) -> Bool {
         guard ownershipChecked, !pro else { return false }
         if showsDummy { return true }
@@ -81,7 +81,7 @@ enum PlacardRules {
     }
 
     /// Personalisiert wird ausschließlich bei iOS-Erlaubnis (ATT .authorized).
-    static func tailoredAllowed(_ tracking: TrackingState) -> Bool {
+    static func tailoredAllowed(_ tracking: AdConsentGrant) -> Bool {
         tracking == .authorized
     }
 }

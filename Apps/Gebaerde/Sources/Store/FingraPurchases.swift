@@ -38,7 +38,7 @@ final class FingraPurchases: ObservableObject {
                 if case .verified(let transaction) = result {
                     await transaction.finish()
                 }
-                await self?.syncOwnership()
+                await self?.reconcileEntitlements()
             }
         }
     }
@@ -98,14 +98,14 @@ final class FingraPurchases: ObservableObject {
             switch try await product.purchase() {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    message = String(localized: "purchase.error.unverified")
+                    message = String(localized: "buy.fail.unverified")
                     return false
                 }
                 await transaction.finish()
-                await syncOwnership()
+                await reconcileEntitlements()
                 return isPro
             case .pending:
-                message = String(localized: "purchase.pending")
+                message = String(localized: "buy.waiting")
                 return false
             case .userCancelled:
                 return false
@@ -113,7 +113,7 @@ final class FingraPurchases: ObservableObject {
                 return false
             }
         } catch {
-            message = String(localized: "purchase.error.generic")
+            message = String(localized: "buy.fail.generic")
             return false
         }
     }
@@ -124,13 +124,13 @@ final class FingraPurchases: ObservableObject {
         do {
             try await AppStore.sync()
         } catch {
-            message = String(localized: "purchase.error.restore")
+            message = String(localized: "buy.fail.restore")
         }
-        await syncOwnership()
-        if !isPro, message == nil { message = String(localized: "purchase.restore.none") }
+        await reconcileEntitlements()
+        if !isPro, message == nil { message = String(localized: "buy.restore.empty") }
     }
 
-    func syncOwnership() async {
+    func reconcileEntitlements() async {
         var pro = false
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, Self.allIDs.contains(t.productID), t.revocationDate == nil {

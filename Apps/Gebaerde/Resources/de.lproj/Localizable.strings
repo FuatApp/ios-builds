@@ -105,11 +105,11 @@
 "pass.loading" = "Preise werden geladen…";
 "pass.loadFailed" = "Die Preise ließen sich nicht laden. Prüfe die Verbindung und versuch es noch einmal.";
 "pass.retry" = "Erneut versuchen";
-"purchase.error.unverified" = "Der Kauf ließ sich nicht bestätigen.";
-"purchase.error.generic" = "Der Kauf hat nicht geklappt. Bitte versuch es noch einmal.";
-"purchase.error.restore" = "Das Wiederherstellen hat nicht geklappt. Bitte versuch es noch einmal.";
-"purchase.restore.none" = "Für diesen Apple Account wurde kein früherer Kauf gefunden.";
-"purchase.pending" = "Der Kauf wartet noch auf eine Freigabe.";
+"buy.fail.unverified" = "Der Kauf ließ sich nicht bestätigen.";
+"buy.fail.generic" = "Der Kauf hat nicht geklappt. Bitte versuch es noch einmal.";
+"buy.fail.restore" = "Das Wiederherstellen hat nicht geklappt. Bitte versuch es noch einmal.";
+"buy.restore.empty" = "Für diesen Apple Account wurde kein früherer Kauf gefunden.";
+"buy.waiting" = "Der Kauf wartet noch auf eine Freigabe.";
 "prefs.title" = "Einstellungen";
 "prefs.alphabet" = "Alphabet";
 "prefs.mirror" = "Referenzhand spiegeln";

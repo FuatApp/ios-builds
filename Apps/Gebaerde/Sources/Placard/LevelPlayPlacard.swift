@@ -9,11 +9,11 @@ import UIKit
 /// Nur das Format Banner 320×50, Netzwerk ironSource Ads.
 @MainActor
 final class LevelPlayPlacard: PlacardService {
-    func start(appKey: String, tailored: Bool, done: @escaping @MainActor (Bool) -> Void) {
+    func boot(key appKey: String, personalized tailored: Bool, finished done: @escaping @MainActor (Bool) -> Void) {
         // Datenschutz-Signale gehören laut LevelPlay-Doku vor die Initialisierung.
         // Fingra richtet sich an Erwachsene und Jugendliche, die Gebärden lernen, nicht an Kinder.
         LPMPrivacySettings.setCOPPA(false)
-        updateConsent(tailored: tailored)
+        pushAdPersonalization(tailored)
         let request = LPMInitRequestBuilder(appKey: appKey).build()
         LevelPlay.initWith(request) { _, error in
             let ok = (error == nil)
@@ -22,7 +22,7 @@ final class LevelPlayPlacard: PlacardService {
     }
 
     /// Personalisiert nur mit Ja am Bannerplatz UND ATT-Erlaubnis; sonst DSGVO nein, CCPA „nicht verkaufen“.
-    func updateConsent(tailored: Bool) {
+    func pushAdPersonalization(_ tailored: Bool) {
         LPMPrivacySettings.setGDPRConsent(tailored)
         LPMPrivacySettings.setCCPA(!tailored)
     }
@@ -58,8 +58,8 @@ final class PlacardBannerController: UIViewController {
 
     /// iOS 17+: läuft, wenn der Controller schon im Fenster hängt (der Presenter muss sichtbar sein).
     /// Das Banner wird beim ersten Erscheinen gebaut und genau einmal geladen.
-    override func viewIsAppearing(_ animated: Bool) {
-        super.viewIsAppearing(animated)
+    override func viewIsAppearing(_ isAnimated: Bool) {
+        super.viewIsAppearing(isAnimated)
         guard !requested else { return }
         requested = true
         view.backgroundColor = .clear
