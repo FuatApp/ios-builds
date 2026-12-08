@@ -25,6 +25,14 @@ struct Spielwiese: View {
                         glocken: glocken)
     }()
 
+    /// Für das Store-Bild: drei Murmeln, vier Glocken, beide Schalen (gerechnet mit tools/murmel_sim.py).
+    static let vorfuehrmaschine: [Setzling] = [
+        Setzling(teil: .trichter, x: 90, y: 240, dreh: 7),
+        Setzling(teil: .rampe, x: 170, y: 410, dreh: 13),
+        Setzling(teil: .rampe, x: 170, y: 190, dreh: 2),
+        Setzling(teil: .trampolin, x: 310, y: 140, dreh: 18),
+    ]
+
     init(gemerkt: [Setzling]) {
         let alle = Bauteil.allCases
         let stuecke = gemerkt.map { teil in
@@ -72,6 +80,12 @@ struct Spielwiese: View {
         .onAppear {
             runde.orgel = halle.orgel
             runde.regler = regler
+            if Schaubild.szene == "wiese" && runde.stuecke.isEmpty {
+                runde.vorfuehren(Spielwiese.vorfuehrmaschine)
+                runde.los()
+                runde.vorspulen(sekunden: 2.5)
+                runde.einfrieren()
+            }
             neuesStandbild()
         }
         .onChange(of: runde.stuecke) { _, neu in

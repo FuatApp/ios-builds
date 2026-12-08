@@ -33,7 +33,7 @@ final class Schaubilder: XCTestCase {
                 app.launch()
                 let ziel = app.descendants(matching: .any)[eintrag.warte].firstMatch
                 XCTAssertTrue(ziel.waitForExistence(timeout: 30), "\(eintrag.szene) (\(sprache))")
-                sleep(eintrag.szene == "ergebnis" ? 3 : 2)
+                sleep(eintrag.szene == "kasse" ? 7 : (eintrag.szene == "ergebnis" ? 3 : 2))
                 let bild = XCTAttachment(screenshot: app.screenshot())
                 bild.name = "\(sprache)_\(eintrag.name)"
                 bild.lifetime = .keepAlways

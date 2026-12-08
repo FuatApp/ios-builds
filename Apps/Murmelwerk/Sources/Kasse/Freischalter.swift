@@ -23,11 +23,14 @@ final class Freischalter: ObservableObject {
     private var angebot: Product?
     private let vollversion: Bool
     private let probe: Bool
+    /// UI-Rauchprobe: kein Store-Aufruf, sofort der Ersatzpreis.
+    private let nurAttrappe: Bool
     private var kassenwache: Task<Void, Never>?
 
     init(argumente: [String] = ProcessInfo.processInfo.arguments) {
         vollversion = argumente.contains("-murmelVollversion")
         probe = argumente.contains("-murmelProbe") || argumente.contains("-murmelSchaubild")
+        nurAttrappe = argumente.contains("-murmelProbe")
         guard !vollversion else { return }
         // Käufe von außerhalb dieser Sitzung: zweites Gerät, Familienfreigabe, Erstattung, Ask to Buy.
         kassenwache = Task { [weak self] in
@@ -68,6 +71,11 @@ final class Freischalter: ObservableObject {
     /// Holt Produkt und Preis aus dem Store (einmal; erneut nur, solange nichts geladen ist).
     func angebotLaden() async {
         guard angebot == nil else { return }
+        if nurAttrappe {
+            // Rauchprobe fragt den Store nicht.
+            preisText = Self.ersatzpreis()
+            return
+        }
         do {
             let gefunden = try await Product.products(for: [Self.produktKennung])
             angebot = gefunden.first(where: { $0.id == Self.produktKennung })

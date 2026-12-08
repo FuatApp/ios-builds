@@ -220,6 +220,13 @@ final class Tischrunde: ObservableObject {
         geaendert()
     }
 
+    /// Screenshot „Freies Bauen“: eine fertige Vorführmaschine setzen.
+    func vorfuehren(_ teile: [Setzling]) {
+        stuecke = teile.map { Werkstueck(vorrat: Bauteil.allCases.firstIndex(of: $0.teil) ?? 0, teil: $0) }
+        auswahl = nil
+        geaendert()
+    }
+
     /// Lauf anhalten, ohne ihn zu beenden (Standbild für Screenshots).
     func einfrieren() { eingefroren = true }
 
