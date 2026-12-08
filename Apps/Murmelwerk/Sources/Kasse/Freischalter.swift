@@ -71,8 +71,10 @@ final class Freischalter: ObservableObject {
     /// Holt Produkt und Preis aus dem Store (einmal; erneut nur, solange nichts geladen ist).
     func angebotLaden() async {
         guard angebot == nil else { return }
-        if nurAttrappe {
-            // Rauchprobe fragt den Store nicht.
+        let euroBild = probe && Locale.current.currency?.identifier == "EUR"
+        if nurAttrappe || euroBild {
+            // Rauchprobe fragt den Store nicht; das deutsche Store-Bild zeigt den Euro-Preis statt der
+            // US-Storefront des Simulators.
             preisText = Self.ersatzpreis()
             return
         }
