@@ -1,0 +1,15 @@
+# Nur aktiv mit LUMENSPUR_LEVELPLAY=true (include in project.yml). Unity LevelPlay 9.5.0 als Swift-Paket.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Lumenspur:
+    dependencies:
+      # Das Paketprodukt heißt UnityMediationSDK, das Swift-Modul darin IronSource.
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Das SDK enthält Objective-C-Kategorien; ohne -ObjC fehlen sie zur Laufzeit.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

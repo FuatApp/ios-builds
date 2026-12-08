@@ -1,0 +1,266 @@
+import CoreGraphics
+import Foundation
+import LumenCore
+import Observation
+import UIKit
+
+/// Warum die Pro-Seite aufgeht (bestimmt Überschrift und ob ein Probe-Video angeboten wird).
+enum LeafletReason: String, Identifiable {
+    case lockedMode, longerExposure, importVideo, makingOf, heif, settings
+    var id: String { rawValue }
+    var headlineKey: String { "leaflet.reason.\(rawValue)" }
+    /// Für Import und Entstehungsvideo gibt es einen Probe-Gutschein per freiwilligem Video.
+    var allowsVoucher: Bool { self == .importVideo || self == .makingOf }
+}
+
+/// Vollbild-Abschnitte über dem Startbildschirm.
+enum Cover: Identifiable, Equatable {
+    case finder(ShotMode)
+    case processing
+    case develop
+
+    var id: String {
+        switch self {
+        case .finder(let mode): return "finder-\(mode.rawValue)"
+        case .processing: return "processing"
+        case .develop: return "develop"
+        }
+    }
+}
+
+/// Fortschritt beim Rechnen eines Videos (Import oder Beispiel).
+struct ImportProgress: Equatable {
+    var mode: ShotMode
+    var origin: ExposureOrigin
+    var fraction: Double = 0
+    var seconds: Double = 0
+    var preview: UIImage?
+    var failed = false
+
+    static func == (a: ImportProgress, b: ImportProgress) -> Bool {
+        a.mode == b.mode && a.fraction == b.fraction && a.seconds == b.seconds && a.failed == b.failed
+            && a.preview === b.preview
+    }
+}
+
+/// Zentrale der App: hält Dienste und Ablauf zwischen Start, Sucher, Rechnung und Ergebnis.
+@MainActor
+@Observable
+final class Workbench {
+    let boot: BootArgs
+    let knobs: UserKnobs
+    let keyring: ProKeyring
+    let lantern: AdLantern
+    let archive: ExposureArchive
+    let demos: DemoGallery
+    @ObservationIgnored let courier: AlbumCourier
+
+    /// Seiten im Navigationsstapel des Startbildschirms.
+    enum Page: Hashable { case shelf, knobs }
+
+    var selected: ShotMode = .lightPaint
+    var pages: [Page] = []
+    var stage: Cover?
+    var leaflet: LeafletReason?
+    private(set) var progress: ImportProgress?
+    private(set) var develop: DevelopSession?
+    private(set) var finder: FinderModel?
+
+    @ObservationIgnored private var importJob: Task<Void, Never>?
+    @ObservationIgnored private var stopImport = StopFlag()
+
+    init(boot: BootArgs) {
+        self.boot = boot
+        let shelf = boot.scripted ? UserKnobs.scratch(named: "lumenspur.scripted") : .standard
+        knobs = UserKnobs(shelf: shelf)
+        keyring = ProKeyring(boot: boot)
+        lantern = AdLantern.assemble(boot: boot, shelf: shelf)
+        let folder = boot.scripted
+            ? FileManager.default.temporaryDirectory.appendingPathComponent("scripted-\(UUID().uuidString)")
+            : ExposureArchive.standardFolder()
+        archive = ExposureArchive(folder: folder)
+        demos = DemoGallery()
+        let port: LibraryPort = boot.scripted ? ScriptedLibrary() : PhotosAddPort()
+        courier = AlbumCourier(port: port, jpegFallback: DevelopSession.jpegTwin(of:))
+        keyring.onChange = { [weak self] pro in self?.lantern.proSettled(pro) }
+    }
+
+    var pro: Bool { keyring.unlocked }
+
+    func launch() async {
+        await keyring.refresh()
+        await keyring.fetchOffer()
+        // UI-Tests brauchen die Beispielbilder nicht; die Rechnung würde nur die Warteschlange belegen.
+        if !boot.scripted || boot.showcase { await demos.renderAll() }
+        if boot.showcase { demos.seed(archive) }
+    }
+
+    // MARK: Sucher
+
+    func openFinder(_ mode: ShotMode) {
+        guard AccessRules.modeOpen(mode, pro: pro) else { leaflet = .lockedMode; return }
+        let model = FinderModel(mode: mode, pro: pro, knobs: knobs, showcase: boot.showcase)
+        model.delivered = { [weak self] run, limited in
+            self?.present(run: run, mode: mode, origin: .camera, hitFreeLimit: limited && !(self?.pro ?? false))
+        }
+        finder = model
+        stage = .finder(mode)
+    }
+
+    // MARK: Video rechnen
+
+    func runSample(_ mode: ShotMode) {
+        guard AccessRules.modeOpen(mode, pro: pro) else { leaflet = .lockedMode; return }
+        guard let url = DemoGallery.clipURL(mode.demoClip) else { return }
+        process(url: url, mode: mode, origin: .sample)
+    }
+
+    /// Import aus der Mediathek: Pro, der erste Import gratis oder ein Probe-Gutschein.
+    func importAllowed(_ mode: ShotMode) -> Bool {
+        AccessRules.modeOpen(mode, pro: pro)
+            && AccessRules.importOpen(pro: pro, firstImportUsed: knobs.firstImportUsed, vouchers: knobs.vouchers)
+    }
+
+    func gateImport(_ mode: ShotMode) -> Bool {
+        if !AccessRules.modeOpen(mode, pro: pro) { leaflet = .lockedMode; return false }
+        if !importAllowed(mode) { leaflet = .importVideo; return false }
+        return true
+    }
+
+    func runImport(_ url: URL, mode: ShotMode) {
+        guard importAllowed(mode) else { leaflet = .importVideo; return }
+        if !pro {
+            if !knobs.firstImportUsed { knobs.firstImportUsed = true } else { knobs.vouchers = max(knobs.vouchers - 1, 0) }
+        }
+        process(url: url, mode: mode, origin: .library)
+    }
+
+    private func process(url: URL, mode: ShotMode, origin: ExposureOrigin) {
+        importJob?.cancel()
+        let flag = StopFlag()
+        stopImport = flag
+        progress = ImportProgress(mode: mode, origin: origin)
+        stage = .processing
+        let cap = AccessRules.secondsCap(pro: pro)
+        let edge = AccessRules.longEdge(pro: pro, wantsUHD: knobs.wantsUHD)
+        importJob = Task { [weak self] in
+            do {
+                let length = (try? await ReelIntake.open(url))?.duration ?? 0
+                let run = try await ReelProcessor.process(
+                    url: url, mode: mode, longEdge: edge, cap: cap,
+                    spoolFolder: ReelProcessor.freshSpoolFolder(),
+                    live: { image, pulse in
+                        Task { @MainActor in
+                            guard let self, var now = self.progress else { return }
+                            now.preview = UIImage(cgImage: image)
+                            now.seconds = pulse.seconds
+                            let span = cap.map { min($0, length) } ?? length
+                            now.fraction = span > 0 ? min(pulse.seconds / span, 1) : 0
+                            self.progress = now
+                        }
+                    },
+                    cancelled: { flag.raised })
+                guard let self, !flag.raised else { return }
+                let limited = run.report.ending == .reachedLimit && !self.pro
+                self.present(run: run, mode: mode, origin: origin, hitFreeLimit: limited)
+            } catch {
+                self?.progress?.failed = true
+            }
+        }
+    }
+
+    func cancelProcessing() {
+        stopImport.raise()
+        importJob?.cancel()
+        progress = nil
+        stage = nil
+    }
+
+    // MARK: Ergebnis
+
+    private func present(run: DevelopedRun, mode: ShotMode, origin: ExposureOrigin, hitFreeLimit: Bool) {
+        let session = DevelopSession(run: run, mode: mode, origin: origin, hitFreeLimit: hitFreeLimit,
+                                     preview: nil)
+        develop?.close()
+        develop = session
+        finder = nil
+        progress = nil
+        stage = .develop
+        Task { await session.settle(into: archive) }
+    }
+
+    /// Für Store-Bilder: Ergebnis eines Beispiel-Clips direkt öffnen.
+    func showcaseDevelop(_ mode: ShotMode) {
+        guard let url = DemoGallery.clipURL(mode.demoClip) else { return }
+        process(url: url, mode: mode, origin: .sample)
+    }
+
+    func closeDevelop() {
+        develop?.close()
+        develop = nil
+        stage = nil
+    }
+
+    func closeFinder() {
+        finder?.disappear()
+        finder = nil
+        stage = nil
+    }
+
+    func save(_ session: DevelopSession) async {
+        let heif = pro && knobs.format == .heif10
+        if await session.saveToPhotos(courier: courier, heif: heif) {
+            lantern.afterSave()
+        }
+    }
+
+    /// Entstehungsvideo: Pro oder Probe-Gutschein; sonst die Pro-Seite.
+    func makingOf(_ session: DevelopSession) async {
+        guard AccessRules.makingOfOpen(pro: pro, vouchers: knobs.vouchers) else {
+            leaflet = .makingOf
+            return
+        }
+        if !pro { knobs.vouchers = max(knobs.vouchers - 1, 0) }
+        await session.renderMakingOf()
+    }
+
+    /// Freiwilliges Werbevideo → ein Probe-Gutschein.
+    func earnVoucher() {
+        lantern.playRewarded { [weak self] earned in
+            guard let self, earned else { return }
+            self.knobs.vouchers += 1
+            self.leaflet = nil
+        }
+    }
+}
+
+/// Abbruch-Signal, das von jeder Warteschlange gelesen werden darf.
+final class StopFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value = false
+
+    var raised: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return value
+    }
+
+    func raise() {
+        lock.lock()
+        value = true
+        lock.unlock()
+    }
+}
+
+/// Mediathek-Attrappe für UI-Tests und Store-Bilder: legt Dateien in einen Temp-Ordner.
+final class ScriptedLibrary: LibraryPort {
+    func clearance() async -> LibraryClearance { .granted }
+
+    func deposit(_ file: URL, kind: DepositKind) async throws {
+        let target = FileManager.default.temporaryDirectory.appendingPathComponent("scripted-photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
+        let copy = target.appendingPathComponent(file.lastPathComponent)
+        try? FileManager.default.removeItem(at: copy)
+        try FileManager.default.copyItem(at: file, to: copy)
+    }
+}

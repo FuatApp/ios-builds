@@ -1,0 +1,6 @@
+/* Lumenspur — Info.plist, English */
+"CFBundleDisplayName" = "Lumenspur";
+"CFBundleName" = "Lumenspur";
+"NSCameraUsageDescription" = "Lumenspur uses the camera to take long exposures: it adds up the frames while you paint with light and shows the picture growing live. Nothing leaves your device.";
+"NSPhotoLibraryAddUsageDescription" = "Lumenspur saves your finished long exposures and making-of videos to Photos. It only adds new items and never reads your library.";
+"NSUserTrackingUsageDescription" = "Only for ads in the free version: if you allow it, Unity LevelPlay can show ads that fit your interests. If not, you see general ads. Your pictures stay on your device, and Lumenspur Pro has no ads.";

@@ -1,0 +1,46 @@
+{
+  "identifier" : "6C2F1E70-0001-4A4E-9C1B-00000000A1E5",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "6844338169",
+      "localizations" : [
+        {
+          "description" : "All modes, no limit, no ads. Pay once.",
+          "displayName" : "Lumenspur Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Alle Modi, ohne Limit, werbefrei. Einmalkauf.",
+          "displayName" : "Lumenspur Pro",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "de.appsjedewoche.lumenspur.pro",
+      "referenceName" : "Lumenspur Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6844338134",
+    "_developerTeamID" : "0000000000",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

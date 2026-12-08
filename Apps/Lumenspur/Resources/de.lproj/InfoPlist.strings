@@ -1,0 +1,6 @@
+/* Lumenspur — Info.plist, Deutsch */
+"CFBundleDisplayName" = "Lumenspur";
+"CFBundleName" = "Lumenspur";
+"NSCameraUsageDescription" = "Lumenspur nutzt die Kamera für Langzeitbelichtungen: Die Bilder werden zusammengerechnet, während du mit Licht malst, und du siehst das Foto live wachsen. Nichts verlässt dein Gerät.";
+"NSPhotoLibraryAddUsageDescription" = "Lumenspur sichert deine fertigen Langzeitbelichtungen und Entstehungsvideos in „Fotos“. Die App fügt nur hinzu und liest deine Mediathek nie.";
+"NSUserTrackingUsageDescription" = "Nur für Werbung in der Gratisversion: Erlaubst du es, kann Unity LevelPlay Anzeigen zeigen, die zu deinen Interessen passen. Sonst siehst du allgemeine Anzeigen. Deine Bilder bleiben auf deinem Gerät, und Lumenspur Pro ist werbefrei.";

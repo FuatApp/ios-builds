@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="halo" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="#0D0B0A"/>
+  <!-- Eine Lichtspur: von unten links in eine Schleife, rechts oben ausklingend -->
+  <path id="trail" d="M 150 860 C 300 760, 360 600, 470 520 C 610 420, 760 470, 720 600 C 680 720, 500 690, 520 560 C 545 400, 720 260, 880 190"
+        fill="none" stroke="#FF7A2E" stroke-width="96" stroke-linecap="round" filter="url(#halo)" opacity="0.85"/>
+  <path d="M 150 860 C 300 760, 360 600, 470 520 C 610 420, 760 470, 720 600 C 680 720, 500 690, 520 560 C 545 400, 720 260, 880 190"
+        fill="none" stroke="#FFB067" stroke-width="44" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M 150 860 C 300 760, 360 600, 470 520 C 610 420, 760 470, 720 600 C 680 720, 500 690, 520 560 C 545 400, 720 260, 880 190"
+        fill="none" stroke="#FFF4E6" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="880" cy="190" r="30" fill="#FFF8F0" filter="url(#soft)"/>
+</svg>
