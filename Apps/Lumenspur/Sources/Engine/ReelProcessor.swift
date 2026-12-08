@@ -31,8 +31,8 @@ enum ReelProcessor {
             let run = ExposureRun(intake: intake, plate: plate)
             let report = try run.drain(limit: cap, shouldStop: cancelled) { pulse in
                 if before == nil { before = try? plate.develop(.neutral, longEdge: 1600) }
-                try? spool?.offer { try plate.develop(.neutral, longEdge: spoolEdge) }
-                if pace.ready(), let still = try? plate.develop(.neutral, longEdge: liveEdge) { live(still, pulse) }
+                try? spool?.offer { try plate.develop(.neutral, longEdge: ReelProcessor.spoolEdge) }
+                if pace.ready(), let still = try? plate.develop(.neutral, longEdge: ReelProcessor.liveEdge) { live(still, pulse) }
             }
             return DevelopedRun(plate: plate, before: before, report: report, spool: spool)
         }

@@ -15,7 +15,7 @@ final class DemoGallery {
 
     /// Clip → Modus, dessen Regel ihn rechnet. „paint“ ist ein zusätzliches Beispiel für die Galerie.
     static let clips: [(clip: String, mode: ShotMode)] =
-        ShotMode.allCases.map { ($0.demoClip, $0) } + [("paint", .lightPaint)]
+        ShotMode.allCases.map { (clip: $0.demoClip, mode: $0) } + [(clip: "paint", mode: ShotMode.lightPaint)]
 
     @ObservationIgnored private let cache: URL
     @ObservationIgnored private var running = false
@@ -25,7 +25,7 @@ final class DemoGallery {
         self.cache = cache
     }
 
-    static func clipURL(_ name: String) -> URL? { Bundle.main.url(forResource: name, withExtension: "mp4") }
+    nonisolated static func clipURL(_ name: String) -> URL? { Bundle.main.url(forResource: name, withExtension: "mp4") }
 
     func picture(for mode: ShotMode) -> UIImage? { pictures[mode.demoClip] }
 
