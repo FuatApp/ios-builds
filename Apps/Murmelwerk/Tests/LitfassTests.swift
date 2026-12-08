@@ -56,7 +56,6 @@ private final class Attrappenspur: Spurfrage {
     }
 }
 
-@MainActor
 private final class Stellbareuhr {
     var jetzt = Date(timeIntervalSince1970: 1_800_000_000)
     func vor(_ sekunden: TimeInterval) { jetzt = jetzt.addingTimeInterval(sekunden) }
