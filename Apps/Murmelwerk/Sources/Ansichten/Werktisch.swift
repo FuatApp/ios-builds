@@ -329,6 +329,7 @@ struct Urteilsblatt: View {
             .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(farben.nussFarbe, lineWidth: 3))
             .padding(24)
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("urteil.root")
         .onAppear {
             for i in 0..<urteil.sterne {

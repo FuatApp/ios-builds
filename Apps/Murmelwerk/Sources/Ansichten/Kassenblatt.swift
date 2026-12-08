@@ -68,6 +68,7 @@ struct Kassenblatt: View {
             .frame(maxWidth: .infinity)
         }
         .background(Papiergrund(welt: 1))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("kasse.root")
         .onChange(of: kasse.istPro) { _, pro in if pro { schliessen() } }
         .task { await kasse.angebotLaden() }
@@ -187,6 +188,7 @@ struct Werkzeugschrank: View {
             }
         }
         .tint(Color(Werkfarben.werkbank.akzent))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("schrank.root")
     }
 }

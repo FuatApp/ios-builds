@@ -65,6 +65,7 @@ struct Eingang: View {
         }
         .background(Papiergrund(welt: 1))
         .toolbar(.hidden, for: .navigationBar)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("eingang.root")
     }
 }

@@ -33,6 +33,7 @@ struct Weltkarte: View {
         .background(Papiergrund(welt: 1))
         .navigationTitle(Text("karte.titel"))
         .navigationBarTitleDisplayMode(.inline)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("karte.root")
     }
 }
@@ -84,6 +85,7 @@ struct Weltabschnitt: View {
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
             .stroke(halle.blickAufWelt == welt ? farben.akzentFarbe : farben.nussFarbe.opacity(0.4),
                     lineWidth: halle.blickAufWelt == welt ? 3 : 1.5))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("karte.welt.\(welt)")
     }
 

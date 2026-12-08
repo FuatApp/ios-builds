@@ -78,6 +78,7 @@ struct Spielwiese: View {
             buch.merkeWiese(neu.map(\.teil))
             neuesStandbild()
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("wiese.root")
     }
 
