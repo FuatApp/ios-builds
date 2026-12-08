@@ -1,0 +1,46 @@
+{
+ "id": "w2-01",
+ "welt": 2,
+ "nr": 1,
+ "start": {
+  "x": 67,
+  "y": 555,
+  "vx": 75,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 300,
+   "y": 230,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 258,
+   "y": 314,
+   "ton": 1
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "klangbrett",
+   "ton": 0
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 120,
+   "y": 350,
+   "dreh": 23
+  }
+ ],
+ "par": 1,
+ "seed": 7
+}

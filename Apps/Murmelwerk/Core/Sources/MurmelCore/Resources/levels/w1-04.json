@@ -1,0 +1,45 @@
+{
+ "id": "w1-04",
+ "welt": 1,
+ "nr": 4,
+ "start": {
+  "x": 232,
+  "y": 545,
+  "vx": -45,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 140,
+   "y": 150,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 192,
+   "y": 178,
+   "ton": 0
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "trampolin"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 170,
+   "y": 130,
+   "dreh": 1
+  }
+ ],
+ "par": 1,
+ "seed": 3
+}

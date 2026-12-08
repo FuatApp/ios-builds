@@ -1,0 +1,106 @@
+# Murmelwerk: Store-Bilder auf GitHub Actions, nur manueller Start.
+# DE + EN, iPhone 6,5" (1284x2778) und iPad 13" (2048x2732), echte Spielszenen.
+# Dateien: <geraet>/<locale>_<nn>_<name>.png im Artefakt murmelwerk-schaubilder-<geraet>.
+name: murmelwerk-screenshots
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: murmelwerk-screenshots
+  cancel-in-progress: true
+
+jobs:
+  bilder:
+    runs-on: macos-26
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - geraet: iphone
+            muster: "iPhone 17 Pro Max"
+            mass: "1284x2778"
+          - geraet: ipad
+            muster: "iPad Pro 13-inch"
+            mass: "2048x2732"
+    env:
+      ORDNER: Apps/Murmelwerk
+      MURMELWERK_LEVELPLAY: "false"
+      # xcodebuild reicht TEST_RUNNER_-Variablen ohne Präfix an den Testprozess weiter.
+      TEST_RUNNER_MURMELWERK_SCHAUBILD: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: brew install xcodegen librsvg imagemagick
+
+      - name: Projekt erzeugen
+        run: |
+          set -e
+          bash ./tools/generate-icon.sh "$ORDNER"
+          cd "$ORDNER" && xcodegen generate
+
+      - name: Simulator starten
+        env:
+          MUSTER: ${{ matrix.muster }}
+        run: |
+          NAME=$(xcrun simctl list devices available | grep -m1 -F "$MUSTER" | sed -E 's/^ *//; s/ \([0-9A-F-]{36}\).*$//')
+          test -n "$NAME" || { xcrun simctl list devices available; exit 1; }
+          echo "SIMNAME=$NAME" >> "$GITHUB_ENV"
+          xcrun simctl boot "$NAME" || true
+          xcrun simctl bootstatus "$NAME" -b || true
+          xcrun simctl status_bar "$NAME" override --time "9:41" --batteryLevel 100 --batteryState charged \
+            --wifiBars 3 --cellularBars 4 --operatorName "" || true
+
+      - name: Bilder aufnehmen
+        run: |
+          set -o pipefail
+          cd "$ORDNER"
+          xcodebuild test -project Murmelwerk.xcodeproj -scheme Murmelwerk \
+            -destination "platform=iOS Simulator,name=$SIMNAME" \
+            -derivedDataPath build -resultBundlePath build/bilder.xcresult \
+            -only-testing:MurmelwerkUITests/Schaubilder \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 600 \
+            -maximum-test-execution-time-allowance 900 \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 150
+
+      - name: Ausziehen und auf Store-Maß bringen
+        env:
+          MASS: ${{ matrix.mass }}
+          GERAET: ${{ matrix.geraet }}
+        run: |
+          set -e
+          cd "$ORDNER"
+          mkdir -p build/roh "build/schaubilder/$GERAET"
+          xcrun xcresulttool export attachments --path build/bilder.xcresult --output-path build/roh
+          python3 - <<'PY'
+          import glob, json, os, re, shutil, subprocess
+          mass, geraet = os.environ["MASS"], os.environ["GERAET"]
+          muster = re.compile(r"^([a-z]{2})_(\d\d)_([a-z]+)")
+          gezaehlt = 0
+          for manifest in glob.glob("build/roh/**/manifest.json", recursive=True):
+              basis = os.path.dirname(manifest)
+              for test in json.load(open(manifest)):
+                  for anhang in test.get("attachments", []):
+                      name = anhang.get("suggestedHumanReadableName") or ""
+                      treffer = muster.match(name)
+                      quelle = os.path.join(basis, anhang["exportedFileName"])
+                      if not treffer or not quelle.lower().endswith(".png"):
+                          continue
+                      ziel = f"build/schaubilder/{geraet}/{treffer.group(1)}_{treffer.group(2)}_{treffer.group(3)}.png"
+                      shutil.copy(quelle, ziel)
+                      subprocess.run(["magick", ziel, "-resize", mass + "!", "-alpha", "off", ziel], check=True)
+                      gezaehlt += 1
+          print(gezaehlt, "Bilder")
+          assert gezaehlt == 12, f"erwartet 12 Bilder, gefunden {gezaehlt}"
+          PY
+          ls -la "build/schaubilder/$GERAET"
+
+      - name: Artefakt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: murmelwerk-schaubilder-${{ matrix.geraet }}
+          retention-days: 14
+          path: ${{ env.ORDNER }}/build/schaubilder

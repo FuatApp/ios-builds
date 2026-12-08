@@ -1,0 +1,72 @@
+{
+ "id": "w2-07",
+ "welt": 2,
+ "nr": 7,
+ "start": {
+  "x": 93,
+  "y": 540,
+  "vx": 80,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 80,
+   "y": 230,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 132,
+   "y": 476,
+   "ton": 2
+  },
+  {
+   "x": 180,
+   "y": 376,
+   "ton": 3
+  },
+  {
+   "x": 80,
+   "y": 276,
+   "ton": 4
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "klangbrett",
+   "ton": 2
+  },
+  {
+   "teil": "trampolin"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 150,
+   "y": 440,
+   "dreh": 22
+  },
+  {
+   "vorrat": 1,
+   "x": 330,
+   "y": 90,
+   "dreh": 1
+  }
+ ],
+ "par": 2,
+ "melodie": [
+  2,
+  2,
+  3,
+  4
+ ],
+ "lied": "freude",
+ "seed": 20
+}

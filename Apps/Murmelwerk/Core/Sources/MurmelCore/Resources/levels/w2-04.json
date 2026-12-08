@@ -1,0 +1,48 @@
+{
+ "id": "w2-04",
+ "welt": 2,
+ "nr": 4,
+ "start": {
+  "x": 77,
+  "y": 555,
+  "vx": 45,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 250,
+   "y": 180,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 244,
+   "y": 232,
+   "ton": 0
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "wippe"
+  },
+  {
+   "teil": "rampe"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 120,
+   "y": 420,
+   "dreh": 23
+  }
+ ],
+ "par": 1,
+ "seed": 1
+}

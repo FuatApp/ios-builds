@@ -1,0 +1,17 @@
+# Nur aktiv mit MURMELWERK_LEVELPLAY=true (include in project.yml). Ohne den Schalter baut die App
+# ohne Werbe-SDK, und Sources/Litfass/LitfassLevelPlay.swift fällt per #if canImport weg.
+# Unity LevelPlay 9.5.0 aus ironsource-mobile/LevelPlay-Swift-Package.
+packages:
+  UnityLevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Murmelwerk:
+    dependencies:
+      # Das Produkt heißt UnityMediationSDK, das Swift-Modul darin IronSource.
+      - package: UnityLevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Statische Objective-C-Kategorien des SDK brauchen -ObjC beim Linken.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

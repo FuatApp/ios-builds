@@ -1,0 +1,72 @@
+{
+ "id": "w2-02",
+ "welt": 2,
+ "nr": 2,
+ "start": {
+  "x": 56,
+  "y": 570,
+  "vx": 70,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 60,
+   "y": 170,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 78,
+   "y": 520,
+   "ton": 0
+  },
+  {
+   "x": 138,
+   "y": 352,
+   "ton": 2
+  },
+  {
+   "x": 64,
+   "y": 220,
+   "ton": 3
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "klangbrett",
+   "ton": 1
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 80,
+   "y": 420,
+   "dreh": 22
+  },
+  {
+   "vorrat": 1,
+   "x": 180,
+   "y": 360,
+   "dreh": 2
+  }
+ ],
+ "par": 2,
+ "melodie": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "lied": "entchen",
+ "seed": 5
+}

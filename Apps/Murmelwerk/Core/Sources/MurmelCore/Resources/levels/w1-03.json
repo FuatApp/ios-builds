@@ -1,0 +1,45 @@
+{
+ "id": "w1-03",
+ "welt": 1,
+ "nr": 3,
+ "start": {
+  "x": 126,
+  "y": 540,
+  "vx": 45,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 300,
+   "y": 230,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 228,
+   "y": 372,
+   "ton": 0
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "bogen"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 140,
+   "y": 380,
+   "dreh": 12
+  }
+ ],
+ "par": 1,
+ "seed": 8
+}

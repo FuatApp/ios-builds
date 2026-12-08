@@ -1,0 +1,60 @@
+{
+ "id": "w1-12",
+ "welt": 1,
+ "nr": 12,
+ "start": {
+  "x": 261,
+  "y": 570,
+  "vx": -55,
+  "vy": 0,
+  "murmeln": [
+   0,
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 250,
+   "y": 170,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 198,
+   "y": 420,
+   "ton": 0
+  },
+  {
+   "x": 256,
+   "y": 218,
+   "ton": 1
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "trichter"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 220,
+   "y": 480,
+   "dreh": 1
+  },
+  {
+   "vorrat": 1,
+   "x": 180,
+   "y": 440,
+   "dreh": 0
+  }
+ ],
+ "par": 2,
+ "seed": 0
+}

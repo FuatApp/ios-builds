@@ -1,0 +1,62 @@
+{
+ "id": "w1-09",
+ "welt": 1,
+ "nr": 9,
+ "start": {
+  "x": 303,
+  "y": 545,
+  "vx": -65,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 220,
+   "y": 140,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 132,
+   "y": 286,
+   "ton": 0
+  },
+  {
+   "x": 192,
+   "y": 218,
+   "ton": 1
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "bogen"
+  },
+  {
+   "teil": "trichter"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 1,
+   "x": 270,
+   "y": 390,
+   "dreh": 6
+  },
+  {
+   "vorrat": 0,
+   "x": 140,
+   "y": 250,
+   "dreh": 21
+  }
+ ],
+ "par": 2,
+ "seed": 0
+}

@@ -1,0 +1,57 @@
+{
+ "id": "w2-03",
+ "welt": 2,
+ "nr": 3,
+ "start": {
+  "x": 81,
+  "y": 540,
+  "vx": 45,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 300,
+   "y": 190,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 220,
+   "y": 316,
+   "ton": 1
+  },
+  {
+   "x": 282,
+   "y": 236,
+   "ton": 2
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "klangbrett",
+   "ton": 0
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 120,
+   "y": 310,
+   "dreh": 23
+  }
+ ],
+ "par": 1,
+ "melodie": [
+  0,
+  1,
+  2
+ ],
+ "lied": "jakob",
+ "seed": 2
+}

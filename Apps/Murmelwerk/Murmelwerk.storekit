@@ -1,0 +1,46 @@
+{
+  "identifier" : "9D3F6A2E-71C4-4B8A-A5E0-3C8B1F7D2E64",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : false,
+      "internalID" : "E2A7C915-4F03-4D6B-9B1E-6A0C5D8F3B27",
+      "localizations" : [
+        {
+          "description" : "All 3 worlds (60 levels), all 8 parts in Free Build, video export, no ads.",
+          "displayName" : "Murmelwerk Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Alle 3 Welten (60 Level), alle 8 Teile im Freien Bauen, Video-Export, keine Werbung.",
+          "displayName" : "Murmelwerk Pro",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "de.appsjedewoche.murmelwerk.pro",
+      "referenceName" : "Murmelwerk Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6758204193",
+    "_developerTeamID" : "0000000000",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "de_DE",
+    "_storefront" : "DEU",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

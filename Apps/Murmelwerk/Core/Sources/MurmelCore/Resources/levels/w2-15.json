@@ -1,0 +1,98 @@
+{
+ "id": "w2-15",
+ "welt": 2,
+ "nr": 15,
+ "start": {
+  "x": 74,
+  "y": 570,
+  "vx": 75,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [
+  {
+   "a": [
+    56.699,
+    295.0
+   ],
+   "b": [
+    143.301,
+    345.0
+   ],
+   "stoff": "holz"
+  }
+ ],
+ "schalen": [
+  {
+   "x": 80,
+   "y": 140,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 100,
+   "y": 476,
+   "ton": 2
+  },
+  {
+   "x": 150,
+   "y": 208,
+   "ton": 4
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "klangbrett",
+   "ton": 2
+  },
+  {
+   "teil": "klangbrett",
+   "ton": 3
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 140,
+   "y": 390,
+   "dreh": 21
+  },
+  {
+   "vorrat": 2,
+   "x": 320,
+   "y": 210,
+   "dreh": 3
+  },
+  {
+   "vorrat": 1,
+   "x": 270,
+   "y": 170,
+   "dreh": 22
+  },
+  {
+   "vorrat": 3,
+   "x": 170,
+   "y": 170,
+   "dreh": 2
+  }
+ ],
+ "par": 4,
+ "melodie": [
+  2,
+  2,
+  3,
+  4
+ ],
+ "lied": "freude",
+ "seed": 0
+}

@@ -1,0 +1,90 @@
+{
+ "id": "w2-10",
+ "welt": 2,
+ "nr": 10,
+ "start": {
+  "x": 287,
+  "y": 555,
+  "vx": -60,
+  "vy": 0,
+  "murmeln": [
+   0,
+   0
+  ]
+ },
+ "waende": [
+  {
+   "a": [
+    251.716,
+    91.716
+   ],
+   "b": [
+    308.284,
+    148.284
+   ],
+   "stoff": "holz"
+  }
+ ],
+ "schalen": [
+  {
+   "x": 210,
+   "y": 160,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 106,
+   "y": 344,
+   "ton": 2
+  },
+  {
+   "x": 146,
+   "y": 302,
+   "ton": 3
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "klangbrett",
+   "ton": 4
+  },
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "klangbrett",
+   "ton": 2
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 270,
+   "y": 310,
+   "dreh": 21
+  },
+  {
+   "vorrat": 2,
+   "x": 210,
+   "y": 310,
+   "dreh": 3
+  },
+  {
+   "vorrat": 1,
+   "x": 90,
+   "y": 330,
+   "dreh": 22
+  }
+ ],
+ "par": 3,
+ "melodie": [
+  4,
+  2,
+  2,
+  3
+ ],
+ "lied": "haenschen",
+ "seed": 0
+}

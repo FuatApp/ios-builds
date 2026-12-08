@@ -1,0 +1,89 @@
+{
+ "id": "w2-05",
+ "welt": 2,
+ "nr": 5,
+ "start": {
+  "x": 256,
+  "y": 560,
+  "vx": -55,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [
+  {
+   "a": [
+    25.359,
+    460.0
+   ],
+   "b": [
+    94.641,
+    420.0
+   ],
+   "stoff": "holz"
+  }
+ ],
+ "schalen": [
+  {
+   "x": 230,
+   "y": 190,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 190,
+   "y": 428,
+   "ton": 1
+  },
+  {
+   "x": 182,
+   "y": 318,
+   "ton": 3
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "klangbrett",
+   "ton": 2
+  },
+  {
+   "teil": "klangbrett",
+   "ton": 0
+  },
+  {
+   "teil": "rampe"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 1,
+   "x": 240,
+   "y": 420,
+   "dreh": 1
+  },
+  {
+   "vorrat": 2,
+   "x": 110,
+   "y": 340,
+   "dreh": 23
+  },
+  {
+   "vorrat": 0,
+   "x": 50,
+   "y": 340,
+   "dreh": 3
+  }
+ ],
+ "par": 3,
+ "melodie": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "lied": "entchen",
+ "seed": 0
+}

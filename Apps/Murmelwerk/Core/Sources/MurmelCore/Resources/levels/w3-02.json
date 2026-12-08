@@ -1,0 +1,54 @@
+{
+ "id": "w3-02",
+ "welt": 3,
+ "nr": 2,
+ "start": {
+  "x": 128,
+  "y": 560,
+  "vx": 70,
+  "vy": 0,
+  "murmeln": [
+   0
+  ]
+ },
+ "waende": [],
+ "schalen": [
+  {
+   "x": 130,
+   "y": 170,
+   "farbe": -1
+  }
+ ],
+ "glocken": [
+  {
+   "x": 268,
+   "y": 412,
+   "ton": 0
+  }
+ ],
+ "fest": [],
+ "vorrat": [
+  {
+   "teil": "rampe"
+  },
+  {
+   "teil": "band"
+  }
+ ],
+ "loesung": [
+  {
+   "vorrat": 0,
+   "x": 170,
+   "y": 470,
+   "dreh": 22
+  },
+  {
+   "vorrat": 1,
+   "x": 260,
+   "y": 370,
+   "dreh": 12
+  }
+ ],
+ "par": 2,
+ "seed": 0
+}
