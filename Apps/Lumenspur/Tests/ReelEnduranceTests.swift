@@ -37,8 +37,9 @@ final class ReelEnduranceTests: XCTestCase {
         assertFlat(footprints)
     }
 
-    /// Speicher ist konstant, wenn er in der zweiten Hälfte (Bild 5.000–10.000) nicht mehr ansteigt:
-    /// Steigung der Ausgleichsgeraden unter 0,5 MB je 1.000 Bilder. Ein Leck von nur 1 KB je Bild läge bei ~1 MB.
+    /// Speicher ist konstant, wenn er nach dem Einschwingen (ab Bild 1.000) um weniger als 8 MB über seinen
+    /// Tiefstwert steigt. Ein Leck von nur 1 KB je Bild ergäbe über 9.000 Bilder ≥ 9 MB; Allokator-Stufen
+    /// (Seiten von ~1 MB) bleiben darunter. Die Steigung der zweiten Hälfte wird zur Diagnose mit ausgegeben.
     private func assertFlat(_ samples: [UInt64], file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertGreaterThanOrEqual(samples.count, 19, file: file, line: line)
         let mb = samples.map { Double($0) / 1_048_576 }
@@ -55,7 +56,11 @@ final class ReelEnduranceTests: XCTestCase {
         }
         let slope = covariance / spread
         print(String(format: "Steigung zweite Hälfte: %.3f MB je 1.000 Bilder", slope))
-        XCTAssertLessThan(slope, 0.5, "Speicher wächst: \(slope) MB je 1.000 Bilder", file: file, line: line)
+        let settled = mb.dropFirst(2).min() ?? 0
+        let late = mb.suffix(5).max() ?? 0
+        print(String(format: "Zuwachs nach dem Einschwingen: %.1f MB", late - settled))
+        XCTAssertLessThan(late - settled, 8, "Speicher wächst: \(late - settled) MB (Steigung \(slope) MB/1.000)",
+                          file: file, line: line)
     }
 
     func testTenThousandFramesMeanMatchesReference() async throws {

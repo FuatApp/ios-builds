@@ -63,7 +63,7 @@ final class SmokeTests: XCTestCase {
     func testFinderWithoutCameraOffersExample() {
         let app = launch(extra: ["-lumenspurNoLens"])
         reveal(app, "home.camera")
-        XCTAssertTrue(element(app, "finder.root").waitForExistence(timeout: 10))
+        XCTAssertTrue(element(app, "finder.close").waitForExistence(timeout: 10))
         XCTAssertTrue(element(app, "finder.blocked").waitForExistence(timeout: 10), "kein Absturz ohne Kamera")
         element(app, "finder.trySample").tap()
         XCTAssertTrue(element(app, "develop.root").waitForExistence(timeout: 90))

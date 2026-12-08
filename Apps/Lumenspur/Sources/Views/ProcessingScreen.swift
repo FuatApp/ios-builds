@@ -48,6 +48,5 @@ struct ProcessingScreen: View {
             .padding(20)
             .frame(maxWidth: Look.columnWidth)
         }
-        .accessibilityIdentifier("processing.root")
     }
 }

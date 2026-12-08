@@ -27,7 +27,6 @@ struct FinderScreen: View {
             if phase == .active { model.returnedToForeground() }
         }
         .statusBarHidden()
-        .accessibilityIdentifier("finder.root")
     }
 
     @ViewBuilder
