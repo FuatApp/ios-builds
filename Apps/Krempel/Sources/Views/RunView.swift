@@ -25,14 +25,14 @@ struct RunView: View {
             .animation(.easeOut(duration: 0.2), value: session.unpacking?.count)
             .confirmationDialog(Text("run.abandon.title"), isPresented: $confirmAbandon, titleVisibility: .visible) {
                 Button("run.abandon.confirm", role: .destructive) { session.abandonRun() }
-                Button("common.cancel", role: .cancel) {}
+                Button("plain.cancel", role: .cancel) {}
             } message: {
                 Text("run.abandon.body")
             }
         } else {
             VStack(spacing: 16) {
                 Text("run.none")
-                Button("common.back") { session.route = .start }
+                Button("plain.back") { session.route = .start }
                     .buttonStyle(.sign)
             }
             .padding(24)

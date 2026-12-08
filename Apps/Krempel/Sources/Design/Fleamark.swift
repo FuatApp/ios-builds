@@ -24,7 +24,7 @@ enum Fleamark {
     }
 
     /// Fließtext nie unter 15 pt (subheadline) im Spiel.
-    static let body = Font.body
+    static let body: Font = .body
     static let small = Font.subheadline
     static let label = Font.headline
 

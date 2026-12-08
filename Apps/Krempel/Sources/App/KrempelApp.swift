@@ -3,11 +3,11 @@ import KrempelCore
 
 @main
 struct KrempelApp: App {
-    @StateObject private var prefs: Prefs
+    @StateObject private var prefs: KrempelPrefs
     @StateObject private var session: GameSession
     @StateObject private var shop: ProShop
-    /// Werbung der Gratisversion (LevelPlay; Pro werbefrei, Tests ohne SDK).
-    @StateObject private var hoarding: HoardingDesk
+    /// Marktschreier: Werbung der Gratisversion (LevelPlay; Pro werbefrei, Tests ohne SDK).
+    @State private var crier: Crier
 
     init() {
         let switches = LaunchSwitches.current
@@ -19,44 +19,44 @@ struct KrempelApp: App {
         } else {
             defaults = .standard
         }
-        let p = Prefs(store: defaults)
+        let p = KrempelPrefs(store: defaults)
         _prefs = StateObject(wrappedValue: p)
         let feedback = Feedback(prefs: p, silent: switches.automated)
         _session = StateObject(wrappedValue: GameSession(catalog: Catalog.shared, switches: switches, feedback: feedback))
         _shop = StateObject(wrappedValue: ProShop(switches: switches))
-        _hoarding = StateObject(wrappedValue: HoardingDesk.live())
+        _crier = State(initialValue: Crier.live())
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            MarketRoot()
                 .environmentObject(prefs)
                 .environmentObject(session)
                 .environmentObject(shop)
-                .environmentObject(hoarding)
+                .environment(crier)
                 .dynamicTypeSize(prefs.textSize.range)
                 .tint(Fleamark.awning)
                 .task {
-                    await shop.syncOwnership()
-                    session.setPro(shop.isPro)
+                    await shop.recount()
+                    session.setPro(shop.proInHand)
                     // Erst nach der Kaufprüfung: ein Pro-Kunde sieht nie einen Werbeplatz.
-                    hoarding.ownershipChecked(pro: shop.isPro)
-                    await shop.load()
+                    crier.verdict(pro: shop.proInHand)
+                    await shop.stockShelf()
                 }
-                .onChange(of: shop.isPro) { _, pro in
+                .onChange(of: shop.proInHand) { _, pro in
                     session.setPro(pro)
-                    hoarding.proChanged(pro)
+                    crier.tierFlip(pro: pro)
                 }
         }
     }
 }
 
 /// Wurzel: Start, Händlerwahl, Lauf, Sammelbuch; Einstellungen und Paywall als Blätter.
-struct RootView: View {
+struct MarketRoot: View {
     @EnvironmentObject private var session: GameSession
-    @EnvironmentObject private var prefs: Prefs
+    @EnvironmentObject private var prefs: KrempelPrefs
     @EnvironmentObject private var shop: ProShop
-    @EnvironmentObject private var hoarding: HoardingDesk
+    @Environment(Crier.self) private var crier
 
     var body: some View {
         ZStack {
@@ -79,19 +79,19 @@ struct RootView: View {
         .foregroundStyle(Fleamark.ink)
         .animation(.easeOut(duration: 0.2), value: session.route)
         .sheet(isPresented: $session.showSettings) {
-            SettingsView()
+            BackroomView()
                 .environmentObject(session)
                 .environmentObject(prefs)
                 .environmentObject(shop)
-                .environmentObject(hoarding)
+                .environment(crier)
                 .dynamicTypeSize(prefs.textSize.range)
         }
         .sheet(isPresented: $session.showPaywall) {
-            PaywallView()
+            ProTicketView()
                 .environmentObject(session)
                 .environmentObject(prefs)
                 .environmentObject(shop)
-                .environmentObject(hoarding)
+                .environment(crier)
                 .dynamicTypeSize(prefs.textSize.range)
         }
     }

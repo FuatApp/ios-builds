@@ -33,7 +33,7 @@ struct StartView: View {
                         .accessibilityIdentifier("start.newRun")
 
                         Button {
-                            if UnlockRules.dailyOpen(pro: shop.isPro) {
+                            if UnlockRules.dailyOpen(pro: shop.proInHand) {
                                 session.startRun(merchant: "hilde", difficulty: 1, daily: true)
                             } else {
                                 session.showPaywall = true
@@ -41,7 +41,7 @@ struct StartView: View {
                         } label: {
                             HStack {
                                 Text("start.daily")
-                                if !UnlockRules.dailyOpen(pro: shop.isPro) {
+                                if !UnlockRules.dailyOpen(pro: shop.proInHand) {
                                     Text("start.proBadge")
                                         .font(.subheadline.weight(.bold))
                                         .padding(.horizontal, 6)
@@ -66,7 +66,7 @@ struct StartView: View {
                             .buttonStyle(.signQuiet)
                             .accessibilityIdentifier("start.settings")
                         }
-                        if !shop.isPro {
+                        if !shop.proInHand {
                             Button("start.pro") {
                                 session.showPaywall = true
                             }
@@ -80,7 +80,7 @@ struct StartView: View {
                 .padding(20)
                 .frame(maxWidth: .infinity)
             }
-            HoardingSlot(spot: .start)
+            CrierPost(venue: .lobby)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("start.root")

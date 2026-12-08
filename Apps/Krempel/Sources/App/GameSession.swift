@@ -5,7 +5,7 @@ import KrempelCore
 /// JEDEM Schritt (SaveStore). Fortschritt im Sammelbuch wird immer gutgeschrieben, auch beim Scheitern.
 @MainActor
 final class GameSession: ObservableObject {
-    enum Route: Equatable {
+    enum Spot: Equatable {
         case start, merchants, run, book
     }
 
@@ -23,7 +23,7 @@ final class GameSession: ObservableObject {
 
     @Published private(set) var run: RunState?
     @Published private(set) var meta: MetaState
-    @Published var route: Route = .start
+    @Published var route: Spot = .start
     @Published var showSettings = false
     @Published var showPaywall = false
     /// Gerade gekaufte Stücke, die noch im Zeitungspapier stecken.
@@ -113,7 +113,7 @@ final class GameSession: ObservableObject {
             return
         }
         run = r
-        persist()
+        writeSnapshot()
     }
 
     /// Ob der beendete Lauf nach einem Pro-Kauf weitergehen kann.
@@ -139,7 +139,7 @@ final class GameSession: ObservableObject {
         lastSale = nil
         run = fresh
         route = .run
-        persist()
+        writeSnapshot()
         feedback.play(.murmur)
     }
 
@@ -159,7 +159,7 @@ final class GameSession: ObservableObject {
 
     /// Zurück zum Start; der Lauf bleibt gesichert.
     func leaveRun() {
-        persist()
+        writeSnapshot()
         route = .start
     }
 
@@ -295,11 +295,11 @@ final class GameSession: ObservableObject {
             meta.record(run: r)
         }
         run = r
-        persist()
+        writeSnapshot()
         return value
     }
 
-    private func persist() {
+    private func writeSnapshot() {
         do {
             if let run, run.phase != .ended {
                 try saves.saveRun(run)

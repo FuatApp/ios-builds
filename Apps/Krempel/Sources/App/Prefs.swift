@@ -4,7 +4,7 @@ import AVFoundation
 
 /// Einstellungen der Person (UserDefaults, nur App-eigene Werte).
 @MainActor
-final class Prefs: ObservableObject {
+final class KrempelPrefs: ObservableObject {
     enum TextSize: String, CaseIterable, Identifiable {
         case system, large, huge
         var id: String { rawValue }
@@ -20,9 +20,9 @@ final class Prefs: ObservableObject {
 
         var titleKey: LocalizedStringKey {
             switch self {
-            case .system: return "settings.text.system"
-            case .large: return "settings.text.large"
-            case .huge: return "settings.text.huge"
+            case .system: return "backroom.text.system"
+            case .large: return "backroom.text.large"
+            case .huge: return "backroom.text.huge"
             }
         }
     }
@@ -48,11 +48,11 @@ final class Feedback {
         case crackle, register, coins, murmur, stamp
     }
 
-    private let prefs: Prefs
+    private let prefs: KrempelPrefs
     private var players: [Sound: AVAudioPlayer] = [:]
     private let silent: Bool
 
-    init(prefs: Prefs, silent: Bool) {
+    init(prefs: KrempelPrefs, silent: Bool) {
         self.prefs = prefs
         self.silent = silent
     }

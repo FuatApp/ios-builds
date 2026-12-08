@@ -3,8 +3,8 @@ import KrempelCore
 
 /// Einstellungen: Schriftgröße, Haptik, Ton, Krempel Pro / Wiederherstellen, Werbung (nur Gratis),
 /// Datenschutz/AGB/EULA.
-struct SettingsView: View {
-    @EnvironmentObject private var prefs: Prefs
+struct BackroomView: View {
+    @EnvironmentObject private var prefs: KrempelPrefs
     @EnvironmentObject private var shop: ProShop
     @EnvironmentObject private var session: GameSession
     @Environment(\.dismiss) private var dismiss
@@ -14,26 +14,26 @@ struct SettingsView: View {
             Form {
                 Section {
                     Picker(selection: $prefs.textSize) {
-                        ForEach(Prefs.TextSize.allCases) { size in
+                        ForEach(KrempelPrefs.TextSize.allCases) { size in
                             Text(size.titleKey).tag(size)
                         }
                     } label: {
-                        Text("settings.text")
+                        Text("backroom.text")
                     }
-                    .accessibilityIdentifier("settings.text")
-                    Toggle(isOn: $prefs.haptics) { Text("settings.haptics") }
+                    .accessibilityIdentifier("backroom.text")
+                    Toggle(isOn: $prefs.haptics) { Text("backroom.haptics") }
                         .tint(Fleamark.moss)
-                        .accessibilityIdentifier("settings.haptics")
-                    Toggle(isOn: $prefs.sound) { Text("settings.sound") }
+                        .accessibilityIdentifier("backroom.haptics")
+                    Toggle(isOn: $prefs.sound) { Text("backroom.sound") }
                         .tint(Fleamark.moss)
-                        .accessibilityIdentifier("settings.sound")
+                        .accessibilityIdentifier("backroom.sound")
                 } header: {
-                    Text("settings.game")
+                    Text("backroom.game")
                 }
 
                 Section {
-                    if shop.isPro {
-                        Label("settings.pro.owned", systemImage: "checkmark.seal.fill")
+                    if shop.proInHand {
+                        Label("backroom.pro.owned", systemImage: "checkmark.seal.fill")
                             .foregroundStyle(Fleamark.moss)
                     } else {
                         Button {
@@ -43,62 +43,62 @@ struct SettingsView: View {
                                 session.showPaywall = true
                             }
                         } label: {
-                            Text("settings.pro.open")
+                            Text("backroom.pro.open")
                         }
-                        .accessibilityIdentifier("settings.pro")
+                        .accessibilityIdentifier("backroom.pro")
                     }
                     Button {
-                        Task { await shop.restore() }
+                        Task { await shop.restorePro() }
                     } label: {
-                        Text("paywall.restore")
+                        Text("ticket.restore")
                     }
-                    .disabled(shop.busy)
-                    .accessibilityIdentifier("settings.restore")
+                    .disabled(shop.ringing)
+                    .accessibilityIdentifier("backroom.restore")
                 } header: {
-                    Text("settings.pro")
+                    Text("backroom.pro")
                 }
 
-                HoardingPreference()
+                CrierSettingsRows()
 
                 Section {
-                    Link(destination: LegalLinks.privacy) { Text("legal.privacy") }
-                        .accessibilityIdentifier("settings.privacy")
-                    Link(destination: LegalLinks.terms) { Text("legal.terms") }
-                        .accessibilityIdentifier("settings.terms")
-                    Link(destination: LegalLinks.eula) { Text("legal.eula") }
-                        .accessibilityIdentifier("settings.eula")
-                    Text("settings.font")
+                    Link(destination: FinePrint.privacy) { Text("legal.privacy") }
+                        .accessibilityIdentifier("backroom.privacy")
+                    Link(destination: FinePrint.terms) { Text("legal.terms") }
+                        .accessibilityIdentifier("backroom.terms")
+                    Link(destination: FinePrint.standardEULA) { Text("legal.eula") }
+                        .accessibilityIdentifier("backroom.eula")
+                    Text("backroom.font")
                         .font(.footnote)
                         .foregroundStyle(Fleamark.inkSoft)
-                        .accessibilityIdentifier("settings.font")
+                        .accessibilityIdentifier("backroom.font")
                 } header: {
-                    Text("settings.legal")
+                    Text("backroom.legal")
                 } footer: {
                     Text(verbatim: "Krempel \(Self.version)")
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Fleamark.paper)
-            .navigationTitle(Text("settings.title"))
+            .navigationTitle(Text("backroom.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
                         dismiss()
                     } label: {
-                        Text("common.done")
+                        Text("plain.done")
                     }
-                    .accessibilityIdentifier("settings.done")
+                    .accessibilityIdentifier("backroom.done")
                 }
             }
             .alert(Text("purchase.note"), isPresented: Binding(get: { shop.note != nil },
                                                                 set: { if !$0 { shop.note = nil } })) {
-                Button("common.ok", role: .cancel) { shop.note = nil }
+                Button("plain.ok", role: .cancel) { shop.note = nil }
             } message: {
                 Text(shop.note ?? "")
             }
         }
-        .accessibilityIdentifier("settings.root")
+        .accessibilityIdentifier("backroom.root")
     }
 
     static var version: String {

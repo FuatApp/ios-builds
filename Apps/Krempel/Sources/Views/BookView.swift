@@ -14,7 +14,7 @@ struct BookView: View {
                 Button {
                     session.route = .start
                 } label: {
-                    Label("common.back", systemImage: "chevron.left")
+                    Label("plain.back", systemImage: "chevron.left")
                         .font(.headline)
                 }
                 .accessibilityIdentifier("book.back")
@@ -37,7 +37,7 @@ struct BookView: View {
                 .frame(maxWidth: 760)
                 .frame(maxWidth: .infinity)
             }
-            HoardingSlot(spot: .book)
+            CrierPost(venue: .album)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("book.root")
@@ -105,7 +105,7 @@ struct BookView: View {
             Text("book.daily")
                 .font(.headline)
             if results.isEmpty {
-                Text(LocalizedStringKey(shop.isPro ? "book.daily.none" : "book.daily.pro"))
+                Text(LocalizedStringKey(shop.proInHand ? "book.daily.none" : "book.daily.pro"))
                     .font(.subheadline)
                     .foregroundStyle(Fleamark.inkSoft)
             } else {
@@ -159,7 +159,7 @@ struct BookView: View {
 
     private func stampTile(_ item: ItemDef) -> some View {
         let stamped = session.meta.stamps.contains(item.id)
-        let collectible = UnlockRules.itemCollectible(item, pro: shop.isPro)
+        let collectible = UnlockRules.itemCollectible(item, pro: shop.proInHand)
         return VStack(spacing: 4) {
             ZStack(alignment: .bottomTrailing) {
                 PixelArt(ArtName.item(item), size: 48, tint: Fleamark.tagColor(item.tag), letter: item.name(session.lang))

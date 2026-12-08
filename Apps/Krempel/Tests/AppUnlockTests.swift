@@ -9,7 +9,7 @@ final class AppUnlockTests: XCTestCase {
 
     private func automatedSession(extra: [String] = []) -> GameSession {
         let switches = LaunchSwitches(arguments: ["-krempelUITest", "-krempelSeed", "7"] + extra, environment: [:])
-        let prefs = Prefs(store: UserDefaults(suiteName: "krempel.tests.prefs.\(UUID().uuidString)") ?? .standard)
+        let prefs = KrempelPrefs(store: UserDefaults(suiteName: "krempel.tests.prefs.\(UUID().uuidString)") ?? .standard)
         return GameSession(catalog: catalog, switches: switches, feedback: Feedback(prefs: prefs, silent: true))
     }
 
@@ -84,15 +84,15 @@ final class AppUnlockTests: XCTestCase {
 
     func testAutomationShopShowsStorePriceButCannotBuy() async {
         let shop = ProShop(switches: LaunchSwitches(arguments: ["-krempelUITest"], environment: [:]))
-        await shop.load()
+        await shop.stockShelf()
         XCTAssertNotNil(shop.displayPrice)
         XCTAssertFalse(shop.canPurchase, "In der Automation wird nie gekauft")
-        await shop.syncOwnership()
-        XCTAssertFalse(shop.isPro)
+        await shop.recount()
+        XCTAssertFalse(shop.proInHand)
         XCTAssertTrue(shop.checked)
         let preview = ProShop(switches: LaunchSwitches(arguments: ["-krempelUITest", "-krempelProPreview"], environment: [:]))
-        await preview.syncOwnership()
-        XCTAssertTrue(preview.isPro)
+        await preview.recount()
+        XCTAssertTrue(preview.proInHand)
     }
 
     // MARK: Spielablauf der App

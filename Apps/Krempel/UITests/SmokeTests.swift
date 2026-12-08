@@ -110,56 +110,56 @@ final class SmokeTests: XCTestCase {
         let app = launch()
         XCTAssertTrue(el(app, "start.root").waitForExistence(timeout: 15))
         tap(app, "start.settings")
-        tap(app, "settings.pro")
-        XCTAssertTrue(el(app, "paywall.root").waitForExistence(timeout: 8))
-        XCTAssertTrue(el(app, "paywall.price").waitForExistence(timeout: 5), "Preis aus StoreKit fehlt")
-        XCTAssertTrue(el(app, "paywall.restore").exists)
-        XCTAssertTrue(el(app, "paywall.eula").exists)
-        XCTAssertTrue(el(app, "paywall.privacy").exists)
-        XCTAssertFalse(el(app, "hoarding.banner").exists, "Keine Werbung auf der Paywall")
-        tap(app, "paywall.close")
+        tap(app, "backroom.pro")
+        XCTAssertTrue(el(app, "ticket.root").waitForExistence(timeout: 8))
+        XCTAssertTrue(el(app, "ticket.price").waitForExistence(timeout: 5), "Preis aus StoreKit fehlt")
+        XCTAssertTrue(el(app, "ticket.restore").exists)
+        XCTAssertTrue(el(app, "ticket.eula").exists)
+        XCTAssertTrue(el(app, "ticket.privacy").exists)
+        XCTAssertFalse(el(app, "crier.bill").exists, "Keine Werbung auf der Paywall")
+        tap(app, "ticket.close")
         XCTAssertTrue(el(app, "start.root").waitForExistence(timeout: 5))
     }
 
     @MainActor
-    func testAdSlotOnlyOnStartAndBook() throws {
-        let app = launch(["-krempelAdSlot"])
+    func testBillOnlyInLobbyAndAlbum() throws {
+        let app = launch(["-krempelBillMock"])
         XCTAssertTrue(el(app, "start.root").waitForExistence(timeout: 15))
         // Erst der neutrale Hinweis mit nur einem Knopf „Weiter“, keine eigene Ja/Nein-Frage.
-        XCTAssertTrue(el(app, "hoarding.ask").waitForExistence(timeout: 5))
-        XCTAssertFalse(el(app, "hoarding.ask.tailored").exists, "Keine eigene Ja/Nein-Frage")
-        XCTAssertFalse(el(app, "hoarding.ask.plain").exists, "Keine eigene Ja/Nein-Frage")
-        tap(app, "hoarding.ask.continue")
-        XCTAssertTrue(el(app, "hoarding.banner").waitForExistence(timeout: 5), "Banner auf dem Start")
+        XCTAssertTrue(el(app, "crier.notice").waitForExistence(timeout: 5))
+        XCTAssertFalse(el(app, "crier.notice.yes").exists, "Keine eigene Ja/Nein-Frage")
+        XCTAssertFalse(el(app, "crier.notice.no").exists, "Keine eigene Ja/Nein-Frage")
+        tap(app, "crier.notice.next")
+        XCTAssertTrue(el(app, "crier.bill").waitForExistence(timeout: 5), "Banner auf dem Start")
 
         tap(app, "start.book")
         XCTAssertTrue(el(app, "book.root").waitForExistence(timeout: 5))
-        XCTAssertTrue(el(app, "hoarding.banner").exists, "Banner im Sammelbuch")
+        XCTAssertTrue(el(app, "crier.bill").exists, "Banner im Sammelbuch")
         tap(app, "book.back")
 
         tap(app, "start.newRun")
         XCTAssertTrue(el(app, "merchant.root").waitForExistence(timeout: 5))
-        XCTAssertFalse(el(app, "hoarding.banner").exists, "Kein Banner in der Händlerwahl")
+        XCTAssertFalse(el(app, "crier.bill").exists, "Kein Banner in der Händlerwahl")
         tap(app, "merchant.go")
         XCTAssertTrue(el(app, "shop.root").waitForExistence(timeout: 5))
-        XCTAssertFalse(el(app, "hoarding.banner").exists, "Kein Banner im Spielfeld")
-        XCTAssertFalse(el(app, "hoarding.ask").exists)
+        XCTAssertFalse(el(app, "crier.bill").exists, "Kein Banner im Spielfeld")
+        XCTAssertFalse(el(app, "crier.notice").exists)
         tap(app, "shop.done")
         XCTAssertTrue(el(app, "stall.root").waitForExistence(timeout: 5))
-        XCTAssertFalse(el(app, "hoarding.banner").exists, "Kein Banner am Stand")
+        XCTAssertFalse(el(app, "crier.bill").exists, "Kein Banner am Stand")
     }
 
     @MainActor
-    func testProPreviewHasNoAdSlot() throws {
-        let app = launch(["-krempelAdSlot", "-krempelProPreview"])
+    func testProPreviewHangsNoBill() throws {
+        let app = launch(["-krempelBillMock", "-krempelProPreview"])
         XCTAssertTrue(el(app, "start.root").waitForExistence(timeout: 15))
         sleep(1)
-        XCTAssertFalse(el(app, "hoarding.ask").exists, "Pro: kein Werbe-Hinweis")
-        XCTAssertFalse(el(app, "hoarding.banner").exists, "Pro: kein Banner")
+        XCTAssertFalse(el(app, "crier.notice").exists, "Pro: kein Werbe-Hinweis")
+        XCTAssertFalse(el(app, "crier.bill").exists, "Pro: kein Banner")
         XCTAssertFalse(el(app, "start.pro").exists)
         tap(app, "start.book")
         XCTAssertTrue(el(app, "book.root").waitForExistence(timeout: 5))
-        XCTAssertFalse(el(app, "hoarding.banner").exists)
+        XCTAssertFalse(el(app, "crier.bill").exists)
     }
 
     @MainActor
@@ -171,6 +171,6 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(el(app, "unlock.card").exists)
         XCTAssertTrue(el(app, "unlock.rent").exists)
         tap(app, "unlock.cta")
-        XCTAssertTrue(el(app, "paywall.root").waitForExistence(timeout: 8))
+        XCTAssertTrue(el(app, "ticket.root").waitForExistence(timeout: 8))
     }
 }

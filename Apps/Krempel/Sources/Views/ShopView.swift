@@ -23,7 +23,7 @@ enum OddsMath {
 struct ShopView: View {
     @EnvironmentObject private var session: GameSession
     @EnvironmentObject private var shop: ProShop
-    @EnvironmentObject private var desk: HoardingDesk
+    @Environment(Crier.self) private var crier
     @State private var bidAmount: Int = 0
 
     var body: some View {
@@ -140,10 +140,10 @@ struct ShopView: View {
 
     @ViewBuilder
     private func refillButton(_ run: RunState) -> some View {
-        switch desk.refillOffer(shopping: run.phase == .shopping, rerollUsed: run.rerollUsed, pro: shop.isPro) {
-        case .none:
+        switch crier.restockDeal(shopping: run.phase == .shopping, used: run.rerollUsed, pro: shop.proInHand) {
+        case .closed:
             EmptyView()
-        case .free:
+        case .gratis:
             Button {
                 session.reroll()
             } label: {
@@ -151,9 +151,9 @@ struct ShopView: View {
             }
             .buttonStyle(.signWood)
             .accessibilityIdentifier("shop.refill")
-        case .video:
+        case .forClip:
             Button {
-                desk.playRewarded { granted in
+                crier.rollClip { granted in
                     if granted { session.reroll() }
                 }
             } label: {
@@ -164,7 +164,7 @@ struct ShopView: View {
                 }
             }
             .buttonStyle(.signWood)
-            .disabled(desk.presenting)
+            .disabled(crier.airing)
             .accessibilityIdentifier("shop.refill")
         }
     }

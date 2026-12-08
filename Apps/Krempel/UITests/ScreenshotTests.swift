@@ -17,7 +17,7 @@ final class ScreenshotTests: XCTestCase {
         ("stall", "03-stall", "stall.root", true),
         ("merchants", "04-merchants", "merchant.root", true),
         ("book", "05-book", "book.root", true),
-        ("paywall", "06-paywall", "paywall.root", false),
+        ("paywall", "06-paywall", "ticket.root", false),
     ]
 
     @MainActor
@@ -37,7 +37,7 @@ final class ScreenshotTests: XCTestCase {
                 let root = app.descendants(matching: .any)[entry.root].firstMatch
                 XCTAssertTrue(root.waitForExistence(timeout: 20), "\(entry.scene) lädt nicht (\(language))")
                 if entry.scene == "paywall" {
-                    _ = app.descendants(matching: .any)["paywall.price"].firstMatch.waitForExistence(timeout: 5)
+                    _ = app.descendants(matching: .any)["ticket.price"].firstMatch.waitForExistence(timeout: 5)
                 }
                 sleep(1)
                 snap(app, "\(language)-\(entry.name)")

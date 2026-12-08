@@ -8,7 +8,7 @@ import KrempelCore
 ///  - `-krempelSeed <n>`      fester Seed für neue Läufe (deterministisch)
 ///  - `-krempelScene <name>`  vorbereiteter Stand: chain, crate, stall, merchants, book, paywall, unlock
 ///  - `-krempelProPreview`    spielt Pro (ohne Kauf)
-///  - `-krempelAdSlot`        Platzhalter am Bannerplatz statt SDK
+///  - `-krempelBillMock`      Probe-Aushang statt SDK (Marktschreier, Sources/Crier)
 struct LaunchSwitches: Equatable {
     let automated: Bool
     let screenshots: Bool

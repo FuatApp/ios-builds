@@ -6,7 +6,7 @@ import KrempelCore
 struct RunEndView: View {
     @EnvironmentObject private var session: GameSession
     @EnvironmentObject private var shop: ProShop
-    @EnvironmentObject private var desk: HoardingDesk
+    @Environment(Crier.self) private var crier
     @State private var counted = false
 
     var body: some View {
@@ -23,7 +23,7 @@ struct RunEndView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     results(run)
-                    if UnlockRules.showsUnlockCard(outcome: run.outcome, pro: shop.isPro) {
+                    if UnlockRules.showsUnlockCard(outcome: run.outcome, pro: shop.proInHand) {
                         unlockCard(run)
                     }
                     Button {
@@ -51,10 +51,10 @@ struct RunEndView: View {
                 guard !counted else { return }
                 counted = true
                 session.feedback.play(.stamp)
-                // Vollbild-Takt (höchstens jeder 2. Lauf, ≥ 3 min Abstand). Nicht vor der Freischalt-Karte,
+                // Pausen-Takt des Marktschreiers (höchstens jeder 2. Lauf, ≥ 3 min Abstand). Nicht vor der Freischalt-Karte,
                 // damit der Moment der Entscheidung nicht von einer Anzeige verdeckt wird.
-                if !UnlockRules.showsUnlockCard(outcome: run.outcome, pro: shop.isPro) {
-                    desk.runFinished()
+                if !UnlockRules.showsUnlockCard(outcome: run.outcome, pro: shop.proInHand) {
+                    crier.closingBell()
                 }
             }
         }

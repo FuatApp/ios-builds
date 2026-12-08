@@ -42,7 +42,7 @@ struct EveningView: View {
                     if let id = discardCandidate { session.discardCurio(id) }
                     discardCandidate = nil
                 }
-                Button("common.cancel", role: .cancel) { discardCandidate = nil }
+                Button("plain.cancel", role: .cancel) { discardCandidate = nil }
             }
         }
     }

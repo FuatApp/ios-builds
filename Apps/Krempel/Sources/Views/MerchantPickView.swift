@@ -15,7 +15,7 @@ struct MerchantPickView: View {
                 Button {
                     session.route = .start
                 } label: {
-                    Label("common.back", systemImage: "chevron.left")
+                    Label("plain.back", systemImage: "chevron.left")
                         .font(.headline)
                 }
                 .accessibilityIdentifier("merchant.back")
@@ -49,7 +49,7 @@ struct MerchantPickView: View {
     }
 
     private func merchantCard(_ merchant: MerchantDef) -> some View {
-        let open = UnlockRules.merchantOpen(merchant, pro: shop.isPro)
+        let open = UnlockRules.merchantOpen(merchant, pro: shop.proInHand)
         let isSelected = selected == merchant.id
         return Button {
             if open {
@@ -92,7 +92,7 @@ struct MerchantPickView: View {
     }
 
     private var difficultyPicker: some View {
-        let range = UnlockRules.difficulties(pro: shop.isPro, unlocked: session.meta.difficultyUnlocked)
+        let range = UnlockRules.difficulties(pro: shop.proInHand, unlocked: session.meta.difficultyUnlocked)
         return VStack(alignment: .leading, spacing: 8) {
             Text("merchant.difficulty")
                 .font(.headline)
