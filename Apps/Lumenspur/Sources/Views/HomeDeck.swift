@@ -122,7 +122,6 @@ struct HomeDeck: View {
             }
         }
         .insetPanel()
-        .accessibilityIdentifier("home.guide")
     }
 
     /// Video aus der Mediathek als Datei holen (Kopie im Temp-Ordner) und rechnen.

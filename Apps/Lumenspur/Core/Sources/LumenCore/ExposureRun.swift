@@ -70,7 +70,7 @@ public final class ExposureRun {
             if let problem { throw problem }
             if finished { return RunReport(frames: frames, seconds: seconds, ending: .sourceFinished) }
             pulse(RunPulse(frames: frames, seconds: seconds))
-            if let limit, seconds >= limit {
+            if let limit, seconds >= limit - 1e-6 {
                 return RunReport(frames: frames, seconds: seconds, ending: .reachedLimit)
             }
         }

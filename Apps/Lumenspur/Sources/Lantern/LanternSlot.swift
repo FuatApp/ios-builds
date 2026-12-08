@@ -43,7 +43,6 @@ struct LanternSlot: View {
         .insetPanel()
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
-        .accessibilityIdentifier("adnote.card")
     }
 
     @ViewBuilder

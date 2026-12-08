@@ -171,6 +171,7 @@ struct FinderScreen: View {
     private func blockedCard(titleKey: String, bodyKey: String, settings: Bool) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(LocalizedStringKey(titleKey)).font(Look.heading).foregroundStyle(Look.paper)
+                .accessibilityIdentifier("finder.blocked")
             Text(LocalizedStringKey(bodyKey)).font(.callout).foregroundStyle(Look.ash)
                 .fixedSize(horizontal: false, vertical: true)
             if settings, let url = URL(string: UIApplication.openSettingsURLString) {
@@ -188,7 +189,6 @@ struct FinderScreen: View {
         .insetPanel()
         .padding(24)
         .frame(maxWidth: Look.columnWidth)
-        .accessibilityIdentifier("finder.blocked")
     }
 }
 

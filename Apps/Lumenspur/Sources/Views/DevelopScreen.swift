@@ -85,7 +85,6 @@ struct DevelopScreen: View {
                 .accessibilityIdentifier("develop.limit.cta")
         }
         .insetPanel()
-        .accessibilityIdentifier("develop.limit")
     }
 
     private func sliders(gain: Binding<Float>, black: Binding<Float>) -> some View {
@@ -152,7 +151,6 @@ struct DevelopScreen: View {
             }
             .padding(14)
             .background(Look.alarm.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
-            .accessibilityIdentifier("develop.saveFailed")
         } else if session.saveStage == .saved {
             Text("develop.savedNote").font(Look.caption).foregroundStyle(Look.ash)
                 .accessibilityIdentifier("develop.savedNote")
@@ -208,10 +206,10 @@ struct DevelopScreen: View {
                         }
                         .buttonStyle(GlowPressStyle())
                         .disabled(movieSaved)
+                        .accessibilityIdentifier("develop.movie.ready")
                         Button { sharing = SharedFile(url: url) } label: { Label("develop.share", systemImage: "square.and.arrow.up") }
                             .buttonStyle(HairlinePressStyle())
                     }
-                    .accessibilityIdentifier("develop.movie.ready")
                     if let movieSnag {
                         Text(LocalizedStringKey(Self.snagKey(movieSnag))).font(Look.caption).foregroundStyle(Look.alarm)
                     }
