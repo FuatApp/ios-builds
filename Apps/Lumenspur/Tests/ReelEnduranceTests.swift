@@ -47,7 +47,13 @@ final class ReelEnduranceTests: XCTestCase {
         let xs = (0 ..< tail.count).map { Double($0) * 0.5 } // in 1.000 Bildern
         let mx = xs.reduce(0, +) / Double(xs.count)
         let my = tail.reduce(0, +) / Double(tail.count)
-        let slope = zip(xs, tail).map { ($0 - mx) * ($1 - my) }.reduce(0, +) / xs.map { ($0 - mx) * ($0 - mx) }.reduce(0, +)
+        var covariance = 0.0
+        var spread = 0.0
+        for (x, y) in zip(xs, tail) {
+            covariance += (x - mx) * (y - my)
+            spread += (x - mx) * (x - mx)
+        }
+        let slope = covariance / spread
         print(String(format: "Steigung zweite Hälfte: %.3f MB je 1.000 Bilder", slope))
         XCTAssertLessThan(slope, 0.5, "Speicher wächst: \(slope) MB je 1.000 Bilder", file: file, line: line)
     }

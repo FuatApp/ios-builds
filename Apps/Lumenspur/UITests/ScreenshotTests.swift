@@ -12,7 +12,7 @@ final class ScreenshotTests: XCTestCase {
     /// Szene, Dateiname, Element, auf das gewartet wird, Pro-Vorschau, Wartezeit danach.
     private let scenes: [(scene: String, name: String, marker: String, pro: Bool, settle: UInt32)] = [
         ("develop-writing", "01-writing", "develop.picture", true, 2),
-        ("finder", "02-finder", "finder.live", true, 5),
+        ("finder", "02-finder", "finder.clock", true, 6),
         ("develop-trails", "03-trails", "develop.picture", true, 2),
         ("develop-sparks", "04-fireworks", "develop.picture", true, 2),
         ("develop-silk", "05-silk", "develop.picture", true, 2),
