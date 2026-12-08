@@ -46,6 +46,7 @@ final class FinderModel {
     @ObservationIgnored private let pro: Bool
     @ObservationIgnored private let knobs: UserKnobs
     @ObservationIgnored private let showcase: Bool
+    @ObservationIgnored private let lensless: Bool
     @ObservationIgnored private var tap: ExposureTap?
     @ObservationIgnored private var feeder: DemoFeeder?
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
@@ -56,7 +57,8 @@ final class FinderModel {
     /// Freier Speicher, unter dem keine Belichtung startet.
     static let minimumFreeBytes: Int64 = 300_000_000
 
-    init(mode: ShotMode, pro: Bool, knobs: UserKnobs, showcase: Bool) {
+    init(mode: ShotMode, pro: Bool, knobs: UserKnobs, showcase: Bool, lensless: Bool = false) {
+        self.lensless = lensless
         self.mode = mode
         self.pro = pro
         self.knobs = knobs
@@ -72,7 +74,7 @@ final class FinderModel {
             beginExposure()
             return
         }
-        guard LensRig.hasCamera else { phase = .noCamera; return }
+        guard LensRig.hasCamera, !lensless else { phase = .noCamera; return }
         switch await rig.configure(uhd: AccessRules.longEdge(pro: pro, wantsUHD: knobs.wantsUHD) > 1920,
                                    sixty: knobs.sixtyFrames) {
         case .ready:

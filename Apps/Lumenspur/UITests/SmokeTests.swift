@@ -8,9 +8,9 @@ final class SmokeTests: XCTestCase {
         executionTimeAllowance = 240
     }
 
-    private func launch(pro: Bool = false, language: String = "en") -> XCUIApplication {
+    private func launch(pro: Bool = false, language: String = "en", extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-lumenspurUITest", "-AppleLanguages", "(\(language))"]
+        app.launchArguments += ["-lumenspurUITest", "-AppleLanguages", "(\(language))"] + extra
         if pro { app.launchArguments.append("-lumenspurPro") }
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["home.root"].firstMatch.waitForExistence(timeout: 20))
@@ -61,7 +61,7 @@ final class SmokeTests: XCTestCase {
     }
 
     func testFinderWithoutCameraOffersExample() {
-        let app = launch()
+        let app = launch(extra: ["-lumenspurNoLens"])
         reveal(app, "home.camera")
         XCTAssertTrue(element(app, "finder.root").waitForExistence(timeout: 10))
         XCTAssertTrue(element(app, "finder.blocked").waitForExistence(timeout: 10), "kein Absturz ohne Kamera")

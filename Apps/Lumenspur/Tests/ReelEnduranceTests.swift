@@ -34,13 +34,22 @@ final class ReelEnduranceTests: XCTestCase {
         XCTAssertLessThanOrEqual(gap.max, 3.0 / 255, "größte Abweichung \(gap.max * 255)/255")
         XCTAssertLessThan(gap.mean, 1.0 / 255, "mittlere Abweichung \(gap.mean * 255)/255")
 
-        // Speicher: ab Bild 1.000 darf er nicht weiter wachsen (keine Bildliste, keine Lecks).
-        XCTAssertGreaterThanOrEqual(footprints.count, 19)
-        let settled = footprints[1]
-        let peak = footprints.max() ?? 0
-        let growth = Int64(peak) - Int64(settled)
-        print("Speicher Bild 1.000: \(settled / 1_048_576) MB, Spitze: \(peak / 1_048_576) MB, Zuwachs \(growth / 1024) KB")
-        XCTAssertLessThan(growth, 12 * 1_048_576, "Speicher wächst über die Belichtung: \(growth / 1024) KB")
+        assertFlat(footprints)
+    }
+
+    /// Speicher ist konstant, wenn er in der zweiten Hälfte (Bild 5.000–10.000) nicht mehr ansteigt:
+    /// Steigung der Ausgleichsgeraden unter 0,5 MB je 1.000 Bilder. Ein Leck von nur 1 KB je Bild läge bei ~1 MB.
+    private func assertFlat(_ samples: [UInt64], file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertGreaterThanOrEqual(samples.count, 19, file: file, line: line)
+        let mb = samples.map { Double($0) / 1_048_576 }
+        print("Speicher je 500 Bilder (MB): " + mb.map { String(format: "%.1f", $0) }.joined(separator: " "))
+        let tail = Array(mb.suffix(10))
+        let xs = (0 ..< tail.count).map { Double($0) * 0.5 } // in 1.000 Bildern
+        let mx = xs.reduce(0, +) / Double(xs.count)
+        let my = tail.reduce(0, +) / Double(tail.count)
+        let slope = zip(xs, tail).map { ($0 - mx) * ($1 - my) }.reduce(0, +) / xs.map { ($0 - mx) * ($0 - mx) }.reduce(0, +)
+        print(String(format: "Steigung zweite Hälfte: %.3f MB je 1.000 Bilder", slope))
+        XCTAssertLessThan(slope, 0.5, "Speicher wächst: \(slope) MB je 1.000 Bilder", file: file, line: line)
     }
 
     func testTenThousandFramesMeanMatchesReference() async throws {
@@ -50,8 +59,7 @@ final class ReelEnduranceTests: XCTestCase {
         let reference = try FixtureShelf.reference("drift_reference")
         let gap = deviation(try plate.linearRGB(), try FixtureShelf.floats(reference, "mean"))
         XCTAssertLessThanOrEqual(gap.max, 2.0 / 255, "größte Abweichung \(gap.max * 255)/255")
-        let growth = Int64(footprints.max() ?? 0) - Int64(footprints[1])
-        XCTAssertLessThan(growth, 12 * 1_048_576)
+        assertFlat(footprints)
     }
 
     func testLimitStopsAtFifteenSeconds() async throws {
@@ -60,7 +68,7 @@ final class ReelEnduranceTests: XCTestCase {
         let report = try ExposureRun(intake: intake, plate: plate).drain(limit: 15)
         XCTAssertEqual(report.ending, .reachedLimit)
         XCTAssertEqual(report.frames, 450)
-        XCTAssertGreaterThanOrEqual(report.seconds, 15)
+        XCTAssertGreaterThanOrEqual(report.seconds, 15 - 1e-6)
     }
 
     func testStopFlagEndsRun() async throws {

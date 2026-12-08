@@ -99,7 +99,7 @@ final class Workbench {
 
     func openFinder(_ mode: ShotMode) {
         guard AccessRules.modeOpen(mode, pro: pro) else { leaflet = .lockedMode; return }
-        let model = FinderModel(mode: mode, pro: pro, knobs: knobs, showcase: boot.showcase)
+        let model = FinderModel(mode: mode, pro: pro, knobs: knobs, showcase: boot.showcase, lensless: boot.lensless)
         model.delivered = { [weak self] run, limited in
             self?.present(run: run, mode: mode, origin: .camera, hitFreeLimit: limited && !(self?.pro ?? false))
         }
