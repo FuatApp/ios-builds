@@ -27,7 +27,7 @@ final class Freischalter: ObservableObject {
 
     init(argumente: [String] = ProcessInfo.processInfo.arguments) {
         vollversion = argumente.contains("-murmelVollversion")
-        probe = argumente.contains("-murmelProbe")
+        probe = argumente.contains("-murmelProbe") || argumente.contains("-murmelSchaubild")
         guard !vollversion else { return }
         // Käufe von außerhalb dieser Sitzung: zweites Gerät, Familienfreigabe, Erstattung, Ask to Buy.
         kassenwache = Task { [weak self] in

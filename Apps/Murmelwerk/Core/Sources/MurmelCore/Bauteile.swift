@@ -98,8 +98,8 @@ public enum Teilform {
 
     /// Klappe der Weiche: Lage 0 rollt nach rechts, Lage 1 nach links.
     static let klappe: [((Double, Double), (Double, Double))] = [((-16.0, -4.0), (16.0, -14.0)), ((-16.0, -14.0), (16.0, -4.0))]
-    static let wippenHalbe = 40.0
-    static let bandTempo = 150.0
+    public static let wippenHalbe = 40.0
+    public static let bandTempo = 150.0
 
     /// Weltkanten eines Teils ohne die beweglichen Stücke (Wippenbrett, Weichenklappe).
     public static func festeKanten(_ p: Setzling) -> [(Double, Double, Double, Double, Stoff)] {
