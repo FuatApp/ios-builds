@@ -104,7 +104,7 @@ struct Werkhalle: View {
                 }
         }
         .tint(Color(Werkfarben.werkbank.akzent))
-        .sheet(isPresented: $halle.kasseOffen) { Kassenblatt() }
+        .fullScreenCover(isPresented: $halle.kasseOffen) { Kassenblatt() }
         .sheet(isPresented: $halle.schrankOffen) { Werkzeugschrank() }
         .onAppear(perform: szeneAufbauen)
     }
