@@ -33,7 +33,7 @@ targets:
       properties:
         CFBundleDisplayName: Murmelwerk
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "2"
+        CFBundleVersion: "3"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         LSHasLocalizedDisplayName: true
@@ -48,6 +48,7 @@ targets:
         CFBundleIconName: AppIcon
         ITSAppUsesNonExemptEncryption: false
         NSUserTrackingUsageDescription: "Murmelwerk is free and shows ads. With your permission, they can match your interests. Your answer only affects ads."
+        NSPhotoLibraryAddUsageDescription: "Murmelwerk saves pictures and videos of your marble machines to your photo library only when you choose Save."
         MurmelReklame: "levelplay"
         MurmelReklameSchluessel: "2a5304f1d"
         MurmelReklameStreifen: "y1vrvs8de5bam41j"
@@ -62,7 +63,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.murmelwerk
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
         SWIFT_STRICT_CONCURRENCY: minimal

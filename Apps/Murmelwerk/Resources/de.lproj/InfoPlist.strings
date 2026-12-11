@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Murmelwerk";
 "NSUserTrackingUsageDescription" = "Murmelwerk ist gratis und zeigt Werbung. Mit deiner Erlaubnis kann sie zu deinen Interessen passen. Deine Antwort gilt nur für Werbung.";
+"NSPhotoLibraryAddUsageDescription" = "Murmelwerk sichert Bilder und Videos deiner Murmelbahnen nur dann in deine Fotomediathek, wenn du Sichern wählst.";

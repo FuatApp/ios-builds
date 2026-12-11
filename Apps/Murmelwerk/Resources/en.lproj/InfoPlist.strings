@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Murmelwerk";
 "NSUserTrackingUsageDescription" = "Murmelwerk is free and shows ads. With your permission, they can match your interests. Your answer only affects ads.";
+"NSPhotoLibraryAddUsageDescription" = "Murmelwerk saves pictures and videos of your marble machines to your photo library only when you choose Save.";
