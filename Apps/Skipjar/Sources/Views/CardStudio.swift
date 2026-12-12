@@ -58,7 +58,7 @@ struct CardStudio: View {
             .navigationTitle(Text("card.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("act.close") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("act.close") { dismiss() }.accessibilityIdentifier("card.close") }
             }
             .sheet(isPresented: $proOpen) { ProReceipt() }
             .onDisappear {

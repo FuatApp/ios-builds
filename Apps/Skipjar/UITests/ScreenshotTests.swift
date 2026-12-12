@@ -45,11 +45,15 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["jar.share"].tap()
         XCTAssertTrue(app.buttons["card.share"].waitForExistence(timeout: 10))
         snap(app, language, 4, "card")
-        app.swipeDown(velocity: .fast)
+        // Schließen-Knopf statt Wischen: auf dem iPad blieb das Blatt sonst offen und überdeckte den Drang-Knopf.
+        app.buttons["card.close"].tap()
+        let cardGone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.buttons["card.share"])
+        wait(for: [cardGone], timeout: 10)
 
         // 5 Drang-Welle
         let urge = app.buttons["jar.urge"]
         XCTAssertTrue(urge.waitForExistence(timeout: 10))
+        XCTAssertTrue(urge.isHittable, "Drang-Knopf frei")
         urge.tap()
         XCTAssertTrue(app.buttons["wave.close"].waitForExistence(timeout: 5))
         Thread.sleep(forTimeInterval: 2.2)

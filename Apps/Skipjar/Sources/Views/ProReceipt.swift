@@ -30,6 +30,8 @@ struct ProReceipt: View {
                 .frame(maxWidth: 560, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            // Kennung nur an der Scrollfläche: am ganzen Blatt überdeckte sie die Knöpfe der Kaufleiste (UI-Test).
+            .accessibilityIdentifier("pro.root")
             // Kaufleiste fest unten: Preis, Bedingungen, Wiederherstellen und Kaufknopf sind ohne Scrollen
             // sichtbar, auch im kleineren Sheet-Fenster auf dem iPad.
             .safeAreaInset(edge: .bottom, spacing: 0) { checkoutBar }
@@ -47,7 +49,6 @@ struct ProReceipt: View {
                 }
             }
             .task { await till.stock() }
-            .accessibilityIdentifier("pro.root")
         }
     }
 
