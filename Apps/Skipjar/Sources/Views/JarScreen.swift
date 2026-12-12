@@ -102,7 +102,6 @@ struct JarScreen: View {
                             .accessibilityIdentifier("jar.undo")
                     }
                 }
-                .accessibilityIdentifier("jar.today.done")
             } else {
                 VStack(spacing: 10) {
                     Text("jar.today.ask").font(.headline)

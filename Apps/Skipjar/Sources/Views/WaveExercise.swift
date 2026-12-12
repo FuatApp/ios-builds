@@ -5,6 +5,8 @@ import SwiftUI
 struct WaveExercise: View {
     @Environment(\.dismiss) private var dismiss
     @State private var began: Date?
+    /// Testläufe und Store-Bilder: stehendes Bild bei 2,2 s, damit die UI-Automatik nicht auf Ruhe wartet.
+    private let still = StartFlags().rehearsal
 
     static let duration: TimeInterval = 90
     static let breath: TimeInterval = 10
@@ -22,21 +24,11 @@ struct WaveExercise: View {
                 .accessibilityIdentifier("wave.close")
             }
             Text("wave.title").font(JarInk.display(30))
-            TimelineView(.periodic(from: .now, by: 0.1)) { timeline in
-                let elapsed = began.map { timeline.date.timeIntervalSince($0) } ?? 0
-                VStack(spacing: 26) {
-                    ring(elapsed: elapsed)
-                    Text(LocalizedStringKey(WaveExercise.cue(elapsed)))
-                        .font(.title3)
-                        .multilineTextAlignment(.center)
-                        .frame(minHeight: 60)
-                    Text(LocalizedStringKey(WaveExercise.thought(elapsed)))
-                        .font(.subheadline)
-                        .opacity(0.8)
-                        .multilineTextAlignment(.center)
-                        .frame(minHeight: 66)
-                    ProgressView(value: min(elapsed, WaveExercise.duration), total: WaveExercise.duration)
-                        .tint(JarInk.mint)
+            if still {
+                stage(elapsed: 2.2)
+            } else {
+                TimelineView(.periodic(from: .now, by: 0.1)) { timeline in
+                    stage(elapsed: began.map { timeline.date.timeIntervalSince($0) } ?? 0)
                 }
             }
             Spacer()
@@ -47,7 +39,23 @@ struct WaveExercise: View {
         .background(JarInk.aubergine.ignoresSafeArea())
         .foregroundStyle(JarInk.sugar)
         .onAppear { began = Date() }
-        .accessibilityIdentifier("wave.root")
+    }
+
+    private func stage(elapsed: TimeInterval) -> some View {
+        VStack(spacing: 26) {
+            ring(elapsed: elapsed)
+            Text(LocalizedStringKey(WaveExercise.cue(elapsed)))
+                .font(.title3)
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 60)
+            Text(LocalizedStringKey(WaveExercise.thought(elapsed)))
+                .font(.subheadline)
+                .opacity(0.8)
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 66)
+            ProgressView(value: min(elapsed, WaveExercise.duration), total: WaveExercise.duration)
+                .tint(JarInk.mint)
+        }
     }
 
     private func ring(elapsed: TimeInterval) -> some View {

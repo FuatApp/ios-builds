@@ -38,8 +38,7 @@ final class SmokeTests: XCTestCase {
         setUpRound(app)
         XCTAssertTrue(app.staticTexts["jar.phase"].label.contains("Day 5"), "Tag 5 am 05.01.")
         app.buttons["jar.kept"].tap()
-        XCTAssertTrue(app.otherElements["jar.today.done"].waitForExistence(timeout: 5)
-                      || app.buttons["jar.undo"].waitForExistence(timeout: 2), "heute eingetragen")
+        XCTAssertTrue(app.buttons["jar.undo"].waitForExistence(timeout: 8), "heute eingetragen")
         let share = app.buttons["jar.share"]
         share.tap()
         XCTAssertTrue(app.buttons["card.share"].waitForExistence(timeout: 10), "Karte gerendert und teilbar")
