@@ -390,7 +390,9 @@ public struct RunState: Codable, Hashable, Sendable {
             return
         }
         cash -= rent
-        if !pro && act == 1 {
+        // Gratis-Herausforderung (1.1): auch im Pro-Lauf nach Akt 1 Schluss, wie beim Absender. Sonst wäre der
+        // Vergleich mit einem Gratis-Ergebnis kein gleicher Markt.
+        if (!pro || freePool == true) && act == 1 {
             outcome = .paywall
             phase = .ended
             return

@@ -86,6 +86,20 @@ final class AppShareTests: XCTestCase {
         }
     }
 
+    /// Gratis-Absender endet nach Akt 1; ein Pro-Spieler auf demselben Markt endet dort auch (fairer Vergleich).
+    func testFreeChallengeEndsAfterActOneEvenForPro() {
+        var checked = 0
+        for seed in UInt64(1) ... 40 {
+            let free = playedRun(seed: seed, pro: false, days: 8)
+            guard free.outcome == .paywall else { continue }
+            let proFree = playedRun(seed: seed, pro: true, freePool: true, days: 8)
+            XCTAssertEqual(proFree.outcome, .paywall, "Seed \(seed)")
+            XCTAssertEqual(proFree.earned, free.earned, "Seed \(seed)")
+            checked += 1
+        }
+        XCTAssertGreaterThan(checked, 0, "Kein Seed mit bezahlter Akt-1-Miete")
+    }
+
     func testOldSaveWithoutNewKeysStillLoads() throws {
         let run = playedRun(seed: 9, pro: false, days: 1)
         var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(run)) as! [String: Any]
