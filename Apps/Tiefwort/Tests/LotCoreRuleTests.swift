@@ -1,0 +1,408 @@
+import XCTest
+import LotCore
+
+/// Kleine, künstliche Wortdaten für die Regeln (die echten Dateien prüft LexiconFileTests).
+enum LotFixture {
+    /// 14 logarithmische Bänder über die Ränge 1…100.000, je 150 Wörter „b<Band>r<Rang>“, 420 Pseudowörter.
+    static func stock(bandCount: Int = 14, universe: Int = 100_000) -> SoundingStock {
+        var bands: [SoundingBand] = []
+        var from = 1
+        for index in 0..<bandCount {
+            let to = index == bandCount - 1 ? universe
+                : max(from, Int(exp(Double(index + 1) * log(Double(universe)) / Double(bandCount)).rounded()))
+            var words: [String] = []
+            for step in 0..<150 {
+                let rank = from + (to - from) * step / 150
+                words.append("b\(index)r\(rank)i\(step)")
+            }
+            bands.append(SoundingBand(id: "\(index)", rankFrom: from, rankTo: to, words: words))
+            from = to + 1
+        }
+        let fakes = (0..<420).map { "zq\($0)x" }
+        return SoundingStock(lang: "xx", version: "test", universe: universe, bands: bands, pseudo: fakes)
+    }
+
+    static func rank(of word: String) -> Int {
+        guard let r = word.range(of: "r"), let i = word.range(of: "i", range: r.upperBound..<word.endIndex) else { return 1 }
+        return Int(word[r.upperBound..<i.lowerBound]) ?? 1
+    }
+
+    /// Lerneinträge mit Rängen 3.000…60.000, abwechselnd Nomen/Verb/Adjektiv.
+    static func gloss(count: Int = 400) -> [GlossEntry] {
+        let kinds = ["noun", "verb", "adj"]
+        return (0..<count).map { index in
+            let rank = 3_000 + index * 57_000 / max(1, count - 1)
+            return GlossEntry(id: "g\(index)", w: "wort\(index)", rank: rank, pos: kinds[index % 3],
+                              g: index % 3 == 0 ? "f" : nil, def: "Bedeutung \(index)", ex: "Beispiel \(index)",
+                              ety: nil, safe: index % 50 != 7, src: "test")
+        }
+    }
+
+    /// Ganze Lotung eines Probanden mit `answer` je Wort.
+    static func sound(_ stock: SoundingStock, seed: UInt64, precise: Bool = false,
+                      answer: (SoundingItem, inout Plumb64) -> Bool) -> [SoundingAnswer] {
+        var rng = Plumb64(seed: seed)
+        var pilot = SoundingPilot(stock: stock, precise: precise, rng: &rng)
+        while let item = pilot.current { pilot.answer(answer(item, &rng)) }
+        return pilot.answers
+    }
+}
+
+final class LotCoreRuleTests: XCTestCase {
+    // MARK: Zufall
+
+    func testPlumbMatchesSplitMixReference() {
+        var zero = Plumb64(seed: 0)
+        XCTAssertEqual(zero.advance(), 16_294_208_416_658_607_535)
+        XCTAssertEqual(zero.advance(), 7_960_286_522_194_355_700)
+        XCTAssertEqual(zero.advance(), 487_617_019_471_545_679)
+        var other = Plumb64(seed: 1_234_567)
+        XCTAssertEqual(other.advance(), 6_457_827_717_110_365_317)
+        XCTAssertEqual(other.advance(), 3_203_168_211_198_807_973)
+        XCTAssertEqual(other.advance(), 9_817_491_932_198_370_423)
+    }
+
+    func testPlumbBelowStaysInRangeAndShuffleKeepsElements() {
+        var rng = Plumb64(seed: 99)
+        for bound in [1, 2, 3, 7, 100, 1_000_003] {
+            for _ in 0..<200 { XCTAssertTrue((0..<bound).contains(rng.below(bound))) }
+        }
+        let shuffled = rng.shuffled(Array(0..<50))
+        XCTAssertEqual(shuffled.sorted(), Array(0..<50))
+        XCTAssertNotEqual(shuffled, Array(0..<50))
+    }
+
+    // MARK: Auswertung
+
+    func testGuessRate() {
+        XCTAssertEqual(SoundingScore.guessRate(yes: 0, of: 12), 0.5 / 13, accuracy: 1e-12)
+        XCTAssertEqual(SoundingScore.guessRate(yes: 3, of: 20), 3.5 / 21, accuracy: 1e-12)
+    }
+
+    func testAllYesGivesNearlyEverythingAndAllNoGivesZero() {
+        let stock = LotFixture.stock()
+        let yes = LotFixture.sound(stock, seed: 1) { item, _ in !item.isPseudo }
+        let reading = SoundingScore.read(answers: yes, stock: stock)
+        XCTAssertGreaterThan(reading.estimate, stock.universe * 90 / 100)
+        XCTAssertGreaterThan(reading.high, stock.universe * 95 / 100)
+        XCTAssertLessThanOrEqual(reading.high, stock.universe)
+        XCTAssertEqual(reading.trust, .solid)
+
+        let everything = LotFixture.sound(stock, seed: 2) { _, _ in true }
+        XCTAssertEqual(SoundingScore.read(answers: everything, stock: stock).trust, .void)
+
+        let none = LotFixture.sound(stock, seed: 3) { _, _ in false }
+        let empty = SoundingScore.read(answers: none, stock: stock)
+        XCTAssertEqual(empty.estimate, 0)
+        XCTAssertEqual(empty.low, 0)
+        XCTAssertLessThan(empty.high, 2_000)
+    }
+
+    func testPseudoWordThresholds() {
+        let stock = LotFixture.stock()
+        func reading(fakeYes: Int) -> SoundingReading {
+            var answers: [SoundingAnswer] = []
+            for (index, band) in stock.bands.enumerated() {
+                for word in band.words.prefix(4) { answers.append(SoundingAnswer(item: SoundingItem(text: word, band: index), known: index < 9)) }
+            }
+            for (index, fake) in stock.pseudo.prefix(12).enumerated() {
+                answers.append(SoundingAnswer(item: SoundingItem(text: fake, band: nil), known: index < fakeYes))
+            }
+            return SoundingScore.read(answers: answers, stock: stock)
+        }
+        XCTAssertEqual(reading(fakeYes: 2).trust, .solid)   // f = 2,5/13 ≈ 0,19
+        XCTAssertEqual(reading(fakeYes: 3).trust, .shaky)   // f = 3,5/13 ≈ 0,27
+        XCTAssertEqual(reading(fakeYes: 5).trust, .void)    // f = 5,5/13 ≈ 0,42
+        XCTAssertEqual(reading(fakeYes: 5).guessRate, 5.5 / 13, accuracy: 1e-12)
+    }
+
+    func testGuessingLowersTheEstimate() {
+        let stock = LotFixture.stock()
+        func estimate(fakeYes: Int) -> Int {
+            var odds: [SoundingAnswer] = []
+            for (index, band) in stock.bands.enumerated() {
+                for (place, word) in band.words.prefix(6).enumerated() {
+                    odds.append(SoundingAnswer(item: SoundingItem(text: word, band: index), known: index < 8 || place < 1))
+                }
+            }
+            for (index, fake) in stock.pseudo.prefix(20).enumerated() {
+                odds.append(SoundingAnswer(item: SoundingItem(text: fake, band: nil), known: index < fakeYes))
+            }
+            return SoundingScore.read(answers: odds, stock: stock).estimate
+        }
+        XCTAssertLessThan(estimate(fakeYes: 4), estimate(fakeYes: 0))
+    }
+
+    func testReadingIsDeterministicOrderedAndRounded() {
+        let stock = LotFixture.stock()
+        let answers = LotFixture.sound(stock, seed: 7) { item, rng in
+            item.isPseudo ? rng.unit() < 0.05 : LotFixture.rank(of: item.text) < 15_000 || rng.unit() < 0.1
+        }
+        let first = SoundingScore.read(answers: answers, stock: stock)
+        XCTAssertEqual(first, SoundingScore.read(answers: answers.reversed(), stock: stock), "Reihenfolge ohne Einfluss")
+        XCTAssertLessThanOrEqual(first.low, first.estimate)
+        XCTAssertGreaterThanOrEqual(first.high, first.estimate)
+        XCTAssertLessThan(first.low, first.high)
+        XCTAssertEqual(first.estimate % 100, 0)
+        for index in 1..<first.shares.count { XCTAssertLessThanOrEqual(first.shares[index], first.shares[index - 1] + 1e-9) }
+        XCTAssertLessThanOrEqual(first.shownLow, first.low)
+        XCTAssertGreaterThanOrEqual(first.shownHigh, min(first.high, stock.universe))
+        XCTAssertTrue((first.shownLow...first.shownHigh).contains(first.shownMiddle))
+        XCTAssertEqual(first.shownHigh % 500, 0)
+    }
+
+    /// Simulierte Probanden: fließend auslaufendes Wissen (Steigung 3), wahrer Wortschatz um 25.000, 5 % Raten.
+    /// Die vollständige Messung (1.500 Lotungen je Fall) läuft im Workflow tiefwort-lotung.
+    func testSimulatedRespondentsLandNearTheirVocabulary() {
+        let stock = LotFixture.stock()
+        func knows(_ rank: Int) -> Double { 1 / (1 + pow(Double(rank) / 22_000, 3)) }
+        let truth = (1...stock.universe).reduce(0.0) { $0 + knows($1) }
+        var estimates: [Int] = []
+        var covered = 0
+        for seed in 0..<9 {
+            let answers = LotFixture.sound(stock, seed: UInt64(2_000 + seed)) { item, rng in
+                item.isPseudo ? rng.unit() < 0.05 : rng.unit() < 0.05 + 0.95 * knows(LotFixture.rank(of: item.text))
+            }
+            let reading = SoundingScore.read(answers: answers, stock: stock)
+            estimates.append(reading.estimate)
+            if Double(reading.low) <= truth && truth <= Double(reading.high) { covered += 1 }
+        }
+        XCTAssertEqual(Double(estimates.sorted()[4]), truth, accuracy: truth * 0.15, "Schätzungen \(estimates), wahr \(Int(truth))")
+        XCTAssertGreaterThanOrEqual(covered, 7, "Bereich enthält den wahren Wert")
+    }
+
+    func testEdgeSitsWhereHalfTheWordsAreKnown() {
+        let stock = LotFixture.stock()
+        let answers = LotFixture.sound(stock, seed: 21) { item, _ in !item.isPseudo && LotFixture.rank(of: item.text) < 12_000 }
+        let reading = SoundingScore.read(answers: answers, stock: stock)
+        XCTAssertEqual(Double(reading.edgeRank), 12_000, accuracy: 3_000)
+        XCTAssertEqual(reading.edgeShown % 500, 0)
+    }
+
+    func testDepthStagesFollowShareOfUniverse() {
+        XCTAssertEqual(DepthScale.stage(estimate: 0, universe: 100_000), 0)
+        XCTAssertEqual(DepthScale.stage(estimate: 20_000, universe: 100_000), 2)
+        XCTAssertEqual(DepthScale.stage(estimate: 100_000, universe: 100_000), 6)
+        XCTAssertEqual(DepthScale.stageCount, 7)
+    }
+
+    // MARK: Itemplan
+
+    func testPilotCountsAndPseudoRules() {
+        let stock = LotFixture.stock()
+        for precise in [false, true] {
+            let items = LotFixture.sound(stock, seed: 5, precise: precise) { item, _ in !item.isPseudo && (item.band ?? 99) <= 7 }.map(\.item)
+            XCTAssertEqual(items.count, precise ? 144 : 106)
+            XCTAssertEqual(items.filter(\.isPseudo).count, precise ? 28 : 20)
+            XCTAssertFalse(items[0].isPseudo, "nie als erstes Wort")
+            for index in 1..<items.count {
+                XCTAssertFalse(items[index].isPseudo && items[index - 1].isPseudo, "zwei Pseudowörter bei \(index)")
+            }
+            for band in 0..<14 { XCTAssertGreaterThanOrEqual(items.filter { $0.band == band }.count, 2, "Auftakt Band \(band)") }
+            XCTAssertEqual(Set(items.map(\.text)).count, items.count, "kein Wort doppelt")
+        }
+    }
+
+    /// Nach dem Auftakt gehen die meisten Wörter dorthin, wo noch etwas zu klären ist: rund um die Kante.
+    func testPilotAdaptsToTheEdge() {
+        let stock = LotFixture.stock()
+        func counts(edgeBand: Int) -> [Int] {
+            let items = LotFixture.sound(stock, seed: 6) { item, _ in (item.band ?? 99) <= edgeBand }.map(\.item)
+            return (0..<14).map { band in items.filter { $0.band == band }.count }
+        }
+        let shallow = counts(edgeBand: 7)
+        let deep = counts(edgeBand: 11)
+        XCTAssertGreaterThan(shallow[6...9].reduce(0, +), 40, "\(shallow)")
+        XCTAssertGreaterThan(deep[10...13].reduce(0, +), 40, "\(deep)")
+    }
+
+    func testPilotIsDeterministicAndSurvivesSmallStocks() {
+        let stock = LotFixture.stock()
+        let rule: (SoundingItem, inout Plumb64) -> Bool = { item, _ in (item.band ?? 99) < 9 }
+        XCTAssertEqual(LotFixture.sound(stock, seed: 11, answer: rule), LotFixture.sound(stock, seed: 11, answer: rule))
+        let tiny = SoundingStock(lang: "xx", version: "t", universe: 40, bands: [
+            SoundingBand(id: "0", rankFrom: 1, rankTo: 10, words: ["a", "b", "c"]),
+            SoundingBand(id: "1", rankFrom: 11, rankTo: 40, words: ["d", "e"])
+        ], pseudo: ["x"])
+        XCTAssertEqual(LotFixture.sound(tiny, seed: 1, answer: rule).count, 6)
+    }
+
+    // MARK: Duell-Code
+
+    func testDuelTicketRoundTrip() {
+        for (index, seed) in [UInt32(0), 1, 0xDEAD_BEEF, UInt32.max].enumerated() {
+            let ticket = DuelTicket(role: index % 2 == 0 ? .challenge : .reply, world: index < 2 ? .de : .en,
+                                    seed: seed, score: index * 3, seconds: 37 + index * 20)
+            let code = ticket.code
+            XCTAssertTrue(code.hasPrefix("L-"))
+            XCTAssertEqual(code.count, 16)
+            XCTAssertEqual(DuelTicket.parse(code), ticket)
+            XCTAssertEqual(DuelTicket.parse(code.lowercased().replacingOccurrences(of: "-", with: " ")), ticket)
+            XCTAssertEqual(DuelTicket.parse(ticket.compact), ticket)
+            XCTAssertEqual(DuelTicket.find(in: "https://fuatapp.github.io/appsjedewoche-legal/tiefwort/d.html?c=" + code), ticket)
+            XCTAssertEqual(DuelTicket.find(in: "tiefwort://d/" + code), ticket)
+            XCTAssertEqual(DuelTicket.find(in: "Schaffst du mehr? Code " + code + " !"), ticket)
+        }
+        XCTAssertEqual(DuelTicket(role: .challenge, world: .de, seed: 9, score: 7, seconds: 37).seconds, 40)
+    }
+
+    func testDuelTicketRejectsEveryTypo() {
+        let ticket = DuelTicket(role: .challenge, world: .en, seed: 0x1234_5678, score: 8, seconds: 70)
+        let compact = Array(ticket.compact)
+        let alphabet = Array("0123456789ABCDEFGHJKMNPQRSTVWXYZ")
+        for position in compact.indices {
+            for symbol in alphabet where symbol != compact[position] {
+                var broken = compact
+                broken[position] = symbol
+                XCTAssertNil(DuelTicket.parse(String(broken)), "Tippfehler an Stelle \(position) nicht erkannt")
+            }
+        }
+        var swapped = compact
+        if let index = swapped.indices.dropLast().first(where: { swapped[$0] != swapped[$0 + 1] }) {
+            swapped.swapAt(index, index + 1)
+            XCTAssertNil(DuelTicket.parse(String(swapped)))
+        }
+        XCTAssertNil(DuelTicket.parse("L-1234"))
+        XCTAssertNil(DuelTicket.parse("hallo"))
+    }
+
+    func testSameCodeGivesSameQuestions() {
+        let entries = LotFixture.gloss()
+        let ticket = DuelTicket(role: .challenge, world: .de, seed: 4_242, score: 6, seconds: 80)
+        guard let back = DuelTicket.parse(ticket.code) else { return XCTFail("Code nicht lesbar") }
+        let mine = DuelDeck.questions(seed: ticket.seed, world: ticket.world, entries: entries)
+        let theirs = DuelDeck.questions(seed: back.seed, world: back.world, entries: entries.shuffled())
+        XCTAssertEqual(mine.count, 10)
+        XCTAssertEqual(mine, theirs)
+        for question in mine {
+            XCTAssertEqual(question.options.count, 4)
+            XCTAssertEqual(Set(question.options).count, 4)
+            guard let target = entries.first(where: { $0.id == question.entryID }) else { return XCTFail("Eintrag fehlt") }
+            XCTAssertTrue(target.safe)
+            XCTAssertEqual(question.options[question.answerIndex], target.def)
+        }
+        let ranks = mine.compactMap { question in entries.first { $0.id == question.entryID }?.rank }
+        XCTAssertEqual(ranks, ranks.sorted(), "gemischte Ränge von leicht nach schwer")
+        XCTAssertNotEqual(mine, DuelDeck.questions(seed: 4_243, world: .de, entries: entries))
+    }
+
+    // MARK: Stamm-Schutz
+
+    func testStemGuardFindsGiveaways() {
+        let giveaways = [("dramatisch", "zum Drama gehörend"), ("geometric", "Of or relating to geometry."),
+                         ("Arrangeur", "Person, die etwas arrangiert"), ("abgrenzen", "eine Grenze ziehen"),
+                         ("miscalculate", "To calculate incorrectly."), ("Dementi", "etwas DEMENTIEREN"), ("Café", "eine Art Cafe")]
+        for (head, text) in giveaways { XCTAssertTrue(StemGuard.reveals(head, in: text), "\(head) in „\(text)“") }
+        let fair = [("Nation", "eine Operation durchführen"), ("Komposition", "ein fauler Kompromiss"),
+                    ("Trick", "ein Kunstgriff am Rande der Legalität"), ("lakonisch", "kurz und treffend"),
+                    ("Uhr", "Gerät, das die Zeit anzeigt"), ("ephemeral", "Lasting for only a moment.")]
+        for (head, text) in fair { XCTAssertFalse(StemGuard.reveals(head, in: text), "\(head) in „\(text)“") }
+    }
+
+    func testStemGuardMasksOnlyTheGiveaway() {
+        XCTAssertEqual(StemGuard.masked("sich auf ein Drama beziehend, zum Drama gehörend", hiding: "dramatisch"),
+                       "sich auf ein … beziehend, zum … gehörend")
+        XCTAssertEqual(StemGuard.masked("kurz und treffend", hiding: "lakonisch"), "kurz und treffend")
+    }
+
+    func testQuizzesNeverGiveTheStemAway() {
+        var entries = LotFixture.gloss()
+        entries.insert(GlossEntry(id: "x1", w: "dramatisch", rank: 3_001, pos: "adj", def: "zum Drama gehörend"), at: 0)
+        entries.insert(GlossEntry(id: "x2", w: "arrangieren", rank: 3_002, pos: "verb", def: "arrangieren",
+                                  ex: "Sie arrangiert Blumen im Fenster."), at: 1)
+        XCTAssertFalse(DuelDeck.supply(entries).contains { $0.id == "x1" || $0.id == "x2" })
+        let evening = GlossQuiz.evening([entries[0], entries[1]], pool: entries, seed: 1)
+        XCTAssertEqual(evening[0].prompt, "zum … gehörend", "Zielwort bleibt, Stamm ausgeblendet")
+        XCTAssertEqual(evening[1].prompt, "Sie … Blumen im Fenster.", "Bedeutung leer → Beispiel")
+        XCTAssertEqual(evening[0].options[evening[0].answerIndex], "dramatisch")
+    }
+
+    // MARK: Wiederholung
+
+    func testRecallBoxesSpacing() {
+        var deck = RecallBoxes()
+        deck.enroll("a", day: 100)
+        XCTAssertEqual(deck.cards["a"]?.box, 0)
+        XCTAssertEqual(deck.cards["a"]?.dueDay, 101)
+        XCTAssertTrue(deck.due(on: 100).isEmpty)
+        deck.grade("a", correct: true, day: 100)
+        XCTAssertEqual(deck.cards["a"]?.box, 0, "nicht fällig → keine Planwirkung")
+        let expected = [(1, 103), (2, 107), (3, 115), (4, 131), (5, 163), (5, 195)]
+        var day = 101
+        for (box, due) in expected {
+            deck.grade("a", correct: true, day: day)
+            XCTAssertEqual(deck.cards["a"]?.box, box)
+            XCTAssertEqual(deck.cards["a"]?.dueDay, due)
+            day = due
+        }
+        XCTAssertEqual(deck.seatedCount, 1)
+        deck.grade("a", correct: false, day: day)
+        XCTAssertEqual(deck.cards["a"]?.box, 1)
+        XCTAssertEqual(deck.cards["a"]?.dueDay, day + 2)
+        XCTAssertEqual(deck.seatedCount, 0)
+        XCTAssertEqual(RecallBoxes.spacing, [1, 2, 4, 8, 16, 32])
+    }
+
+    // MARK: Tageswörter
+
+    func testDailyWordsComeFromWindowBehindTheEdge() {
+        let entries = LotFixture.gloss()
+        let edge = 12_000
+        let window = BeyondEdge.window(edge: edge)
+        XCTAssertEqual(window.lowerBound, 9_600)
+        XCTAssertEqual(window.upperBound, 30_000)
+        let picks = BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 77, skipping: [], knownHeads: [])
+        XCTAssertEqual(picks.count, 10)
+        XCTAssertTrue(picks.allSatisfy { window.contains($0.rank) && $0.safe })
+        XCTAssertEqual(picks, BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 77, skipping: [], knownHeads: []))
+        XCTAssertNotEqual(picks, BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_501, salt: 77, skipping: [], knownHeads: []))
+        XCTAssertNotEqual(picks, BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 78, skipping: [], knownHeads: []))
+        let ahead = BeyondEdge.aheadCount(entries, edge: edge, skipping: [], knownHeads: [])
+        XCTAssertEqual(ahead, entries.filter { $0.safe && (12_000...30_000).contains($0.rank) }.count, "nur Wörter hinter der Kante")
+        let learned = Set(picks.map(\.id))
+        let known: Set<String> = [entries[100].headKey]
+        let next = BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 77, skipping: learned, knownHeads: known)
+        XCTAssertTrue(Set(next.map(\.id)).isDisjoint(with: learned))
+        XCTAssertFalse(next.contains { $0.headKey == entries[100].headKey })
+        // Fenster zu klein → wird geweitet statt leer zu bleiben.
+        XCTAssertEqual(BeyondEdge.pick(entries, edge: 59_000, count: 5, day: 1, salt: 1, skipping: [], knownHeads: []).count, 5)
+    }
+
+    func testPaceSum() {
+        let pace = PaceSum(ahead: 3_104)
+        XCTAssertEqual(pace.roundedAhead, 3_100)
+        XCTAssertEqual(pace.daysAtOne, 3_104)
+        XCTAssertEqual(pace.daysAtThree, 1_035)
+        XCTAssertEqual(pace.yearsAtOne, 8.5, accuracy: 0.05)
+        XCTAssertEqual(pace.monthsAtThree, 34.0, accuracy: 0.1)
+    }
+
+    func testLotDayRoundTripAndSlipRotation() {
+        let day = LotDay.number(of: Date())
+        XCTAssertEqual(LotDay.number(of: LotDay.date(of: day)), day)
+        let slip = LotSlip(world: .de, edgeRank: 20_000, days: [SlipDay(day: 10, ids: ["a", "b", "c"]), SlipDay(day: 11, ids: ["d"])],
+                           rotates: true)
+        XCTAssertEqual(slip.wordID(day: 10, hour: 0), "a")
+        XCTAssertEqual(slip.wordID(day: 10, hour: 9), "b")
+        XCTAssertEqual(slip.wordID(day: 10, hour: 23), "c")
+        XCTAssertEqual(slip.wordID(day: 12, hour: 5), "d", "hinter dem Plan gilt der letzte Tag")
+        var fixed = slip
+        fixed.rotates = false
+        XCTAssertEqual(fixed.wordID(day: 10, hour: 23), "a")
+        let data = try? JSONEncoder().encode(slip)
+        XCTAssertEqual(data.flatMap { try? JSONDecoder().decode(LotSlip.self, from: $0) }, slip)
+    }
+
+    func testEveningQuestionsUseSameKindDistractors() {
+        let entries = LotFixture.gloss()
+        let targets = Array(entries[10..<13])
+        let questions = GlossQuiz.evening(targets, pool: entries, seed: 3)
+        XCTAssertEqual(questions.count, 3)
+        for (question, target) in zip(questions, targets) {
+            XCTAssertEqual(question.prompt, target.def)
+            XCTAssertEqual(question.options[question.answerIndex], target.w)
+            let kinds = question.options.compactMap { word in entries.first { $0.w == word }?.pos }
+            XCTAssertTrue(kinds.allSatisfy { $0 == target.pos })
+        }
+    }
+}

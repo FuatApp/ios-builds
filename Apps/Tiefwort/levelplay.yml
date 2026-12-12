@@ -1,0 +1,15 @@
+# Nur bei TIEFWORT_LEVELPLAY=true eingebunden (include in project.yml): Unity LevelPlay 9.5.0, nur Banner.
+# Paketprodukt UnityMediationSDK, Swift-Modul IronSource.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Tiefwort:
+    dependencies:
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Das SDK enthält Objective-C-Kategorien in einer statischen Bibliothek.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

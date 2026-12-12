@@ -1,4 +1,0 @@
-/* Wortlot — erzeugt aus einer Tabelle, DE und EN haben dieselben Schlüssel. */
-"CFBundleDisplayName" = "Wortlot";
-"NSPhotoLibraryAddUsageDescription" = "So you can save your sounding card to Photos from the share sheet. Wortlot only adds that one image and never reads your photos.";
-"NSUserTrackingUsageDescription" = "Only used for the banner in the free version: if you allow it, Unity LevelPlay may show ads that match your interests. If you don't, ads are general. Your soundings and words stay on this device, and Wortlot Pro has no ads.";

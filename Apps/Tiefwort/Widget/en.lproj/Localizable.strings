@@ -1,0 +1,24 @@
+/* Tiefwort — erzeugt aus einer Tabelle, DE und EN haben dieselben Schlüssel. */
+"pos.adj" = "adjective";
+"pos.adjective" = "adjective";
+"pos.adjektiv" = "adjective";
+"pos.adv" = "adverb";
+"pos.adverb" = "adverb";
+"pos.conj" = "conjunction";
+"pos.interj" = "interjection";
+"pos.n" = "noun";
+"pos.noun" = "noun";
+"pos.phrase" = "phrase";
+"pos.prep" = "preposition";
+"pos.pron" = "pronoun";
+"pos.substantiv" = "noun";
+"pos.v" = "verb";
+"pos.verb" = "verb";
+"slip.empty" = "Take a sounding first, then your word arrives.";
+"slip.gallery.name" = "Daily word";
+"slip.gallery.text" = "One word at the edge of your vocabulary.";
+"slip.inline" = "Tiefwort · %@";
+"slip.sample.kind" = "noun";
+"slip.sample.meaning" = "The quality of being open to more than one interpretation.";
+"slip.sample.word" = "ambiguity";
+"slip.title" = "Word of the day";
