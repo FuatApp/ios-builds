@@ -1,0 +1,15 @@
+# Nur bei SKIPJAR_LEVELPLAY=true eingebunden (include in project.yml).
+# Unity LevelPlay 9.5.0 aus ironsource-mobile/LevelPlay-Swift-Package; Produkt UnityMediationSDK = Modul IronSource.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Skipjar:
+    dependencies:
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Statische Bibliothek mit Objective-C-Kategorien braucht -ObjC.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

@@ -1,0 +1,299 @@
+/* Skipjar — Deutsch */
+
+/* Tabs */
+"tab.jar" = "Glas";
+"tab.buddy" = "Begleiter";
+"tab.circle" = "Runde";
+"tab.more" = "Mehr";
+
+/* Common */
+"act.close" = "Schließen";
+"act.cancel" = "Abbrechen";
+"act.save" = "Sichern";
+"code.problem" = "Der Code passt nicht. Kopiere die ganze Nachricht aus dem Chat und versuch es noch mal.";
+
+/* Vices */
+"vice.sugar.title" = "Zuckerfrei";
+"vice.sugar.hint" = "Süßes, Softdrinks, zugesetzter Zucker";
+"vice.sugar.thing" = "Zucker";
+"vice.alcohol.title" = "Alkoholfrei";
+"vice.alcohol.hint" = "Bier, Wein, Schnaps, Cocktails";
+"vice.alcohol.thing" = "Alkohol";
+"vice.scrolling.title" = "Handy-Pause";
+"vice.scrolling.hint" = "Feeds, Kurzvideos, endloses Scrollen";
+"vice.scrolling.thing" = "das Scrollen";
+"vice.custom.title" = "Eigene Runde";
+"vice.custom.hint" = "Alles, was du weglassen willst";
+"vice.custom.thing" = "deine Gewohnheit";
+
+/* Stretches */
+"stretch.january.title" = "Januar";
+"stretch.january.short" = "Januar";
+"stretch.lent.title" = "Fastenzeit (bis Ostern)";
+"stretch.lent.short" = "Fastenzeit";
+"stretch.thirty.title" = "30 Tage ab heute";
+"stretch.thirty.short" = "30 Tage";
+"stretch.open.title" = "Eigene Länge";
+"stretch.open.short" = "eigene Länge";
+
+/* Windows */
+"window.span" = "%1$@ – %2$@ · %3$ld Tage";
+"window.in.days" = "Beginnt in %ld Tagen";
+"window.tomorrow" = "Beginnt morgen";
+"window.today" = "Beginnt heute";
+"window.running" = "Läuft schon: Tag %ld";
+
+/* Setup */
+"setup.vice.title" = "Was lässt du weg?";
+"setup.vice.lead" = "Such dir eins aus. Weitere Runden kannst du später anlegen.";
+"setup.invite.title" = "Einladung von Freunden bekommen?";
+"setup.invite.placeholder" = "Nachricht oder J-Code einfügen";
+"setup.invite.use" = "Mit diesem Code beitreten";
+"setup.invite.joining" = "Du trittst der Runde von %1$@ bei: %2$@.";
+"setup.window.title" = "Wann?";
+"setup.window.jokers" = "Jede Runde hat 2 Joker: Zwei Ausrutscher beenden sie nicht. Der dritte gilt als gebrochen.";
+"setup.numbers.title" = "Deine Zahlen";
+"setup.nickname" = "Dein Spitzname";
+"setup.nickname.placeholder" = "Spitzname";
+"setup.nickname.hint" = "Diesen Namen sehen deine Freunde in der Runde.";
+"setup.numbers.estimate" = "Alle Zahlen sind grobe Schätzungen nach deinen Angaben hier. Du kannst sie jederzeit ändern.";
+"setup.forward" = "Weiter";
+"setup.start" = "Runde starten";
+"setup.goBack" = "Zurück";
+
+/* Habits */
+"habit.sugar.grams" = "Zucker an einem üblichen Tag";
+"habit.sugar.spend" = "Geld für Süßes & Softdrinks pro Tag";
+"habit.drinks.week" = "Drinks in einer üblichen Woche";
+"habit.drinks.price" = "Preis pro Drink";
+"habit.screen.hours" = "Stunden Scrollen pro Tag";
+"habit.custom.spend" = "Geld pro Tag für diese Gewohnheit";
+
+/* Safety */
+"safety.alcohol.note" = "Wer jeden Tag viel trinkt, sollte nicht plötzlich aufhören, ohne vorher mit einer Ärztin oder einem Arzt zu sprechen. Ein Entzug kann gefährlich sein.";
+
+/* Jar */
+"jar.picture.a11y" = "Glas mit %1$ld von %2$ld Tagen";
+"jar.figure.kept" = "Tage geschafft";
+"jar.figure.avoided.sugar" = "Zucker weggelassen (geschätzt)";
+"jar.figure.avoided.alcohol" = "Drinks weggelassen (geschätzt)";
+"jar.figure.avoided.scrolling" = "Stunden zurück (geschätzt)";
+"jar.figure.avoided.custom" = "gespart (geschätzt)";
+"jar.figure.jokers" = "Joker übrig";
+"jar.upcoming" = "Noch %ld Tage";
+"jar.upcoming.hint" = "Lad jetzt deine Freunde ein, dann startet ihr alle am selben Tag.";
+"jar.today.ask" = "Wie lief heute?";
+"jar.kept" = "Geschafft";
+"jar.slipped" = "Ausrutscher";
+"jar.today.kept" = "Heute liegt im Glas.";
+"jar.today.slipped" = "Ein Ausrutscher. Morgen gibt es einen neuen Würfel.";
+"jar.today.undo" = "Ändern";
+"jar.jokers.none" = "Keine Joker mehr. Der nächste Ausrutscher bricht die Runde.";
+"jar.finished" = "Runde vorbei: %1$ld von %2$ld Tagen im Glas.";
+"jar.finished.hint" = "Deine Urkunde ist bereit zum Teilen.";
+"jar.catchup" = "Fehlende Tage";
+"jar.kept.short" = "Geschafft";
+"jar.slipped.short" = "Ausrutscher";
+"jar.urge" = "Drang? Welle reiten";
+"jar.share" = "Tageskarte teilen";
+"jar.certificate" = "Urkunde teilen";
+"jar.empty" = "Noch keine Runde.";
+"jar.new" = "Neue Runde";
+
+/* Round texts */
+"round.title" = "%1$@ · %2$@";
+"round.day.of" = "Tag %1$ld von %2$ld";
+"round.over" = "Runde beendet";
+
+/* Wave */
+"wave.title" = "Die Welle reiten";
+"wave.cue.in" = "Einatmen …";
+"wave.cue.out" = "… und langsam aus";
+"wave.cue.done" = "Die Welle ist vorbei.";
+"wave.thought.1" = "Ein Drang steigt wie eine Welle. Du musst nicht gegen sie kämpfen, schau ihr nur zu.";
+"wave.thought.2" = "Spür, wo du ihn merkst. Gerade ist er am stärksten, gleich wird er schwächer.";
+"wave.thought.3" = "Fast geschafft. Die meisten Drang-Momente lassen nach wenigen Minuten nach.";
+"wave.thought.done" = "Gut gemacht. Trink ein Glas Wasser oder schreib jemandem aus deiner Runde.";
+"wave.footer" = "Eine Atemübung, keine medizinische Behandlung.";
+
+/* Buddy */
+"buddy.mode.model" = "Läuft auf deinem Gerät mit Apple Intelligence. Nichts verlässt dein Handy.";
+"buddy.mode.guide" = "Läuft auf deinem Gerät mit dem eingebauten Leitfaden von Skipjar. Nichts verlässt dein Handy.";
+"buddy.intro" = "Schreib, wenn der Drang kommt, vor einer Party, nach einem Ausrutscher oder wenn du stolz bist. Kurze Antworten, kein Urteil.";
+"buddy.starter.urge" = "Ich habe gerade starken Drang";
+"buddy.starter.party" = "Ich gehe heute Abend auf eine Party";
+"buddy.starter.slip" = "Ich bin heute ausgerutscht";
+"buddy.starter.proud" = "Ich bin heute stolz auf mich";
+"buddy.placeholder" = "Schreib deinem Begleiter";
+"buddy.send" = "Senden";
+"buddy.wave" = "Welle";
+"buddy.left" = "Heute noch %ld Nachrichten";
+"buddy.limit.reached" = "Das waren die Gratis-Nachrichten für heute. Die Welle und die Hilfe-Seite bleiben immer frei.";
+"buddy.video" = "+3 mit einem Video";
+"buddy.pro" = "Pro holen";
+"buddy.disclaimer" = "Der Begleiter ist keine Ärztin und kein Therapeut. Im Notfall: 112.";
+"buddy.safety.crisis" = "Gut, dass du das schreibst. Bitte bleib damit nicht allein: Ruf jetzt die TelefonSeelsorge oder den Notruf an. Die Nummern stehen auf der Hilfe-Seite.";
+"buddy.safety.withdrawal" = "Zittern, Schweißausbrüche, Herzrasen oder Krampfanfälle können Entzugszeichen sein, und das kann gefährlich werden. Bitte ruf sofort eine Ärztin, einen Arzt oder den Notruf an.";
+
+/* Guide (eingebaut, ohne Modell) */
+"guide.crisis.1" = "Bitte wende dich jetzt an jemanden. Auf der Hilfe-Seite stehen Nummern, die du jederzeit anrufen kannst.";
+"guide.crisis.2" = "Damit musst du nicht allein fertig werden. Ruf die TelefonSeelsorge oder den Notruf an.";
+"guide.crisis.3" = "Deine Sicherheit geht vor. Öffne bitte die Hilfe-Seite und ruf an.";
+"guide.withdrawal.1" = "Körperliche Beschwerden brauchen eine Ärztin oder einen Arzt, keinen Willen. Hol dir bitte jetzt Hilfe.";
+"guide.withdrawal.2" = "Ruf bitte eine Ärztin, einen Arzt oder den Notruf an. Das ist gerade der starke Schritt.";
+"guide.withdrawal.3" = "Halte das nicht allein durch. Erst medizinische Hilfe, die Runde kann warten.";
+"guide.slipped.1" = "Ein Ausrutscher an Tag {day} ist ein Würfel, nicht das ganze Glas. Was war direkt davor?";
+"guide.slipped.2" = "Du hast immer noch {kept} Tage im Glas. Trag den Ausrutscher ehrlich ein und mach morgen zu einem geschafften Tag.";
+"guide.slipped.3" = "Ausrutscher passieren fast allen. Heute Abend: Wasser, früh ins Bett und sag es deiner Runde. Verstecken ist schwerer als sagen.";
+"guide.social.1" = "Plan dein Getränk, bevor du losgehst: Sprudel mit Limette sieht aus wie alles andere. Überleg dir jetzt, was du sagst, wenn jemand fragt.";
+"guide.social.2" = "Eine kurze Antwort wirkt am besten: „Ich mache eine Challenge mit Freunden.“ Mit einer Challenge diskutiert keiner.";
+"guide.social.3" = "Komm etwas später, geh etwas früher und schreib jemandem aus deiner Runde, wenn du zu Hause bist.";
+"guide.stressed.1" = "Stress lässt {thing} wie eine Lösung aussehen. Mach erst die 90-Sekunden-Welle, dann entscheide.";
+"guide.stressed.2" = "Benenn den Stress in einem Satz. Dann ein kleiner Schritt: einmal um den Block oder eine Dusche.";
+"guide.stressed.3" = "Dein Körper will Entlastung, nicht {thing}. Länger aus- als einatmen hilft. Willst du die Welle probieren?";
+"guide.bored.1" = "Langeweile ist der heimlichste Auslöser. Stell einen 10-Minuten-Timer und mach etwas mit den Händen.";
+"guide.bored.2" = "Schreib dir drei Dinge auf, die 5 Minuten dauern. Fang sofort mit dem ersten an.";
+"guide.bored.3" = "Schreib jemandem aus deiner Runde und frag, wie sein Tag {day} läuft.";
+"guide.tired.1" = "Müde Köpfe wollen schnelle Belohnung. Der beste Zug heute ist vielleicht einfach früher ins Bett.";
+"guide.tired.2" = "Trink ein Glas Wasser und iss etwas Richtiges. Hunger und Müdigkeit fühlen sich oft wie Drang an.";
+"guide.tired.3" = "Mach es dir leicht: heute keine Entscheidungen, nur Ruhe. Tag {day} zählt genauso.";
+"guide.craving.1" = "Drang steigt und fällt wieder, meist innerhalb von Minuten. Reite die Welle mit mir: 90 Sekunden, jetzt.";
+"guide.craving.2" = "Schieb es um 10 Minuten auf. Trink etwas, beweg dich kurz, dann schau noch mal. Oft ist es dann weg.";
+"guide.craving.3" = "Du hast {kept} Tage geschafft. Stell dir morgen früh vor, mit einem Würfel mehr im Glas. Sind 10 Minuten Warten das wert?";
+"guide.proud.1" = "Tag {day} und {kept} Würfel im Glas. Sei stolz und teil die Tageskarte mit deiner Runde.";
+"guide.proud.2" = "So ändern sich Gewohnheiten: ein ganz normaler Tag nach dem anderen. Stark.";
+"guide.proud.3" = "Schreib dir auf, was heute geholfen hat. Das ist dein Plan für den nächsten schweren Moment.";
+"guide.unclear.1" = "Ich bin da. Erzähl, was los ist: Drang, Stress, eine Party, ein Ausrutscher oder ein guter Tag?";
+"guide.unclear.2" = "Tag {day}. Wie stark zieht es dich gerade zu {thing}, von 1 bis 10?";
+"guide.unclear.3" = "Wenn es schwer wird, ist die Welle einen Tipp entfernt. Was würde dir gerade helfen?";
+
+/* Runde (Freunde) */
+"circle.lead" = "Wer bricht zuerst? Jeder teilt seinen Stand in eurem Gruppenchat, die Codes der anderen fügst du hier ein. Kein Konto, kein Server.";
+"circle.me" = "%@ (du)";
+"circle.alone" = "Bisher nur du. Lad Freunde mit dem Knopf unten ein.";
+"circle.remove" = "Entfernen";
+"circle.invite" = "Freunde einladen";
+"circle.stand" = "Meinen Stand teilen";
+"circle.invite.message" = "Mach mit bei meiner Skipjar-Runde „%1$@“ (Start %2$@)! Tipp auf %3$@ oder füg diesen Code in Skipjar ein: %4$@";
+"circle.stand.message" = "Skipjar-Stand: Tag %1$ld, %2$ld geschafft, %3$ld Ausrutscher. Tipp auf %4$@ oder einfügen: %5$@";
+"circle.paste.title" = "Stand von Freunden einfügen";
+"circle.paste.hint" = "Kopier ihre Nachricht aus dem Chat (darin steht ein S-Code) und füg sie hier ein.";
+"circle.paste.placeholder" = "S-Code oder ganze Nachricht";
+"circle.paste.use" = "Runde aktualisieren";
+"circle.paste.isInvite" = "Das ist ein Einladungs-Code. Tipp auf den Link oder leg im Glas über „Neue Runde“ los.";
+"circle.none" = "Leg zuerst eine Runde an.";
+"mate.line" = "%1$ld geschafft · Tag %2$ld von %3$ld · %4$ld Joker";
+"mate.broken" = "Gebrochen nach %ld Tagen";
+"mate.waiting" = "Wartet auf den ersten Stand";
+"verdict.joined" = "%@ ist jetzt in deiner Runde.";
+"verdict.refreshed" = "Stand von %@ aktualisiert.";
+"verdict.outdated" = "Du hast schon einen neueren Stand von %@.";
+"verdict.other" = "Dieser Stand gehört zu einer anderen Runde.";
+"verdict.mine" = "Das ist dein eigener Stand.";
+
+/* Inbox */
+"inbox.invite.title" = "Einladung";
+"inbox.invite.body" = "%1$@ lädt dich zu einer Runde ein: %2$@, %3$@.";
+"inbox.join" = "Runde beitreten";
+"inbox.needsPro" = "Die Gratisversion hat eine Runde gleichzeitig. Beende deine aktuelle Runde oder hol dir Pro.";
+"inbox.setupFirst" = "Richte Skipjar zuerst fertig ein und öffne den Link dann noch einmal.";
+"inbox.stand.title" = "Stand von Freunden";
+"inbox.stand.body" = "%1$@: Tag %2$ld, %3$ld geschafft, %4$ld Ausrutscher.";
+"inbox.stand.take" = "In meine Runde übernehmen";
+
+/* Karte */
+"card.title" = "Tageskarte";
+"card.look" = "Stil";
+"card.look.night" = "Nacht";
+"card.look.mint" = "Minze";
+"card.look.paper" = "Papier";
+"card.day" = "Tag %ld";
+"card.of" = "von %1$ld · %2$@";
+"card.certificate.head" = "Geschafft.";
+"card.certificate.line" = "%1$@ hat %2$ld von %3$ld Tagen durchgehalten.";
+"card.line.sugar" = "%@ Zucker weggelassen";
+"card.line.drinks" = "%ld Drinks weggelassen";
+"card.line.hours" = "%ld Stunden Scrollen zurück";
+"card.line.money" = "%@ gespart";
+"card.line.kept" = "%ld Tage geschafft";
+"card.estimate" = "Geschätzt nach meinen eigenen Angaben.";
+"card.subject" = "Meine Skipjar-Runde";
+"card.message" = "Mach mit oder vergleich: %1$@ · %2$@";
+"card.share" = "Karte teilen";
+"card.note" = "Auf der Karte steht dein Stand-Code, damit Freunde aus deiner Runde ihn einfügen können.";
+
+/* Pro */
+"pro.title" = "Skipjar Pro";
+"pro.lead" = "Einmal zahlen, für immer behalten. Der Kern bleibt gratis: eine Runde, Freunde, die Welle und die Hilfe-Seite.";
+"pro.receipt.sugar" = "Zucker weggelassen, wenn du durchhältst";
+"pro.receipt.drinks" = "Drinks weggelassen, wenn du durchhältst";
+"pro.receipt.hours" = "Stunden zurück, wenn du durchhältst";
+"pro.receipt.money" = "Gespart, wenn du durchhältst";
+"pro.receipt.price" = "Skipjar Pro, einmalig";
+"pro.receipt.share" = "= %ld %% deiner geschätzten Ersparnis";
+"pro.perk.ads" = "Keine Werbung";
+"pro.perk.buddy" = "Begleiter ohne Nachrichten-Grenze";
+"pro.perk.rounds" = "Mehrere Runden gleichzeitig, z. B. Zucker und Handy";
+"pro.perk.custom" = "Eigene Runden mit eigenem Namen und eigener Länge";
+"pro.perk.looks" = "Urkunde in drei Stilen";
+"pro.free.stays" = "Die Schätzungen beruhen auf deinen eigenen Angaben.";
+"pro.once" = "Einmalkauf. Kein Abo, nichts verlängert sich.";
+"pro.terms" = "Nutzungsbedingungen";
+"pro.privacy" = "Datenschutz";
+"pro.restore" = "Kauf wiederherstellen";
+"pro.buy" = "Pro für %@ freischalten";
+"pro.loading" = "Preis wird geladen …";
+"pro.active" = "Pro ist aktiv. Danke!";
+"till.problem.unverified" = "Der Kauf konnte nicht bestätigt werden.";
+"till.problem.pending" = "Der Kauf wartet auf eine Freigabe.";
+"till.problem.generic" = "Der Kauf hat nicht geklappt. Bitte versuch es noch einmal.";
+"till.problem.restore" = "Wiederherstellen ging nicht. Bitte prüf deine Verbindung.";
+"till.restore.none" = "Für diese Apple-ID wurde kein früherer Kauf gefunden.";
+
+/* Neue Runde */
+"newround.what" = "Was";
+"newround.when" = "Wann";
+"newround.label" = "Name deiner Runde";
+"newround.length" = "%ld Tage";
+"newround.create" = "Starten";
+"newround.pro" = "Mit Pro freischalten";
+"newround.pro.hint" = "Eigene Runden, eigene Längen und mehrere Runden gleichzeitig gehören zu Pro.";
+
+/* Mehr */
+"more.you" = "Du";
+"more.habits" = "Meine Zahlen";
+"more.pro" = "Pro";
+"more.pro.get" = "Skipjar Pro holen";
+"more.pro.active" = "Skipjar Pro ist aktiv";
+"more.buddy" = "Begleiter";
+"more.ads" = "Werbung";
+"more.ads.answer.open" = "Tracking: noch nicht entschieden.";
+"more.ads.answer.yes" = "Tracking erlaubt: Werbung kann zu deinen Interessen passen.";
+"more.ads.answer.no" = "Tracking nicht erlaubt: Du siehst allgemeine Werbung.";
+"more.ads.answer.locked" = "Tracking ist auf diesem Gerät eingeschränkt: Du siehst allgemeine Werbung.";
+"more.ads.settings" = "In den Einstellungen ändern";
+"more.help" = "Hilfe & Rechtliches";
+"more.contact" = "Kontakt";
+"more.wipe" = "Alle Daten löschen";
+"more.wipe.ask" = "Alle Runden, Freunde und Zahlen auf diesem Gerät löschen?";
+"more.wipe.confirm" = "Alles löschen";
+"more.footer" = "Skipjar %@ · Alles bleibt auf diesem Gerät.";
+
+/* Hilfe */
+"help.title" = "Hilfe";
+"help.open" = "Hilfe-Seite öffnen";
+"help.lead" = "Skipjar ist eine Challenge-App, kein medizinisches Angebot. Wenn es dir schlecht geht oder du dich nicht sicher fühlst, ruf bitte an.";
+"help.germany" = "Deutschland";
+"help.us" = "USA";
+"help.de.addiction" = "Sucht & Drogen Hotline";
+"help.de.crisis" = "TelefonSeelsorge (rund um die Uhr)";
+"help.emergency.eu" = "Notruf";
+"help.us.samhsa" = "SAMHSA National Helpline";
+"help.us.crisis" = "Suicide & Crisis Lifeline";
+"help.emergency.us" = "Notruf";
+"help.footer" = "In anderen Ländern ruf bitte die örtliche Notrufnummer an.";
+
+/* Werbe-Hinweis */
+"billboard.notice.title" = "Skipjar ist gratis dank Werbung";
+"billboard.notice.body" = "Die Gratisversion zeigt ein kleines Banner und ab und zu nach dem Teilen einer Karte eine Vollbild-Werbung. Nie im Gespräch mit dem Begleiter und nie während der Welle. Gleich fragt iOS, ob Werbung deine Interessen nutzen darf. Deine Runden und Gespräche bleiben so oder so auf diesem Gerät. Skipjar Pro hat keine Werbung.";
+"billboard.notice.continue" = "Weiter";

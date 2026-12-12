@@ -1,0 +1,299 @@
+/* Skipjar — English */
+
+/* Tabs */
+"tab.jar" = "Jar";
+"tab.buddy" = "Buddy";
+"tab.circle" = "Round";
+"tab.more" = "More";
+
+/* Common */
+"act.close" = "Close";
+"act.cancel" = "Cancel";
+"act.save" = "Save";
+"code.problem" = "That code doesn't look right. Copy the whole message from the chat and try again.";
+
+/* Vices */
+"vice.sugar.title" = "Sugar-free";
+"vice.sugar.hint" = "Sweets, soft drinks, added sugar";
+"vice.sugar.thing" = "sugar";
+"vice.alcohol.title" = "Alcohol-free";
+"vice.alcohol.hint" = "Beer, wine, spirits, cocktails";
+"vice.alcohol.thing" = "alcohol";
+"vice.scrolling.title" = "Phone break";
+"vice.scrolling.hint" = "Feeds, short videos, endless scrolling";
+"vice.scrolling.thing" = "scrolling";
+"vice.custom.title" = "My own round";
+"vice.custom.hint" = "Anything you want to leave out";
+"vice.custom.thing" = "your habit";
+
+/* Stretches */
+"stretch.january.title" = "January";
+"stretch.january.short" = "January";
+"stretch.lent.title" = "Lent (until Easter)";
+"stretch.lent.short" = "Lent";
+"stretch.thirty.title" = "30 days from today";
+"stretch.thirty.short" = "30 days";
+"stretch.open.title" = "Own length";
+"stretch.open.short" = "own length";
+
+/* Windows */
+"window.span" = "%1$@ – %2$@ · %3$ld days";
+"window.in.days" = "Starts in %ld days";
+"window.tomorrow" = "Starts tomorrow";
+"window.today" = "Starts today";
+"window.running" = "Already running: day %ld";
+
+/* Setup */
+"setup.vice.title" = "What are you leaving out?";
+"setup.vice.lead" = "Pick one. You can add more rounds later.";
+"setup.invite.title" = "Got an invite from a friend?";
+"setup.invite.placeholder" = "Paste the message or J-code";
+"setup.invite.use" = "Join with this code";
+"setup.invite.joining" = "You're joining %1$@'s round: %2$@.";
+"setup.window.title" = "When?";
+"setup.window.jokers" = "Every round has 2 jokers: two slips don't end it. The third one counts as broken.";
+"setup.numbers.title" = "Your numbers";
+"setup.nickname" = "Your nickname";
+"setup.nickname.placeholder" = "Nickname";
+"setup.nickname.hint" = "Friends see this name in the round.";
+"setup.numbers.estimate" = "All figures are rough estimates based on what you enter here. You can change them anytime.";
+"setup.forward" = "Next";
+"setup.start" = "Start my round";
+"setup.goBack" = "Back";
+
+/* Habits */
+"habit.sugar.grams" = "Sugar on a usual day";
+"habit.sugar.spend" = "Spent on sweets & soft drinks per day";
+"habit.drinks.week" = "Drinks in a usual week";
+"habit.drinks.price" = "Price per drink";
+"habit.screen.hours" = "Hours of scrolling per day";
+"habit.custom.spend" = "Money per day for this habit";
+
+/* Safety */
+"safety.alcohol.note" = "If you drink a lot every day, stopping suddenly can be dangerous. Please talk to a doctor before you start.";
+
+/* Jar */
+"jar.picture.a11y" = "Jar with %1$ld of %2$ld days";
+"jar.figure.kept" = "days kept";
+"jar.figure.avoided.sugar" = "sugar skipped (est.)";
+"jar.figure.avoided.alcohol" = "drinks skipped (est.)";
+"jar.figure.avoided.scrolling" = "hours back (est.)";
+"jar.figure.avoided.custom" = "saved (est.)";
+"jar.figure.jokers" = "jokers left";
+"jar.upcoming" = "%ld days to go";
+"jar.upcoming.hint" = "Invite your friends now so everyone starts on the same day.";
+"jar.today.ask" = "How did today go?";
+"jar.kept" = "Kept it";
+"jar.slipped" = "Slipped";
+"jar.today.kept" = "Today is in the jar.";
+"jar.today.slipped" = "A slip. Tomorrow is a new cube.";
+"jar.today.undo" = "Change";
+"jar.jokers.none" = "No jokers left. The next slip breaks the round.";
+"jar.finished" = "Round over: %1$ld of %2$ld days in the jar.";
+"jar.finished.hint" = "Your certificate is ready to share.";
+"jar.catchup" = "Missing days";
+"jar.kept.short" = "Kept";
+"jar.slipped.short" = "Slip";
+"jar.urge" = "Craving? Ride the wave";
+"jar.share" = "Share today's card";
+"jar.certificate" = "Share certificate";
+"jar.empty" = "No round yet.";
+"jar.new" = "New round";
+
+/* Round texts */
+"round.title" = "%1$@ · %2$@";
+"round.day.of" = "Day %1$ld of %2$ld";
+"round.over" = "Round finished";
+
+/* Wave */
+"wave.title" = "Ride the wave";
+"wave.cue.in" = "Breathe in…";
+"wave.cue.out" = "…and slowly out";
+"wave.cue.done" = "The wave has passed.";
+"wave.thought.1" = "A craving rises like a wave. You don't have to fight it, just watch it.";
+"wave.thought.2" = "Notice where you feel it. It is strongest right now and will get weaker.";
+"wave.thought.3" = "Almost there. Most cravings ease within a few minutes.";
+"wave.thought.done" = "Well done. Drink a glass of water or text someone from your round.";
+"wave.footer" = "A breathing exercise, not medical treatment.";
+
+/* Buddy */
+"buddy.mode.model" = "Runs on your device with Apple Intelligence. Nothing leaves your phone.";
+"buddy.mode.guide" = "Runs on your device with Skipjar's built-in guide. Nothing leaves your phone.";
+"buddy.intro" = "Write when a craving hits, before a party, after a slip, or when you're proud. Short answers, no judging.";
+"buddy.starter.urge" = "I have a strong craving right now";
+"buddy.starter.party" = "I'm going to a party tonight";
+"buddy.starter.slip" = "I slipped today";
+"buddy.starter.proud" = "I'm proud of myself today";
+"buddy.placeholder" = "Write to your buddy";
+"buddy.send" = "Send";
+"buddy.wave" = "Wave";
+"buddy.left" = "%ld messages left today";
+"buddy.limit.reached" = "That's all free messages for today. The wave exercise and the help page always stay free.";
+"buddy.video" = "+3 with a video";
+"buddy.pro" = "Get Pro";
+"buddy.disclaimer" = "The buddy is not a doctor or therapist. In an emergency call 112 (EU) or 911 (US).";
+"buddy.safety.crisis" = "I'm really glad you wrote this. Please don't stay alone with it: call a crisis line or emergency services now. The numbers are on the help page.";
+"buddy.safety.withdrawal" = "Shaking, sweating, a racing heart or seizures can be signs of withdrawal, and that can be dangerous. Please call a doctor or emergency services right now.";
+
+/* Guide (built-in, no model) */
+"guide.crisis.1" = "Please reach out to someone now. The help page has numbers you can call any time.";
+"guide.crisis.2" = "You don't have to handle this alone. Call a crisis line or emergency services.";
+"guide.crisis.3" = "Your safety comes first. Please open the help page and call.";
+"guide.withdrawal.1" = "Physical symptoms need a doctor, not willpower. Please get medical help now.";
+"guide.withdrawal.2" = "Please call a doctor or emergency services. That is the strong move right now.";
+"guide.withdrawal.3" = "Don't push through this alone. Medical help first, the round can wait.";
+"guide.slipped.1" = "A slip on day {day} is one cube, not the whole jar. What happened right before it?";
+"guide.slipped.2" = "You still have {kept} days in the jar. Mark the slip honestly and make tomorrow a kept day.";
+"guide.slipped.3" = "Slips happen to almost everyone. Tonight: water, early night, and tell your round. Hiding it is harder than saying it.";
+"guide.social.1" = "Plan your drink before you go: sparkling water with lime looks like anything else. Decide now what you'll say if someone asks.";
+"guide.social.2" = "A short answer works best: \"I'm doing a challenge with friends.\" Nobody argues with a challenge.";
+"guide.social.3" = "Arrive a little later, leave a little earlier, and text someone from your round when you're home.";
+"guide.stressed.1" = "Stress makes {thing} look like a fix. Try the 90-second wave first, then decide.";
+"guide.stressed.2" = "Name the stress in one sentence. Then one small step: a walk around the block or a shower.";
+"guide.stressed.3" = "Your body wants relief, not {thing}. Slow breathing out longer than in helps. Want to try the wave?";
+"guide.bored.1" = "Boredom is the sneakiest trigger. Set a 10-minute timer and do one thing with your hands.";
+"guide.bored.2" = "Make a quick list of three things that take 5 minutes. Do the first one now.";
+"guide.bored.3" = "Text a friend from your round and ask how their day {day} is going.";
+"guide.tired.1" = "Tired brains crave quick rewards. The best move tonight might simply be going to bed earlier.";
+"guide.tired.2" = "Drink a glass of water and eat something proper. Hunger and tiredness feel a lot like cravings.";
+"guide.tired.3" = "Make it easy for yourself: no decisions tonight, just rest. Day {day} counts all the same.";
+"guide.craving.1" = "Cravings peak and then fade, usually within minutes. Ride the wave with me: 90 seconds, start now.";
+"guide.craving.2" = "Delay it by 10 minutes. Drink something, move a little, then check again. Often it's gone.";
+"guide.craving.3" = "You've kept {kept} days. Picture tomorrow morning with one more cube in the jar. Worth waiting 10 minutes?";
+"guide.proud.1" = "Day {day} and {kept} cubes in the jar. Be proud, and share today's card with your round.";
+"guide.proud.2" = "That's how habits change: one ordinary day at a time. Well done.";
+"guide.proud.3" = "Write down what helped today. That's your plan for the next hard moment.";
+"guide.unclear.1" = "I'm here. Tell me what's going on: craving, stress, a party, a slip, or a good day?";
+"guide.unclear.2" = "Day {day}. How strong is the pull towards {thing} right now, from 1 to 10?";
+"guide.unclear.3" = "If it gets tough, the wave exercise is one tap away. What would help right now?";
+
+/* Round (friends) */
+"circle.lead" = "Who breaks first? Everyone shares their status in your group chat, and you paste the others' codes here. No account, no server.";
+"circle.me" = "%@ (you)";
+"circle.alone" = "Just you so far. Invite friends with the button below.";
+"circle.remove" = "Remove";
+"circle.invite" = "Invite friends";
+"circle.stand" = "Share my status";
+"circle.invite.message" = "Join my Skipjar round \"%1$@\" (starts %2$@)! Tap %3$@ or paste this code in Skipjar: %4$@";
+"circle.stand.message" = "Skipjar status: day %1$ld, %2$ld kept, %3$ld slips. Tap %4$@ or paste: %5$@";
+"circle.paste.title" = "Paste a friend's status";
+"circle.paste.hint" = "Copy their message from the chat (it contains an S-code) and paste it here.";
+"circle.paste.placeholder" = "S-code or whole message";
+"circle.paste.use" = "Update round";
+"circle.paste.isInvite" = "That's an invitation code. Open it from the Jar tab via “New round” or tap the link.";
+"circle.none" = "Start a round first.";
+"mate.line" = "%1$ld kept · day %2$ld of %3$ld · %4$ld jokers";
+"mate.broken" = "Broken after %ld days";
+"mate.waiting" = "Waiting for the first status";
+"verdict.joined" = "%@ is now in your round.";
+"verdict.refreshed" = "%@'s status updated.";
+"verdict.outdated" = "You already have a newer status from %@.";
+"verdict.other" = "This status belongs to a different round.";
+"verdict.mine" = "That's your own status.";
+
+/* Inbox */
+"inbox.invite.title" = "Invitation";
+"inbox.invite.body" = "%1$@ invites you to a round: %2$@, %3$@.";
+"inbox.join" = "Join round";
+"inbox.needsPro" = "The free version runs one round at a time. Finish your current round or get Pro.";
+"inbox.setupFirst" = "Finish setting up Skipjar first, then open the link again.";
+"inbox.stand.title" = "Friend's status";
+"inbox.stand.body" = "%1$@: day %2$ld, %3$ld kept, %4$ld slips.";
+"inbox.stand.take" = "Add to my round";
+
+/* Card */
+"card.title" = "Today's card";
+"card.look" = "Style";
+"card.look.night" = "Night";
+"card.look.mint" = "Mint";
+"card.look.paper" = "Paper";
+"card.day" = "Day %ld";
+"card.of" = "of %1$ld · %2$@";
+"card.certificate.head" = "Made it.";
+"card.certificate.line" = "%1$@ kept %2$ld of %3$ld days.";
+"card.line.sugar" = "%@ sugar skipped";
+"card.line.drinks" = "%ld drinks skipped";
+"card.line.hours" = "%ld hours of scrolling back";
+"card.line.money" = "%@ saved";
+"card.line.kept" = "%ld days kept";
+"card.estimate" = "Estimates based on my own numbers.";
+"card.subject" = "My Skipjar round";
+"card.message" = "Join in or compare: %1$@ · %2$@";
+"card.share" = "Share card";
+"card.note" = "The card contains your status code, so friends in your round can paste it.";
+
+/* Pro */
+"pro.title" = "Skipjar Pro";
+"pro.lead" = "Pay once, keep it. The core stays free: one round, friends, the wave and the help page.";
+"pro.receipt.sugar" = "Sugar skipped if you keep it up";
+"pro.receipt.drinks" = "Drinks skipped if you keep it up";
+"pro.receipt.hours" = "Hours back if you keep it up";
+"pro.receipt.money" = "Saved if you keep it up";
+"pro.receipt.price" = "Skipjar Pro, one-time";
+"pro.receipt.share" = "= %ld %% of your estimated savings";
+"pro.perk.ads" = "No ads";
+"pro.perk.buddy" = "Unlimited messages to your buddy";
+"pro.perk.rounds" = "Several rounds at once, e.g. sugar and phone";
+"pro.perk.custom" = "Own rounds with your own name and length";
+"pro.perk.looks" = "Certificate in three styles";
+"pro.free.stays" = "Estimates are based on your own numbers.";
+"pro.once" = "One-time purchase. No subscription, nothing renews.";
+"pro.terms" = "Terms of Use";
+"pro.privacy" = "Privacy Policy";
+"pro.restore" = "Restore purchase";
+"pro.buy" = "Unlock Pro for %@";
+"pro.loading" = "Loading price…";
+"pro.active" = "Pro is active. Thank you!";
+"till.problem.unverified" = "The purchase could not be verified.";
+"till.problem.pending" = "The purchase is waiting for approval.";
+"till.problem.generic" = "The purchase didn't go through. Please try again.";
+"till.problem.restore" = "Restoring failed. Please check your connection.";
+"till.restore.none" = "No earlier purchase found for this Apple ID.";
+
+/* New round */
+"newround.what" = "What";
+"newround.when" = "When";
+"newround.label" = "Name of your round";
+"newround.length" = "%ld days";
+"newround.create" = "Start";
+"newround.pro" = "Unlock with Pro";
+"newround.pro.hint" = "Own rounds, own lengths and several rounds at once are part of Pro.";
+
+/* More */
+"more.you" = "You";
+"more.habits" = "My numbers";
+"more.pro" = "Pro";
+"more.pro.get" = "Get Skipjar Pro";
+"more.pro.active" = "Skipjar Pro is active";
+"more.buddy" = "Buddy";
+"more.ads" = "Ads";
+"more.ads.answer.open" = "Tracking: not decided yet.";
+"more.ads.answer.yes" = "Tracking allowed: ads may match your interests.";
+"more.ads.answer.no" = "Tracking not allowed: you see general ads.";
+"more.ads.answer.locked" = "Tracking is restricted on this device: you see general ads.";
+"more.ads.settings" = "Change in Settings";
+"more.help" = "Help & legal";
+"more.contact" = "Contact";
+"more.wipe" = "Delete all data";
+"more.wipe.ask" = "Delete all rounds, friends and numbers on this device?";
+"more.wipe.confirm" = "Delete everything";
+"more.footer" = "Skipjar %@ · Everything stays on this device.";
+
+/* Help */
+"help.title" = "Help";
+"help.open" = "Open help page";
+"help.lead" = "Skipjar is a challenge app, not a medical service. If you feel unwell or unsafe, please call.";
+"help.germany" = "Germany";
+"help.us" = "USA";
+"help.de.addiction" = "Addiction & drugs hotline";
+"help.de.crisis" = "TelefonSeelsorge (24/7)";
+"help.emergency.eu" = "Emergency";
+"help.us.samhsa" = "SAMHSA National Helpline";
+"help.us.crisis" = "Suicide & Crisis Lifeline";
+"help.emergency.us" = "Emergency";
+"help.footer" = "Outside these countries, please call your local emergency number.";
+
+/* Ads notice */
+"billboard.notice.title" = "Skipjar is free thanks to ads";
+"billboard.notice.body" = "The free version shows a small banner and, now and then after sharing a card, a full-screen ad. Never in the buddy chat or during the wave. Next, iOS asks whether ads may use your interests. Your rounds and chats stay on this device either way. Skipjar Pro has no ads.";
+"billboard.notice.continue" = "Continue";
