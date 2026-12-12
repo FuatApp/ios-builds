@@ -24,18 +24,15 @@ struct ProReceipt: View {
                             .font(.headline)
                             .foregroundStyle(JarInk.mint)
                             .accessibilityIdentifier("pro.active")
-                    } else {
-                        legal
-                        buyButton
-                    }
-                    if let notice = till.notice {
-                        Text(notice).font(.footnote).foregroundStyle(JarInk.coral)
                     }
                 }
                 .padding(24)
                 .frame(maxWidth: 560, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            // Kaufleiste fest unten: Preis, Bedingungen, Wiederherstellen und Kaufknopf sind ohne Scrollen
+            // sichtbar, auch im kleineren Sheet-Fenster auf dem iPad.
+            .safeAreaInset(edge: .bottom, spacing: 0) { checkoutBar }
             .background(JarInk.aubergine.ignoresSafeArea())
             .foregroundStyle(JarInk.sugar)
             .toolbar {
@@ -129,6 +126,30 @@ struct ProReceipt: View {
                 }
             }
             Text("pro.free.stays").font(.footnote).opacity(0.75)
+        }
+    }
+
+    @ViewBuilder
+    private var checkoutBar: some View {
+        if !till.ownsPro || till.notice != nil {
+            VStack(alignment: .leading, spacing: 12) {
+                if !till.ownsPro {
+                    legal
+                    buyButton
+                }
+                if let notice = till.notice {
+                    Text(notice).font(.footnote).foregroundStyle(JarInk.coral)
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 14)
+            .padding(.bottom, 12)
+            .frame(maxWidth: 560, alignment: .leading)
+            .frame(maxWidth: .infinity)
+            .background(JarInk.aubergine.ignoresSafeArea(edges: .bottom))
+            .overlay(alignment: .top) {
+                Rectangle().fill(JarInk.sugar.opacity(0.12)).frame(height: 1)
+            }
         }
     }
 

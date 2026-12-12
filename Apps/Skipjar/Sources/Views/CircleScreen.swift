@@ -7,10 +7,11 @@ struct CircleScreen: View {
     @Environment(Pantry.self) private var pantry
     @State private var pasted = ""
     @State private var feedback: String?
+    @Environment(\.horizontalSizeClass) private var widthClass
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            BalancedScroll {
                 VStack(alignment: .leading, spacing: 18) {
                     if let pledge = pantry.focus {
                         Text(RoundText.title(pledge)).font(JarInk.display(26))
@@ -23,7 +24,7 @@ struct CircleScreen: View {
                     }
                 }
                 .padding(20)
-                .frame(maxWidth: 560, alignment: .leading)
+                .frame(maxWidth: JarRoom.column(widthClass), alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .background(JarInk.aubergine.ignoresSafeArea())

@@ -29,6 +29,9 @@ struct BuddyScreen: View {
                             }
                         }
                         .padding(16)
+                        // iPad: Gespräch als lesbare Spalte; auf dem iPhone wirkungslos.
+                        .frame(maxWidth: 760)
+                        .frame(maxWidth: .infinity)
                     }
                     .onChange(of: desk.lines.count) { _, _ in
                         if let last = desk.lines.last { withAnimation { scroller.scrollTo(last.id, anchor: .bottom) } }
@@ -159,6 +162,8 @@ struct BuddyScreen: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+        .frame(maxWidth: 760)
+        .frame(maxWidth: .infinity)
         .background(JarInk.aubergine)
     }
 

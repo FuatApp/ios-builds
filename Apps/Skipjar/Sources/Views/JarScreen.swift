@@ -11,15 +11,16 @@ struct JarScreen: View {
     @State private var cardOpen = false
     @State private var proOpen = false
     @State private var newRoundOpen = false
+    @Environment(\.horizontalSizeClass) private var widthClass
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            BalancedScroll {
                 VStack(spacing: 18) {
                     if let pledge = pantry.focus {
                         header(pledge)
                         JarPicture(kept: pledge.keptDays, slips: pledge.slips, capacity: pledge.length)
-                            .frame(maxWidth: 260)
+                            .frame(maxWidth: JarRoom.jar(widthClass))
                             .padding(.vertical, 6)
                         figures(pledge)
                         todayPanel(pledge)
@@ -40,7 +41,7 @@ struct JarScreen: View {
                     }
                 }
                 .padding(20)
-                .frame(maxWidth: 560)
+                .frame(maxWidth: JarRoom.column(widthClass))
                 .frame(maxWidth: .infinity)
             }
             .background(JarInk.aubergine.ignoresSafeArea())

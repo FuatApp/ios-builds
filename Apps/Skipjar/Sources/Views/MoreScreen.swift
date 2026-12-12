@@ -62,6 +62,9 @@ struct MoreScreen: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            // iPad: Liste als lesbare Spalte statt über die ganze Breite; auf dem iPhone wirkungslos.
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
             .background(JarInk.aubergine.ignoresSafeArea())
             .navigationTitle(Text("tab.more"))
             .navigationBarTitleDisplayMode(.inline)

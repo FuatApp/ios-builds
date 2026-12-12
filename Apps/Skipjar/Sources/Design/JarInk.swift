@@ -51,6 +51,34 @@ struct JarButtonStyle: ButtonStyle {
     }
 }
 
+/// Scrollfläche, die auf dem iPad (reguläre Breite) ihren Inhalt mittig in die Höhe setzt, statt ihn oben
+/// kleben zu lassen. Auf dem iPhone (kompakte Breite) ist sie eine gewöhnliche ScrollView, unverändert.
+/// Ist der Inhalt höher als der Bildschirm, scrollt er wie gewohnt.
+struct BalancedScroll<Content: View>: View {
+    @Environment(\.horizontalSizeClass) private var widthClass
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        if widthClass == .regular {
+            GeometryReader { space in
+                ScrollView {
+                    content
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: space.size.height, alignment: .center)
+                }
+            }
+        } else {
+            ScrollView { content }
+        }
+    }
+}
+
+/// Größenstufen fürs iPad: breitere Spalte, größeres Glas. Auf dem iPhone die bisherigen Werte.
+enum JarRoom {
+    static func column(_ widthClass: UserInterfaceSizeClass?) -> CGFloat { widthClass == .regular ? 640 : 560 }
+    static func jar(_ widthClass: UserInterfaceSizeClass?) -> CGFloat { widthClass == .regular ? 340 : 260 }
+}
+
 /// Karte mit Pflaumen-Fläche, Grundbaustein der Screens.
 struct Slab<Content: View>: View {
     @ViewBuilder let content: Content

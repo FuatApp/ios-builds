@@ -19,7 +19,7 @@ struct SetupFlow: View {
     var body: some View {
         VStack(spacing: 0) {
             progress
-            ScrollView {
+            BalancedScroll {
                 VStack(alignment: .leading, spacing: 22) {
                     switch step {
                     case 0: viceStep

@@ -85,6 +85,7 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(pro.waitForExistence(timeout: 5))
         pro.tap()
         XCTAssertTrue(app.buttons["pro.buy"].waitForExistence(timeout: 5), "Kaufknopf")
+        XCTAssertTrue(app.buttons["pro.buy"].isHittable, "Kaufknopf ohne Scrollen sichtbar (fest unten)")
         XCTAssertTrue(app.buttons["pro.restore"].exists, "Wiederherstellen vor dem Kauf")
         XCTAssertTrue(app.buttons["pro.terms"].exists || app.links["pro.terms"].exists, "Nutzungsbedingungen")
         XCTAssertTrue(app.buttons["pro.privacy"].exists || app.links["pro.privacy"].exists, "Datenschutz")
