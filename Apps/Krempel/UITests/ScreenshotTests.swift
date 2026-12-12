@@ -18,6 +18,8 @@ final class ScreenshotTests: XCTestCase {
         ("merchants", "04-merchants", "merchant.root", true),
         ("book", "05-book", "book.root", true),
         ("paywall", "06-paywall", "ticket.root", false),
+        // 1.1: Laufende mit Ergebniskarte und Teilen-Knopf.
+        ("ended", "07-card", "end.card", true),
     ]
 
     @MainActor
@@ -38,6 +40,13 @@ final class ScreenshotTests: XCTestCase {
                 XCTAssertTrue(root.waitForExistence(timeout: 20), "\(entry.scene) lädt nicht (\(language))")
                 if entry.scene == "paywall" {
                     _ = app.descendants(matching: .any)["ticket.price"].firstMatch.waitForExistence(timeout: 5)
+                }
+                if entry.scene == "ended" {
+                    // Karte samt Teilen-Knopf ganz ins Bild holen (iPhone scrollt, iPad passt ohnehin).
+                    let share = app.descendants(matching: .any)["end.share"].firstMatch
+                    if share.waitForExistence(timeout: 5), !share.isHittable {
+                        app.scrollViews.firstMatch.swipeUp()
+                    }
                 }
                 sleep(1)
                 snap(app, "\(language)-\(entry.name)")
