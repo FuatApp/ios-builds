@@ -1,11 +1,11 @@
 # Wortlot — App Store Listing (de-DE, en-US)
 
-ENTWURF, Stand 12.12.2026, nichts eingereicht. Längen prüfen mit `python -X utf8 tools/store_listing.py Wortlot`.
+ENTWURF, Stand 13.12.2026, nichts eingereicht. Längen prüfen mit `python -X utf8 tools/store_listing.py Wortlot`.
 Grundlage: `docs/hype/PREMIUM-2026-12.md` (Kandidat 1), Messung `docs/aso/Wortlot-de.md` / `-us.md`.
 Bundle `de.appsjedewoche.wortlot`. Preismodell: Gratis mit Werbebanner (nie im Test), Wortlot Pro als Jahresabo 29,99 €
-(`de.appsjedewoche.wortlot.pro.yearly`) oder Lifetime 49,99 € (Non-Consumable `de.appsjedewoche.wortlot.pro.lifetime`).
-Keine Marken (kein „Vocabulary“-App-Name, kein Wettbewerber, „SAT“/„GRE“ nur als Prüfungsbezeichnung ohne Anspruch auf
-Offizielles, siehe Hinweis unten). Keine Prozent-/Prüfungsversprechen. Werbe-Aussagen-Gate: „werbefrei“ nur im Pro-Satz.
+(`de.appsjedewoche.wortlot.pro.year`) oder Lifetime 49,99 € (Non-Consumable `de.appsjedewoche.wortlot.pro.life`).
+Keine fremden Marken: kein Wettbewerber, keine Prüfungsnamen (amerikanische Hochschultests sind eingetragene Marken).
+Keine Prozent-/Prüfungsversprechen. Werbe-Aussagen-Gate: „werbefrei“ nur im Pro-Satz.
 Vor Einreichung gegen den Build abgleichen (Funktionen, Preise, Limits).
 
 ---
@@ -30,28 +30,30 @@ DER WORTSCHATZ-TEST
 • Du siehst Wörter und entscheidest: kenne ich oder kenne ich nicht
 • Zwischen den echten Wörtern stecken erfundene. Wer zu viel „kenne ich“ sagt, wird erkannt, das Ergebnis bleibt ehrlich
 • Der Test passt sich an: Kommt ein Wort leicht, wird das nächste schwerer
-• Am Ende bekommst du eine Schätzung deines Wortschatzes und dein Niveau, geschätzt aus deinen Antworten, kein amtlicher Test
+• Am Ende siehst du deine Tiefenstufe und den Bereich, in dem dein Wortschatz wahrscheinlich liegt. Ein Bereich statt einer Scheingenauigkeit, kein amtlicher Test
 • Ergebniskarte als Bild teilen
 
 WORT-DUELL OHNE KONTO
-• Fordere Freunde per Link heraus: gleiche zehn Wörter, wer erkennt mehr
+• Fordere Freunde per Link heraus: gleiche zehn Wörter, zwölf Sekunden je Frage
 • Dein Freund spielt auf seinem Gerät nach, ohne Anmeldung und ohne Server
-• Vergleicht eure Karten im Chat
+• Sein Antwort-Code zeigt dir, wer gewonnen hat
 
 WORT DES TAGES IM WIDGET
-• Jeden Tag ein Wort auf Home- und Sperrbildschirm, mit Bedeutung und Beispielsatz
-• Fremdwörter, Bildungssprache und Wörter, die man kennen möchte
-• Wörter, die noch nicht sitzen, kommen in Abständen wieder, bis du sie sicher weißt
-• Deutsch und Englisch
+• Jeden Tag ein Wort auf Home- und Sperrbildschirm, in der App mit Bedeutung, Herkunft und oft einem Beispielsatz
+• Die Wörter kommen aus der Gegend, in der dein Wortschatz laut Test aufhört
+• Wörter, die noch nicht sitzen, kommen in wachsenden Abständen wieder
+• Zwei eigene Wortwelten: Deutsch oder Englisch
 
 GRATIS UND WORTLOT PRO
-Gratis: Wortschatz-Test, Wort-Duell, Wort des Tages im Widget und die Wiederholung. Die Gratisversion zeigt einen Werbebanner in der Wortliste und im Verlauf. Im Test und im Duell erscheint nie Werbung. Personalisiert wird Werbung nur mit deiner Zustimmung.
-Wortlot Pro ist werbefrei und schaltet weitere Wortlisten und Themen, mehrere Widget-Stile, den Verlauf deines Wortschatzes und beliebig viele Testrunden frei.
-• Jahresabo 29,99 € pro Jahr, verlängert sich automatisch, jederzeit in den Apple-ID-Einstellungen kündbar
+Gratis: Wortschatz-Test so oft du willst, Wort-Duell, ein Wort des Tages, alle Widgets und die Wiederholung in einer Wortwelt. Die Gratisversion zeigt einen Werbebanner unter „Heute“ und auf der Wortkarte. Im Test, im Duell und im Widget erscheint nie Werbung. Personalisiert wird Werbung nur mit deiner Zustimmung.
+Wortlot Pro ist werbefrei und bietet 3, 5 oder 10 Wörter am Tag, beide Wortwelten, alle fälligen Wiederholungen, eine längere Präzisionslotung, den Verlauf deiner Tests als Kurve und eine Merkliste.
+• Jahresabo 29,99 € pro Jahr, für neue Abonnenten 7 Tage gratis, verlängert sich automatisch, jederzeit in den Apple-ID-Einstellungen kündbar
 • oder einmalig 49,99 € (Lifetime), einmal zahlen, behalten
 Preise in anderen Ländern können abweichen. Käufe lassen sich in der App wiederherstellen.
 
 Wortlot ist ein Lern- und Unterhaltungsprogramm. Das Testergebnis ist eine Schätzung und ersetzt keinen Sprachtest oder Zertifikat.
+
+Wortdaten aus Wiktionary (CC BY-SA 4.0), Quellen in der App und unter https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/
 
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Datenschutz: https://fuatapp.github.io/appsjedewoche-legal/wortlot/privacy.html
@@ -65,10 +67,10 @@ Datenschutz: https://fuatapp.github.io/appsjedewoche-legal/wortlot/privacy.html
 
 **App Name** (≤30): `Wortlot: Vocabulary Widget`
 
-**Subtitle** (≤30): `SAT GRE Vocab, Word of the Day`
+**Subtitle** (≤30): `Word of the Day, Vocab Test`
 
 **Keywords** (≤100, comma-separated):
-`spaced,repetition,duel,power,english,words,test,improve,builder,size,learn,flashcards,dictionary`
+`spaced,repetition,duel,power,english,words,improve,builder,size,learn,flashcards,dictionary,quiz,new`
 
 **Promotional Text** (≤170):
 `How big is your vocabulary? Test it in 3 minutes, share your card, challenge friends to a word duel by link. Then get a new word every day on your lock screen.`
@@ -81,28 +83,30 @@ THE VOCABULARY TEST
 • You see words and decide: I know it or I don't
 • Made-up words are mixed in with the real ones. Say "I know it" too often and it shows, so your result stays honest
 • The test adapts: when a word comes easily, the next one is harder
-• At the end you get an estimate of your vocabulary size and level, based on your answers, not an official test
+• At the end you see your depth level and the range your vocabulary probably falls in. A range instead of false precision, not an official test
 • Share your result card as an image
 
 WORD DUEL, NO ACCOUNT
-• Challenge friends by link: same ten words, who recognizes more
+• Challenge friends by link: same ten words, twelve seconds each
 • Your friend plays on their own device, no sign-up and no server
-• Compare your cards in the chat
+• Their reply code shows you who won
 
 WORD OF THE DAY WIDGET
-• One word a day on your home and lock screen, with meaning and an example sentence
-• Everyday vocabulary, exam-style words and words you wish you knew
-• Words that haven't stuck come back at growing intervals until you know them for sure (spaced repetition)
-• English and German
+• One word a day on your home and lock screen, in the app with meaning, origin and often an example sentence
+• Words come from around the point where your vocabulary runs out, as measured by the test
+• Words that haven't stuck come back at growing intervals (spaced repetition)
+• Two separate word worlds: English or German
 
 FREE AND WORTLOT PRO
-Free: vocabulary test, word duel, word of the day widget and repetition. The free version shows a banner ad in the word list and the history. Ads never appear in the test or the duel. Ads are personalized only with your consent.
-Wortlot Pro has no ads and unlocks more word lists and topics, several widget styles, your vocabulary history and unlimited test rounds.
-• Yearly subscription (local price shown in the App Store, 29.99 EUR), renews automatically, cancel any time in your Apple ID settings
-• or a one-time Lifetime purchase (49.99 EUR), pay once, keep it
+Free: the vocabulary test as often as you like, word duels, one word a day, all widgets and repetition in one word world. The free version shows a banner ad on Today and on the word card. Ads never appear in the test, the duel or the widget. Ads are personalized only with your consent.
+Wortlot Pro has no ads and adds 3, 5 or 10 words a day, both word worlds, all due reviews, a longer precision test, your test history as a curve and bookmarks.
+• Yearly subscription (local price shown in the App Store), 7 days free for new subscribers, renews automatically, cancel any time in your Apple ID settings
+• or a one-time Lifetime purchase, pay once, keep it
 Purchases can be restored in the app.
 
-Wortlot is a learning and entertainment app. The test result is an estimate and does not replace a language test or certificate. SAT and GRE are used only to describe the kind of exam vocabulary; Wortlot is not affiliated with or endorsed by the test owners.
+Wortlot is a learning and entertainment app. The test result is an estimate and does not replace a language test or certificate.
+
+Word data from Wiktionary (CC BY-SA 4.0), sources in the app and at https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://fuatapp.github.io/appsjedewoche-legal/wortlot/privacy.html
@@ -117,13 +121,15 @@ Privacy Policy: https://fuatapp.github.io/appsjedewoche-legal/wortlot/privacy.ht
 ```
 Wortlot estimates vocabulary size (German or English) in a 3-minute test and teaches a daily word via a home/lock screen widget. No account, no login. All data stays on the device; Wortlot makes no network requests of its own (StoreKit and the ad SDK aside).
 
-Test: the user sees words and answers "I know it" / "I don't know it". About one in five items is a made-up pseudoword; claiming to know pseudowords lowers the estimate (guessing correction). Difficulty adapts to the answers (frequency bands). The result is shown as an estimate with level and a shareable 1080x1920 card (share sheet; "Save Image" uses the add-only Photos permission). It is labelled as an estimate, not an official test.
+Test: the user sees words and answers "I know it" / "Don't know it". About one in five items is a made-up pseudoword; claiming to know pseudowords lowers the estimate (guessing correction). After every answer the app picks the word frequency band that clarifies the most. The result is shown as a depth level plus a range, not as a single exact number, with a shareable 1080x1920 card (share sheet; "Save Image" uses the add-only Photos permission). It is labelled as an estimate, not an official test.
 
-Word duel without a server: "Challenge a friend" creates a link (wortlot://duel/...) containing a seed and the host result; the friend opens it, plays the same ten words locally and gets a comparison card. Links are shared by the users via the iOS share sheet. To test with one device: tap the duel link in the Notes field of this review (wortlot://duel/…, to be filled with a real code before submission) or use More > Enter duel code.
+Word duel without a server: Duel > "Challenge a friend" plays ten questions and then shows a code (L-XXXX-XXXX-XXXX) and a link to a static page. The friend enters the code or opens the link, plays the same ten questions locally and gets a reply code. To test with one device: play a challenge, copy the code, paste it under Duel > "Got a code?" (a ready-made code will be filled in here before submission).
 
-Widget: long-press the home screen > + > Wortlot (small, medium) or lock screen widget (inline, rectangular). Shows the word of the day; tapping opens the word with meaning and example. Words marked "not yet" return in growing intervals (spaced repetition). Word lists contain no offensive words (filter on by default).
+Widget: long-press the home screen > Edit > Add Widget > Wortlot (small, medium) or a lock screen widget (inline, rectangular). Shows the word of the day; tapping opens the word card. Words return in growing intervals (spaced repetition). Word lists are filtered for family-friendly content.
 
-Ads (free version only, Unity LevelPlay): banner in the word list and history only. Never in the test, the duel result or at launch. Before the ad SDK starts a notice with one "Continue" button appears, then the ATT prompt if undecided. Pro users: no ads, SDK never starts.
+Ads (free version only, Unity LevelPlay): one banner on "Today" and on the word card. Never in the test, the result, the duel, the widget or at launch. Before the ad SDK starts a notice with one "Continue" button appears, then the ATT prompt if undecided. Pro users: no ads, SDK never starts.
 
-Purchases: Wortlot Pro yearly subscription 29.99 EUR (auto-renewing, group "Wortlot Pro") and Lifetime 49.99 EUR (non-consumable). Pro: no ads, more word lists and topics, widget styles, vocabulary history, unlimited test rounds. The Pro screen shows localized prices, renewal terms, Restore Purchase, Terms of Use (Apple EULA) and Privacy Policy. Everything described above as free works without purchase.
+Purchases: Wortlot Pro yearly subscription (auto-renewing, group "Wortlot Pro", 7-day free trial for new subscribers) and Lifetime (non-consumable). Pro: no ads, 3/5/10 daily words, both word worlds, all due reviews, precision test, history curve, bookmarks. The Pro screen shows localized prices, renewal terms, Restore Purchases, Terms of Use (Apple EULA) and Privacy Policy. Everything described above as free works without purchase.
+
+Dictionary data: Wiktionary and wordfreq (CC BY-SA 4.0). Attribution is in the app (More > Sources & licenses); the same data files are offered without any protection at https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/
 ```

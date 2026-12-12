@@ -1,6 +1,6 @@
 // swift-tools-version:5.10
 // LotCore: das Rechenwerk von Wortlot ohne UI (Lotung, Kante, Tageswörter, Wiederholung, Duell-Codes).
-// Nur Foundation, damit App, Widget und Tests dieselben Regeln teilen.
+// Nur Foundation und Accelerate, damit App, Widget und Tests dieselben Regeln teilen.
 import PackageDescription
 
 let package = Package(

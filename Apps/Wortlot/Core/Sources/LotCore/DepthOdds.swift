@@ -1,12 +1,9 @@
+import Accelerate
 import Foundation
 
-/// Wahrscheinlichkeitsrechnung der Lotung (SPEC § 5): Welche Wortschatz-Kurve passt zu den Antworten?
-///
-/// Modell: Anteil bekannter Wörter auf Rang r = 1 / (1 + (r / a)^k), wahlweise mit einem breiteren Auslauf in die seltenen
-/// Wörter. Ja bei einem Testwort = gekannt oder mit Rate f geraten; Ja bei einem erfundenen Wort = f.
-/// Gerechnet wird auf einem festen Gitter aus a, k, Auslauf und f (Bayes, schwaches Vorwissen), ohne Zufall.
-public struct DepthOdds: Sendable {
-    // Gitter. Werte auf anderen Zufallsstartwerten bestimmt als die Endprüfung (docs/wortlot/AENDERUNGEN.md).
+/// Festes Gitter der Lotung: je Punkt eine mögliche Wortschatz-Kurve samt Raterate. Einmal je Bandaufteilung gerechnet.
+final class DepthGrid: Sendable {
+    // Werte auf anderen Zufallsstartwerten bestimmt als die Endprüfung (docs/wortlot/AENDERUNGEN.md).
     static let edgeSteps = 72
     static let edgeRange = (150.0, 400_000.0)
     static let slopes: [Double] = [1, 1.4, 2, 2.8, 4, 6, 9, 14]
@@ -17,131 +14,120 @@ public struct DepthOdds: Sendable {
     static let slopeSpread = 0.8
     static let tailStretch = 3.0
     static let tailSlope = 1.2
-    /// Gewicht der drei Auslauf-Varianten: Wortwahl, Schätzwert, vorsichtiger Bereich.
-    static let pickMix = [0.6, 0.25, 0.15]
-    static let pointMix = [1.0, 0.0, 0.0]
-    static let wideMix = [0.4, 0.3, 0.3]
 
-    let bandCount: Int
-    let nodeCount: Int
-    let universe: Double
-    /// Je Band hintereinander: P(Ja) für jeden Gitterpunkt, dazu die Logarithmen.
-    private let yes: [Double]
-    private let logYes: [Double]
-    private let logNo: [Double]
-    private let logFakeYes: [Double]
-    private let logFakeNo: [Double]
-    private let words: [Double]
-    private let logWords: [Double]
-    private let edges: [Double]
-    private let shares: [Double]
-    private let prior: [Double]
-    private let tailIndex: [Int]
-    private let byWords: [Int]
-    private let byEdge: [Int]
-    private var score: [Double]
-    public private(set) var yesCount = 0
-    public private(set) var wordCount = 0
+    /// Je Band eine Zeile über alle Gitterpunkte: Anteil bekannter Wörter, P(Ja) und ihre Logarithmen.
+    let share: [[Double]]
+    let yes: [[Double]]
+    let logYes: [[Double]]
+    let logNo: [[Double]]
+    let logFakeYes: [Double]
+    let logFakeNo: [Double]
+    let words: [Double]
+    let logWords: [Double]
+    let edges: [Double]
+    /// Vorwissen, getrennt nach Auslauf-Variante (andere Varianten 0).
+    let priors: [[Double]]
+    let byWords: [Int]
+    let byEdge: [Int]
+    var count: Int { words.count }
 
-    public init(stock: SoundingStock) {
-        let bands = stock.bands
-        let bandTotal = bands.count
-        bandCount = bandTotal
-        universe = Double(stock.universe)
-        let (first, last) = DepthOdds.edgeRange
-        let edgeGrid = (0..<DepthOdds.edgeSteps).map {
-            exp(log(first) + (log(last) - log(first)) * Double($0) / Double(DepthOdds.edgeSteps - 1))
-        }
-        let cells = bands.map { DepthOdds.slices($0) }
-        let spans = bands.map { Double($0.span) }
+    private static let shelfLock = NSLock()
+    nonisolated(unsafe) private static var shelf: [String: DepthGrid] = [:]
+
+    static func cached(_ bands: [SoundingBand]) -> DepthGrid {
+        let key = bands.map { "\($0.rankFrom)-\($0.rankTo)" }.joined(separator: ",")
+        shelfLock.lock()
+        defer { shelfLock.unlock() }
+        if let known = shelf[key] { return known }
+        let fresh = DepthGrid(bands)
+        shelf[key] = fresh
+        return fresh
+    }
+
+    private init(_ bands: [SoundingBand]) {
+        let steps = DepthGrid.edgeSteps
+        let (first, last) = DepthGrid.edgeRange
+        let edgeGrid = (0..<steps).map { exp(log(first) + (log(last) - log(first)) * Double($0) / Double(steps - 1)) }
+        let cells = bands.map { DepthGrid.slices($0) }
         func bandShare(_ band: Int, _ edge: Double, _ slope: Double) -> Double {
             var sum = 0.0
             for (rank, weight) in cells[band] { sum += weight / (1 + pow(rank / edge, slope)) }
             return sum
         }
+        // [Band][Stufe] für den breiten Auslauf, [Steigung][Band][Stufe] für den Kern.
+        let tailRows = bands.indices.map { band in
+            edgeGrid.map { bandShare(band, $0 * DepthGrid.tailStretch, DepthGrid.tailSlope) }
+        }
+        let coreRows = DepthGrid.slopes.map { slope in
+            bands.indices.map { band in edgeGrid.map { bandShare(band, $0, slope) } }
+        }
 
-        var nodeShares: [[Double]] = []
+        var nodeShare = bands.map { _ in [Double]() }
         var nodeWords: [Double] = []
         var nodeEdges: [Double] = []
         var nodePrior: [Double] = []
         var nodeTail: [Int] = []
-        let tailCurves = edgeGrid.map { edge in
-            (0..<bandTotal).map { bandShare($0, edge * DepthOdds.tailStretch, DepthOdds.tailSlope) }
-        }
-        let coreCurves = DepthOdds.slopes.map { slope in
-            edgeGrid.map { edge in (0..<bandTotal).map { bandShare($0, edge, slope) } }
-        }
-        for (tailSlot, tail) in DepthOdds.tails.enumerated() {
-            var blockShares: [[Double]] = []
-            var blockWords: [Double] = []
-            var blockEdges: [Double] = []
-            var blockPrior: [Double] = []
-            for (slopeSlot, slope) in DepthOdds.slopes.enumerated() {
-                let curves = edgeGrid.indices.map { step in
-                    (0..<bandTotal).map { (1 - tail) * coreCurves[slopeSlot][step][$0] + tail * tailCurves[step][$0] }
+        for (tailSlot, tail) in DepthGrid.tails.enumerated() {
+            var block: [Double] = []
+            for (slopeSlot, slope) in DepthGrid.slopes.enumerated() {
+                var sizes = [Double](repeating: 0, count: steps)
+                for band in bands.indices {
+                    let row = vDSP.add(vDSP.multiply(1 - tail, coreRows[slopeSlot][band]), vDSP.multiply(tail, tailRows[band]))
+                    nodeShare[band] += row
+                    sizes = vDSP.add(sizes, vDSP.multiply(Double(bands[band].span), row))
                 }
-                let sizes = curves.map { curve in zip(curve, spans).map(*).reduce(0, +) }
                 // Vorwissen: jede Wortschatzgröße gleich möglich (leicht zu kleineren hin), Steigung um 2,5.
                 var weights: [Double] = []
-                for step in sizes.indices {
+                for step in 0..<steps {
                     let left = max(0, step - 1)
-                    let right = min(sizes.count - 1, step + 1)
+                    let right = min(steps - 1, step + 1)
                     let width = abs(sizes[right] - sizes[left]) / Double(max(1, right - left))
                     weights.append(width / max(1, sizes[step]).squareRoot())
                 }
-                let total = max(weights.reduce(0, +), 1e-300)
-                let offset = log(slope / DepthOdds.slopeCentre) / DepthOdds.slopeSpread
-                let slopeWeight = exp(-0.5 * offset * offset)
-                blockShares += curves
-                blockWords += sizes
-                blockEdges += edgeGrid
-                blockPrior += weights.map { $0 / total * slopeWeight }
+                let total = max(vDSP.sum(weights), 1e-300)
+                let offset = log(slope / DepthGrid.slopeCentre) / DepthGrid.slopeSpread
+                block += vDSP.multiply(exp(-0.5 * offset * offset) / total, weights)
+                nodeWords += sizes
+                nodeEdges += edgeGrid
+                nodeTail += Array(repeating: tailSlot, count: steps)
             }
-            let blockTotal = max(blockPrior.reduce(0, +), 1e-300)
-            nodeShares += blockShares
-            nodeWords += blockWords
-            nodeEdges += blockEdges
-            nodePrior += blockPrior.map { $0 / blockTotal }
-            nodeTail += Array(repeating: tailSlot, count: blockWords.count)
+            nodePrior += vDSP.divide(block, max(vDSP.sum(block), 1e-300))
         }
 
-        let guessTotal = DepthOdds.guessWeights.reduce(0, +)
-        let count = nodeWords.count * DepthOdds.guesses.count
-        nodeCount = count
-        var flatYes = [Double](repeating: 0, count: count * bandTotal)
-        var flatShares = [Double](repeating: 0, count: count * bandTotal)
-        var flatWords: [Double] = [], flatEdges: [Double] = [], flatPrior: [Double] = [], flatTail: [Int] = []
-        var fakeYes: [Double] = [], fakeNo: [Double] = []
-        for node in nodeWords.indices {
-            for (guessSlot, guess) in DepthOdds.guesses.enumerated() {
-                let place = flatWords.count
-                for band in 0..<bandTotal {
-                    let share = nodeShares[node][band]
-                    flatShares[band * count + place] = share
-                    flatYes[band * count + place] = min(1 - 1e-6, max(1e-6, guess + (1 - guess) * share))
-                }
-                flatWords.append(nodeWords[node])
-                flatEdges.append(nodeEdges[node])
-                flatPrior.append(nodePrior[node] * DepthOdds.guessWeights[guessSlot] / guessTotal)
-                flatTail.append(nodeTail[node])
-                fakeYes.append(log(guess))
-                fakeNo.append(log(1 - guess))
+        // Jede Kurve mit jeder Raterate; die Rateraten liegen als Blöcke hintereinander.
+        let guessTotal = DepthGrid.guessWeights.reduce(0, +)
+        var flatShare = bands.map { _ in [Double]() }
+        var flatYes = bands.map { _ in [Double]() }
+        var flatWords: [Double] = []
+        var flatEdges: [Double] = []
+        var flatPrior = DepthGrid.tails.map { _ in [Double]() }
+        var fakeYes: [Double] = []
+        var fakeNo: [Double] = []
+        for (guess, weight) in zip(DepthGrid.guesses, DepthGrid.guessWeights) {
+            for band in bands.indices {
+                flatShare[band] += nodeShare[band]
+                flatYes[band] += vDSP.clip(vDSP.add(guess, vDSP.multiply(1 - guess, nodeShare[band])), to: 1e-6...(1 - 1e-6))
             }
+            flatWords += nodeWords
+            flatEdges += nodeEdges
+            for tail in flatPrior.indices {
+                flatPrior[tail] += nodePrior.indices.map { nodeTail[$0] == tail ? nodePrior[$0] * weight / guessTotal : 0 }
+            }
+            fakeYes += Array(repeating: log(guess), count: nodeWords.count)
+            fakeNo += Array(repeating: log(1 - guess), count: nodeWords.count)
         }
+        share = flatShare
         yes = flatYes
-        shares = flatShares
-        logYes = flatYes.map { log($0) }
-        logNo = flatYes.map { log(1 - $0) }
+        logYes = flatYes.map { vForce.log($0) }
+        logNo = flatYes.map { vForce.log(vDSP.add(1, vDSP.multiply(-1, $0))) }
         logFakeYes = fakeYes
         logFakeNo = fakeNo
         words = flatWords
         logWords = flatWords.map { log(max(1, $0)) }
         edges = flatEdges
-        prior = flatPrior
-        tailIndex = flatTail
+        priors = flatPrior
         byWords = flatWords.indices.sorted { (flatWords[$0], $0) < (flatWords[$1], $1) }
         byEdge = flatEdges.indices.sorted { (flatEdges[$0], $0) < (flatEdges[$1], $1) }
-        score = [Double](repeating: 0, count: count)
     }
 
     /// Stützstellen eines Bandes (log-verteilt) mit dem Anteil der Ränge, den sie vertreten.
@@ -157,81 +143,75 @@ public struct DepthOdds: Sendable {
         }
         return cuts
     }
+}
+
+/// Wahrscheinlichkeitsrechnung der Lotung (SPEC § 5): Welche Wortschatz-Kurve passt zu den Antworten?
+///
+/// Modell: Anteil bekannter Wörter auf Rang r = 1 / (1 + (r / a)^k), wahlweise mit einem breiteren Auslauf in die seltenen
+/// Wörter. Ja bei einem Testwort = gekannt oder mit Rate f geraten; Ja bei einem erfundenen Wort = f.
+/// Gerechnet wird auf einem festen Gitter aus a, k, Auslauf und f (Bayes, schwaches Vorwissen), ohne Zufall.
+public struct DepthOdds: Sendable {
+    /// Gewicht der drei Auslauf-Varianten: Wortwahl, Schätzwert, vorsichtiger Bereich.
+    static let pickMix = [0.6, 0.25, 0.15]
+    static let pointMix = [1.0, 0.0, 0.0]
+    static let wideMix = [0.4, 0.3, 0.3]
+
+    private let grid: DepthGrid
+    private let bandCount: Int
+    private let universe: Double
+    private var score: [Double]
+    public private(set) var yesCount = 0
+    public private(set) var wordCount = 0
+
+    public init(stock: SoundingStock) {
+        grid = DepthGrid.cached(stock.bands)
+        bandCount = stock.bands.count
+        universe = Double(stock.universe)
+        score = [Double](repeating: 0, count: grid.count)
+    }
 
     // MARK: Antworten
 
     /// Antwort auf ein echtes Wort (Band) oder ein erfundenes (`nil`).
     public mutating func take(band: Int?, known: Bool, times: Int = 1) {
         guard times > 0 else { return }
-        let factor = Double(times)
+        let row: [Double]
         if let band {
             guard band >= 0 && band < bandCount else { return }
             wordCount += times
             if known { yesCount += times }
-            let start = band * nodeCount
-            let table = known ? logYes : logNo
-            table.withUnsafeBufferPointer { source in
-                score.withUnsafeMutableBufferPointer { target in
-                    for node in 0..<target.count { target[node] += factor * source[start + node] }
-                }
-            }
+            row = known ? grid.logYes[band] : grid.logNo[band]
         } else {
-            let table = known ? logFakeYes : logFakeNo
-            table.withUnsafeBufferPointer { source in
-                score.withUnsafeMutableBufferPointer { target in
-                    for node in 0..<target.count { target[node] += factor * source[node] }
-                }
-            }
+            row = known ? grid.logFakeYes : grid.logFakeNo
         }
+        score = vDSP.add(score, vDSP.multiply(Double(times), row))
     }
 
     /// Nachwahrscheinlichkeit je Gitterpunkt für eine Mischung der Auslauf-Varianten (Summe 1).
-    func posterior(_ mix: [Double]) -> [Double] {
-        let peak = score.max() ?? 0
-        var odds = [Double](repeating: 0, count: nodeCount)
-        var total = 0.0
-        odds.withUnsafeMutableBufferPointer { out in
-            for node in 0..<out.count {
-                let weight = prior[node] * mix[tailIndex[node]]
-                guard weight > 0 else { continue }
-                let value = weight * exp(score[node] - peak)
-                out[node] = value
-                total += value
-            }
-            let scale = 1 / max(total, 1e-300)
-            for node in 0..<out.count { out[node] *= scale }
-        }
-        return odds
+    private func posterior(_ mix: [Double]) -> [Double] {
+        let peak = vDSP.maximum(score)
+        let likelihood = vForce.exp(vDSP.add(-peak, score))
+        var prior = [Double](repeating: 0, count: grid.count)
+        for (weight, part) in zip(mix, grid.priors) where weight > 0 { prior = vDSP.add(prior, vDSP.multiply(weight, part)) }
+        let odds = vDSP.multiply(prior, likelihood)
+        return vDSP.divide(odds, max(vDSP.sum(odds), 1e-300))
     }
 
     /// Band, dessen nächstes Wort die Wortschatzgröße am stärksten klärt: Cov(log N, Ja)² / Var(Ja).
     public func sharpestBand(among open: [Int]) -> Int? {
         guard !open.isEmpty else { return nil }
         let odds = posterior(DepthOdds.pickMix)
+        let sized = vDSP.multiply(odds, grid.logWords)
+        let meanSize = vDSP.sum(sized)
         var best = open[0]
         var bestGain = -1.0
-        odds.withUnsafeBufferPointer { odds in
-            logWords.withUnsafeBufferPointer { size in
-                yes.withUnsafeBufferPointer { yes in
-                    var meanSize = 0.0
-                    for node in 0..<odds.count { meanSize += odds[node] * size[node] }
-                    for band in open {
-                        let start = band * nodeCount
-                        var meanYes = 0.0
-                        var joint = 0.0
-                        for node in 0..<odds.count {
-                            let part = odds[node] * yes[start + node]
-                            meanYes += part
-                            joint += part * size[node]
-                        }
-                        let covariance = joint - meanSize * meanYes
-                        let gain = covariance * covariance / max(1e-12, meanYes * (1 - meanYes))
-                        if gain > bestGain {
-                            bestGain = gain
-                            best = band
-                        }
-                    }
-                }
+        for band in open {
+            let meanYes = vDSP.dot(odds, grid.yes[band])
+            let covariance = vDSP.dot(sized, grid.yes[band]) - meanSize * meanYes
+            let gain = covariance * covariance / max(1e-12, meanYes * (1 - meanYes))
+            if gain > bestGain {
+                bestGain = gain
+                best = band
             }
         }
         return best
@@ -252,32 +232,31 @@ public struct DepthOdds: Sendable {
     public func finding() -> Finding {
         let plain = posterior(DepthOdds.pointMix)
         let wide = posterior(DepthOdds.wideMix)
-        let middle = quantile(0.5, odds: plain, order: byWords, values: words)
-        let low = min(quantile(0.05, odds: plain, order: byWords, values: words),
-                      quantile(0.05, odds: wide, order: byWords, values: words))
-        let high = max(quantile(0.95, odds: plain, order: byWords, values: words),
-                       quantile(0.95, odds: wide, order: byWords, values: words))
-        var curve = [Double](repeating: 0, count: bandCount)
-        for band in 0..<bandCount {
-            for node in 0..<nodeCount where plain[node] > 0 { curve[band] += plain[node] * shares[band * nodeCount + node] }
-        }
-        return Finding(words: min(universe, middle), low: max(0, low), high: min(universe, high),
-                       edge: min(universe, quantile(0.5, odds: plain, order: byEdge, values: edges)), shares: curve)
+        let inner = quantiles([0.05, 0.5, 0.95], odds: plain, order: grid.byWords, values: grid.words)
+        let outer = quantiles([0.05, 0.95], odds: wide, order: grid.byWords, values: grid.words)
+        let edge = quantiles([0.5], odds: plain, order: grid.byEdge, values: grid.edges)[0]
+        return Finding(words: min(universe, inner[1]), low: max(0, min(inner[0], outer[0])),
+                       high: min(universe, max(inner[2], outer[1])), edge: min(universe, edge),
+                       shares: grid.share.map { vDSP.dot(plain, $0) })
     }
 
-    private func quantile(_ level: Double, odds: [Double], order: [Int], values: [Double]) -> Double {
+    /// Linear interpolierte Quantile (aufsteigende `levels`) einer Verteilung über die Gitterpunkte.
+    private func quantiles(_ levels: [Double], odds: [Double], order: [Int], values: [Double]) -> [Double] {
+        var found: [Double] = []
         var sum = 0.0
         var lastSum = 0.0
         var lastValue = values[order[0]]
         for node in order where odds[node] > 0 {
             lastSum = sum
             sum += odds[node]
-            if sum >= level {
-                let part = sum > lastSum ? (level - lastSum) / (sum - lastSum) : 1
-                return lastValue + part * (values[node] - lastValue)
+            while found.count < levels.count, sum >= levels[found.count] {
+                let part = sum > lastSum ? (levels[found.count] - lastSum) / (sum - lastSum) : 1
+                found.append(lastValue + part * (values[node] - lastValue))
             }
+            if found.count == levels.count { break }
             lastValue = values[node]
         }
-        return lastValue
+        while found.count < levels.count { found.append(lastValue) }
+        return found
     }
 }

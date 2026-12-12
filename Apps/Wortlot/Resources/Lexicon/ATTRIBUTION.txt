@@ -18,16 +18,19 @@ https://creativecommons.org/licenses/by-sa/4.0/
   Zenodo. https://doi.org/10.5281/zenodo.7199437
   wordfreq contains data from: Google Books Ngrams (http://books.google.com/ngrams);
   OPUS OpenSubtitles 2018 (attribution to OpenSubtitles, http://www.opensubtitles.org);
-  the SUBTLEX word lists by Marc Brysbaert et al. (SUBTLEX-US, SUBTLEX-UK, SUBTLEX-DE and
-  others; SUBTLEX is freely available data); and the Creative Commons sources
+  the SUBTLEX word lists by Marc Brysbaert et al. (SUBTLEX-US, SUBTLEX-UK, SUBTLEX-CH, SUBTLEX-DE,
+  SUBTLEX-NL; freely available data, http://crr.ugent.be/programs-data/subtitle-frequencies); and the Creative Commons sources
   Wikipedia, the Leeds Internet Corpus (University of Leeds) and ParaCrawl, as well as
   News Crawl, Global Voices, OSCAR, Reddit and Twitter.
 * Pseudowords were generated locally by Wortlot and are not taken from any source.
 * The test method follows the yes/no vocabulary test principle (LexTALE: Lemhöfer &
   Broersma 2012; Brysbaert et al. 2016). No test items were copied from these studies.
 
-Changes: entries were selected by frequency, filtered for family-friendly content,
-shortened and reformatted. The material is provided "as is" without warranty.
+Changes: entries were selected by frequency, filtered for family-friendly content and
+against technical terms, shortened, in part joined from two senses, and reformatted.
+The same files are available without any technical protection at
+https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/ - the license applies in full.
+The material is provided "as is" without warranty.
 
 DEUTSCH
 Die Wortlisten, Bedeutungen, Beispielsätze und Herkunftsangaben dieser App („Lexikon“)
@@ -43,12 +46,15 @@ International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/dee
   Ausgelesen mit Wiktextract von Tatu Ylonen (https://kaikki.org).
 * wordfreq 3 von Robyn Speer (https://github.com/rspeer/wordfreq), Worthäufigkeiten,
   Daten unter CC BY-SA 4.0. Enthält Daten aus Google Books Ngrams, OPUS OpenSubtitles 2018
-  (Namensnennung OpenSubtitles), den SUBTLEX-Wortlisten von Marc Brysbaert u. a.
-  (SUBTLEX ist frei verfügbar), Wikipedia, dem Leeds Internet Corpus, ParaCrawl,
+  (Namensnennung OpenSubtitles), den SUBTLEX-Wortlisten von Marc Brysbaert u. a. (frei
+  verfügbare Daten, http://crr.ugent.be/programs-data/subtitle-frequencies), Wikipedia, dem Leeds Internet Corpus, ParaCrawl,
   News Crawl, Global Voices, OSCAR, Reddit und Twitter.
 * Die Pseudowörter wurden von Wortlot lokal erzeugt und stammen aus keiner Quelle.
 * Das Testverfahren folgt dem Ja/Nein-Prinzip (LexTALE: Lemhöfer & Broersma 2012;
   Brysbaert u. a. 2016). Es wurden keine Testwörter aus diesen Studien übernommen.
 
-Änderungen: Einträge nach Häufigkeit ausgewählt, auf Familientauglichkeit gefiltert,
-gekürzt und umformatiert. Bereitstellung ohne Gewähr.
+Änderungen: Einträge nach Häufigkeit ausgewählt, auf Familientauglichkeit und gegen
+Fachbegriffe gefiltert, gekürzt, teils aus zwei Bedeutungen zusammengefügt und umformatiert.
+Dieselben Dateien stehen ohne technischen Kopierschutz unter
+https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/ - die Lizenz gilt uneingeschränkt.
+Bereitstellung ohne Gewähr.
