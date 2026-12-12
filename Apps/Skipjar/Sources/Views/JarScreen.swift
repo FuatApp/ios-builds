@@ -220,7 +220,7 @@ struct FigureTile: View {
     var body: some View {
         VStack(spacing: 4) {
             Text(value).font(JarInk.display(22)).minimumScaleFactor(0.6).lineLimit(1)
-            Text(caption).font(.caption).opacity(0.75).multilineTextAlignment(.center)
+            Text(caption).font(.caption).opacity(0.75).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
         }
         .padding(.vertical, 14)
         .padding(.horizontal, 6)

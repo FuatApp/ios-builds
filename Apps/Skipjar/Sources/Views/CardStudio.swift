@@ -137,7 +137,7 @@ struct DayCard: View {
                     .frame(height: 230)
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(PostcardFacts.lines(facts), id: \.self) { line in
-                        Text(line).font(.system(size: 18, weight: .semibold, design: .serif))
+                        Text(line).font(.system(size: 18, weight: .semibold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     Text("card.estimate").font(.system(size: 11)).opacity(0.7)
                 }

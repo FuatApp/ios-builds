@@ -75,10 +75,10 @@
 /* Jar */
 "jar.picture.a11y" = "Glas mit %1$ld von %2$ld Tagen";
 "jar.figure.kept" = "Tage geschafft";
-"jar.figure.avoided.sugar" = "Zucker weggelassen (geschätzt)";
-"jar.figure.avoided.alcohol" = "Drinks weggelassen (geschätzt)";
-"jar.figure.avoided.scrolling" = "Stunden zurück (geschätzt)";
-"jar.figure.avoided.custom" = "gespart (geschätzt)";
+"jar.figure.avoided.sugar" = "Zucker weniger (ca.)";
+"jar.figure.avoided.alcohol" = "Drinks weniger (ca.)";
+"jar.figure.avoided.scrolling" = "Stunden zurück (ca.)";
+"jar.figure.avoided.custom" = "gespart (ca.)";
 "jar.figure.jokers" = "Joker übrig";
 "jar.upcoming" = "Noch %ld Tage";
 "jar.upcoming.hint" = "Lad jetzt deine Freunde ein, dann startet ihr alle am selben Tag.";
@@ -211,8 +211,8 @@
 "card.of" = "von %1$ld · %2$@";
 "card.certificate.head" = "Geschafft.";
 "card.certificate.line" = "%1$@ hat %2$ld von %3$ld Tagen durchgehalten.";
-"card.line.sugar" = "%@ Zucker weggelassen";
-"card.line.drinks" = "%ld Drinks weggelassen";
+"card.line.sugar" = "%@ Zucker weniger";
+"card.line.drinks" = "%ld Drinks weniger";
 "card.line.hours" = "%ld Stunden Scrollen zurück";
 "card.line.money" = "%@ gespart";
 "card.line.kept" = "%ld Tage geschafft";
