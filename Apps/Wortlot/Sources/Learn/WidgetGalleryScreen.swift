@@ -12,7 +12,7 @@ struct WidgetGalleryScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn(width: 600) {
                     VStack(alignment: .leading, spacing: 0) {
                         LegendCaption(text: Lingo.t("gallery.caption"))
@@ -58,6 +58,7 @@ struct WidgetGalleryScreen: View {
 
     private func homeTile(_ shape: SlipShape) -> some View {
         SlipFace(shape: shape, word: word)
+            .dynamicTypeSize(.large)
             .padding(16)
             .background(ChartHue.water)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -79,6 +80,7 @@ struct WidgetGalleryScreen: View {
                 .background(Color.white.opacity(0.14))
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
+        .dynamicTypeSize(.large)
         .foregroundStyle(Color.white)
         .padding(.vertical, 22)
         .frame(maxWidth: .infinity)

@@ -22,12 +22,13 @@ struct DepthProfile: View {
     var body: some View {
         Canvas { context, size in
             guard bands.count == reading.shares.count, let first = bands.first, let last = bands.last else { return }
-            let left = log(Double(max(1, first.rankFrom)))
+            // Die ersten 300 Ränge kennt praktisch jeder; sie würden sonst die halbe Achse füllen.
+            let left = log(Double(max(300, first.rankFrom)))
             let right = log(Double(max(2, last.rankTo)))
             let span = max(0.001, right - left)
             let labelRoom: CGFloat = showsLabels ? 18 : 0
             let height = size.height - labelRoom
-            func x(_ logRank: Double) -> CGFloat { CGFloat((logRank - left) / span) * size.width }
+            func x(_ logRank: Double) -> CGFloat { min(size.width, max(0, CGFloat((logRank - left) / span) * size.width)) }
             func y(_ share: Double) -> CGFloat { height * CGFloat(1 - share) }
 
             var curve = Path()
@@ -68,12 +69,12 @@ struct DepthProfile: View {
 
             guard showsLabels else { return }
             for tick in [1_000, 10_000, 50_000] where Double(tick) > exp(left) && Double(tick) < exp(right) {
-                let tx = x(log(Double(tick)))
+                let tx = min(size.width - 22, max(22, x(log(Double(tick)))))
                 let label = Text(verbatim: Lingo.count(tick)).font(Letter.sounding(9)).foregroundColor(ChartHue.faint)
                 context.draw(label, at: CGPoint(x: tx, y: height + 9), anchor: .center)
             }
         }
         .accessibilityElement()
-        .accessibilityLabel(Lingo.f("profile.a11y", Lingo.count(reading.edgeRank)))
+        .accessibilityLabel(Lingo.f("profile.a11y", Lingo.count(reading.edgeShown)))
     }
 }

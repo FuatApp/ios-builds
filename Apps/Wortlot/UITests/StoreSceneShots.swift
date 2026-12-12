@@ -44,6 +44,13 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(element("result.estimate").waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.6)
         snap(app, language, 2, "result")
+        let card = app.buttons["result.card.share"]
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        card.tap()
+        XCTAssertTrue(app.buttons["card.send"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 0.6)
+        extra(app, language, "card")
+        app.buttons["card.away"].tap()
 
         // 3 Duell: erste Frage läuft.
         tab(2)
@@ -59,6 +66,7 @@ final class ScreenshotTests: XCTestCase {
         tab(0)
         let widgets = app.buttons["today.widgets"]
         XCTAssertTrue(widgets.waitForExistence(timeout: 10))
+        extra(app, language, "today")
         widgets.tap()
         XCTAssertTrue(element("gallery.root").waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.6)
@@ -82,6 +90,14 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["offer.buy"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.8)
         snap(app, language, 6, "plan")
+    }
+
+    /// Nur zur Sichtprüfung, kein Store-Bild.
+    private func extra(_ app: XCUIApplication, _ language: String, _ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "extra_" + language + "_" + name
+        shot.lifetime = .keepAlways
+        add(shot)
     }
 
     private func snap(_ app: XCUIApplication, _ language: String, _ number: Int, _ name: String) {

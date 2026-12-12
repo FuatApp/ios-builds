@@ -21,6 +21,9 @@ public struct SoundingReading: Codable, Sendable, Equatable {
     public let universe: Int
     public let itemCount: Int
 
+    /// Kante für die Anzeige, auf Hunderter gerundet (mehr Genauigkeit gibt die Messung nicht her).
+    public var edgeShown: Int { Int((Double(edgeRank) / 100).rounded()) * 100 }
+
     public var depthStage: Int { DepthScale.stage(estimate: estimate, universe: universe) }
 }
 

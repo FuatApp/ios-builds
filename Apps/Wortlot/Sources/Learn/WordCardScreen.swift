@@ -12,7 +12,7 @@ struct WordCardScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn {
                     if let world = logbook.world, let entry = logbook.entry(entryID) {
                         VStack(alignment: .leading, spacing: 0) {
@@ -20,7 +20,9 @@ struct WordCardScreen: View {
                                 .padding(.top, 12)
                             Hairline(color: ChartHue.ink).padding(.top, 8)
                             GlossPage(entry: entry, world: world, headSize: 50)
-                                .padding(.vertical, 20)
+                                .padding(18)
+                                .background(ChartHue.leaf)
+                                .padding(.bottom, 14)
                                 .accessibilityIdentifier("word.page")
                             Hairline()
                             status(entry, world: world)
@@ -67,6 +69,7 @@ struct WordCardScreen: View {
         guard let card else { return Lingo.t("word.status.new") }
         if card.box >= RecallBoxes.seatedFrom { return Lingo.t("word.status.seated") }
         let wait = max(0, card.dueDay - logbook.today)
+        if wait == 1 { return Lingo.f("word.status.tomorrow", card.box) }
         return wait == 0 ? Lingo.t("word.status.due") : Lingo.f("word.status.box", card.box, wait)
     }
 

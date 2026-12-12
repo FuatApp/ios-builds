@@ -9,7 +9,7 @@ struct WorldPickScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn(width: 560) {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .top) {

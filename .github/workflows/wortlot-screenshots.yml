@@ -81,8 +81,13 @@ jobs:
               folder = os.path.dirname(manifest)
               for test in json.load(open(manifest)):
                   for item in test.get("attachments", []):
-                      hit = name_re.match(item.get("suggestedHumanReadableName") or "")
+                      human = item.get("suggestedHumanReadableName") or ""
+                      hit = name_re.match(human)
                       source = os.path.join(folder, item["exportedFileName"])
+                      side = re.match(r"^extra_([a-z]+_[a-z]+)", human)
+                      if side and source.lower().endswith(".png"):
+                          os.makedirs(f"build/storebilder/{geraet}/extra", exist_ok=True)
+                          shutil.copy(source, f"build/storebilder/{geraet}/extra/{side.group(1)}.png")
                       if not hit or not source.lower().endswith(".png"):
                           continue
                       target = f"build/storebilder/{geraet}/{hit.group(1)}_{hit.group(2)}_{hit.group(3)}.png"

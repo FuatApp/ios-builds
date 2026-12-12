@@ -96,13 +96,43 @@ struct ChartPage<Content: View>: View {
 
 /// Lesespalte: auf dem iPad mittig und nicht breiter als eine Buchseite.
 struct ReadingColumn<Content: View>: View {
+    @Environment(\.horizontalSizeClass) private var widthClass
     var width: CGFloat = 620
     @ViewBuilder var content: Content
+    private var wide: Bool { widthClass == .regular }
 
     var body: some View {
         content
-            .frame(maxWidth: width, alignment: .leading)
+            .modifier(WideReading())
+            .frame(maxWidth: wide ? width * 1.2 : width, alignment: .leading)
             .frame(maxWidth: .infinity)
+    }
+}
+
+/// iPad: Buchschrift zwei Stufen größer, sonst wirkt die Seite leer. Größere Systemeinstellungen gelten weiter.
+struct WideReading: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var widthClass
+
+    func body(content: Content) -> some View {
+        if widthClass == .regular {
+            content.dynamicTypeSize(.xxLarge...)
+        } else {
+            content
+        }
+    }
+}
+
+/// Seite, die kurzen Inhalt auf dem iPad senkrecht mittig setzt und längeren ganz normal scrollt.
+struct PageScroll<Content: View>: View {
+    @Environment(\.horizontalSizeClass) private var widthClass
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        GeometryReader { page in
+            ScrollView {
+                content.frame(minHeight: widthClass == .regular ? page.size.height * 0.94 : nil, alignment: .center)
+            }
+        }
     }
 }
 

@@ -28,7 +28,7 @@ struct DuelHubScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn(width: 600) {
                     VStack(alignment: .leading, spacing: 0) {
                         LegendCaption(text: Lingo.t("duel.caption"))

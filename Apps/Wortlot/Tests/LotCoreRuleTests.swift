@@ -334,6 +334,8 @@ final class LotCoreRuleTests: XCTestCase {
         XCTAssertEqual(picks, BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 77, skipping: [], knownHeads: []))
         XCTAssertNotEqual(picks, BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_501, salt: 77, skipping: [], knownHeads: []))
         XCTAssertNotEqual(picks, BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 78, skipping: [], knownHeads: []))
+        let ahead = BeyondEdge.aheadCount(entries, edge: edge, skipping: [], knownHeads: [])
+        XCTAssertEqual(ahead, entries.filter { $0.safe && (12_000...30_000).contains($0.rank) }.count, "nur Wörter hinter der Kante")
         let learned = Set(picks.map(\.id))
         let known: Set<String> = [entries[100].headKey]
         let next = BeyondEdge.pick(entries, edge: edge, count: 10, day: 20_500, salt: 77, skipping: learned, knownHeads: known)

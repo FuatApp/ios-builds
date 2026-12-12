@@ -19,7 +19,7 @@ struct DuelPlayScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn(width: 600) {
                     VStack(alignment: .leading, spacing: 0) {
                         if case .verdict(let theirs, let theirTime) = session.kind {

@@ -39,7 +39,7 @@ struct SoundingCard: View {
                 Text(DepthWords.name(reading.depthStage))
                     .font(Letter.serifStrong(22))
                 Spacer()
-                Text(Lingo.f("card.edge", Lingo.count(reading.edgeRank)))
+                Text(Lingo.f("card.edge", Lingo.count(reading.edgeShown)))
                     .font(Letter.sounding(11))
                     .foregroundStyle(ChartHue.pencil)
             }

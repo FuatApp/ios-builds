@@ -8,7 +8,7 @@ struct SourcesScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn(width: 640) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(Lingo.t("sources.title"))
@@ -66,7 +66,7 @@ struct BookmarkScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(Lingo.t("bookmarks.title"))

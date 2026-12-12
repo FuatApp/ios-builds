@@ -11,6 +11,7 @@ struct SoundingResultScreen: View {
     let freshFromSounding: Bool
     @State private var planOpen = false
     @State private var cardImage: UIImage?
+    @State private var cardOpen = false
 
     private var reading: SoundingReading { record.reading }
     private var bands: [SoundingBand] { logbook.shelf.stock(record.world)?.bands ?? [] }
@@ -30,7 +31,7 @@ struct SoundingResultScreen: View {
                 }
                 .padding(.horizontal, 8)
             }
-            ScrollView {
+            PageScroll {
                 ReadingColumn {
                     VStack(alignment: .leading, spacing: 0) {
                         if reading.trust == .void {
@@ -116,7 +117,7 @@ struct SoundingResultScreen: View {
     private var edgeBlock: some View {
         VStack(alignment: .leading, spacing: 6) {
             LegendCaption(text: Lingo.t("result.edge.caption"), tint: ChartHue.pencil)
-            Text(Lingo.f("result.edge", Lingo.count(reading.edgeRank)))
+            Text(Lingo.f("result.edge", Lingo.count(reading.edgeShown)))
                 .font(Letter.serif(17))
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -139,12 +140,10 @@ struct SoundingResultScreen: View {
                 .accessibilityIdentifier("result.plan")
             }
             if let cardImage {
-                ShareLink(item: Image(uiImage: cardImage),
-                          preview: SharePreview(Lingo.t("card.caption"), image: Image(uiImage: cardImage))) {
-                    Text(Lingo.t("result.share"))
-                }
-                .buttonStyle(StampButton(filled: false))
-                .accessibilityIdentifier("result.card.share")
+                Button(Lingo.t("result.share")) { cardOpen = true }
+                    .buttonStyle(StampButton(filled: false))
+                    .accessibilityIdentifier("result.card.share")
+                    .sheet(isPresented: $cardOpen) { CardSendSheet(picture: cardImage) }
             }
             Button(Lingo.t("result.challenge")) {
                 helm.challengeRequested = true
@@ -175,6 +174,42 @@ struct SoundingResultScreen: View {
             }
             .buttonStyle(StampButton())
             .accessibilityIdentifier("result.again")
+        }
+    }
+}
+
+/// Vorschau der Ergebniskarte, darunter Teilen (Story, Nachrichten, „Bild sichern“).
+struct CardSendSheet: View {
+    @Environment(\.dismiss) private var putAway
+    let picture: UIImage
+
+    var body: some View {
+        ChartPage {
+            VStack(spacing: 16) {
+                HStack {
+                    Spacer()
+                    Button { putAway() } label: {
+                        Image(systemName: "xmark").font(.system(size: 17, weight: .medium)).frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(Lingo.t("common.close"))
+                    .accessibilityIdentifier("card.away")
+                }
+                Image(uiImage: picture)
+                    .resizable()
+                    .scaledToFit()
+                    .shadow(color: ChartHue.ink.opacity(0.25), radius: 14, y: 6)
+                    .accessibilityLabel(Lingo.t("card.caption"))
+                    .accessibilityIdentifier("card.picture")
+                ShareLink(item: Image(uiImage: picture),
+                          preview: SharePreview(Lingo.t("card.caption"), image: Image(uiImage: picture))) {
+                    Text(Lingo.t("card.send"))
+                }
+                .buttonStyle(StampButton())
+                .frame(maxWidth: 460)
+                .accessibilityIdentifier("card.send")
+            }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 20)
         }
     }
 }

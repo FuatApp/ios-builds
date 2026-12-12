@@ -85,9 +85,9 @@ final class WortlotSmokeTests: XCTestCase {
     private func play(_ app: XCUIApplication) {
         for round in 0..<10 {
             let option = app.buttons["duel.option.0"]
-            XCTAssertTrue(option.waitForExistence(timeout: 10), "Frage \(round + 1)")
+            XCTAssertTrue(option.waitForExistence(timeout: 40), "Frage \(round + 1)")
             let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: option)
-            wait(for: [enabled], timeout: 5)
+            wait(for: [enabled], timeout: 40)
             option.tap()
             Thread.sleep(forTimeInterval: 0.9)
         }

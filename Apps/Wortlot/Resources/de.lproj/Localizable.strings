@@ -21,6 +21,7 @@
 "card.edge" = "Kante · Rang %@";
 "card.footer" = "Wie tief reicht deiner?";
 "card.range" = "Bereich %@–%@";
+"card.send" = "Teilen";
 "card.words" = "Wörter in meinem Wortschatz";
 "common.cancel" = "Abbrechen";
 "common.close" = "Schließen";
@@ -28,7 +29,7 @@
 "depth.note.0" = "Du kennst einen Teil der häufigsten Wörter. Jedes neue Wort hinter der Kante bringt hier besonders viel.";
 "depth.note.1" = "Der Grundwortschatz sitzt in weiten Teilen. Hinter der Kante beginnen Wörter, die in Zeitungen und Sachbüchern ständig vorkommen.";
 "depth.note.2" = "Du kennst einen soliden Teil der häufigen Wörter. Hinter der Kante liegt der Wortschatz von Sachtexten und Debatten.";
-"depth.note.3" = "Du kennst gut ein Drittel des gemessenen Universums. Hinter der Kante beginnen präzise, gehobene Wörter.";
+"depth.note.3" = "Du kennst ungefähr ein Drittel des gemessenen Universums. Hinter der Kante beginnen präzise, gehobene Wörter.";
 "depth.note.4" = "Du kennst fast die Hälfte des gemessenen Universums. Hinter der Kante liegen seltene, genaue Wörter.";
 "depth.note.5" = "Du kennst mehr als die Hälfte des gemessenen Universums, auch viele seltene Wörter.";
 "depth.note.6" = "Du kennst den größten Teil des gemessenen Universums. Hinter deiner Kante liegt vor allem Fach- und Liebhaberwortschatz.";
@@ -98,7 +99,7 @@
 "inserat.notice.caption" = "Gratisversion";
 "inserat.notice.go" = "Weiter";
 "inserat.notice.title" = "Ein kleines Banner";
-"kasse.ahead" = "Hinter deiner Kante liegen ≈ %@ Wörter, die du wahrscheinlich noch nicht kennst.";
+"kasse.ahead" = "Hinter deiner Kante liegen ≈ %@ Wörter, die du wahrscheinlich noch nicht kennst.";
 "kasse.buy.life" = "Für %@ freischalten";
 "kasse.buy.trial" = "7 Tage gratis testen";
 "kasse.buy.year" = "Jahresabo starten";
@@ -126,7 +127,7 @@
 "kasse.perks.caption" = "Mit Pro";
 "kasse.privacy" = "Datenschutz";
 "kasse.restore" = "Käufe wiederherstellen";
-"kasse.terms" = "Nutzungsbedingungen (EULA)";
+"kasse.terms" = "Nutzungsbedingungen";
 "kasse.title" = "Mehr Wörter, beide Welten, keine Werbung.";
 "kasse.trial.badge" = "7 Tage gratis";
 "kasse.weeks" = "%ld Wochen";
@@ -185,11 +186,11 @@
 "result.caption" = "Ergebnis der Lotung";
 "result.caption.precise" = "Ergebnis der Präzisionslotung";
 "result.challenge" = "Freund herausfordern";
-"result.edge" = "Ab Rang %@ der Häufigkeitsliste kennst du Wörter meist nicht mehr sicher. Genau dahinter liegen deine Tageswörter.";
+"result.edge" = "Etwa ab Rang %@ der Häufigkeitsliste kennst du Wörter meist nicht mehr sicher. Genau dahinter liegen deine Tageswörter.";
 "result.edge.caption" = "Deine Kante";
-"result.method" = "Verfahren: Ja/Nein-Erkennung mit eingestreuten Fantasiewörtern, korrigiert um die Rateneigung, geglättet über Häufigkeitsbänder; Bereich per Bootstrap (300 Wiederholungen). Vorbild: Brysbaert, Stevens, Mandera & Keuleers (2016), Frontiers in Psychology. Gezählt werden die häufigsten Grundformen der Wortwelt. Kein IQ-Test.";
+"result.method" = "Verfahren: Ja/Nein-Erkennung mit eingestreuten Fantasiewörtern, korrigiert um die Rateneigung, geglättet über Häufigkeitsbänder; Bereich per Bootstrap (300 Wiederholungen): Er zeigt die Streuung deiner Antworten, der wahre Wert kann auch knapp daneben liegen. Vorbild: Brysbaert, Stevens, Mandera & Keuleers (2016), Frontiers in Psychology. Gezählt werden die häufigsten Grundformen der Wortwelt. Kein IQ-Test.";
 "result.plan" = "Dein Lernplan";
-"result.range" = "90-%%-Bereich: %@ bis %@";
+"result.range" = "Bereich: %@ bis %@";
 "result.shaky" = "Unsicher: Du hast einige erfundene Wörter als bekannt markiert. Die Zahl ist deshalb ungenauer.";
 "result.share" = "Ergebniskarte teilen";
 "result.void.again" = "Neu loten";
@@ -251,6 +252,7 @@
 "word.status.due" = "heute fällig";
 "word.status.new" = "neu";
 "word.status.seated" = "sitzt · aktiver Wortschatz";
+"word.status.tomorrow" = "Kasten %ld · morgen wieder";
 "world.de.line" = "Bildungssprache und Fremdwörter: Ambiguität, lakonisch, Usus.";
 "world.de.name" = "Deutsch";
 "world.en.line" = "Englische Welt: gehobener Wortschatz wie laconic, ubiquitous.";

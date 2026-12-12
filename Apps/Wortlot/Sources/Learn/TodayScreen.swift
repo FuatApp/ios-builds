@@ -10,7 +10,7 @@ struct TodayScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn {
                     VStack(alignment: .leading, spacing: 0) {
                         header

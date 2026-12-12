@@ -40,8 +40,8 @@ struct PaywallScreen: View {
                     ReadingColumn(width: 560) {
                         VStack(alignment: .leading, spacing: 0) {
                             reckoning
-                            perkList
                             plans
+                            perkList
                         }
                         .padding(.horizontal, 24)
                         .padding(.bottom, 12)
@@ -50,6 +50,7 @@ struct PaywallScreen: View {
                 checkout
             }
         }
+        .onAppear { kasse.outcome = .none }
         .onChange(of: kasse.isPro) { _, isPro in
             if isPro { closeSheet() }
         }
@@ -151,16 +152,16 @@ struct PaywallScreen: View {
                     .font(Letter.sounding(16))
                     .foregroundStyle(chosen ? ChartHue.pencil : ChartHue.faint)
                 VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 8) {
-                        Text(title).font(Letter.serifStrong(19))
-                        if let badge {
-                            Text(badge.uppercased())
-                                .font(Letter.caps(9))
-                                .tracking(1)
-                                .padding(.horizontal, 5).padding(.vertical, 2)
-                                .foregroundStyle(ChartHue.water)
-                                .background(ChartHue.pencil)
-                        }
+                    Text(title).font(Letter.serifStrong(19))
+                    if let badge {
+                        Text(badge.uppercased())
+                            .font(Letter.caps(10))
+                            .tracking(1)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .padding(.horizontal, 6).padding(.vertical, 3)
+                            .foregroundStyle(ChartHue.water)
+                            .background(ChartHue.pencil)
                     }
                     Text(note).font(Letter.serif(14)).foregroundStyle(ChartHue.faint)
                 }
@@ -170,6 +171,7 @@ struct PaywallScreen: View {
                     .multilineTextAlignment(.trailing)
             }
             .padding(14)
+            .background(chosen ? ChartHue.leaf : Color.clear)
             .overlay(Rectangle().stroke(chosen ? ChartHue.deep : ChartHue.hairline, lineWidth: chosen ? 1.6 : 0.8))
             .contentShape(Rectangle())
         }
@@ -204,7 +206,7 @@ struct PaywallScreen: View {
             if let message = outcomeText {
                 Text(message).font(Letter.serifItalic(13)).foregroundStyle(ChartHue.pencil)
             }
-            HStack(spacing: 18) {
+            HStack(spacing: 14) {
                 Button(Lingo.t("kasse.restore")) { Task { await kasse.reclaim() } }
                     .accessibilityIdentifier("offer.restore")
                 if let eula = ShoreLinks.eula {
@@ -216,7 +218,7 @@ struct PaywallScreen: View {
                         .accessibilityIdentifier("offer.privacy")
                 }
             }
-            .font(Letter.serif(13))
+            .font(Letter.serif(12))
             .foregroundStyle(ChartHue.deep)
             .lineLimit(1)
             .minimumScaleFactor(0.75)

@@ -21,6 +21,7 @@
 "card.edge" = "edge · rank %@";
 "card.footer" = "How deep does yours go?";
 "card.range" = "range %@–%@";
+"card.send" = "Share";
 "card.words" = "words in my vocabulary";
 "common.cancel" = "Cancel";
 "common.close" = "Close";
@@ -28,7 +29,7 @@
 "depth.note.0" = "You know part of the most common words. Every new word past your edge pays off a lot here.";
 "depth.note.1" = "Much of the core vocabulary is in place. Past your edge are words that turn up constantly in newspapers and non-fiction.";
 "depth.note.2" = "You know a solid share of the frequent words. Past your edge lies the vocabulary of articles and debate.";
-"depth.note.3" = "You know a good third of the measured range. Past your edge, precise and elevated words begin.";
+"depth.note.3" = "You know roughly a third of the measured range. Past your edge, precise and elevated words begin.";
 "depth.note.4" = "You know nearly half of the measured range. Past your edge lie rare, exact words.";
 "depth.note.5" = "You know more than half of the measured range, including many rare words.";
 "depth.note.6" = "You know most of the measured range. Past your edge lies mostly specialist and connoisseur vocabulary.";
@@ -98,7 +99,7 @@
 "inserat.notice.caption" = "Free version";
 "inserat.notice.go" = "Continue";
 "inserat.notice.title" = "One small banner";
-"kasse.ahead" = "Past your edge lie ≈ %@ words you probably don’t know yet.";
+"kasse.ahead" = "Past your edge lie ≈ %@ words you probably don’t know yet.";
 "kasse.buy.life" = "Unlock for %@";
 "kasse.buy.trial" = "Try 7 days free";
 "kasse.buy.year" = "Start yearly plan";
@@ -126,7 +127,7 @@
 "kasse.perks.caption" = "With Pro";
 "kasse.privacy" = "Privacy Policy";
 "kasse.restore" = "Restore purchases";
-"kasse.terms" = "Terms of Use (EULA)";
+"kasse.terms" = "Terms of Use";
 "kasse.title" = "More words, both worlds, no ads.";
 "kasse.trial.badge" = "7 days free";
 "kasse.weeks" = "%ld weeks";
@@ -185,11 +186,11 @@
 "result.caption" = "Sounding result";
 "result.caption.precise" = "Precision sounding result";
 "result.challenge" = "Challenge a friend";
-"result.edge" = "From rank %@ on the frequency list, you mostly stop knowing words for sure. Your daily words come from just past that point.";
+"result.edge" = "From about rank %@ on the frequency list, you mostly stop knowing words for sure. Your daily words come from just past that point.";
 "result.edge.caption" = "Your edge";
-"result.method" = "Method: yes/no recognition with made-up words mixed in, corrected for guessing, smoothed across frequency bands; range by bootstrap (300 resamples). Based on Brysbaert, Stevens, Mandera & Keuleers (2016), Frontiers in Psychology. Counts the most frequent base forms of the word world. Not an IQ test.";
+"result.method" = "Method: yes/no recognition with made-up words mixed in, corrected for guessing, smoothed across frequency bands; range by bootstrap (300 resamples): it shows the spread of your answers, and the true value can lie just outside it. Based on Brysbaert, Stevens, Mandera & Keuleers (2016), Frontiers in Psychology. Counts the most frequent base forms of the word world. Not an IQ test.";
 "result.plan" = "Your learning plan";
-"result.range" = "90%% range: %@ to %@";
+"result.range" = "Range: %@ to %@";
 "result.shaky" = "Uncertain: you marked some made-up words as known, so this number is less precise.";
 "result.share" = "Share result card";
 "result.void.again" = "Sound again";
@@ -251,6 +252,7 @@
 "word.status.due" = "due today";
 "word.status.new" = "new";
 "word.status.seated" = "seated · active vocabulary";
+"word.status.tomorrow" = "box %ld · back tomorrow";
 "world.de.line" = "German world: educated vocabulary and loanwords.";
 "world.de.name" = "Deutsch";
 "world.en.line" = "Elevated vocabulary: laconic, ubiquitous, gregarious.";

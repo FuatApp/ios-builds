@@ -75,7 +75,7 @@ struct GrowthScreen: View {
 
     var body: some View {
         ChartPage {
-            ScrollView {
+            PageScroll {
                 ReadingColumn {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(Lingo.t("growth.title"))

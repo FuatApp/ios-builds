@@ -44,7 +44,7 @@ struct SoundingFlow: View {
     private var briefing: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack { Spacer(); closeButton }
-            ScrollView {
+            PageScroll {
                 ReadingColumn(width: 560) {
                     VStack(alignment: .leading, spacing: 18) {
                         LegendCaption(text: Lingo.t(run.precise ? "brief.caption.precise" : "brief.caption"))
@@ -118,7 +118,7 @@ struct SoundingDeck: View {
                 wordFace
                 Spacer(minLength: 20)
                 answerButtons
-                if LotSwitches.uiTest {
+                if LotSwitches.uiTest && !LotSwitches.showcase {
                     Button { run.autopilot(logbook: logbook) } label: { Text(verbatim: "Autopilot") }
                         .font(Letter.sounding(12))
                         .accessibilityIdentifier("sounding.autopilot")
@@ -127,6 +127,7 @@ struct SoundingDeck: View {
             }
             .padding(.trailing, 20)
             .padding(.bottom, 16)
+            .modifier(WideReading())
         }
     }
 

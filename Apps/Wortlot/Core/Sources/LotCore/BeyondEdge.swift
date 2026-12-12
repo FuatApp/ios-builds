@@ -19,9 +19,9 @@ public enum BeyondEdge {
             .sorted { ($0.rank, $0.id) < ($1.rank, $1.id) }
     }
 
-    /// Wörter, die direkt hinter der Kante warten (für die Rechnung auf der Pro-Seite).
+    /// Wörter, die wirklich hinter der Kante warten, also ohne den Vorlauf ab 0,8 × Kante (Rechnung der Pro-Seite).
     public static func aheadCount(_ entries: [GlossEntry], edge: Int, skipping ids: Set<String>, knownHeads: Set<String>) -> Int {
-        candidates(entries, within: window(edge: edge), skipping: ids, knownHeads: knownHeads).count
+        candidates(entries, within: edge...max(edge, window(edge: edge).upperBound), skipping: ids, knownHeads: knownHeads).count
     }
 
     /// Deterministische Auswahl für einen Kalendertag. Reicht das Fenster nicht, wird es schrittweise geweitet.
