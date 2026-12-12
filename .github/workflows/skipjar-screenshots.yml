@@ -1,0 +1,103 @@
+# Skipjar: Store-Bilder auf GitHub Actions (öffentlicher Spiegel FuatApp/ios-builds), nur manueller Start.
+# DE + EN, iPhone 6,9" (1320x2868) und iPad 13" (2048x2732), vorgeführte Runde (Tag 17, drei Freunde).
+# Dateien: <geraet>/<locale>_<nn>_<name>.png im Artefakt skipjar-storebilder-<geraet>.
+name: skipjar-screenshots
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: skipjar-screenshots
+  cancel-in-progress: true
+
+jobs:
+  storebilder:
+    runs-on: macos-26
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - geraet: iphone
+            muster: "iPhone 17 Pro Max"
+            mass: "1320x2868"
+          - geraet: ipad
+            muster: "iPad Pro 13-inch"
+            mass: "2048x2732"
+    env:
+      ORDNER: Apps/Skipjar
+      SKIPJAR_LEVELPLAY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: brew install xcodegen librsvg imagemagick
+
+      - name: Projekt erzeugen
+        run: |
+          set -e
+          bash ./tools/generate-icon.sh "$ORDNER"
+          cd "$ORDNER" && xcodegen generate
+
+      - name: Simulator starten
+        env:
+          MUSTER: ${{ matrix.muster }}
+        run: |
+          NAME=$(xcrun simctl list devices available | grep -m1 -F "$MUSTER" | sed -E 's/^ *//; s/ \([0-9A-F-]{36}\).*$//')
+          test -n "$NAME" || { xcrun simctl list devices available; exit 1; }
+          echo "SIMNAME=$NAME" >> "$GITHUB_ENV"
+          xcrun simctl boot "$NAME" || true
+          xcrun simctl bootstatus "$NAME" -b || true
+          xcrun simctl status_bar "$NAME" override --time "9:41" --batteryLevel 100 --batteryState charged \
+            --wifiBars 3 --cellularBars 4 --operatorName "" || true
+
+      - name: Bilder aufnehmen
+        run: |
+          set -o pipefail
+          cd "$ORDNER"
+          xcodebuild test -project Skipjar.xcodeproj -scheme Skipjar \
+            -destination "platform=iOS Simulator,name=$SIMNAME" \
+            -derivedDataPath build -resultBundlePath build/bilder.xcresult \
+            -only-testing:SkipjarUITests/ScreenshotTests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 600 \
+            -maximum-test-execution-time-allowance 900 \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 150
+
+      - name: Ausziehen und auf Store-Maß bringen
+        env:
+          MASS: ${{ matrix.mass }}
+          GERAET: ${{ matrix.geraet }}
+        run: |
+          set -e
+          cd "$ORDNER"
+          mkdir -p build/roh "build/storebilder/$GERAET"
+          xcrun xcresulttool export attachments --path build/bilder.xcresult --output-path build/roh
+          python3 - <<'PY'
+          import glob, json, os, re, shutil, subprocess
+          mass, geraet = os.environ["MASS"], os.environ["GERAET"]
+          name_re = re.compile(r"^([a-z]{2})_(\d\d)_([a-z]+)")
+          count = 0
+          for manifest in glob.glob("build/roh/**/manifest.json", recursive=True):
+              folder = os.path.dirname(manifest)
+              for test in json.load(open(manifest)):
+                  for item in test.get("attachments", []):
+                      hit = name_re.match(item.get("suggestedHumanReadableName") or "")
+                      source = os.path.join(folder, item["exportedFileName"])
+                      if not hit or not source.lower().endswith(".png"):
+                          continue
+                      target = f"build/storebilder/{geraet}/{hit.group(1)}_{hit.group(2)}_{hit.group(3)}.png"
+                      shutil.copy(source, target)
+                      subprocess.run(["magick", target, "-resize", mass + "!", "-alpha", "off", target], check=True)
+                      count += 1
+          print(count, "Bilder")
+          assert count == 12, f"erwartet 12 Bilder, gefunden {count}"
+          PY
+          ls -la "build/storebilder/$GERAET"
+
+      - name: Artefakt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skipjar-storebilder-${{ matrix.geraet }}
+          retention-days: 14
+          path: ${{ env.ORDNER }}/build/storebilder

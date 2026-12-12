@@ -31,7 +31,7 @@ struct JarPicture: View {
         let neck = Path(roundedRect: layout.neck, cornerRadius: layout.neck.height * 0.25)
         context.stroke(neck, with: .color(glass.opacity(0.75)), lineWidth: max(2, layout.body.width * 0.018))
         let lid = Path(roundedRect: layout.lid, cornerRadius: layout.lid.height * 0.3)
-        context.fill(lid, with: .color(JarInk.mint.opacity(0.9)))
+        context.fill(lid, with: .color(JarInk.coral))
         // Glanzstreifen links
         var shine = Path()
         let x = layout.body.minX + layout.body.width * 0.1

@@ -39,6 +39,13 @@ public struct Tally: Equatable, Sendable {
     public var drinks: Double = 0
     public var hours: Double = 0
     public var money: Double = 0
+
+    public init(sugarGrams: Double = 0, drinks: Double = 0, hours: Double = 0, money: Double = 0) {
+        self.sugarGrams = sugarGrams
+        self.drinks = drinks
+        self.hours = hours
+        self.money = money
+    }
 }
 
 public enum Thrift {
