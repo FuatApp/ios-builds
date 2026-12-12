@@ -294,6 +294,37 @@ final class LotCoreRuleTests: XCTestCase {
         XCTAssertNotEqual(mine, DuelDeck.questions(seed: 4_243, world: .de, entries: entries))
     }
 
+    // MARK: Stamm-Schutz
+
+    func testStemGuardFindsGiveaways() {
+        let giveaways = [("dramatisch", "zum Drama gehörend"), ("geometric", "Of or relating to geometry."),
+                         ("Arrangeur", "Person, die etwas arrangiert"), ("abgrenzen", "eine Grenze ziehen"),
+                         ("miscalculate", "To calculate incorrectly."), ("Dementi", "etwas DEMENTIEREN"), ("Café", "eine Art Cafe")]
+        for (head, text) in giveaways { XCTAssertTrue(StemGuard.reveals(head, in: text), "\(head) in „\(text)“") }
+        let fair = [("Nation", "eine Operation durchführen"), ("Komposition", "ein fauler Kompromiss"),
+                    ("Trick", "ein Kunstgriff am Rande der Legalität"), ("lakonisch", "kurz und treffend"),
+                    ("Uhr", "Gerät, das die Zeit anzeigt"), ("ephemeral", "Lasting for only a moment.")]
+        for (head, text) in fair { XCTAssertFalse(StemGuard.reveals(head, in: text), "\(head) in „\(text)“") }
+    }
+
+    func testStemGuardMasksOnlyTheGiveaway() {
+        XCTAssertEqual(StemGuard.masked("sich auf ein Drama beziehend, zum Drama gehörend", hiding: "dramatisch"),
+                       "sich auf ein … beziehend, zum … gehörend")
+        XCTAssertEqual(StemGuard.masked("kurz und treffend", hiding: "lakonisch"), "kurz und treffend")
+    }
+
+    func testQuizzesNeverGiveTheStemAway() {
+        var entries = LotFixture.gloss()
+        entries.insert(GlossEntry(id: "x1", w: "dramatisch", rank: 3_001, pos: "adj", def: "zum Drama gehörend"), at: 0)
+        entries.insert(GlossEntry(id: "x2", w: "arrangieren", rank: 3_002, pos: "verb", def: "arrangieren",
+                                  ex: "Sie arrangiert Blumen im Fenster."), at: 1)
+        XCTAssertFalse(DuelDeck.supply(entries).contains { $0.id == "x1" || $0.id == "x2" })
+        let evening = GlossQuiz.evening([entries[0], entries[1]], pool: entries, seed: 1)
+        XCTAssertEqual(evening[0].prompt, "zum … gehörend", "Zielwort bleibt, Stamm ausgeblendet")
+        XCTAssertEqual(evening[1].prompt, "Sie … Blumen im Fenster.", "Bedeutung leer → Beispiel")
+        XCTAssertEqual(evening[0].options[evening[0].answerIndex], "dramatisch")
+    }
+
     // MARK: Wiederholung
 
     func testRecallBoxesSpacing() {
