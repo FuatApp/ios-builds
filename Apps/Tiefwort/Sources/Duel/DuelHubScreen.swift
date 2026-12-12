@@ -146,8 +146,13 @@ struct DuelHubScreen: View {
             session = DuelSession(world: ticket.world, seed: ticket.seed,
                                   kind: .accept(theirScore: ticket.score, theirSeconds: ticket.seconds))
         case .reply:
-            guard logbook.duel(seed: ticket.seed, world: ticket.world) != nil else {
+            guard let known = logbook.duel(seed: ticket.seed, world: ticket.world) else {
                 problem = Lingo.t("duel.code.unknown")
+                return
+            }
+            // Eine Antwort gehört zu einer eigenen Herausforderung; die eigene Antwort an andere zählt hier nicht.
+            guard known.startedByMe else {
+                problem = Lingo.t("duel.code.mine")
                 return
             }
             logbook.storeTheirs(seed: ticket.seed, world: ticket.world, score: ticket.score, seconds: ticket.seconds)

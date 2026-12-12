@@ -126,6 +126,7 @@ struct InseratBanner: View {
 
 /// Hinweis vor dem System-Dialog: ein Satz, ein Knopf.
 struct InseratNotice: View {
+    @EnvironmentObject private var logbook: Logbook
     @EnvironmentObject private var inserat: Inserat
     @EnvironmentObject private var kasse: Kasse
 
@@ -140,6 +141,7 @@ struct InseratNotice: View {
                 .foregroundStyle(ChartHue.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
+                logbook.noteAdNoticeSeen()
                 Task { await inserat.acceptNotice(isPro: kasse.isPro) }
             } label: {
                 Text(Lingo.t("inserat.notice.go"))

@@ -51,6 +51,7 @@
 "duel.code.bad" = "Dieser Code stimmt nicht. Bitte prüfe jedes Zeichen.";
 "duel.code.caption" = "Code erhalten?";
 "duel.code.placeholder" = "L-XXXX-XXXX-XXXX";
+"duel.code.mine" = "Das ist deine eigene Antwort. Schick sie an die Person, die dich herausgefordert hat.";
 "duel.code.unknown" = "Zu diesem Antwort-Code gibt es auf diesem Gerät kein Duell.";
 "duel.copied" = "Kopiert";
 "duel.copy" = "Code kopieren";

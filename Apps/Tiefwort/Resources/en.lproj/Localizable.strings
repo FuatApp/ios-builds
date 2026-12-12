@@ -51,6 +51,7 @@
 "duel.code.bad" = "This code doesn’t check out. Please check each character.";
 "duel.code.caption" = "Got a code?";
 "duel.code.placeholder" = "L-XXXX-XXXX-XXXX";
+"duel.code.mine" = "That’s your own answer. Send it to the person who challenged you.";
 "duel.code.unknown" = "There’s no duel on this device for that reply code.";
 "duel.copied" = "Copied";
 "duel.copy" = "Copy code";

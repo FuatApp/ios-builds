@@ -56,9 +56,17 @@ final class Helm: ObservableObject {
         switch url.host?.lowercased() {
         case "w":
             if let id = rest.first?.removingPercentEncoding {
-                proDoor = nil
                 tab = .today
-                wordLink = WordLink(id: id)
+                if proDoor == nil {
+                    wordLink = WordLink(id: id)
+                } else {
+                    // Erst die Pro-Seite ganz schließen, sonst verschluckt iOS die Wortkarte.
+                    proDoor = nil
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: 700_000_000)
+                        self.wordLink = WordLink(id: id)
+                    }
+                }
             }
         case "d":
             if let code = rest.first {

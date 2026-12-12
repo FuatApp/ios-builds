@@ -49,7 +49,9 @@ final class ScreenshotTests: XCTestCase {
         card.tap()
         XCTAssertTrue(app.buttons["card.send"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.6)
-        snap(app, language, 6, "card")
+        // iPad: Die Karte ist dort ein kleines Blatt, deshalb steht an Stelle 6 „Heute“.
+        let pad = app.windows.firstMatch.frame.width > 700
+        if pad { extra(app, language, "card") } else { snap(app, language, 6, "card") }
         app.buttons["card.away"].tap()
 
         // 3 Duell: erste Frage läuft.
@@ -66,7 +68,7 @@ final class ScreenshotTests: XCTestCase {
         tab(0)
         let widgets = app.buttons["today.widgets"]
         XCTAssertTrue(widgets.waitForExistence(timeout: 10))
-        extra(app, language, "today")
+        if pad { snap(app, language, 6, "today") } else { extra(app, language, "today") }
         widgets.tap()
         XCTAssertTrue(element("gallery.root").waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.6)

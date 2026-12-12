@@ -12,9 +12,9 @@ Vor Einreichung gegen den Build abgleichen (Funktionen, Preise, Limits).
 
 ## Deutsch (de-DE)
 
-**App-Name** (≤30): `Tiefwort: Wort des Tages`
+**App-Name** (≤30): `Tiefwort: Wortschatz-Test`
 
-**Untertitel** (≤30): `Fremdwörter, Wortschatz-Test`
+**Untertitel** (≤30): `Wort des Tages, Fremdwörter`
 
 **Keywords** (≤100, kommagetrennt):
 `lernen,erweitern,widget,bildungssprache,sprachtest,lexikon,english,vocabulary,vokabeltrainer,duell`
@@ -121,13 +121,13 @@ Privacy Policy: https://fuatapp.github.io/appsjedewoche-legal/tiefwort/privacy.h
 ```
 Tiefwort is a vocabulary size test (German or English): a 3-minute yes/no test with made-up control words and a statistical estimate computed on the device. It is not a word-of-the-day list: the daily word and the widget only continue from the point where the user's own test result ends, and friends can compare in a word duel by link. Design, code and word selection are our own. No account, no login. All data stays on the device; Tiefwort makes no network requests of its own (StoreKit and the ad SDK aside).
 
-Test: the user sees words and answers "I know it" / "Don't know it". About one in five items is a made-up pseudoword; claiming to know pseudowords lowers the estimate (guessing correction). After every answer the app picks the word frequency band that clarifies the most. The result is shown as a depth level plus a range, not as a single exact number, with a shareable 1080x1920 card (share sheet; "Save Image" uses the add-only Photos permission). It is labelled as an estimate, not an official test.
+Test: the user sees words and answers "I know it" / "Don't know it". About one in five items is a made-up pseudoword; claiming to know pseudowords lowers the estimate (guessing correction). After a mixed opening round the app picks, answer by answer, the word frequency band that clarifies the most. The result is shown as a depth level plus a range, not as a single exact number, with a shareable 1080x1920 card (share sheet; "Save Image" uses the add-only Photos permission). It is labelled as an estimate, not an official test.
 
-Word duel without a server: Duel > "Challenge a friend" plays ten questions and then shows a code (L-XXXX-XXXX-XXXX) and a link to a static page. The friend enters the code or opens the link, plays the same ten questions locally and gets a reply code. To test with one device: play a challenge, copy the code, paste it under Duel > "Got a code?". Your second result counts as the friend's, your own stays. Ready-made challenge codes: German L-8AGQ-1DF7-GBQZ, English L-AAGQ-1DF7-GTTZ.
+Word duel without a server: Duel > "Challenge a friend" plays ten questions and then shows a code (L-XXXX-XXXX-XXXX) and a link to a static page. The friend enters the code or opens the link, plays the same ten questions locally and gets a reply code. To test with one device: play a challenge, copy the code, paste it under Duel > "Got a code?". Your second result counts as the friend's, your own stays; then paste the reply code to see the final score. Ready-made challenge codes: German L-8AGQ-1DF7-GBQZ, English L-AAGQ-1DF7-GTTZ.
 
 Widget: long-press the home screen > Edit > Add Widget > Tiefwort (small, medium) or a lock screen widget (inline, rectangular). Shows the word of the day; tapping opens the word card. Words return in growing intervals (spaced repetition). Word lists are filtered for family-friendly content.
 
-Ads (free version only, Unity LevelPlay): one banner on "Today" and on the word card. Never in the test, the result, the duel, the widget or at launch. Before the ad SDK starts a notice with one "Continue" button appears, then the ATT prompt if undecided. Pro users: no ads, SDK never starts.
+Ads (free version only, Unity LevelPlay): one banner on "Today" and on the word card. Never in the test, the result, the duel or the widget. No full-screen, app-open or video ads. Before the ad SDK starts a notice with one "Continue" button appears, then the ATT prompt if undecided. Pro users: no ads, SDK never starts.
 
 Purchases: Tiefwort Pro yearly subscription (EUR 29.99 per year, auto-renewing, group "Tiefwort Pro", 7-day free trial for new subscribers) and Lifetime (EUR 49.99 once, non-consumable). Pro: no ads, 3/5/10 daily words, both word worlds, all due reviews, precision test, history curve, bookmarks. The Pro screen shows localized prices, renewal terms, Restore Purchases, Terms of Use (custom EULA, also set in App Store Connect) and Privacy Policy. Everything described above as free works without purchase.
 

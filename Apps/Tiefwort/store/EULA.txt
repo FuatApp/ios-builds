@@ -10,11 +10,11 @@ These terms are the App’s end user license agreement (EULA) and take the place
 The word data (test words, learning words, meanings, examples, origins, ranks) is not part of the software licensed under section 2. It is governed solely by the Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) license. You may copy, adapt and share it under that license, including commercially. Nothing in these terms restricts those rights. You can export the files in the App under “More > Sources & licenses” or download them freely here: https://fuatapp.github.io/appsjedewoche-legal/tiefwort/lexicon/index.html.
 
 3. Results are estimates
-The sounding number, range, depth level and edge are statistical estimates from your answers. They are not a recognised test and say nothing about intelligence, education or suitability. Words and meanings come from Wiktionary (CC BY-SA 4.0) and may contain errors.
+The range, the middle of the estimate, depth level and edge are statistical estimates from your answers. They are not a recognised test and say nothing about intelligence, education or suitability. Words and meanings come from Wiktionary (CC BY-SA 4.0) and may contain errors.
 
 4. Free version and Tiefwort Pro
 
-- Free to use: unlimited sounding, the result card, duels, one word of the day with reviews, the evening round (3 questions), the widget, the reminder and one word world. The free version shows an ad banner (see the Privacy Policy).
+- Free to use: unlimited sounding, the result card, duels, one word of the day with reviews, the evening round (up to 3 questions), the widget, the reminder and one word world. The free version shows an ad banner (see the Privacy Policy).
 - Tiefwort Pro is ad-free and unlocks, among other things, several words of the day, all due reviews, both word worlds, precision sounding, sounding history and saved words. There are two options:
 - Yearly subscription: €29.99 per year with a 7-day free trial (new customers). After the trial the subscription continues automatically at the yearly price and renews for one year at a time unless you cancel at least 24 hours before the end of the current period. Any unused part of the trial is forfeited when you subscribe.
 - Lifetime: €49.99 one time, not a subscription, no renewal, no recurring charges.
@@ -33,14 +33,14 @@ The App is provided “as is.” We are liable only for intent and gross neglige
 
 - This agreement is between you and us only, not with Apple. We alone are responsible for the App and its content.
 - We alone provide maintenance and support. Apple has no obligation to do so.
-- We alone are responsible for any product warranties. If the App fails to conform to a warranty, you may notify Apple, and Apple will refund the purchase price of the App to you. To the maximum extent permitted by law, Apple has no other warranty obligation.
-- We, not Apple, address claims by you or third parties relating to the App, including product liability, failure to meet legal requirements, and consumer protection or privacy claims. The same applies if a third party claims that the App infringes its intellectual property rights.
+- We alone are responsible for any product warranties. If the App fails to conform to a warranty, you may notify Apple, and Apple will refund the purchase price of the App to you. To the maximum extent permitted by law, Apple has no other warranty obligation, and any other claims, losses, liabilities, damages, costs or expenses attributable to a failure to conform to a warranty are our sole responsibility.
+- We, not Apple, address claims by you or third parties relating to the App, including product liability, failure to meet legal requirements, and consumer protection or privacy claims. If a third party claims that the App or your use of it infringes its intellectual property rights, we, not Apple, are solely responsible for the investigation, defense, settlement and discharge of that claim.
 - You represent and warrant that you are not located in a country that is subject to a U.S. Government embargo or that it has designated as a “terrorist supporting” country, and that you are not on any U.S. Government list of prohibited or restricted parties.
 - You must comply with applicable third-party agreements when using the App, for example your mobile data plan.
 - Apple and its subsidiaries are third-party beneficiaries of this agreement. Once you accept it, Apple has the right to enforce it against you.
 
 7. Changes
-We may evolve the App and these terms. The current version is available here.
+We may evolve the App and these terms. The current version is at https://fuatapp.github.io/appsjedewoche-legal/tiefwort/terms.html.
 
 8. Governing law
 German law applies, unless mandatory consumer-protection rules of your country of residence say otherwise.
@@ -62,11 +62,11 @@ Diese Bedingungen sind der Endnutzer-Lizenzvertrag (EULA) der App und treten an 
 Die Wortdaten (Testwörter, Lernwörter, Bedeutungen, Beispiele, Herkunft, Ränge) sind nicht Teil der nach Nummer 2 lizenzierten Software. Für sie gilt ausschließlich die Lizenz Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Du darfst sie unter dieser Lizenz kopieren, bearbeiten und weitergeben, auch gewerblich. Keine Bestimmung dieser Bedingungen schränkt diese Rechte ein. Du kannst die Dateien in der App unter „Mehr > Quellen & Lizenzen“ exportieren oder hier frei herunterladen: https://fuatapp.github.io/appsjedewoche-legal/tiefwort/lexicon/index.html.
 
 3. Ergebnisse sind Schätzungen
-Die Lotzahl, der Bereich, die Tiefenstufe und die Kante sind statistische Schätzungen aus deinen Antworten. Sie sind kein anerkannter Test und keine Aussage über Intelligenz, Bildung oder Eignung. Wörter und Bedeutungen stammen aus Wiktionary (CC BY-SA 4.0) und können Fehler enthalten.
+Der Bereich, die Mitte der Schätzung, die Tiefenstufe und die Kante sind statistische Schätzungen aus deinen Antworten. Sie sind kein anerkannter Test und keine Aussage über Intelligenz, Bildung oder Eignung. Wörter und Bedeutungen stammen aus Wiktionary (CC BY-SA 4.0) und können Fehler enthalten.
 
 4. Gratisversion und Tiefwort Pro
 
-- Kostenlos nutzbar sind die Lotung ohne Limit, die Ergebniskarte, Duelle, ein Tageswort mit Wiederholungen, die Abendrunde (3 Fragen), das Widget, die Erinnerung und eine Wortwelt. Die kostenlose Version zeigt ein Werbebanner (Näheres in der Datenschutzerklärung).
+- Kostenlos nutzbar sind die Lotung ohne Limit, die Ergebniskarte, Duelle, ein Tageswort mit Wiederholungen, die Abendrunde (bis zu 3 Fragen), das Widget, die Erinnerung und eine Wortwelt. Die kostenlose Version zeigt ein Werbebanner (Näheres in der Datenschutzerklärung).
 - Tiefwort Pro ist werbefrei und schaltet u. a. mehrere Tageswörter, alle fälligen Wiederholungen, beide Wortwelten, Präzisionslotung, Lotungsverlauf und Merkliste frei. Es gibt zwei Möglichkeiten:
 - Jahresabo: 29,99 € pro Jahr mit 7 Tagen gratis (für Neukunden). Nach der Testphase wird das Abo automatisch zum Jahrespreis fortgesetzt und verlängert sich jeweils um ein Jahr, wenn du nicht mindestens 24 Stunden vor Ablauf des laufenden Zeitraums kündigst. Ein nicht genutzter Teil der Testphase verfällt, sobald du ein Abo abschließt.
 - Lifetime: 49,99 € einmalig, kein Abo, keine Verlängerung, keine wiederkehrenden Kosten.
@@ -85,14 +85,14 @@ Die App wird „wie besehen“ bereitgestellt. Wir haften nur für Vorsatz und g
 
 - Dieser Vertrag besteht nur zwischen dir und uns, nicht mit Apple. Für die App und ihren Inhalt sind allein wir verantwortlich.
 - Wartung und Support leisten allein wir. Apple ist dazu nicht verpflichtet.
-- Für Gewährleistung sind allein wir verantwortlich. Erfüllt die App eine Gewährleistung nicht, kannst du Apple informieren; Apple erstattet dir dann den Kaufpreis der App. Weitere Gewährleistungspflichten hat Apple nicht, soweit gesetzlich zulässig.
-- Ansprüche von dir oder Dritten wegen der App (etwa Produkthaftung, Verstöße gegen gesetzliche Vorgaben, Verbraucher- oder Datenschutzrecht) bearbeiten wir, nicht Apple. Dasselbe gilt, wenn jemand geltend macht, die App verletze Schutzrechte.
+- Für Gewährleistung sind allein wir verantwortlich. Erfüllt die App eine Gewährleistung nicht, kannst du Apple informieren; Apple erstattet dir dann den Kaufpreis der App. Weitere Gewährleistungspflichten hat Apple nicht, soweit gesetzlich zulässig. Alle übrigen Ansprüche, Verluste, Haftungen, Schäden, Kosten und Auslagen wegen nicht erfüllter Gewährleistung liegen allein in unserer Verantwortung.
+- Ansprüche von dir oder Dritten wegen der App (etwa Produkthaftung, Verstöße gegen gesetzliche Vorgaben, Verbraucher- oder Datenschutzrecht) bearbeiten wir, nicht Apple. Macht jemand geltend, die App oder ihre Nutzung verletze Schutzrechte, sind allein wir für Untersuchung, Verteidigung, Beilegung und Erfüllung dieses Anspruchs verantwortlich, nicht Apple.
 - Du versicherst, dass du dich nicht in einem Land befindest, das einem Embargo der US-Regierung unterliegt oder von ihr als Unterstützer des Terrorismus eingestuft ist, und dass du auf keiner US-Liste verbotener oder eingeschränkter Personen stehst.
 - Halte bei der Nutzung auch die Vereinbarungen mit Dritten ein, zum Beispiel deinen Mobilfunkvertrag.
 - Apple und seine Tochtergesellschaften sind Drittbegünstigte dieses Vertrags. Mit deiner Zustimmung darf Apple ihn dir gegenüber durchsetzen.
 
 7. Änderungen
-Wir können die App und diese Bedingungen weiterentwickeln. Die aktuelle Fassung ist hier abrufbar.
+Wir können die App und diese Bedingungen weiterentwickeln. Die aktuelle Fassung steht unter https://fuatapp.github.io/appsjedewoche-legal/tiefwort/terms.html.
 
 8. Anwendbares Recht
 Es gilt deutsches Recht, soweit zwingende Verbraucherschutzvorschriften deines Wohnsitzlandes dem nicht entgegenstehen.

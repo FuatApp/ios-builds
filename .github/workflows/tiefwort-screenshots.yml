@@ -21,9 +21,12 @@ jobs:
           - geraet: iphone
             muster: "iPhone 17 Pro Max"
             mass: "1320x2868"
+            uhr: "9:41"
           - geraet: ipad
             muster: "iPad Pro 13-inch"
             mass: "2048x2732"
+            # Mit Datum: Die iPad-Statusleiste zeigt sonst einen anderen Tag als der Vorführzustand.
+            uhr: "2027-01-02T09:41:00.000+00:00"
     env:
       ORDNER: Apps/Tiefwort
       TIEFWORT_LEVELPLAY: "false"
@@ -48,7 +51,7 @@ jobs:
           echo "SIMNAME=$NAME" >> "$GITHUB_ENV"
           xcrun simctl boot "$NAME" || true
           xcrun simctl bootstatus "$NAME" -b || true
-          xcrun simctl status_bar "$NAME" override --time "9:41" --batteryLevel 100 --batteryState charged \
+          xcrun simctl status_bar "$NAME" override --time "${{ matrix.uhr }}" --batteryLevel 100 --batteryState charged \
             --wifiBars 3 --cellularBars 4 --operatorName "" || true
 
       - name: Bilder aufnehmen

@@ -44,8 +44,9 @@ struct HarborView: View {
                     }
             }
         }
-        .sheet(isPresented: $inserat.noticeShown, onDismiss: { logbook.noteAdNoticeSeen() }) {
+        .sheet(isPresented: $inserat.noticeShown) {
             InseratNotice()
+                .environmentObject(logbook)
                 .environmentObject(inserat)
                 .environmentObject(kasse)
         }
@@ -59,6 +60,10 @@ struct HarborView: View {
         }
         .onChange(of: kasse.isPro) { _, isPro in
             logbook.refreshPlan(pro: isPro)
+        }
+        .onChange(of: helm.incomingDuel) { _, code in
+            // Duell-Link geöffnet: Werbehinweis weg, „Heute“ zeigt ihn später noch einmal.
+            if code != nil { inserat.noticeShown = false }
         }
         .onChange(of: phase) { _, now in
             if now == .active { logbook.refreshPlan(pro: kasse.isPro) }
