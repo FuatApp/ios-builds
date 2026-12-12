@@ -52,6 +52,8 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: de.appsjedewoche.skipjar.round
             CFBundleURLSchemes: [skipjar]
+        # Teilen-Menü der Karte bietet „Bild sichern“; ohne Zweckstring beendet iOS die App (2.1, Murmelwerk 11.12.).
+        NSPhotoLibraryAddUsageDescription: "So you can save your daily card or certificate to Photos from the share sheet. Skipjar only adds that image and never reads your photos."
         NSUserTrackingUsageDescription: "Only used for ads in the free version: if you allow it, Unity LevelPlay may show ads that match your interests. If you don't, ads are general. Your rounds and chats stay on this device, and Skipjar Pro has no ads."
         # Werbe-Zugang: SkipjarAds = levelplay | off. "off" oder leer = werbefrei, das SDK startet nie.
         SkipjarAds: "levelplay"

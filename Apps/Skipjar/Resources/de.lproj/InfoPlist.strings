@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Skipjar";
 "NSUserTrackingUsageDescription" = "Nur für Werbung in der Gratisversion: Wenn du es erlaubst, kann Unity LevelPlay Werbung zeigen, die zu deinen Interessen passt. Sonst siehst du allgemeine Werbung. Deine Runden und Gespräche bleiben auf diesem Gerät, und Skipjar Pro hat keine Werbung.";
+"NSPhotoLibraryAddUsageDescription" = "Damit du deine Tageskarte oder Urkunde aus dem Teilen-Menü in deinen Fotos sichern kannst. Skipjar fügt nur dieses Bild hinzu und liest deine Fotos nicht.";
