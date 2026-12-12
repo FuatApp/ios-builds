@@ -59,7 +59,7 @@ enum Showcase {
 
     /// Store-Bild 1: An dieser Stelle der Vorführ-Lotung steht ein reizvolles Wort, das wirklich im Testbestand ist.
     static let starPosition = 23
-    static let starWords: [WordWorld: [String]] = [.de: [], .en: []]
+    static let starWords: [WordWorld: [String]] = [.de: ["pittoresk", "Luftschloss"], .en: ["alacrity", "aphorism"]]
 
     static func starItem(_ world: WordWorld, stock: SoundingStock) -> SoundingItem? {
         for word in starWords[world] ?? [] {
