@@ -2,3 +2,4 @@
 "CFBundleDisplayName" = "Krempel";
 "CFBundleName" = "Krempel";
 "NSUserTrackingUsageDescription" = "Nur für Werbung in der Gratisversion: Erlaubst du es, kann Unity LevelPlay Anzeigen zeigen, die zu deinen Interessen passen. Sonst siehst du allgemeine Anzeigen. Dein Spielstand bleibt auf deinem Gerät, und Krempel Pro ist ohne Werbung.";
+"NSPhotoLibraryAddUsageDescription" = "Nur wenn du im Teilen-Menü „Bild sichern“ tippst: Krempel legt deine Ergebniskarte in deinen Fotos ab. Krempel liest deine Mediathek nie.";

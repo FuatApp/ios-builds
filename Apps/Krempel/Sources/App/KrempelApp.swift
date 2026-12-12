@@ -47,6 +47,10 @@ struct KrempelApp: App {
                     session.setPro(pro)
                     crier.tierFlip(pro: pro)
                 }
+                // 1.1 Herausforderung per Link (krempel://challenge?…); wird nur auf dem Gerät gelesen.
+                .onOpenURL { url in
+                    session.receive(url)
+                }
         }
     }
 }
@@ -80,6 +84,15 @@ struct MarketRoot: View {
         .animation(.easeOut(duration: 0.2), value: session.route)
         .sheet(isPresented: $session.showSettings) {
             BackroomView()
+                .environmentObject(session)
+                .environmentObject(prefs)
+                .environmentObject(shop)
+                .environment(crier)
+                .dynamicTypeSize(prefs.textSize.range)
+        }
+        .sheet(isPresented: Binding(get: { session.invitation != nil },
+                                    set: { if !$0 { session.dismissInvitation() } })) {
+            InviteView()
                 .environmentObject(session)
                 .environmentObject(prefs)
                 .environmentObject(shop)

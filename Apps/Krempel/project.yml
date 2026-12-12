@@ -35,8 +35,8 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Krempel
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "4"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         LSHasLocalizedDisplayName: true
@@ -51,6 +51,14 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         CFBundleIconName: AppIcon
         ITSAppUsesNonExemptEncryption: false
+        # 1.1 Herausforderung per Link (Sources/Share/ChallengeLink.swift): krempel://challenge?...
+        # Nur Spieldaten im Link (Seed, Händler, Stufe, Ziel), keine Kennung, kein Server.
+        CFBundleURLTypes:
+          - CFBundleURLName: de.appsjedewoche.krempel.challenge
+            CFBundleURLSchemes: [krempel]
+        # 1.1 Ergebniskarte: „Bild sichern“ im Teilen-Blatt legt die Karte in Fotos ab (nur Hinzufügen,
+        # kein Lesen der Mediathek). DE in de.lproj/InfoPlist.strings.
+        NSPhotoLibraryAddUsageDescription: "Only when you tap Save Image in the share sheet: Krempel adds your result card to your photos. Krempel never reads your library."
         # Pixel-Schrift (OFL) für Zahlen und Titel; Datei liefert Resources/Fonts/.
         UIAppFonts:
           - PixelifySans-Variable.ttf
@@ -73,8 +81,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.krempel
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "4"
         GENERATE_INFOPLIST_FILE: NO
         # App-Schicht im Swift-5-Sprachmodus; das Kern-Paket läuft in Swift 6.
         SWIFT_VERSION: "5.0"

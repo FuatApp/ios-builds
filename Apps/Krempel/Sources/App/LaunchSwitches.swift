@@ -9,12 +9,14 @@ import KrempelCore
 ///  - `-krempelScene <name>`  vorbereiteter Stand: chain, crate, stall, merchants, book, paywall, unlock
 ///  - `-krempelProPreview`    spielt Pro (ohne Kauf)
 ///  - `-krempelBillMock`      Probe-Aushang statt SDK (Marktschreier, Sources/Crier)
+///  - `-krempelOpenURL <url>` öffnet beim Start einen Herausforderungs-Link (wie `onOpenURL`)
 struct LaunchSwitches: Equatable {
     let automated: Bool
     let screenshots: Bool
     let proPreview: Bool
     let seed: UInt64?
     let scene: String?
+    let openURL: String?
 
     init(arguments: [String], environment: [String: String]) {
         let ui = arguments.contains("-krempelUITest")
@@ -24,6 +26,7 @@ struct LaunchSwitches: Equatable {
         proPreview = automated && arguments.contains("-krempelProPreview")
         seed = Self.value(after: "-krempelSeed", in: arguments).flatMap { UInt64($0) }
         scene = automated ? Self.value(after: "-krempelScene", in: arguments) : nil
+        openURL = automated ? Self.value(after: "-krempelOpenURL", in: arguments) : nil
     }
 
     static let current = LaunchSwitches(arguments: ProcessInfo.processInfo.arguments,

@@ -173,4 +173,34 @@ final class SmokeTests: XCTestCase {
         tap(app, "unlock.cta")
         XCTAssertTrue(el(app, "ticket.root").waitForExistence(timeout: 8))
     }
+
+    // MARK: 1.1 Ergebniskarte und Herausforderung
+
+    /// Laufende zeigt die gedruckte Karte samt Teilen-Knopf; Teilen öffnet das System-Blatt ohne Absturz.
+    @MainActor
+    func testResultCardCanBeShared() throws {
+        let app = launch(["-krempelScene", "ended", "-krempelProPreview"])
+        XCTAssertTrue(el(app, "end.root").waitForExistence(timeout: 15))
+        let card = el(app, "end.card")
+        XCTAssertTrue(card.waitForExistence(timeout: 8), "Ergebniskarte fehlt")
+        XCTAssertFalse(card.label.isEmpty, "Karte braucht eine VoiceOver-Beschreibung")
+        let share = el(app, "end.share")
+        XCTAssertTrue(share.waitForExistence(timeout: 5))
+        XCTAssertTrue(share.isEnabled)
+        tap(app, "end.share")
+        sleep(2)
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    /// Herausforderungs-Link (wie aus einer Nachricht) → Einladung → derselbe Markt startet beim Einkauf.
+    @MainActor
+    func testChallengeLinkStartsTheSameMarket() throws {
+        let url = "https://fuatapp.github.io/appsjedewoche-legal/krempel/c.html?v=1&s=4242&m=hilde&d=1&f=1&t=99"
+        let app = launch(["-krempelOpenURL", url])
+        XCTAssertTrue(el(app, "invite.root").waitForExistence(timeout: 15), "Einladung fehlt")
+        XCTAssertTrue(el(app, "invite.title").exists)
+        XCTAssertFalse(el(app, "invite.pro").exists, "Gratis-Markt braucht kein Pro")
+        tap(app, "invite.play")
+        XCTAssertTrue(el(app, "shop.root").waitForExistence(timeout: 8), "Markt der Herausforderung startet nicht")
+    }
 }

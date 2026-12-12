@@ -3,11 +3,19 @@ import KrempelCore
 
 /// Laufende: Ergebnis, Gutschrift fürs Sammelbuch, Sofort-Neustart. Gratis nach bezahlter Akt-1-Miete:
 /// Freischalt-Karte („Akt 2: neue Kisten, Miete …“) → Paywall. Einziger Ort für ein Vollbild.
+/// 1.1: Ergebniskarte als Bild zum Teilen, mit Herausforderungs-Link (Sources/Share).
 struct RunEndView: View {
     @EnvironmentObject private var session: GameSession
     @EnvironmentObject private var shop: ProShop
     @Environment(Crier.self) private var crier
     @State private var counted = false
+    /// Gedruckte Ergebniskarte (einmal beim Erscheinen, auf dem Gerät).
+    @State private var card: PrintedCard?
+
+    private struct PrintedCard {
+        let facts: CardFacts
+        let image: Image
+    }
 
     var body: some View {
         if let run = session.run {
@@ -26,6 +34,7 @@ struct RunEndView: View {
                     if UnlockRules.showsUnlockCard(outcome: run.outcome, pro: shop.proInHand) {
                         unlockCard(run)
                     }
+                    shareCard
                     Button {
                         session.restart()
                     } label: {
@@ -48,6 +57,7 @@ struct RunEndView: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("end.root")
             .onAppear {
+                printCard()
                 guard !counted else { return }
                 counted = true
                 session.feedback.play(.stamp)
@@ -103,6 +113,47 @@ struct RunEndView: View {
                 .monospacedDigit()
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private func printCard() {
+        guard card == nil, let facts = session.cardFacts(), let ui = CardPress.press(facts) else { return }
+        card = PrintedCard(facts: facts, image: Image(uiImage: ui))
+    }
+
+    /// Ergebniskarte: Vorschau und Teilen (Bild + Text mit Link). Nichts geht raus, bis der Spieler teilt.
+    @ViewBuilder
+    private var shareCard: some View {
+        if let card {
+            VStack(spacing: 12) {
+                Text("end.share.title")
+                    .font(Fleamark.pixel(22, relativeTo: .title3))
+                card.image
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(ResultCard.size.width / ResultCard.size.height, contentMode: .fit)
+                    .frame(maxWidth: 300)
+                    .accessibilityElement()
+                    .accessibilityLabel(card.facts.summary)
+                    .accessibilityAddTraits(.isImage)
+                    .accessibilityIdentifier("end.card")
+                ShareLink(item: card.image,
+                          subject: Text(card.facts.headline),
+                          message: Text(card.facts.message),
+                          preview: SharePreview(card.facts.headline, image: card.image)) {
+                    Label("end.share.button", systemImage: "square.and.arrow.up")
+                }
+                .buttonStyle(.signMoss)
+                .accessibilityIdentifier("end.share")
+                Text("end.share.hint")
+                    .font(.subheadline)
+                    .foregroundStyle(Fleamark.inkSoft)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .plank(Fleamark.paperDeep)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("end.shareCard")
+        }
     }
 
     /// Freischalt-Karte: Akt 1 geschafft, Akt 2 wartet.

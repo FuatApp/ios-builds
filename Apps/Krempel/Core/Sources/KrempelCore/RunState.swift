@@ -40,6 +40,16 @@ public struct RunState: Codable, Hashable, Sendable {
     /// Akte der Saison (aus balance.json beim Start festgeschrieben).
     public let seasonActs: Int
 
+    // MARK: Zusätze 1.1 (optional → alte Spielstände laden weiter, fehlender Schlüssel = nil)
+    /// Teuerster Verkauf des Laufs (Ergebniskarte).
+    public private(set) var bestSale: BestSale?
+    /// Herausforderung aus einem Gratis-Lauf: Stücke und Kuriositäten nur aus dem Gratis-Bestand ziehen, auch wenn
+    /// dieser Lauf Pro ist. Nur so zieht derselbe Seed bei beiden Spielern dieselben Stücke.
+    public private(set) var freePool: Bool?
+
+    /// Ob Stücke/Kuriositäten aus dem vollen Bestand gezogen werden.
+    public var drawsFromFullPool: Bool { pro && freePool != true }
+
     private init(merchantId: String, difficulty: Int, seed: UInt64, daily: Bool, pro: Bool, upgrades: [String],
                  cash: Int, curios: [String], daysPerAct: Int, seasonActs: Int) {
         phase = .shopping
@@ -75,8 +85,9 @@ public struct RunState: Codable, Hashable, Sendable {
     }
 
     /// Neuer Lauf (§8). Tageslauf: immer `hilde`, Schwierigkeit 1, keine Upgrades.
+    /// `freePool` (1.1, Herausforderung): nur Gratis-Stücke/-Kuriositäten ziehen, auch im Pro-Lauf.
     public static func new(merchant: String, difficulty: Int, seed: UInt64, daily: Bool, pro: Bool,
-                           upgrades: [String], catalog: Catalog) -> RunState {
+                           upgrades: [String], catalog: Catalog, freePool: Bool = false) -> RunState {
         let mId = daily ? "hilde" : merchant
         let diff = daily ? 1 : min(max(difficulty, 1), 10)
         let ups = daily ? [] : upgrades
@@ -87,6 +98,7 @@ public struct RunState: Codable, Hashable, Sendable {
         var run = RunState(merchantId: mId, difficulty: diff, seed: seed, daily: daily, pro: pro, upgrades: ups,
                            cash: cash, curios: curios, daysPerAct: catalog.balance.daysPerAct,
                            seasonActs: catalog.balance.acts)
+        if freePool { run.freePool = true }
         run.startDay(catalog)
         return run
     }
@@ -143,7 +155,7 @@ public struct RunState: Codable, Hashable, Sendable {
 
     /// §4 Schritt 3: Kandidaten mit Tag und Seltenheit, sonst nur Tag.
     private mutating func pickItem(tag: Tag, rarity: Rarity, _ c: Catalog) -> ItemDef {
-        let pool = c.itemPool(pro: pro)
+        let pool = c.itemPool(pro: drawsFromFullPool)
         var cands = pool.filter { $0.tag == tag && $0.rarity == rarity }
         if cands.isEmpty { cands = pool.filter { $0.tag == tag } }
         if cands.isEmpty { cands = pool }
@@ -318,6 +330,9 @@ public struct RunState: Codable, Hashable, Sendable {
 
     private mutating func sell(_ q: VisitQuote, cell: Int, price: Int, _ c: Catalog) -> SaleResult {
         let total = price + Economy.saleFlat(curios: curios, catalog: c)
+        if let piece = board[cell], total > (bestSale?.revenue ?? 0) {
+            bestSale = BestSale(itemId: piece.itemId, condition: piece.condition, revenue: total, act: act, day: day)
+        }
         board[cell] = nil
         cash += total
         earned += total
@@ -334,7 +349,7 @@ public struct RunState: Codable, Hashable, Sendable {
         cash = Economy.cashAfterInterest(cash: cash, curios: curios, catalog: catalog)
         var shop: [String] = []
         for _ in 0..<catalog.balance.curioShopSize {
-            let pool = catalog.curioPool(pro: pro).filter { !curios.contains($0.id) && !shop.contains($0.id) }
+            let pool = catalog.curioPool(pro: drawsFromFullPool).filter { !curios.contains($0.id) && !shop.contains($0.id) }
             if pool.isEmpty { break }
             shop.append(pool[rng.below(pool.count)].id)
         }

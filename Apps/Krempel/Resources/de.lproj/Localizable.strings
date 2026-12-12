@@ -222,3 +222,28 @@
 "purchase.error.generic" = "Der Kauf hat nicht geklappt. Bitte versuch es noch einmal.";
 "purchase.error.restore" = "Wiederherstellen hat nicht geklappt.";
 "purchase.restore.none" = "Kein Kauf von Krempel Pro gefunden.";
+
+/* 1.1 Ergebniskarte und Herausforderung */
+"card.head.daily" = "Markt des Tages";
+"card.head.beaten" = "Herausforderung geschlagen!";
+"card.head.missed" = "Knapp daneben!";
+"card.detail" = "Stufe %1$ld · Akt %2$ld, Tag %3$ld";
+"card.earned" = "Erlös";
+"card.best.title" = "Schatz des Tages";
+"card.best.line" = "%1$@ · verkauft für %2$@";
+"card.best.none" = "Diesmal nichts verkauft. Die nächste Kiste wartet.";
+"card.dare" = "Gleicher Markt, gleiche Kisten. Schaffst du mehr?";
+"card.dare.vs" = "Ziel: %@. Gleicher Markt, wer schafft mehr?";
+"card.share.message" = "Ich habe %1$@ auf dem Krempel-Flohmarkt gemacht. Gleicher Markt, gleiche Kisten: Schaffst du mehr? %2$@";
+"card.a11y" = "%1$@. Erlös %2$@. Schatz des Tages: %3$@. Markt %4$@.";
+"end.share.title" = "Deine Ergebniskarte";
+"end.share.button" = "Karte teilen";
+"end.share.hint" = "Freunde bekommen deinen Markt als Link und spielen genau dieselben Kisten.";
+"invite.title" = "Eine Herausforderung!";
+"invite.body" = "Jemand hat mit %2$@ auf diesem Markt %1$@ erlöst. Gleiche Kisten, gleiche Kundschaft. Schaffst du mehr?";
+"invite.detail" = "Stufe %1$ld · Markt %2$@";
+"invite.replaces" = "Dein laufender Lauf endet und wird ins Sammelbuch gebucht.";
+"invite.needsPro" = "Dieser Markt braucht Krempel Pro.";
+"invite.play" = "Herausforderung annehmen";
+"invite.pro" = "Krempel Pro ansehen";
+"invite.dismiss" = "Nicht jetzt";

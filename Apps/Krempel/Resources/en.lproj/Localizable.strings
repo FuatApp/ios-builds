@@ -222,3 +222,28 @@
 "purchase.error.generic" = "The purchase did not go through. Please try again.";
 "purchase.error.restore" = "Restoring did not work.";
 "purchase.restore.none" = "No Krempel Pro purchase found.";
+
+/* 1.1 Ergebniskarte und Herausforderung */
+"card.head.daily" = "Today's market";
+"card.head.beaten" = "Challenge beaten!";
+"card.head.missed" = "So close!";
+"card.detail" = "Level %1$ld · Act %2$ld, day %3$ld";
+"card.earned" = "earned";
+"card.best.title" = "Treasure of the day";
+"card.best.line" = "%1$@ · sold for %2$@";
+"card.best.none" = "Nothing sold this time. The next crate is waiting.";
+"card.dare" = "Same market, same crates. Can you beat it?";
+"card.dare.vs" = "Target: %@. Same market, who earns more?";
+"card.share.message" = "I earned %1$@ at the Krempel flea market. Same market, same crates: can you beat me? %2$@";
+"card.a11y" = "%1$@. Earned %2$@. Treasure of the day: %3$@. Market %4$@.";
+"end.share.title" = "Your result card";
+"end.share.button" = "Share card";
+"end.share.hint" = "Friends get your market as a link and play the very same crates.";
+"invite.title" = "A challenge!";
+"invite.body" = "Someone earned %1$@ with %2$@ on this market. Same crates, same customers. Can you top it?";
+"invite.detail" = "Level %1$ld · Market %2$@";
+"invite.replaces" = "Your current run ends and is credited to your collection.";
+"invite.needsPro" = "This market needs Krempel Pro.";
+"invite.play" = "Accept challenge";
+"invite.pro" = "View Krempel Pro";
+"invite.dismiss" = "Not now";

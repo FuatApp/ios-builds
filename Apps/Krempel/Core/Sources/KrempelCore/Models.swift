@@ -280,6 +280,24 @@ public struct SaleResult: Hashable, Sendable {
     public let walkedAway: Bool
 }
 
+/// Bester Verkauf eines Laufs (additiv, 1.1): „Schatz des Tages“ auf der Ergebniskarte.
+public struct BestSale: Codable, Hashable, Sendable {
+    public let itemId: String
+    public let condition: Condition
+    /// Was in die Kasse ging (Erlös + saleFlat).
+    public let revenue: Int
+    public let act: Int
+    public let day: Int
+
+    public init(itemId: String, condition: Condition, revenue: Int, act: Int, day: Int) {
+        self.itemId = itemId
+        self.condition = condition
+        self.revenue = revenue
+        self.act = act
+        self.day = day
+    }
+}
+
 public struct DaySummary: Codable, Hashable, Sendable {
     public var revenue: Int
     public var sold: Int

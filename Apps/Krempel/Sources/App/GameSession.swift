@@ -31,8 +31,13 @@ final class GameSession: ObservableObject {
     /// Letzter Verkauf (für die Rückmeldung im Markt).
     @Published private(set) var lastSale: SaleResult?
     @Published private(set) var lastConfig: RunConfig?
+    /// Per Link erhaltene Herausforderung, die noch angenommen oder verworfen werden will.
+    @Published var invitation: ChallengeLink?
+    /// Angenommene Herausforderung (Ziel auf der Ergebniskarte); gilt, solange `run.seed` passt.
+    @Published private(set) var activeChallenge: ChallengeLink?
 
     private let saves: SaveStore
+    private let challengeURL: URL
     private var pro = false
     private var endRecorded = false
 
@@ -44,13 +49,21 @@ final class GameSession: ObservableObject {
         let dir = Self.saveDirectory(fresh: switches.automated)
         let store = SaveStore(directory: dir)
         saves = store
+        challengeURL = dir.appendingPathComponent("challenge.json")
         meta = store.loadMeta()
         if let saved = store.loadRun(), saved.phase != .ended {
             run = saved
             lastConfig = RunConfig(merchant: saved.merchantId, difficulty: saved.difficulty, daily: saved.daily)
+            if let data = try? Data(contentsOf: challengeURL),
+               let link = try? JSONDecoder().decode(ChallengeLink.self, from: data), link.seed == saved.seed {
+                activeChallenge = link
+            }
         }
         if let scene = switches.scene {
             loadScene(scene)
+        }
+        if switches.automated, let text = switches.openURL, let url = URL(string: text) {
+            receive(url)
         }
     }
 
@@ -133,14 +146,70 @@ final class GameSession: ObservableObject {
                                  difficulty: daily ? 1 : difficulty,
                                  seed: seed, daily: daily, pro: pro,
                                  upgrades: upgrades, catalog: catalog)
+        begin(fresh, daily: daily, challenge: nil)
+    }
+
+    private func begin(_ fresh: RunState, daily: Bool, challenge: ChallengeLink?) {
         lastConfig = RunConfig(merchant: fresh.merchantId, difficulty: fresh.difficulty, daily: daily)
         endRecorded = false
         unpacking = nil
         lastSale = nil
         run = fresh
+        setChallenge(challenge)
         route = .run
         writeSnapshot()
         feedback.play(.murmur)
+    }
+
+    // MARK: Herausforderung per Link
+
+    /// Link aus `onOpenURL` (oder Automation). Unlesbar oder unbekannter Händler → ignoriert.
+    @discardableResult
+    func receive(_ url: URL) -> Bool {
+        guard let raw = ChallengeLink(url: url), let link = ChallengeRules.sanitized(raw, catalog: catalog) else {
+            return false
+        }
+        showPaywall = false
+        showSettings = false
+        invitation = link
+        return true
+    }
+
+    var invitationPlayable: Bool {
+        guard let invitation else { return false }
+        return ChallengeRules.playable(invitation, pro: pro, catalog: catalog)
+    }
+
+    /// Nimmt die Einladung an: derselbe Markt (Seed, Händler, Stufe, Ausbauten, Bestand). Ein laufender Lauf wird
+    /// vorher regulär beendet und im Sammelbuch verbucht.
+    func acceptInvitation() {
+        guard let link = invitation else { return }
+        // Ohne Pro bietet die Einladung selbst den Weg zu Krempel Pro an (InviteView); hier nichts starten.
+        guard ChallengeRules.playable(link, pro: pro, catalog: catalog) else { return }
+        invitation = nil
+        if hasActiveRun { abandonRun() }
+        let fresh = RunState.new(merchant: link.merchant, difficulty: link.difficulty, seed: link.seed, daily: false,
+                                 pro: pro, upgrades: link.upgrades, catalog: catalog, freePool: link.freePool)
+        begin(fresh, daily: false, challenge: link)
+    }
+
+    func dismissInvitation() {
+        invitation = nil
+    }
+
+    /// Karte zum aktuellen (beendeten) Lauf.
+    func cardFacts() -> CardFacts? {
+        guard let run else { return nil }
+        return CardFacts.make(run: run, catalog: catalog, lang: lang, challenge: activeChallenge)
+    }
+
+    private func setChallenge(_ link: ChallengeLink?) {
+        activeChallenge = link
+        if let link, let data = try? JSONEncoder().encode(link) {
+            try? data.write(to: challengeURL, options: .atomic)
+        } else {
+            try? FileManager.default.removeItem(at: challengeURL)
+        }
     }
 
     /// Sofort-Neustart vom Laufende (gleicher Händler, gleiche Stufe, neuer Seed).
@@ -339,6 +408,20 @@ final class GameSession: ObservableObject {
         case "paywall":
             route = .start
             showPaywall = true
+        case "ended":
+            // Beendeter Lauf mit Verkäufen: Laufende-Screen samt Ergebniskarte.
+            var r = RunState.new(merchant: "hilde", difficulty: 1, seed: switches.seed ?? 7, daily: false,
+                                 pro: previewPro, upgrades: [], catalog: catalog)
+            for _ in 0 ..< 2 where r.phase != .ended {
+                AutoPlayer.greedyDay(&r, catalog: catalog)
+            }
+            if r.phase != .ended { r.abandon() }
+            meta.stamp(r.drainFound())
+            meta.record(run: r)
+            run = r
+            endRecorded = true
+            lastConfig = RunConfig(merchant: "hilde", difficulty: 1, daily: false)
+            route = .run
         case "unlock":
             for s in UInt64(1) ... 40 {
                 var r = RunState.new(merchant: "hilde", difficulty: 1, seed: s, daily: false, pro: false,
