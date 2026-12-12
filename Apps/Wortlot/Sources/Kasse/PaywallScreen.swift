@@ -17,7 +17,7 @@ struct PaywallScreen: View {
     @EnvironmentObject private var kasse: Kasse
     @Environment(\.dismiss) private var closeSheet
     let door: ProDoor
-    @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.horizontalSizeClass) private var sheetWidth
     @State private var choice = Kasse.yearly
 
     private static let perks = ["kasse.perk.ads", "kasse.perk.count", "kasse.perk.reviews", "kasse.perk.worlds",
@@ -46,7 +46,7 @@ struct PaywallScreen: View {
                             plans
                             perkList
                         }
-                        .padding(.vertical, widthClass == .regular ? 28 : 0)
+                        .padding(.vertical, sheetWidth == .regular ? 28 : 0)
                         .padding(.horizontal, 24)
                         .padding(.bottom, 12)
                     }
