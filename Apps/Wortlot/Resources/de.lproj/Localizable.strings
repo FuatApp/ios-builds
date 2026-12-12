@@ -63,9 +63,10 @@
 "duel.send.reply" = "Schick diesen Antwort-Code zurück, damit dein Herausforderer das Ergebnis sieht.";
 "duel.share" = "Link teilen";
 "duel.share.message" = "Wort-Duell in Wortlot: Schaffst du mehr? Code %@";
+"duel.share.reply" = "Meine Antwort im Wort-Duell. So sieht es aus: Code %@";
 "duel.tiebreak" = "Gleichstand. Zeit: du %ld s, dein Freund %ld s.";
 "duel.title" = "Wort-Duell";
-"evening.done.body" = "Richtige Wörter wandern einen Kasten weiter, falsche kommen in zwei Tagen wieder.";
+"evening.done.body" = "Fällige Wörter wandern bei richtiger Antwort einen Kasten weiter, falsche kommen in zwei Tagen wieder. Noch nicht fällige Wörter zählen als Übung.";
 "evening.done.caption" = "Abendrunde";
 "evening.finish" = "Runde beenden";
 "evening.next" = "Weiter";
@@ -116,7 +117,7 @@
 "kasse.outcome.nothing" = "Kein früherer Kauf gefunden.";
 "kasse.outcome.pending" = "Der Kauf wartet noch auf eine Freigabe.";
 "kasse.pace.one" = "1 Wort am Tag (gratis)";
-"kasse.pace.ten" = "10 Wörter am Tag (Pro)";
+"kasse.pace.three" = "3 Wörter am Tag (Pro)";
 "kasse.perk.ads" = "werbefrei";
 "kasse.perk.bookmarks" = "Merkliste";
 "kasse.perk.count" = "3, 5 oder 10 Tageswörter statt einem";
@@ -125,6 +126,9 @@
 "kasse.perk.reviews" = "alle fälligen Wiederholungen am Abend";
 "kasse.perk.worlds" = "beide Wortwelten: Deutsch und English";
 "kasse.perks.caption" = "Mit Pro";
+"kasse.price.failed" = "Die Preise konnten nicht geladen werden. Prüfe deine Internetverbindung und versuch es noch einmal.";
+"kasse.price.loading" = "Preise werden aus dem App Store geladen …";
+"kasse.price.retry" = "Preise neu laden";
 "kasse.privacy" = "Datenschutz";
 "kasse.restore" = "Käufe wiederherstellen";
 "kasse.terms" = "Nutzungsbedingungen";
@@ -143,6 +147,7 @@
 "more.group.sounding" = "Lotung";
 "more.growth" = "Lotungsverlauf";
 "more.perday" = "Tageswörter";
+"more.perday.note" = "Mehr Wörter kommen sofort dazu, weniger gelten ab morgen.";
 "more.precise" = "Präzisionslotung";
 "more.privacy" = "Datenschutz";
 "more.pro.active" = "Pro ist aktiv";
@@ -196,8 +201,10 @@
 "result.void.again" = "Neu loten";
 "result.void.body" = "Du hast viele erfundene Wörter als bekannt markiert. Damit lässt sich nichts Verlässliches rechnen. Lote gern noch einmal und tippe „Kenne ich“ nur, wenn du das Wort erklären könntest.";
 "result.void.title" = "Diesmal kein Ergebnis";
+"result.words" = "Wörter in deinem Wortschatz";
 "room.empty" = "Hier erscheint deine Lotung: Tiefenstufe, Bereich und Kante.";
 "room.precise" = "Präzisionslotung";
+"room.precise.pro" = "Präzision · Pro";
 "room.sound" = "Neu loten";
 "slip.empty" = "Erst loten, dann kommt dein Wort.";
 "slip.gallery.name" = "Tageswort";
@@ -224,6 +231,7 @@
 "sources.title" = "Quellen & Lizenzen";
 "sources.words.body" = "Stichwörter, Bedeutungen, Beispiele und Herkunft stammen aus Wiktionary (Wikimedia-Projekt) und stehen unter CC BY-SA 4.0; Wortlot hat sie ausgewählt, gekürzt und umformatiert und gibt sie unter derselben Lizenz weiter. Die Ränge beruhen auf wordfreq, darin auch die SUBTLEX-Wortlisten von Marc Brysbaert und anderen. Einzelheiten unten.";
 "sources.words.caption" = "Wörterbuchdaten";
+"sources.words.export" = "Wortdaten aus der App exportieren";
 "sources.words.download" = "Wortdaten unverschlüsselt herunterladen";
 "tab.chart" = "Lotung";
 "tab.duel" = "Duell";
@@ -234,6 +242,7 @@
 "today.evening" = "Abendrunde";
 "today.evening.count" = "%ld Fragen · Bedeutung → Wort";
 "today.evening.done" = "Heute erledigt";
+"today.evening.one" = "1 Frage · Bedeutung → Wort";
 "today.more.words" = "Mehr als ein Wort am Tag? Mit Pro 3, 5 oder 10.";
 "today.nosounding.body" = "Deine Tageswörter kommen aus dem Fenster an deiner gemessenen Kante und dahinter. Dafür braucht Wortlot zuerst eine Lotung.";
 "today.nosounding.go" = "Lotung starten";

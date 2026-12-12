@@ -57,9 +57,9 @@ final class Inserat: ObservableObject {
     /// Wird Werbung überhaupt geschaltet (Schlüssel da, SDK im Build)?
     var available: Bool { motor != nil && wiring.complete }
 
-    /// Aufruf beim Öffnen eines Screens mit Banner.
-    func arrive(isPro: Bool, noticeSeen: Bool) {
-        guard available, !isPro, !running, !igniting else { return }
+    /// Aufruf beim Öffnen eines Screens mit Banner. Solange der Kaufstatus nicht geprüft ist (`settled`), passiert nichts.
+    func arrive(isPro: Bool, settled: Bool, noticeSeen: Bool) {
+        guard available, settled, !isPro, !running, !igniting else { return }
         if noticeSeen {
             ignite(tailored: trackingAllowed)
         } else {

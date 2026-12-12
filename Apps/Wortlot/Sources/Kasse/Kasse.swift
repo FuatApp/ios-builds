@@ -7,7 +7,7 @@ final class Kasse: ObservableObject {
     static let yearly = "de.appsjedewoche.wortlot.pro.year"
     static let lifetime = "de.appsjedewoche.wortlot.pro.life"
     static let catalog = [yearly, lifetime]
-    /// Anzeigepreise, solange der Store (noch) nichts geliefert hat — gleich der Wortlot.storekit.
+    /// Musterpreise nur für UI-Test und Vorführzustand (gleich der Wortlot.storekit). Nutzer sehen nie einen festen Preis.
     static let shelfPrice: [String: Decimal] = [yearly: Decimal(string: "29.99") ?? 29.99, lifetime: Decimal(string: "49.99") ?? 49.99]
 
     enum Receipt: Equatable {
@@ -18,18 +18,33 @@ final class Kasse: ObservableObject {
         case nothingToRestore
     }
 
+    /// Stand der Preisabfrage für die Pro-Seite.
+    enum PriceTide: Equatable {
+        case idle
+        case loading
+        case ready
+        case failed
+    }
+
     @Published private(set) var products: [String: Product] = [:]
+    @Published private(set) var shelfState: PriceTide = .idle
     @Published private(set) var unlocked = false
+    /// Erst wahr, wenn der Kaufstatus geprüft ist. Vorher startet keine Werbung.
+    @Published private(set) var settled = false
     @Published private(set) var working = false
     @Published var outcome: Receipt = .none
-    @Published private(set) var trialOffered = true
+    @Published private(set) var trialOffered = false
 
     private let pinned: Bool
+    private let sample: Bool
     private var ledgerWatch: Task<Void, Never>?
 
-    init(pinnedPro: Bool) {
+    init(pinnedPro: Bool, sample: Bool = false) {
         pinned = pinnedPro
+        self.sample = sample
         unlocked = pinnedPro
+        settled = pinnedPro || sample
+        trialOffered = sample
     }
 
     var isPro: Bool { unlocked }
@@ -43,18 +58,33 @@ final class Kasse: ObservableObject {
                 }
             }
         }
-        await fetch()
+        // Erst der Kaufstatus (liegt auf dem Gerät), dann die Preise (Netz).
         await recheck()
+        settled = true
+        await fetch()
     }
 
     func fetch() async {
-        guard let found = try? await Product.products(for: Kasse.catalog) else { return }
+        guard !sample, shelfState != .loading else { return }
+        shelfState = .loading
         var map: [String: Product] = [:]
-        for item in found { map[item.id] = item }
-        products = map
-        if let plan = map[Kasse.yearly]?.subscription {
-            trialOffered = await plan.isEligibleForIntroOffer
+        for item in (try? await Product.products(for: Kasse.catalog)) ?? [] { map[item.id] = item }
+        let gift = await Kasse.freeWeek(of: map[Kasse.yearly])
+        guard !map.isEmpty else {
+            shelfState = products.isEmpty ? .failed : .ready
+            return
         }
+        trialOffered = gift
+        products = map
+        shelfState = .ready
+    }
+
+    /// „7 Tage gratis“ nur, wenn das Abo diese Woche wirklich anbietet und der Nutzer sie noch bekommt.
+    private static func freeWeek(of product: Product?) async -> Bool {
+        guard let plan = product?.subscription, let gift = plan.introductoryOffer, gift.paymentMode == .freeTrial else { return false }
+        let week = (gift.period.unit == .week && gift.period.value == 1) || (gift.period.unit == .day && gift.period.value == 7)
+        guard week else { return false }
+        return await plan.isEligibleForIntroOffer
     }
 
     func recheck() async {
@@ -70,8 +100,7 @@ final class Kasse: ObservableObject {
 
     func purchase(_ id: String) async {
         guard let product = products[id] else {
-            await fetch()
-            if products[id] == nil { outcome = .failed }
+            outcome = .failed
             return
         }
         working = true
@@ -108,19 +137,19 @@ final class Kasse: ObservableObject {
 
     // MARK: Anzeige
 
-    /// Preis aus dem Store; vorher der Preis der Konfiguration in Euro.
-    func displayPrice(_ id: String) -> String {
+    /// Preis aus dem Store; nil, solange keiner geladen ist.
+    func displayPrice(_ id: String) -> String? {
         if let product = products[id] { return product.displayPrice }
-        let amount = Kasse.shelfPrice[id] ?? 0
+        guard sample, let amount = Kasse.shelfPrice[id] else { return nil }
         return amount.formatted(.currency(code: "EUR"))
     }
 
     /// Jahrespreis umgerechnet auf einen Monat (kleine Zeile unter dem Jahresabo).
-    func monthlyShare() -> String {
+    func monthlyShare() -> String? {
         if let product = products[Kasse.yearly] {
             return (product.price / 12).formatted(product.priceFormatStyle)
         }
-        let amount = (Kasse.shelfPrice[Kasse.yearly] ?? 0) / 12
-        return amount.formatted(.currency(code: "EUR"))
+        guard sample, let year = Kasse.shelfPrice[Kasse.yearly] else { return nil }
+        return (year / 12).formatted(.currency(code: "EUR"))
     }
 }

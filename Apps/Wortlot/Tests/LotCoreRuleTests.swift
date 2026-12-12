@@ -372,9 +372,9 @@ final class LotCoreRuleTests: XCTestCase {
         let pace = PaceSum(ahead: 3_104)
         XCTAssertEqual(pace.roundedAhead, 3_100)
         XCTAssertEqual(pace.daysAtOne, 3_104)
-        XCTAssertEqual(pace.daysAtTen, 311)
+        XCTAssertEqual(pace.daysAtThree, 1_035)
         XCTAssertEqual(pace.yearsAtOne, 8.5, accuracy: 0.05)
-        XCTAssertEqual(pace.monthsAtTen, 10.2, accuracy: 0.1)
+        XCTAssertEqual(pace.monthsAtThree, 34.0, accuracy: 0.1)
     }
 
     func testLotDayRoundTripAndSlipRotation() {

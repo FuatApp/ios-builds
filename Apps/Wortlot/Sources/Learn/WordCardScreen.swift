@@ -50,7 +50,9 @@ struct WordCardScreen: View {
         .toolbar(.visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            inserat.arrive(isPro: kasse.isPro, noticeSeen: logbook.state.adNoticeSeen)
+            // Aus dem Widget geöffnet liegt die Karte als Blatt: dann kein Hinweis darüber, „Heute“ holt ihn nach.
+            guard helm.wordLink == nil || logbook.state.adNoticeSeen else { return }
+            inserat.arrive(isPro: kasse.isPro, settled: kasse.settled, noticeSeen: logbook.state.adNoticeSeen)
         }
     }
 
@@ -91,7 +93,7 @@ struct WordCardScreen: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: logbook.isBookmarked(entry.id) ? "bookmark.fill" : "bookmark")
-                    Text(Lingo.t(logbook.isBookmarked(entry.id) ? "word.bookmarked" : "word.bookmark"))
+                    Text(Lingo.t(logbook.isBookmarked(entry.id) ? "word.bookmarked" : "word.bookmark") + (kasse.isPro ? "" : " · Pro"))
                 }
             }
             .buttonStyle(StampButton(filled: false, tint: ChartHue.pencil))

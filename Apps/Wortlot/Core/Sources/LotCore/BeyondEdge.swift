@@ -48,12 +48,12 @@ public enum BeyondEdge {
 public struct PaceSum: Sendable, Equatable {
     public let ahead: Int
     public let daysAtOne: Int
-    public let daysAtTen: Int
+    public let daysAtThree: Int
 
     public init(ahead: Int) {
         self.ahead = max(0, ahead)
         daysAtOne = self.ahead
-        daysAtTen = Int((Double(self.ahead) / 10).rounded(.up))
+        daysAtThree = Int((Double(self.ahead) / 3).rounded(.up))
     }
 
     /// Gerundet für die Anzeige: ab 1.000 auf Hunderter, sonst auf Zehner.
@@ -62,7 +62,7 @@ public struct PaceSum: Sendable, Equatable {
     }
 
     public var yearsAtOne: Double { Double(daysAtOne) / 365.25 }
-    public var monthsAtTen: Double { Double(daysAtTen) / 30.44 }
+    public var monthsAtThree: Double { Double(daysAtThree) / 30.44 }
 }
 
 /// Kalendertag als fortlaufende Zahl (lokale Zeitzone), damit Tageswort und Wiederholung nicht an Uhrzeiten hängen.

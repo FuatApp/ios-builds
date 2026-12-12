@@ -49,7 +49,7 @@ final class ScreenshotTests: XCTestCase {
         card.tap()
         XCTAssertTrue(app.buttons["card.send"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.6)
-        extra(app, language, "card")
+        snap(app, language, 6, "card")
         app.buttons["card.away"].tap()
 
         // 3 Duell: erste Frage läuft.
@@ -82,14 +82,14 @@ final class ScreenshotTests: XCTestCase {
         snap(app, language, 5, "word")
         app.navigationBars.buttons.firstMatch.tap()
 
-        // 6 Lernplan (Pro-Seite mit der eigenen Rechnung).
+        // Pro-Seite: nur für die Kauf-Prüfung, kein Store-Bild (2.3.7: keine Preise in Screenshots).
         tab(3)
         let pro = app.buttons["more.lotpro"]
         XCTAssertTrue(pro.waitForExistence(timeout: 10))
         pro.tap()
         XCTAssertTrue(app.buttons["offer.buy"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 0.8)
-        snap(app, language, 6, "plan")
+        extra(app, language, "plan")
     }
 
     /// Nur zur Sichtprüfung, kein Store-Bild.

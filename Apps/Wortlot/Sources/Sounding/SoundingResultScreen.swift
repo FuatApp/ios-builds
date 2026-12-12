@@ -84,7 +84,7 @@ struct SoundingResultScreen: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .accessibilityIdentifier("result.estimate")
-            Text(Lingo.t("card.words"))
+            Text(Lingo.t("result.words"))
                 .font(Letter.serif(20))
             Text(Lingo.f("result.middle", Lingo.count(reading.shownMiddle)))
                 .font(Letter.sounding(13))

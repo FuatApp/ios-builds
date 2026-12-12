@@ -55,6 +55,9 @@ struct PaywallScreen: View {
             }
         }
         .onAppear { kasse.outcome = .none }
+        .task {
+            if kasse.displayPrice(Kasse.yearly) == nil || kasse.displayPrice(Kasse.lifetime) == nil { await kasse.fetch() }
+        }
         .onChange(of: kasse.isPro) { _, isPro in
             if isPro { closeSheet() }
         }
@@ -75,7 +78,7 @@ struct PaywallScreen: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("offer.ahead")
                 paceRow(label: Lingo.t("kasse.pace.one"), value: duration(days: pace.daysAtOne), strong: false)
-                paceRow(label: Lingo.t("kasse.pace.ten"), value: duration(days: pace.daysAtTen), strong: true)
+                paceRow(label: Lingo.t("kasse.pace.three"), value: duration(days: pace.daysAtThree), strong: true)
             } else {
                 Text(Lingo.t("kasse.title"))
                     .font(Letter.display(30))
@@ -132,8 +135,8 @@ struct PaywallScreen: View {
         VStack(spacing: 10) {
             planRow(id: Kasse.yearly,
                     title: Lingo.t("kasse.year.title"),
-                    price: Lingo.f("kasse.year.price", kasse.displayPrice(Kasse.yearly)),
-                    note: Lingo.f("kasse.year.month", kasse.monthlyShare()),
+                    price: kasse.displayPrice(Kasse.yearly).map { Lingo.f("kasse.year.price", $0) },
+                    note: kasse.monthlyShare().map { Lingo.f("kasse.year.month", $0) },
                     badge: kasse.trialOffered ? Lingo.t("kasse.trial.badge") : nil,
                     tag: "offer.year")
             planRow(id: Kasse.lifetime,
@@ -146,7 +149,7 @@ struct PaywallScreen: View {
         .padding(.top, 24)
     }
 
-    private func planRow(id: String, title: String, price: String, note: String, badge: String?, tag: String) -> some View {
+    private func planRow(id: String, title: String, price: String?, note: String?, badge: String?, tag: String) -> some View {
         let chosen = choice == id
         return Button {
             choice = id
@@ -167,10 +170,10 @@ struct PaywallScreen: View {
                             .foregroundStyle(ChartHue.water)
                             .background(ChartHue.pencil)
                     }
-                    Text(note).font(Letter.serif(14)).foregroundStyle(ChartHue.faint)
+                    if let note { Text(note).font(Letter.serif(14)).foregroundStyle(ChartHue.faint) }
                 }
                 Spacer(minLength: 8)
-                Text(price)
+                Text(verbatim: price ?? "—")
                     .font(Letter.sounding(15, weight: .semibold))
                     .multilineTextAlignment(.trailing)
             }
@@ -190,16 +193,18 @@ struct PaywallScreen: View {
         VStack(spacing: 8) {
             Hairline()
             Button {
-                Task { await kasse.purchase(choice) }
+                Task {
+                    if chosenPrice == nil { await kasse.fetch() } else { await kasse.purchase(choice) }
+                }
             } label: {
-                if kasse.working {
+                if kasse.working || waitingForPrice {
                     ProgressView().tint(ChartHue.water)
                 } else {
-                    Text(buyTitle)
+                    Text(chosenPrice == nil ? Lingo.t("kasse.price.retry") : buyTitle)
                 }
             }
             .buttonStyle(StampButton())
-            .disabled(kasse.working)
+            .disabled(kasse.working || waitingForPrice)
             .accessibilityIdentifier("offer.buy")
             Text(termsLine)
                 .font(Letter.serif(11.5))
@@ -234,16 +239,21 @@ struct PaywallScreen: View {
         .background(ChartHue.water)
     }
 
+    private var chosenPrice: String? { kasse.displayPrice(choice) }
+    private var waitingForPrice: Bool { chosenPrice == nil && (kasse.shelfState == .loading || kasse.shelfState == .idle) }
+
     private var buyTitle: String {
         if choice == Kasse.lifetime {
-            return Lingo.f("kasse.buy.life", kasse.displayPrice(Kasse.lifetime))
+            return Lingo.f("kasse.buy.life", chosenPrice ?? "")
         }
         return kasse.trialOffered ? Lingo.t("kasse.buy.trial") : Lingo.t("kasse.buy.year")
     }
 
     private var termsLine: String {
+        guard let price = chosenPrice else {
+            return Lingo.t(waitingForPrice ? "kasse.price.loading" : "kasse.price.failed")
+        }
         if choice == Kasse.lifetime { return Lingo.t("kasse.legal.life") }
-        let price = kasse.displayPrice(Kasse.yearly)
         return kasse.trialOffered ? Lingo.f("kasse.legal.trial", price) : Lingo.f("kasse.legal.year", price)
     }
 

@@ -23,6 +23,13 @@ struct SourcesScreen: View {
                                 .accessibilityIdentifier("sources.words.download")
                                 .padding(.top, 10)
                         }
+                        ShareLink(items: logbook.shelf.openWordFiles) {
+                            Text(Lingo.t("sources.words.export"))
+                                .font(Letter.serifStrong(16))
+                                .foregroundStyle(ChartHue.deep)
+                        }
+                        .accessibilityIdentifier("sources.words.export")
+                        .padding(.top, 10)
                         if let attribution = logbook.shelf.bundledText("ATTRIBUTION", "txt") {
                             Text(attribution)
                                 .font(Letter.sounding(11))

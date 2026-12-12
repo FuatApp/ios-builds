@@ -42,15 +42,7 @@ struct EveningRoundScreen: View {
     private func prepare() {
         guard !prepared, let world = logbook.world else { return }
         prepared = true
-        let deck = logbook.boxes(in: world)
-        let due = deck.due(on: logbook.today).map(\.id)
-        var ids = kasse.isPro ? due : Array(due.prefix(3))
-        if ids.count < 3 {
-            let recent = deck.cards.values.sorted { ($0.addedDay, $0.id) > ($1.addedDay, $1.id) }.map(\.id)
-            for id in logbook.todayIDs(in: world) + recent where ids.count < 3 && !ids.contains(id) {
-                ids.append(id)
-            }
-        }
+        let ids = logbook.eveningIDs(in: world, pro: kasse.isPro)
         let targets = ids.compactMap { logbook.shelf.entry($0, in: world) }
         let seed = Plumb64.blend(UInt64(logbook.today), logbook.state.salt)
         questions = GlossQuiz.evening(targets, pool: logbook.shelf.gloss(world), seed: seed)

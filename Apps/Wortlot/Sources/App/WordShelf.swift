@@ -34,6 +34,15 @@ final class WordShelf {
         return loaded
     }
 
+    /// Offene Wortdaten samt Lizenzhinweis: genau die Dateien aus dem App-Paket, zum Weitergeben (CC BY-SA 4.0).
+    var openWordFiles: [URL] {
+        [("test-de", "json"), ("test-en", "json"), ("learn-de", "json"), ("learn-en", "json"), ("ATTRIBUTION", "txt")]
+            .compactMap { name, ext in
+                bundle.url(forResource: name, withExtension: ext)
+                    ?? bundle.url(forResource: name, withExtension: ext, subdirectory: "Lexicon")
+            }
+    }
+
     /// Text der Quellen-Datei (ATTRIBUTION.txt) und des Schrift-Lizenztexts.
     func bundledText(_ name: String, _ ext: String) -> String? {
         let url = bundle.url(forResource: name, withExtension: ext)

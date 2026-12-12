@@ -30,9 +30,26 @@ struct TodayScreen: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear {
-            inserat.arrive(isPro: kasse.isPro, noticeSeen: logbook.state.adNoticeSeen)
+        .onAppear(perform: greetBanner)
+        .onChange(of: kasse.settled) { _, _ in greetBanner() }
+        .onChange(of: helm.sounding) { _, _ in greetLater() }
+        .onChange(of: helm.proDoor) { _, _ in greetLater() }
+        .onChange(of: helm.wordLink) { _, _ in greetLater() }
+        .onChange(of: helm.tab) { _, _ in greetBanner() }
+    }
+
+    /// Erst wenn das Blatt oder Vollbild ganz weg ist, sonst verschluckt iOS den Hinweis.
+    private func greetLater() {
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            greetBanner()
         }
+    }
+
+    /// Banner (und beim ersten Mal der Hinweis) nur, wenn „Heute“ wirklich vorn ist, nie über Lotung, Duell oder Pro-Seite.
+    private func greetBanner() {
+        guard helm.tab == .today, helm.sounding == nil, helm.proDoor == nil, helm.wordLink == nil else { return }
+        inserat.arrive(isPro: kasse.isPro, settled: kasse.settled, noticeSeen: logbook.state.adNoticeSeen)
     }
 
     private var header: some View {
@@ -112,7 +129,7 @@ struct TodayScreen: View {
                         Text(Lingo.t("today.evening"))
                             .font(Letter.serifStrong(20))
                         Text(logbook.eveningDone(in: world) ? Lingo.t("today.evening.done")
-                             : Lingo.f("today.evening.count", kasse.isPro ? max(3, due) : 3))
+                             : eveningLine(logbook.eveningIDs(in: world, pro: kasse.isPro).count))
                             .font(Letter.serif(14))
                             .foregroundStyle(ChartHue.faint)
                     }
@@ -142,6 +159,14 @@ struct TodayScreen: View {
             Hairline()
         }
         .padding(.top, 10)
+    }
+
+    private func eveningLine(_ count: Int) -> String {
+        switch count {
+        case 0: return Lingo.t("evening.none")
+        case 1: return Lingo.t("today.evening.one")
+        default: return Lingo.f("today.evening.count", count)
+        }
     }
 
     private var noSoundingYet: some View {

@@ -176,6 +176,9 @@ struct MoreLedgerScreen: View {
                     .accessibilityIdentifier("more.perday.\(count)")
                 }
             }
+            if kasse.isPro {
+                Text(Lingo.t("more.perday.note")).font(Letter.serif(12)).foregroundStyle(ChartHue.faint)
+            }
         }
         .padding(.vertical, 12)
         .overlay(alignment: .bottom) { Hairline() }

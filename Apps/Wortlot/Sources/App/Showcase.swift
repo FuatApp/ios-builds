@@ -28,8 +28,14 @@ enum Showcase {
         // Wiederholungen: einige fällig, einige sitzen schon.
         var deck = RecallBoxes()
         let entries = logbook.shelf.gloss(world)
+        // Tageswort auf den Store-Bildern: ein Eintrag mit Beispielsatz und Herkunft.
+        let star = entries.filter { $0.w == (world == .de ? "vermaledeit" : "jocular") }.prefix(1)
+        if let star = star.first {
+            prepared.schedule[world.rawValue] = [SlipDay(day: day, ids: [star.id])]
+            prepared.scheduleEdge[world.rawValue] = latest.reading.edgeRank
+        }
         let older = BeyondEdge.pick(entries, edge: latest.reading.edgeRank, count: 9, day: day - 20, salt: prepared.salt,
-                                    skipping: [], knownHeads: Set(latest.known))
+                                    skipping: Set(star.map(\.id)), knownHeads: Set(latest.known))
         for (index, entry) in older.enumerated() {
             if index < 5 {
                 deck.shelveAsKnown(entry.id, day: day - 2)

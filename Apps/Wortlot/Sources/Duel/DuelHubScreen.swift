@@ -53,7 +53,7 @@ struct DuelHubScreen: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(item: $session) { current in
-            DuelPlayScreen(session: current)
+            DuelPlayScreen(session: current).id(current.id)
         }
         .onAppear(perform: takeIncoming)
         .onChange(of: helm.incomingDuel) { _, _ in takeIncoming() }

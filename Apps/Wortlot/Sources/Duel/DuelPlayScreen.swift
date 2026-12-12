@@ -148,10 +148,9 @@ struct DuelPlayScreen: View {
     private func settle() {
         finished = true
         let seconds = Int(spent.rounded(.up))
-        logbook.storeMine(seed: session.seed, world: session.world, score: points, seconds: seconds)
-        if case .accept(let theirs, let theirTime) = session.kind {
-            logbook.storeTheirs(seed: session.seed, world: session.world, score: theirs, seconds: theirTime)
-        }
+        var rival: (score: Int, seconds: Int)?
+        if case .accept(let theirs, let theirTime) = session.kind { rival = (theirs, theirTime) }
+        logbook.settleDuel(seed: session.seed, world: session.world, score: points, seconds: seconds, against: rival)
     }
 
     private var myTicket: DuelTicket {
@@ -252,7 +251,7 @@ struct DuelCodePanel: View {
                 .lineLimit(1)
                 .accessibilityIdentifier("duel.code")
             if let link = ticket.shareURL {
-                ShareLink(item: link, message: Text(Lingo.f("duel.share.message", ticket.code))) {
+                ShareLink(item: link, message: Text(Lingo.f(ticket.role == .reply ? "duel.share.reply" : "duel.share.message", ticket.code))) {
                     Text(Lingo.t("duel.share"))
                 }
                 .buttonStyle(StampButton())

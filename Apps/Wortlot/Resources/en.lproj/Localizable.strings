@@ -63,9 +63,10 @@
 "duel.send.reply" = "Send this reply code back so your challenger sees the result.";
 "duel.share" = "Share link";
 "duel.share.message" = "Word duel in Wortlot: can you beat me? Code %@";
+"duel.share.reply" = "My answer in our word duel. See who won: code %@";
 "duel.tiebreak" = "Tie. Time: you %ld s, your friend %ld s.";
 "duel.title" = "Word duel";
-"evening.done.body" = "Correct words move up a box; missed ones come back in two days.";
+"evening.done.body" = "Words that are due move up a box when you get them right; missed ones come back in two days. Words not due yet count as practice.";
 "evening.done.caption" = "Evening round";
 "evening.finish" = "Finish round";
 "evening.next" = "Next";
@@ -116,7 +117,7 @@
 "kasse.outcome.nothing" = "No previous purchase found.";
 "kasse.outcome.pending" = "The purchase is waiting for approval.";
 "kasse.pace.one" = "1 word a day (free)";
-"kasse.pace.ten" = "10 words a day (Pro)";
+"kasse.pace.three" = "3 words a day (Pro)";
 "kasse.perk.ads" = "no ads";
 "kasse.perk.bookmarks" = "bookmarks";
 "kasse.perk.count" = "3, 5 or 10 daily words instead of one";
@@ -125,6 +126,9 @@
 "kasse.perk.reviews" = "all due reviews in the evening round";
 "kasse.perk.worlds" = "both word worlds: Deutsch and English";
 "kasse.perks.caption" = "With Pro";
+"kasse.price.failed" = "Prices couldn’t be loaded. Check your internet connection and try again.";
+"kasse.price.loading" = "Loading prices from the App Store …";
+"kasse.price.retry" = "Reload prices";
 "kasse.privacy" = "Privacy Policy";
 "kasse.restore" = "Restore purchases";
 "kasse.terms" = "Terms of Use";
@@ -143,6 +147,7 @@
 "more.group.sounding" = "Sounding";
 "more.growth" = "Sounding history";
 "more.perday" = "Daily words";
+"more.perday.note" = "More words are added right away; fewer apply from tomorrow.";
 "more.precise" = "Precision sounding";
 "more.privacy" = "Privacy Policy";
 "more.pro.active" = "Pro is active";
@@ -196,8 +201,10 @@
 "result.void.again" = "Sound again";
 "result.void.body" = "You marked many made-up words as known, so nothing reliable can be computed. Feel free to sound again and only tap “I know it” if you could explain the word.";
 "result.void.title" = "No result this time";
+"result.words" = "words in your vocabulary";
 "room.empty" = "Your sounding appears here: depth level, range and edge.";
 "room.precise" = "Precision sounding";
+"room.precise.pro" = "Precision · Pro";
 "room.sound" = "Sound again";
 "slip.empty" = "Take a sounding first, then your word arrives.";
 "slip.gallery.name" = "Daily word";
@@ -224,6 +231,7 @@
 "sources.title" = "Sources & licenses";
 "sources.words.body" = "Headwords, meanings, examples and etymology come from Wiktionary (a Wikimedia project) under CC BY-SA 4.0; Wortlot selected, shortened and reformatted them and passes them on under the same license. Ranks are based on wordfreq, which includes the SUBTLEX word lists by Marc Brysbaert and others. Details below.";
 "sources.words.caption" = "Dictionary data";
+"sources.words.export" = "Export the word data from the app";
 "sources.words.download" = "Download the word data, unencrypted";
 "tab.chart" = "Sounding";
 "tab.duel" = "Duel";
@@ -234,6 +242,7 @@
 "today.evening" = "Evening round";
 "today.evening.count" = "%ld questions · meaning → word";
 "today.evening.done" = "Done for today";
+"today.evening.one" = "1 question · meaning → word";
 "today.more.words" = "More than one word a day? With Pro: 3, 5 or 10.";
 "today.nosounding.body" = "Your daily words come from around your measured edge and beyond, so Wortlot needs a sounding first.";
 "today.nosounding.go" = "Start sounding";

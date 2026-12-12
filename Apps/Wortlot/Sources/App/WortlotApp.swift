@@ -12,7 +12,7 @@ struct WortlotApp: App {
         let book = Logbook(shelf: WordShelf(), inMemory: LotSwitches.uiTest)
         if LotSwitches.showcase { Showcase.prepare(book) }
         _logbook = StateObject(wrappedValue: book)
-        _kasse = StateObject(wrappedValue: Kasse(pinnedPro: LotSwitches.forcePro))
+        _kasse = StateObject(wrappedValue: Kasse(pinnedPro: LotSwitches.forcePro, sample: LotSwitches.uiTest))
         _inserat = StateObject(wrappedValue: Inserat(muted: LotSwitches.uiTest))
     }
 
@@ -56,12 +56,15 @@ final class Helm: ObservableObject {
         switch url.host?.lowercased() {
         case "w":
             if let id = rest.first?.removingPercentEncoding {
+                proDoor = nil
                 tab = .today
                 wordLink = WordLink(id: id)
             }
         case "d":
             if let code = rest.first {
                 sounding = nil
+                proDoor = nil
+                wordLink = nil
                 tab = .duel
                 incomingDuel = code
             }

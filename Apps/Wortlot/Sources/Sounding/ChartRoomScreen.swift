@@ -52,7 +52,7 @@ struct ChartRoomScreen: View {
                 Button(Lingo.t("room.sound")) { helm.startSounding(world) }
                     .buttonStyle(StampButton(filled: false))
                     .accessibilityIdentifier("chart.sound")
-                Button(Lingo.t("room.precise")) {
+                Button(Lingo.t(kasse.isPro ? "room.precise" : "room.precise.pro")) {
                     if kasse.isPro { helm.startSounding(world, precise: true) } else { helm.proDoor = .feature }
                 }
                 .buttonStyle(StampButton(filled: false, tint: ChartHue.pencil))

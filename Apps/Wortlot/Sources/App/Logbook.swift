@@ -140,6 +140,16 @@ final class Logbook: ObservableObject {
 
     func dueCount(in world: WordWorld) -> Int { boxes(in: world).due(on: today).count }
 
+    /// Wörter der Abendrunde: fällige (gratis höchstens drei), aufgefüllt mit den heutigen und zuletzt gelernten bis drei.
+    func eveningIDs(in world: WordWorld, pro: Bool) -> [String] {
+        let deck = boxes(in: world)
+        let due = deck.due(on: today).map(\.id)
+        var ids = pro ? due : Array(due.prefix(3))
+        let recent = deck.cards.values.sorted { ($0.addedDay, $0.id) > ($1.addedDay, $1.id) }.map(\.id)
+        for id in todayIDs(in: world) + recent where ids.count < 3 && !ids.contains(id) { ids.append(id) }
+        return ids
+    }
+
     func eveningDone(in world: WordWorld) -> Bool { state.eveningDay[world.rawValue] == today }
 
     /// Wörter hinter der Kante, die noch warten (für die Pro-Rechnung).
@@ -180,19 +190,16 @@ final class Logbook: ObservableObject {
         var deck = boxes(in: world)
         var days = (state.schedule[key] ?? []).filter { $0.day >= today }
         let edgeMoved = state.scheduleEdge[key] != edge
-        // Heute bleibt (schon gelernt); Zukunft wird neu geplant, wenn Kante oder Anzahl sich ändern.
+        // Heute bleibt (schon gelernt) und wird nur ergänzt, nie gekürzt: Sonst kämen nach jedem Start neue Wörter, weil der
+        // Kaufstatus kurz unbekannt ist. Weniger Wörter am Tag gelten ab morgen. Zukunft wird neu geplant, wenn Kante oder Anzahl sich ändern.
         days = days.filter { $0.day == today || (!edgeMoved && $0.ids.count == count) }
         var skip = deck.ids.union(days.flatMap(\.ids))
         let heads = knownHeads(in: world)
-        if let index = days.firstIndex(where: { $0.day == today }), days[index].ids.count != count {
-            var ids = Array(days[index].ids.prefix(count))
-            if ids.count < count {
-                let extra = BeyondEdge.pick(entries, edge: edge, count: count - ids.count, day: today, salt: state.salt,
-                                            skipping: skip, knownHeads: heads).map(\.id)
-                ids += extra
-                skip.formUnion(extra)
-            }
-            days[index] = SlipDay(day: today, ids: ids)
+        if let index = days.firstIndex(where: { $0.day == today }), days[index].ids.count < count {
+            let extra = BeyondEdge.pick(entries, edge: edge, count: count - days[index].ids.count, day: today, salt: state.salt,
+                                        skipping: skip, knownHeads: heads).map(\.id)
+            skip.formUnion(extra)
+            days[index] = SlipDay(day: today, ids: days[index].ids + extra)
         }
         for day in today..<(today + Logbook.planAhead) where !days.contains(where: { $0.day == day }) {
             let ids = BeyondEdge.pick(entries, edge: edge, count: count, day: day, salt: state.salt,
@@ -281,6 +288,14 @@ final class Logbook: ObservableObject {
         state.duels[index].myScore = score
         state.duels[index].mySeconds = seconds
         writeLogbook()
+    }
+
+    /// Duell zu Ende gespielt. Wer den eigenen Code auf demselben Gerät nachspielt, überschreibt sein Ergebnis nicht;
+    /// der Antwort-Code zählt dann wie der eines Freundes.
+    func settleDuel(seed: UInt32, world: WordWorld, score: Int, seconds: Int, against rival: (score: Int, seconds: Int)?) {
+        if rival != nil, let own = duel(seed: seed, world: world), own.startedByMe, own.myScore != nil { return }
+        storeMine(seed: seed, world: world, score: score, seconds: seconds)
+        if let rival { storeTheirs(seed: seed, world: world, score: rival.score, seconds: rival.seconds) }
     }
 
     func storeTheirs(seed: UInt32, world: WordWorld, score: Int, seconds: Int) {
