@@ -5,13 +5,15 @@ import LotCore
 /// Zehn Fragen, je 12 Sekunden, Wort → Bedeutung. Danach Ergebniskarte und Code.
 struct DuelPlayScreen: View {
     @EnvironmentObject private var logbook: Logbook
+    /// Sekunden je Frage; nur der UI-Test darf die Uhr strecken.
+    static let limit = LotSwitches.slowClock ? 120.0 : Double(DuelDeck.secondsPerQuestion)
     let session: DuelSession
     @State private var questions: [GlossQuestion] = []
     @State private var position = 0
     @State private var picked: Int?
     @State private var points = 0
     @State private var spent = 0.0
-    @State private var left = Double(DuelDeck.secondsPerQuestion)
+    @State private var left = DuelPlayScreen.limit
     @State private var finished = false
     @State private var loaded = false
 
@@ -55,11 +57,11 @@ struct DuelPlayScreen: View {
     /// 12-s-Uhr je Frage; abgelaufen zählt als falsch.
     private func tick() async {
         guard !finished, position < questions.count else { return }
-        left = Double(DuelDeck.secondsPerQuestion)
+        left = DuelPlayScreen.limit
         let start = Date()
         while !Task.isCancelled && picked == nil {
             let used = Date().timeIntervalSince(start)
-            left = max(0, Double(DuelDeck.secondsPerQuestion) - used)
+            left = max(0, DuelPlayScreen.limit - used)
             if left <= 0 {
                 answer(nil)
                 return
@@ -81,7 +83,7 @@ struct DuelPlayScreen: View {
             .padding(.top, 18)
             GeometryReader { box in
                 Rectangle().fill(ChartHue.pencil)
-                    .frame(width: box.size.width * CGFloat(left / Double(DuelDeck.secondsPerQuestion)), height: 2)
+                    .frame(width: box.size.width * CGFloat(left / DuelPlayScreen.limit), height: 2)
             }
             .frame(height: 2)
             .padding(.top, 6)
@@ -130,7 +132,7 @@ struct DuelPlayScreen: View {
         guard picked == nil, position < questions.count else { return }
         let question = questions[position]
         picked = index ?? -1
-        spent += Double(DuelDeck.secondsPerQuestion) - left
+        spent += DuelPlayScreen.limit - left
         if index == question.answerIndex { points += 1 }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 650_000_000)

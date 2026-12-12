@@ -59,8 +59,9 @@ final class WortlotSmokeTests: XCTestCase {
     }
 
     /// Duell: Code erzeugen, Code einfügen, spielen.
+    /// Uhr gestreckt: auf langsamen CI-Simulatoren lief sonst eine Frage ab, bevor der Tipp ankam (Lauf 48993857027).
     func testDuelCodeRoundTrip() {
-        let app = launch(["-wortlotShowcase", "-wortlotWorld", "de"])
+        let app = launch(["-wortlotShowcase", "-wortlotWorld", "de", "-wortlotSlowClock"])
         tab(app, "Duell")
         let challenge = app.buttons["duel.challenge"]
         XCTAssertTrue(challenge.waitForExistence(timeout: 10))
