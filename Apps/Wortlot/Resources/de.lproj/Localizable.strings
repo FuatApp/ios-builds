@@ -186,7 +186,7 @@
 "result.caption" = "Ergebnis der Lotung";
 "result.caption.precise" = "Ergebnis der Präzisionslotung";
 "result.challenge" = "Freund herausfordern";
-"result.edge" = "Etwa ab Rang %@ der Häufigkeitsliste kennst du Wörter meist nicht mehr sicher. Genau dahinter liegen deine Tageswörter.";
+"result.edge" = "Etwa ab Rang %@ der Häufigkeitsliste kennst du Wörter meist nicht mehr sicher. Deine Tageswörter liegen an dieser Kante und dahinter.";
 "result.edge.caption" = "Deine Kante";
 "result.method" = "Verfahren: Ja/Nein-Erkennung mit eingestreuten Fantasiewörtern, korrigiert um die Rateneigung, geglättet über Häufigkeitsbänder; Bereich per Bootstrap (300 Wiederholungen): Er zeigt die Streuung deiner Antworten, der wahre Wert kann auch knapp daneben liegen. Vorbild: Brysbaert, Stevens, Mandera & Keuleers (2016), Frontiers in Psychology. Gezählt werden die häufigsten Grundformen der Wortwelt. Kein IQ-Test.";
 "result.plan" = "Dein Lernplan";
@@ -201,7 +201,7 @@
 "room.sound" = "Neu loten";
 "slip.empty" = "Erst loten, dann kommt dein Wort.";
 "slip.gallery.name" = "Tageswort";
-"slip.gallery.text" = "Ein Wort direkt hinter deiner gemessenen Kante.";
+"slip.gallery.text" = "Ein Wort an der Kante deines Wortschatzes.";
 "slip.inline" = "Wortlot · %@";
 "slip.sample.kind" = "Substantiv";
 "slip.sample.meaning" = "Mehrdeutigkeit; ein Ausdruck lässt sich verschieden verstehen.";
@@ -234,7 +234,7 @@
 "today.evening.count" = "%ld Fragen · Bedeutung → Wort";
 "today.evening.done" = "Heute erledigt";
 "today.more.words" = "Mehr als ein Wort am Tag? Mit Pro 3, 5 oder 10.";
-"today.nosounding.body" = "Deine Tageswörter kommen aus dem Fenster direkt hinter deiner gemessenen Kante. Dafür braucht Wortlot zuerst eine Lotung.";
+"today.nosounding.body" = "Deine Tageswörter kommen aus dem Fenster an deiner gemessenen Kante und dahinter. Dafür braucht Wortlot zuerst eine Lotung.";
 "today.nosounding.go" = "Lotung starten";
 "today.nosounding.title" = "Noch keine Lotung";
 "today.seated" = "aktiver Wortschatz";

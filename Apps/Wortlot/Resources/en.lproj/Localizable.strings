@@ -186,7 +186,7 @@
 "result.caption" = "Sounding result";
 "result.caption.precise" = "Precision sounding result";
 "result.challenge" = "Challenge a friend";
-"result.edge" = "From about rank %@ on the frequency list, you mostly stop knowing words for sure. Your daily words come from just past that point.";
+"result.edge" = "From about rank %@ on the frequency list, you mostly stop knowing words for sure. Your daily words come from around that point and beyond.";
 "result.edge.caption" = "Your edge";
 "result.method" = "Method: yes/no recognition with made-up words mixed in, corrected for guessing, smoothed across frequency bands; range by bootstrap (300 resamples): it shows the spread of your answers, and the true value can lie just outside it. Based on Brysbaert, Stevens, Mandera & Keuleers (2016), Frontiers in Psychology. Counts the most frequent base forms of the word world. Not an IQ test.";
 "result.plan" = "Your learning plan";
@@ -201,7 +201,7 @@
 "room.sound" = "Sound again";
 "slip.empty" = "Take a sounding first, then your word arrives.";
 "slip.gallery.name" = "Daily word";
-"slip.gallery.text" = "One word just past your measured edge.";
+"slip.gallery.text" = "One word at the edge of your vocabulary.";
 "slip.inline" = "Wortlot · %@";
 "slip.sample.kind" = "noun";
 "slip.sample.meaning" = "The quality of being open to more than one interpretation.";
@@ -234,7 +234,7 @@
 "today.evening.count" = "%ld questions · meaning → word";
 "today.evening.done" = "Done for today";
 "today.more.words" = "More than one word a day? With Pro: 3, 5 or 10.";
-"today.nosounding.body" = "Your daily words come from just past your measured edge, so Wortlot needs a sounding first.";
+"today.nosounding.body" = "Your daily words come from around your measured edge and beyond, so Wortlot needs a sounding first.";
 "today.nosounding.go" = "Start sounding";
 "today.nosounding.title" = "No sounding yet";
 "today.seated" = "active vocabulary";

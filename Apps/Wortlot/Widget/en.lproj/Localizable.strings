@@ -16,7 +16,7 @@
 "pos.verb" = "verb";
 "slip.empty" = "Take a sounding first, then your word arrives.";
 "slip.gallery.name" = "Daily word";
-"slip.gallery.text" = "One word just past your measured edge.";
+"slip.gallery.text" = "One word at the edge of your vocabulary.";
 "slip.inline" = "Wortlot · %@";
 "slip.sample.kind" = "noun";
 "slip.sample.meaning" = "The quality of being open to more than one interpretation.";

@@ -16,7 +16,7 @@
 "pos.verb" = "Verb";
 "slip.empty" = "Erst loten, dann kommt dein Wort.";
 "slip.gallery.name" = "Tageswort";
-"slip.gallery.text" = "Ein Wort direkt hinter deiner gemessenen Kante.";
+"slip.gallery.text" = "Ein Wort an der Kante deines Wortschatzes.";
 "slip.inline" = "Wortlot · %@";
 "slip.sample.kind" = "Substantiv";
 "slip.sample.meaning" = "Mehrdeutigkeit; ein Ausdruck lässt sich verschieden verstehen.";
