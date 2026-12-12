@@ -216,7 +216,7 @@
 "card.line.hours" = "%ld Stunden Scrollen zurück";
 "card.line.money" = "%@ gespart";
 "card.line.kept" = "%ld Tage geschafft";
-"card.estimate" = "Geschätzt nach meinen eigenen Angaben.";
+"card.estimate" = "Geschätzt nach meinen Angaben.";
 "card.subject" = "Meine Skipjar-Runde";
 "card.message" = "Mach mit oder vergleich: %1$@ · %2$@";
 "card.share" = "Karte teilen";

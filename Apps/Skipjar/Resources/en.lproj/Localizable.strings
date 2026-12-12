@@ -182,7 +182,7 @@
 "circle.paste.use" = "Update round";
 "circle.paste.isInvite" = "That's an invitation code. Open it from the Jar tab via “New round” or tap the link.";
 "circle.none" = "Start a round first.";
-"mate.line" = "%1$ld kept · day %2$ld of %3$ld · %4$ld jokers";
+"mate.line" = "%1$ld kept · day %2$ld of %3$ld · jokers: %4$ld";
 "mate.broken" = "Broken after %ld days";
 "mate.waiting" = "Waiting for the first status";
 "verdict.joined" = "%@ is now in your round.";
