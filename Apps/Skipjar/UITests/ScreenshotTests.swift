@@ -15,15 +15,20 @@ final class ScreenshotTests: XCTestCase {
         app.launchArguments = ["-skipjarUITest", "-skipjarShowcase", "-skipjarDay", "2027-01-17",
                                "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launch()
-        let tabs = app.tabBars.firstMatch
-        XCTAssertTrue(tabs.waitForExistence(timeout: 15))
+        // iPhone: Tab-Leiste unten; iPad (iOS 18+): Leiste oben. Beides sind Knöpfe mit dem Tab-Namen.
+        let names = language == "de" ? ["Glas", "Begleiter", "Runde", "Mehr"] : ["Jar", "Buddy", "Round", "More"]
+        func tab(_ index: Int) {
+            let button = app.buttons[names[index]].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 10), "Tab \(names[index])")
+            button.tap()
+        }
 
-        // 1 Glas
-        XCTAssertTrue(app.buttons["jar.kept"].waitForExistence(timeout: 10))
+        // 1 Glas (heute schon eingetragen)
+        XCTAssertTrue(app.buttons["jar.share"].waitForExistence(timeout: 15))
         snap(app, language, 1, "jar")
 
         // 2 Begleiter mit Antwort
-        tabs.buttons.element(boundBy: 1).tap()
+        tab(1)
         let starter = app.buttons["buddy.starter.party"]
         XCTAssertTrue(starter.waitForExistence(timeout: 5))
         starter.tap()
@@ -31,12 +36,12 @@ final class ScreenshotTests: XCTestCase {
         snap(app, language, 2, "buddy")
 
         // 3 Runde mit Rangliste
-        tabs.buttons.element(boundBy: 2).tap()
+        tab(2)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "circle.row.1").firstMatch.waitForExistence(timeout: 5))
         snap(app, language, 3, "round")
 
         // 4 Tageskarte
-        tabs.buttons.element(boundBy: 0).tap()
+        tab(0)
         app.buttons["jar.share"].tap()
         XCTAssertTrue(app.buttons["card.share"].waitForExistence(timeout: 10))
         snap(app, language, 4, "card")
@@ -52,7 +57,7 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["wave.close"].tap()
 
         // 6 Pro als Kassenzettel
-        tabs.buttons.element(boundBy: 3).tap()
+        tab(3)
         let pro = app.buttons["more.pro"]
         XCTAssertTrue(pro.waitForExistence(timeout: 5))
         pro.tap()
