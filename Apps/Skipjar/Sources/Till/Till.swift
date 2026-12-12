@@ -41,7 +41,7 @@ final class Till {
     /// Preis als Text, wie ihn der Store für das Land liefert.
     var priceText: String? {
         if let item { return item.displayPrice }
-        guard flags.rehearsal else { return nil }
+        guard flags.rehearsal, !flags.emptyShelf else { return nil }
         let shopCurrency = Locale.current.currency?.identifier ?? "EUR"
         return Till.rehearsalAmount.formatted(.currency(code: shopCurrency))
     }
@@ -49,13 +49,13 @@ final class Till {
     /// Preis als Zahl für „x % deiner Ersparnis“.
     var priceAmount: Double? {
         if let item { return NSDecimalNumber(decimal: item.price).doubleValue }
-        return flags.rehearsal ? NSDecimalNumber(decimal: Till.rehearsalAmount).doubleValue : nil
+        return flags.rehearsal && !flags.emptyShelf ? NSDecimalNumber(decimal: Till.rehearsalAmount).doubleValue : nil
     }
 
     func stock() async {
         guard shelf == .untouched || shelf == .empty else { return }
         if flags.rehearsal {
-            shelf = .stocked
+            shelf = flags.emptyShelf ? .empty : .stocked
             return
         }
         shelf = .asking

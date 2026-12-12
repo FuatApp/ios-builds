@@ -1,0 +1,72 @@
+# Skipjar: Rauchtest iPad im Querformat (Glas, Begleiter, Kaufseite), nur manueller Start.
+# Anhänge landscape_<nn>_<name>.png im Artefakt skipjar-landscape zur Sichtprüfung.
+name: skipjar-landscape
+
+on:
+  workflow_dispatch:
+
+jobs:
+  quer:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      ORDNER: Apps/Skipjar
+      SKIPJAR_LEVELPLAY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: brew install xcodegen librsvg imagemagick
+
+      - name: Projekt erzeugen
+        run: |
+          set -e
+          bash ./tools/generate-icon.sh "$ORDNER"
+          cd "$ORDNER" && xcodegen generate
+
+      - name: Simulator starten
+        run: |
+          NAME=$(xcrun simctl list devices available | grep -m1 -F "iPad Pro 13-inch" | sed -E 's/^ *//; s/ \([0-9A-F-]{36}\).*$//')
+          test -n "$NAME" || { xcrun simctl list devices available; exit 1; }
+          echo "SIMNAME=$NAME" >> "$GITHUB_ENV"
+          xcrun simctl boot "$NAME" || true
+          xcrun simctl bootstatus "$NAME" -b || true
+
+      - name: Querformat-Test
+        run: |
+          set -o pipefail
+          cd "$ORDNER"
+          xcodebuild test -project Skipjar.xcodeproj -scheme Skipjar \
+            -destination "platform=iOS Simulator,name=$SIMNAME" \
+            -derivedDataPath build -resultBundlePath build/quer.xcresult \
+            -only-testing:SkipjarUITests/LandscapeTests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 400 \
+            -maximum-test-execution-time-allowance 600 \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 120
+
+      - name: Bilder ausziehen
+        if: always()
+        run: |
+          cd "$ORDNER"
+          mkdir -p build/roh build/quer
+          xcrun xcresulttool export attachments --path build/quer.xcresult --output-path build/roh || true
+          python3 - <<'PY'
+          import glob, json, os, re, shutil
+          name_re = re.compile(r"^landscape_\d\d_[a-z]+")
+          for manifest in glob.glob("build/roh/**/manifest.json", recursive=True):
+              folder = os.path.dirname(manifest)
+              for test in json.load(open(manifest)):
+                  for item in test.get("attachments", []):
+                      hit = name_re.match(item.get("suggestedHumanReadableName") or "")
+                      if hit:
+                          shutil.copy(os.path.join(folder, item["exportedFileName"]), "build/quer/" + hit.group(0) + ".png")
+          print(os.listdir("build/quer"))
+          PY
+
+      - name: Artefakt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skipjar-landscape
+          retention-days: 7
+          path: ${{ env.ORDNER }}/build/quer

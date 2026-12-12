@@ -18,10 +18,10 @@ Runden, eigene Runde (Name/Länge), drei Urkunden-Stile. Fastenzeit = Aschermitt
 
 **App-Name** (≤30): `Skipjar: Zuckerfrei Challenge`
 
-**Untertitel** (≤30): `Nüchtern, alkoholfrei, Detox`
+**Untertitel** (≤30): `Alkoholfrei, Digital Detox`
 
 **Keywords** (≤100, kommagetrennt):
-`tracker,sober,alkohol,ohne,suchtfrei,handy,dopamin,fasten,fastenzeit,digital,verzicht,tage,zähler`
+`tracker,sober,alkohol,ohne,nüchtern,handy,pause,fasten,fastenzeit,verzicht,tage,zähler,challenge`
 
 **Werbetext** (≤170):
 `Verzichte auf Zucker, Alkohol oder Handy-Scrollen und sammle jeden geschafften Tag im Glas. Allein oder mit Freunden per Link, ganz ohne Konto.`
@@ -79,10 +79,10 @@ Die erste Version von Skipjar:
 
 **App Name** (≤30): `Skipjar: Quit Sugar & Alcohol`
 
-**Subtitle** (≤30): `Dopamine Detox & Sober Days`
+**Subtitle** (≤30): `Sober Days & Digital Detox`
 
 **Keywords** (≤100, comma-separated):
-`free,no,tracker,drinking,stop,sobriety,counter,digital,phone,screen,time,abstinence,streak,friends`
+`free,no,tracker,drinking,stop,sobriety,counter,challenge,phone,screen,time,abstinence,streak,friends`
 
 **Promotional Text** (≤170):
 `Give up sugar, alcohol or doomscrolling and drop every day you make it into your jar. Solo or with friends via a link, no account needed.`
@@ -139,11 +139,13 @@ The first version of Skipjar:
 ```
 Skipjar is a give-up challenge (sugar-free, alcohol-free or phone break) for a fixed period. Every day the user logs "Kept it" or "Slipped"; kept days fill a jar. Each round has two jokers. Friends join a round without any server: an invitation (J-code / skipjar://j/ link) and a daily status (S-code / skipjar://s/ link) are plain text the users share themselves via the iOS share sheet; pasting a friend's code updates the leaderboard on the device. No account or login. All data stays on the device; Skipjar makes no network requests of its own (StoreKit and the ad SDK aside).
 
-How to test: on first launch pick e.g. Sugar-free, then "30 days from today" (starts immediately; January and Lent show a countdown until their start), enter any nickname and tap "Start my round". On the Jar tab tap "Kept it", then "Share today's card" (renders a 1080x1920 image; the share sheet may offer "Save Image", which uses the add-only Photos permission NSPhotoLibraryAddUsageDescription). Round tab: "Invite friends" shows the J-code, "Share my status" the S-code. Buddy tab: tap a starter such as "I'm going to a party tonight".
+How to test: on first launch pick e.g. Sugar-free, then "30 days from today" (starts at once; January and Lent count down to their start), any nickname, "Start my round". Jar tab: "Kept it", then "Share today's card" (1080x1920 image; "Save Image" in the share sheet uses the add-only Photos permission). Round tab: "Invite friends" shows the J-code, "Share my status" the S-code. Buddy tab: tap a starter.
 
-Buddy: on iOS 26 devices with Apple Intelligence enabled, replies come from Apple's on-device Foundation Models (SystemLanguageModel.default.isAvailable); on every other device a built-in rule-based guide answers. The screen always states which one is running. Messages never leave the device and are not stored. The model instructions forbid health claims. A safety check runs before every reply: crisis words (e.g. "suicide", "want to die") and withdrawal signs (e.g. "shaking", "seizure", "racing heart") skip the reply and open the Help page with hotlines (Germany: addiction hotline 01806 313031, TelefonSeelsorge 0800 111 0 111, 112; USA: SAMHSA 1-800-662-4357, 988, 911). Test with "I'm shaking". The Help page is always reachable via More > Help & legal. Setup for alcohol shows the note to talk to a doctor before stopping heavy daily drinking. The app makes no health claims; savings are labelled as estimates from the user's own numbers; the wave exercise is labelled "A breathing exercise, not medical treatment".
+Friends' round with ONE device (fresh install): in setup, paste into "Got an invite from a friend?" and tap "Join with this code": J-0400-4009-X4FC-SV92-C130-6KB9-C409-ZK8 (same as link skipjar://j/04004009X4FCSV92C1306KB9C409ZK8: Mia's 30-day sugar-free round, Dec 12 2026 to Jan 10 2027). Nickname, "Start my round". Then Round tab > "Paste a friend's status": S-0B6E-T8K0-8R20-6083-9NMP-2JG9 (skipjar://s/0B6ET8K08R2060839NMP2JG9) > "Update round": Mia appears with day 4, 3 kept, 1 slip.
 
-Ads (free version only, Unity LevelPlay / ironSource Ads): a banner on the Jar, Round and More tabs only; one interstitial at most after every third shared card, only after the card is closed and at least 4 minutes after the previous one; an optional rewarded video for 3 more buddy messages, offered only when the free messages are used up. Never in the buddy chat, the wave exercise, the help page, at app start or on the Pro screen. Before the ad SDK starts (after setup, free version only), a short notice with a single "Continue" button appears (no own yes/no question); then iOS shows the App Tracking Transparency prompt if tracking permission has not been decided yet. Ads are personalised only if ATT is authorized, otherwise non-personalised. More > Ads shows the ATT status and links to iOS Settings. Skipjar Pro removes all ads and the ad SDK never starts for Pro users. NSAllowsArbitraryLoads is set only because the ad SDK loads some ad content over HTTP, as its integration guide requires.
+Buddy: on iOS 26 devices with Apple Intelligence, replies come from Apple's on-device Foundation Models; elsewhere a built-in rule-based guide answers. The screen states which one runs. Messages never leave the device and are not stored; the model instructions forbid health claims. A safety check runs before every reply: crisis words (e.g. "suicide", "can't go on", "overdose") and withdrawal signs (e.g. "shaking", "sweating", "vomiting") skip the reply and open the Help page with hotlines (DE: 01806 313031, 0800 111 0 111, 112; US: SAMHSA 1-800-662-4357, 988, 911). Test with "I'm shaking". Help is always under More > Help & legal. Alcohol setup shows a note to see a doctor before stopping heavy daily drinking. Savings are labelled as estimates from the user's own numbers; the wave exercise is "A breathing exercise, not medical treatment".
 
-Purchase (3.1.1/3.1.2): Skipjar Pro, 7.99 EUR, a non-consumable one-time unlock (no subscription): no ads, unlimited buddy messages, several rounds at once, own rounds with own name and length, certificate in three styles. Free forever: one round at a time, friends' round, wave exercise, daily card, certificate, help page, 6 buddy messages a day. The Pro screen opens via More > Get Skipjar Pro, when starting a second round, when the daily buddy messages are used up ("Get Pro"), and when picking a locked certificate style. It shows the localized price, "One-time purchase. No subscription, nothing renews.", Restore purchase, and working links to the Terms of Use (Apple standard EULA) and the Privacy Policy. The purchase is submitted together with the binary, with an App Review screenshot (2.1(b)).
+Ads (free version only, Unity LevelPlay): a banner on Jar, Round and More; at most one interstitial after every third shared card, after the card is closed, at least 4 minutes apart; an optional rewarded video for 3 more buddy messages when the free ones are used up. Never in the buddy chat, wave exercise, help page, at launch or on the Pro screen. Before the ad SDK starts (after setup), a notice with a single "Continue" button appears, then the ATT prompt if undecided. Ads are personalised only with ATT authorized. More > Ads shows the ATT status. Pro users: no ads, SDK never starts. NSAllowsArbitraryLoads only because the ad SDK loads some content over HTTP.
+
+Purchase: Skipjar Pro, 7.99 EUR, non-consumable one-time unlock (no subscription): no ads, unlimited buddy, several rounds, own rounds, three certificate styles. The Pro screen opens via More > Get Skipjar Pro, a second round, the buddy limit ("Get Pro") or a locked certificate style. It shows the localized price, "One-time purchase. No subscription, nothing renews.", Restore purchase, Terms of Use (Apple EULA) and Privacy Policy. If the App Store is unreachable it says so with "Try again". Submitted with the binary and a review screenshot.
 ```

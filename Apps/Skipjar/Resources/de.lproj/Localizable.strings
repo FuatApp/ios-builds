@@ -243,6 +243,8 @@
 "pro.restore" = "Kauf wiederherstellen";
 "pro.buy" = "Pro für %@ freischalten";
 "pro.loading" = "Preis wird geladen …";
+"pro.unreachable" = "Der App Store ist gerade nicht erreichbar. Prüf deine Verbindung und versuch es erneut.";
+"pro.retry" = "Erneut versuchen";
 "pro.active" = "Pro ist aktiv. Danke!";
 "till.problem.unverified" = "Der Kauf konnte nicht bestätigt werden.";
 "till.problem.pending" = "Der Kauf wartet auf eine Freigabe.";
@@ -294,6 +296,6 @@
 "help.footer" = "In anderen Ländern ruf bitte die örtliche Notrufnummer an.";
 
 /* Werbe-Hinweis */
-"billboard.notice.title" = "Skipjar ist gratis dank Werbung";
+"billboard.notice.title" = "Kurz zur Werbung";
 "billboard.notice.body" = "Die Gratisversion zeigt ein kleines Banner und ab und zu nach dem Teilen einer Karte eine Vollbild-Werbung. Nie im Gespräch mit dem Begleiter und nie während der Welle. Gleich fragt iOS, ob Werbung deine Interessen nutzen darf. Deine Runden und Gespräche bleiben so oder so auf diesem Gerät. Skipjar Pro hat keine Werbung.";
 "billboard.notice.continue" = "Weiter";

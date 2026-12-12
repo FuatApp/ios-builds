@@ -243,6 +243,8 @@
 "pro.restore" = "Restore purchase";
 "pro.buy" = "Unlock Pro for %@";
 "pro.loading" = "Loading price…";
+"pro.unreachable" = "The App Store can't be reached right now. Check your connection and try again.";
+"pro.retry" = "Try again";
 "pro.active" = "Pro is active. Thank you!";
 "till.problem.unverified" = "The purchase could not be verified.";
 "till.problem.pending" = "The purchase is waiting for approval.";
@@ -294,6 +296,6 @@
 "help.footer" = "Outside these countries, please call your local emergency number.";
 
 /* Ads notice */
-"billboard.notice.title" = "Skipjar is free thanks to ads";
+"billboard.notice.title" = "A quick word on ads";
 "billboard.notice.body" = "The free version shows a small banner and, now and then after sharing a card, a full-screen ad. Never in the buddy chat or during the wave. Next, iOS asks whether ads may use your interests. Your rounds and chats stay on this device either way. Skipjar Pro has no ads.";
 "billboard.notice.continue" = "Continue";

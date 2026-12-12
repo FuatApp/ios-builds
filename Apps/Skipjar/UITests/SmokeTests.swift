@@ -92,6 +92,23 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.buttons["pro.buy"].label.contains("7.99"), "Preis im Knopf: \(app.buttons["pro.buy"].label)")
     }
 
+    /// Store liefert nichts: Hinweis + „Erneut versuchen“ statt endlosem Laden, Wiederherstellen bleibt erreichbar.
+    func testPaywallStoreUnreachable() {
+        let app = launch(["-skipjarEmptyShelf"])
+        setUpRound(app)
+        app.tabBars.buttons["More"].tap()
+        let pro = app.buttons["more.pro"]
+        XCTAssertTrue(pro.waitForExistence(timeout: 5))
+        pro.tap()
+        let retry = app.buttons["pro.retry"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 5), "Erneut versuchen sichtbar")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "pro.unreachable").firstMatch.exists, "Hinweis Store nicht erreichbar")
+        XCTAssertFalse(app.buttons["pro.buy"].exists, "kein toter Kaufknopf")
+        XCTAssertTrue(app.buttons["pro.restore"].exists, "Wiederherstellen bleibt")
+        retry.tap()
+        XCTAssertTrue(app.buttons["pro.retry"].waitForExistence(timeout: 5), "nach erneutem Versuch weiter ehrlicher Hinweis")
+    }
+
     func testShowcaseRanking() {
         let app = launch(day: "2027-01-17", ["-skipjarShowcase"])
         app.tabBars.buttons["Round"].tap()

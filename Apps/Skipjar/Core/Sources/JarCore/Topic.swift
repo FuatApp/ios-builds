@@ -22,9 +22,14 @@ public enum TopicSorter {
     /// Reihenfolge = Vorrang. Wortanfänge in Kleinschrift ohne Akzente, Deutsch und Englisch.
     static let cues: [(Topic, [String])] = [
         (.crisis, ["suizid", "suicid", "umbringen", "nicht mehr leben", "kill myself", "end my life", "self harm", "selbstverletz",
-                   "ritzen", "want to die", "will sterben", "sterben will"]),
+                   "ritzen", "want to die", "will sterben", "sterben will",
+                   "lebensmuede", "keinen sinn mehr", "nicht mehr da sein", "nicht mehr aufwachen", "mir was antun",
+                   "mir etwas antun", "mich verletzen", "hurt myself", "harm myself", "no reason to live",
+                   "nothing to live for", "can't go on", "can’t go on", "cant go on", "cannot go on", "end it all",
+                   "overdose", "ueberdosis", "ueberdosier"]),
         (.withdrawal, ["zitter", "shaking", "tremor", "krampf", "seizure", "halluzin", "hallucinat", "delir",
-                       "schweissausbr", "cold sweat", "herzrasen", "racing heart"]),
+                       "schweissausbr", "cold sweat", "herzrasen", "racing heart", "schwitz", "sweating", "sweats",
+                       "erbrech", "vomit", "throwing up", "threw up", "throw up"]),
         (.slipped, ["ausgerutscht", "rueckfall", "ruckfall", "schwach geworden", "doch getrunken", "doch gegessen",
                     "relapse", "slipped", "gave in", "messed up", "broke my", "nachgegeben"]),
         (.social, ["party", "feier", "kollegen", "freunde trinken", "alle trinken", "gruppenzwang", "geburtstag",

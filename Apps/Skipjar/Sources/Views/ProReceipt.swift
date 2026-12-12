@@ -136,7 +136,11 @@ struct ProReceipt: View {
             VStack(alignment: .leading, spacing: 12) {
                 if !till.ownsPro {
                     legal
-                    buyButton
+                    if till.shelf == .empty {
+                        unreachable
+                    } else {
+                        buyButton
+                    }
                 }
                 if let notice = till.notice {
                     Text(notice).font(.footnote).foregroundStyle(JarInk.coral)
@@ -165,6 +169,25 @@ struct ProReceipt: View {
                     .accessibilityIdentifier("pro.restore")
             }
             .font(.footnote.weight(.semibold))
+        }
+    }
+
+    /// Store lieferte kein Produkt (offline, Store-Störung): ehrlicher Hinweis statt endlosem „Preis wird geladen“.
+    private var unreachable: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("pro.unreachable", systemImage: "wifi.exclamationmark")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(JarInk.coral)
+                .accessibilityIdentifier("pro.unreachable")
+            Button {
+                Task { await till.stock() }
+            } label: {
+                Text("pro.retry")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+            }
+            .buttonStyle(JarButtonStyle(tone: .mint))
+            .accessibilityIdentifier("pro.retry")
         }
     }
 

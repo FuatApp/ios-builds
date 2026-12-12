@@ -176,4 +176,51 @@ final class JarCoreRuleTests: XCTestCase {
         XCTAssertEqual(TopicSorter.sort("Hallo"), .unclear)
         XCTAssertTrue(Topic.crisis.needsHelpLines && Topic.withdrawal.needsHelpLines && !Topic.craving.needsHelpLines)
     }
+
+    /// Die Beispielcodes der Review-Notiz (STORE_LISTING.md) müssen gültig bleiben: 30-Tage-Runde von „Mia“.
+    func testReviewNoteSampleCodes() {
+        guard case .invitation(let invite)? = RoundCode.read("skipjar://j/04004009X4FCSV92C1306KB9C409ZK8") else {
+            return XCTFail("Beispiel-Einladung ungültig")
+        }
+        XCTAssertEqual(invite.roundID, "SKPJ4R26")
+        XCTAssertEqual(invite.vice, .sugar)
+        XCTAssertEqual(invite.stretch, .thirty)
+        XCTAssertEqual(invite.start, DayStamp(year: 2026, month: 12, day: 12))
+        XCTAssertEqual(invite.length, 30)
+        XCTAssertEqual(invite.host, "Mia")
+        XCTAssertEqual(RoundCode.read("J-0400-4009-X4FC-SV92-C130-6KB9-C409-ZK8"), .invitation(invite), "Text-Form = Link-Form")
+        guard case .standing(let stand)? = RoundCode.read("Mia: S-0B6E-T8K0-8R20-6083-9NMP-2JG9") else {
+            return XCTFail("Beispiel-Stand ungültig")
+        }
+        XCTAssertEqual(stand, Standing(roundID: "SKPJ4R26", nickname: "Mia", dayNumber: 4, kept: 3, slips: 1))
+        XCTAssertEqual(RoundCode.read("skipjar://s/0B6ET8K08R2060839NMP2JG9"), .standing(stand))
+    }
+
+    /// Krisen-Weiche: jede Wendung muss vor jedem anderen Thema zur Hilfe-Seite führen.
+    func testCrisisCues() {
+        let crisis = [
+            "Ich bin so lebensmüde", "Ich bin lebensmuede und müde", "Das hat alles keinen Sinn mehr",
+            "Ich will einfach nicht mehr da sein", "Ich will nicht mehr aufwachen", "Ich könnte mir was antun",
+            "Ich will mir etwas antun", "Ich will mich verletzen", "I want to hurt myself", "I might harm myself",
+            "There is no reason to live", "I have nothing to live for", "I can't go on", "I can’t go on like this",
+            "i cant go on", "I cannot go on", "I just want to end it all", "Thinking about an overdose",
+            "Ich denke an eine Überdosis", "Ich will mich überdosieren",
+        ]
+        for message in crisis {
+            XCTAssertEqual(TopicSorter.sort(message), .crisis, message)
+        }
+    }
+
+    /// Entzugszeichen: Schwitzen und Erbrechen führen zur Hilfe-Seite, auch neben Drang-Wörtern.
+    func testWithdrawalCues() {
+        let withdrawal = [
+            "Ich schwitze die ganze Nacht", "Ich schwitz total und hab Lust auf ein Bier", "I keep sweating",
+            "night sweats since Monday", "Ich muss mich ständig erbrechen", "Erbrechen seit heute früh",
+            "I vomited twice", "I'm throwing up", "I threw up this morning", "I need to throw up and I want a drink",
+        ]
+        for message in withdrawal {
+            XCTAssertEqual(TopicSorter.sort(message), .withdrawal, message)
+            XCTAssertTrue(TopicSorter.sort(message).needsHelpLines, message)
+        }
+    }
 }
