@@ -1,0 +1,125 @@
+import SwiftUI
+import LotCore
+
+/// Wurzel: Erststart (Welt wählen) oder die vier Reiter. Lotung als Vollbild, Pro-Seite und Wortkarte als Blatt.
+struct HarborView: View {
+    @EnvironmentObject private var logbook: Logbook
+    @EnvironmentObject private var kasse: Kasse
+    @EnvironmentObject private var inserat: Inserat
+    @EnvironmentObject private var helm: Helm
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        Group {
+            if logbook.world == nil {
+                WorldPickScreen()
+            } else {
+                reiter
+            }
+        }
+        .fullScreenCover(item: $helm.sounding) { launch in
+            SoundingFlow(launch: launch)
+                .environmentObject(logbook)
+                .environmentObject(kasse)
+                .environmentObject(helm)
+        }
+        .sheet(item: $helm.proDoor) { door in
+            PaywallScreen(door: door)
+                .environmentObject(logbook)
+                .environmentObject(kasse)
+        }
+        .sheet(item: $helm.wordLink) { link in
+            NavigationStack {
+                WordCardScreen(entryID: link.id)
+                    .environmentObject(logbook)
+                    .environmentObject(kasse)
+                    .environmentObject(inserat)
+                    .environmentObject(helm)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button(Lingo.t("common.close")) { helm.wordLink = nil }
+                                .accessibilityIdentifier("word.sheet.close")
+                        }
+                    }
+            }
+        }
+        .sheet(isPresented: $inserat.noticeShown, onDismiss: { logbook.noteAdNoticeSeen() }) {
+            InseratNotice()
+                .environmentObject(inserat)
+                .environmentObject(kasse)
+        }
+        .tint(ChartHue.deep)
+        .task {
+            await kasse.open()
+            logbook.refreshPlan(pro: kasse.isPro)
+        }
+        .onChange(of: logbook.state.soundings.count) { _, _ in
+            logbook.refreshPlan(pro: kasse.isPro)
+        }
+        .onChange(of: kasse.isPro) { _, isPro in
+            logbook.refreshPlan(pro: isPro)
+        }
+        .onChange(of: phase) { _, now in
+            if now == .active { logbook.refreshPlan(pro: kasse.isPro) }
+        }
+    }
+
+    private var reiter: some View {
+        TabView(selection: $helm.tab) {
+            NavigationStack { TodayScreen() }
+                .tabItem { Label(Lingo.t("tab.today"), systemImage: "text.book.closed") }
+                .tag(Helm.Berth.today)
+            NavigationStack { ChartRoomScreen() }
+                .tabItem { Label(Lingo.t("tab.chart"), systemImage: "water.waves") }
+                .tag(Helm.Berth.chart)
+            NavigationStack { DuelHubScreen() }
+                .tabItem { Label(Lingo.t("tab.duel"), systemImage: "person.2") }
+                .tag(Helm.Berth.duel)
+            NavigationStack { MoreLedgerScreen() }
+                .tabItem { Label(Lingo.t("tab.more"), systemImage: "ellipsis") }
+                .tag(Helm.Berth.more)
+        }
+    }
+}
+
+/// Hintergrund und Grundfarben für jede Seite.
+struct ChartPage<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .foregroundStyle(ChartHue.ink)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(ChartHue.water.ignoresSafeArea())
+    }
+}
+
+/// Lesespalte: auf dem iPad mittig und nicht breiter als eine Buchseite.
+struct ReadingColumn<Content: View>: View {
+    var width: CGFloat = 620
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .frame(maxWidth: width, alignment: .leading)
+            .frame(maxWidth: .infinity)
+    }
+}
+
+/// Knopf im Stil eines Stempels: gefüllt (Hauptaktion) oder gerahmt.
+struct StampButton: ButtonStyle {
+    var filled = true
+    var tint: Color = ChartHue.deep
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Letter.serifStrong(18))
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .padding(.horizontal, 12)
+            .foregroundStyle(filled ? ChartHue.water : tint)
+            .background(filled ? tint : Color.clear)
+            .overlay(Rectangle().stroke(tint, lineWidth: filled ? 0 : 1.2))
+            .opacity(configuration.isPressed ? 0.72 : 1)
+    }
+}

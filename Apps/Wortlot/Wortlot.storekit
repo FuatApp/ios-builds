@@ -1,0 +1,92 @@
+{
+  "identifier" : "9C3E5A71-4D2B-4F18-A6E0-7B1C2D3E4F50",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "6100000002",
+      "localizations" : [
+        {
+          "description" : "All Pro features for good. Pay once, no subscription.",
+          "displayName" : "Wortlot Pro Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Alle Pro-Funktionen dauerhaft. Einmal zahlen, kein Abo.",
+          "displayName" : "Wortlot Pro für immer",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "de.appsjedewoche.wortlot.pro.life",
+      "referenceName" : "Wortlot Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6100000000",
+    "_developerTeamID" : "0000000000",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "de_DE",
+    "_storefront" : "DEU",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "6100000010",
+      "localizations" : [
+
+      ],
+      "name" : "Wortlot Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "29.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6100000001",
+          "introductoryOffer" : {
+            "internalID" : "6100000003",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "No ads, up to 10 words a day, both word worlds, precision sounding.",
+              "displayName" : "Wortlot Pro (yearly)",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Werbefrei, bis zu 10 Wörter am Tag, beide Wortwelten, Präzisionslotung.",
+              "displayName" : "Wortlot Pro (Jahr)",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "de.appsjedewoche.wortlot.pro.year",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Wortlot Pro Yearly",
+          "subscriptionGroupID" : "6100000010",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

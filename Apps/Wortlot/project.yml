@@ -1,0 +1,192 @@
+name: Wortlot
+options:
+  bundleIdPrefix: de.appsjedewoche
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+
+# Eigenes Rechenwerk LotCore (Lotung, Kante, Tageswörter, Wiederholung, Duell-Codes), nur Foundation.
+# Kein Modul aus anderen Apps (4.3-Abgrenzung, docs/wortlot/SPEC.md § 13).
+packages:
+  LotCore:
+    path: Core
+
+# Unity LevelPlay 9.5.0 nur bei WORTLOT_LEVELPLAY=true (Release). CI, Tests und Store-Bilder: false.
+include:
+  - path: levelplay.yml
+    enable: ${WORTLOT_LEVELPLAY}
+
+targets:
+  Wortlot:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Info.plist"
+          - "Wortlot.entitlements"
+      - Shared
+      - Resources
+    dependencies:
+      - package: LotCore
+        product: LotCore
+      - target: WortlotWidget
+        embed: true
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Wortlot
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        LSHasLocalizedDisplayName: true
+        UILaunchScreen:
+          UIColorName: LaunchPaper
+        UIUserInterfaceStyle: Light
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
+        # Fraunces (SIL OFL 1.1), gebündelt.
+        UIAppFonts:
+          - Fraunces9pt-Regular.ttf
+          - Fraunces9pt-Italic.ttf
+          - Fraunces9pt-SemiBold.ttf
+          - Fraunces9pt-Bold.ttf
+          - Fraunces72pt-SemiBold.ttf
+        # Wortkarte aus dem Widget (wortlot://w/<id>) und Duell-Links (wortlot://d/<Code>).
+        CFBundleURLTypes:
+          - CFBundleURLName: de.appsjedewoche.wortlot.links
+            CFBundleURLSchemes: [wortlot]
+        # Teilen-Menü der Ergebniskarte bietet „Bild sichern“; ohne Zweckstring beendet iOS die App.
+        NSPhotoLibraryAddUsageDescription: "So you can save your sounding card to Photos from the share sheet. Wortlot only adds that one image and never reads your photos."
+        NSUserTrackingUsageDescription: "Only used for the banner in the free version: if you allow it, Unity LevelPlay may show ads that match your interests. If you don't, ads are general. Your soundings and words stay on this device, and Wortlot Pro has no ads."
+        # Werbe-Zugang: WortlotAds = levelplay | off. "off" oder fehlende IDs = werbefrei, das SDK startet nie.
+        WortlotAds: "levelplay"
+        WortlotAdsKey: "2a7bb5b25"
+        WortlotAdsBanner: "4ao0p04ujlypkmh8"
+        # LevelPlay lädt Anzeigen teils per HTTP; Wortlot selbst nutzt kein Netzwerk.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.wortlot
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Sources/Wortlot.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+
+  # Tageswort auf Home- und Sperrbildschirm. Liest den Zettel der App (App Group) und das Lexikon selbst.
+  WortlotWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes:
+          - "Info.plist"
+          - "WortlotWidget.entitlements"
+      - Shared
+      - Resources/Fonts
+      - Resources/Assets.xcassets
+      - path: Resources/Lexicon
+        optional: true
+    dependencies:
+      - package: LotCore
+        product: LotCore
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Wortlot
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        UIAppFonts:
+          - Fraunces9pt-Regular.ttf
+          - Fraunces9pt-Italic.ttf
+          - Fraunces9pt-SemiBold.ttf
+          - Fraunces9pt-Bold.ttf
+          - Fraunces72pt-SemiBold.ttf
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.wortlot.widget
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS: Widget/WortlotWidget.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+
+  # Regeln von LotCore (Lotung, Bootstrap, Kante, Codes, Wiederholung) und App-Schicht, ohne UI.
+  WortlotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Wortlot
+      - package: LotCore
+        product: LotCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.wortlot.tests
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        GENERATE_INFOPLIST_FILE: YES
+
+  # Startet die App mit -wortlotUITest (Speicher im RAM, festes Salz, ohne Werbe-SDK).
+  WortlotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Wortlot
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.wortlot.uitests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Wortlot
+
+schemes:
+  Wortlot:
+    build:
+      targets:
+        Wortlot: all
+        WortlotWidget: all
+    run:
+      config: Debug
+      storeKitConfiguration: Wortlot.storekit
+    test:
+      config: Debug
+      targets:
+        - WortlotTests
+        - WortlotUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

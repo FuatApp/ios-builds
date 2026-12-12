@@ -1,0 +1,4 @@
+/* Wortlot — erzeugt aus einer Tabelle, DE und EN haben dieselben Schlüssel. */
+"CFBundleDisplayName" = "Wortlot";
+"NSPhotoLibraryAddUsageDescription" = "Damit du deine Ergebniskarte über das Teilen-Menü in Fotos sichern kannst. Wortlot fügt nur dieses eine Bild hinzu und liest deine Fotos nie.";
+"NSUserTrackingUsageDescription" = "Nur für das Banner der Gratisversion: Wenn du es erlaubst, kann Unity LevelPlay Werbung passend zu deinen Interessen zeigen, sonst allgemeine. Deine Lotungen und Wörter bleiben auf diesem Gerät; Wortlot Pro hat keine Werbung.";
