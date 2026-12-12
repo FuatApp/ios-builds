@@ -98,13 +98,19 @@ struct GrowthScreen: View {
 
     private func figures(_ world: WordWorld) -> some View {
         let valid = logbook.readings(in: world).filter { $0.reading.trust != .void }
-        let first = valid.first?.reading.estimate ?? 0
-        let last = valid.last?.reading.estimate ?? 0
+        let first = valid.first.map { Lingo.span($0.reading.shownLow, $0.reading.shownHigh) } ?? "—"
+        let last = valid.last.map { Lingo.span($0.reading.shownLow, $0.reading.shownHigh) } ?? "—"
         return VStack(spacing: 0) {
             Hairline(color: ChartHue.ink).padding(.top, 16)
-            figureRow(Lingo.t("growth.start"), Lingo.count(first))
-            figureRow(Lingo.t("growth.latest"), Lingo.count(last))
+            figureRow(Lingo.t("growth.start"), first)
+            figureRow(Lingo.t("growth.latest"), last)
             figureRow(Lingo.t("growth.learned"), "+" + Lingo.count(logbook.boxes(in: world).seatedCount))
+            Text(Lingo.t("growth.note"))
+                .font(Letter.serif(13))
+                .foregroundStyle(ChartHue.faint)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 10)
         }
     }
 
@@ -160,7 +166,7 @@ struct GrowthScreen: View {
                         Text(Lingo.t("growth.precise")).font(Letter.caps(9)).foregroundStyle(ChartHue.pencil)
                     }
                     Spacer()
-                    Text(verbatim: record.reading.trust == .void ? "—" : Lingo.count(record.reading.estimate))
+                    Text(verbatim: record.reading.trust == .void ? "—" : Lingo.span(record.reading.shownLow, record.reading.shownHigh))
                         .font(Letter.sounding(15))
                 }
                 .padding(.vertical, 10)

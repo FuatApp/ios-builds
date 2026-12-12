@@ -25,16 +25,24 @@ struct WidgetGalleryScreen: View {
                             .foregroundStyle(ChartHue.faint)
                             .padding(.top, 6)
 
-                        section(Lingo.t("gallery.home"))
-                        HStack(alignment: .top, spacing: 16) {
-                            homeTile(.small).frame(width: 158, height: 158)
-                            Spacer(minLength: 0)
+                        HStack(alignment: .top, spacing: 18) {
+                            lockPhone
+                            VStack(alignment: .leading, spacing: 8) {
+                                homeTile(.small).frame(width: 158, height: 158)
+                                LegendCaption(text: Lingo.t("gallery.home"), tint: ChartHue.ink)
+                                Spacer(minLength: 0)
+                                LegendCaption(text: Lingo.t("gallery.lock"), tint: ChartHue.ink)
+                                Image(systemName: "arrow.left").foregroundStyle(ChartHue.pencil).accessibilityHidden(true)
+                            }
+                            .padding(.vertical, 4)
                         }
-                        homeTile(.medium).frame(height: 158).padding(.top, 16)
-                        steps(["gallery.home.1", "gallery.home.2", "gallery.home.3"])
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 20)
+                        homeTile(.medium).frame(height: 158).padding(.top, 18)
 
+                        section(Lingo.t("gallery.home"))
+                        steps(["gallery.home.1", "gallery.home.2", "gallery.home.3"])
                         section(Lingo.t("gallery.lock"))
-                        lockPreview
                         steps(["gallery.lock.1", "gallery.lock.2", "gallery.lock.3"])
                     }
                     .padding(.horizontal, 24)
@@ -43,6 +51,8 @@ struct WidgetGalleryScreen: View {
             }
         }
         .toolbar(.visible, for: .navigationBar)
+        // Unterseite ohne Reiterleiste: die Vorschauen brauchen die ganze Höhe.
+        .toolbar(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("gallery.root")
     }
@@ -66,28 +76,44 @@ struct WidgetGalleryScreen: View {
             .shadow(color: ChartHue.ink.opacity(0.12), radius: 8, y: 4)
     }
 
-    /// Sperrbildschirm: hell auf dunkler Uhrzeit-Fläche, wie iOS sie einfärbt.
-    private var lockPreview: some View {
-        VStack(spacing: 10) {
+    /// Ganzer Sperrbildschirm im Kleinen: Zeile über der Uhr, Uhr, rechteckiges Widget darunter.
+    private var lockPhone: some View {
+        VStack(spacing: 0) {
+            Capsule().fill(Color.black.opacity(0.55)).frame(width: 58, height: 16).padding(.top, 10)
             SlipFace(shape: .inline, word: word)
-                .font(.system(size: 14, weight: .medium))
+                .font(.system(size: 12, weight: .medium))
                 .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .padding(.top, 20)
             Text(verbatim: "9:41")
-                .font(.system(size: 64, weight: .semibold, design: .rounded))
+                .font(.system(size: 60, weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             SlipFace(shape: .rectangular, word: word)
-                .frame(width: 170, height: 64, alignment: .leading)
-                .padding(.horizontal, 10)
-                .background(Color.white.opacity(0.14))
+                .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60, alignment: .leading)
+                .padding(.horizontal, 9)
+                .background(Color.white.opacity(0.16))
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .padding(.top, 6)
+            Spacer(minLength: 40)
+            HStack {
+                Image(systemName: "flashlight.off.fill")
+                Spacer()
+                Image(systemName: "camera.fill")
+            }
+            .font(.system(size: 14))
+            .accessibilityHidden(true)
+            Capsule().fill(Color.white.opacity(0.8)).frame(width: 74, height: 4).padding(.vertical, 9)
         }
+        .padding(.horizontal, 14)
         .dynamicTypeSize(.large)
         .foregroundStyle(Color.white)
-        .padding(.vertical, 22)
-        .frame(maxWidth: .infinity)
-        .background(
-            LinearGradient(colors: [ChartHue.deep, ChartHue.ink], startPoint: .top, endPoint: .bottom)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .frame(minWidth: 180, maxWidth: 250, minHeight: 360)
+        .background(LinearGradient(colors: [ChartHue.deep, ChartHue.ink], startPoint: .top, endPoint: .bottom))
+        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 34, style: .continuous).stroke(Color.black, lineWidth: 5))
+        .shadow(color: ChartHue.ink.opacity(0.2), radius: 10, y: 5)
+        .accessibilityIdentifier("gallery.lock")
     }
 
     private func steps(_ keys: [String]) -> some View {
@@ -103,6 +129,5 @@ struct WidgetGalleryScreen: View {
                 }
             }
         }
-        .padding(.top, 16)
     }
 }

@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import LotCore
 
-/// Ergebnis: Lotzahl, Bereich, Tiefenstufe, Kante. Gratis und sofort sichtbar.
+/// Ergebnis: Tiefenstufe und Bereich (keine große Einzelzahl, SPEC § 5), Profil, Kante. Gratis und sofort sichtbar.
 struct SoundingResultScreen: View {
     @EnvironmentObject private var logbook: Logbook
     @EnvironmentObject private var kasse: Kasse
@@ -59,6 +59,7 @@ struct SoundingResultScreen: View {
             PaywallScreen(door: .plan)
                 .environmentObject(logbook)
                 .environmentObject(kasse)
+                .modifier(RoomySheet())
         }
         .task(id: record.id) {
             cardImage = SoundingCard.image(record: record, bands: bands)
@@ -68,18 +69,24 @@ struct SoundingResultScreen: View {
     private var numbers: some View {
         VStack(alignment: .leading, spacing: 0) {
             LegendCaption(text: Lingo.t(record.precise ? "result.caption.precise" : "result.caption"))
+            Text(DepthWords.name(reading.depthStage))
+                .font(Letter.display(54))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.top, 12)
+                .accessibilityIdentifier("result.stage")
             Text(Lingo.t("card.about"))
-                .font(Letter.serifItalic(20))
+                .font(Letter.serifItalic(19))
                 .foregroundStyle(ChartHue.pencil)
-                .padding(.top, 14)
-            Text(verbatim: Lingo.count(reading.estimate))
-                .font(Letter.display(76))
+                .padding(.top, 10)
+            Text(verbatim: Lingo.span(reading.shownLow, reading.shownHigh))
+                .font(Letter.display(40))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .accessibilityIdentifier("result.estimate")
             Text(Lingo.t("card.words"))
-                .font(Letter.serif(22))
-            Text(Lingo.f("result.range", Lingo.count(reading.low), Lingo.count(reading.high)))
+                .font(Letter.serif(20))
+            Text(Lingo.f("result.middle", Lingo.count(reading.shownMiddle)))
                 .font(Letter.sounding(13))
                 .foregroundStyle(ChartHue.faint)
                 .padding(.top, 8)
@@ -104,12 +111,10 @@ struct SoundingResultScreen: View {
                 Text(Lingo.t("profile.rare")).font(Letter.sounding(10)).foregroundStyle(ChartHue.faint)
             }
             Hairline()
-            Text(DepthWords.name(reading.depthStage))
-                .font(Letter.serifStrong(26))
-                .padding(.top, 6)
             Text(DepthWords.note(reading.depthStage))
                 .font(Letter.serif(16))
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 6)
         }
         .padding(.top, 26)
     }

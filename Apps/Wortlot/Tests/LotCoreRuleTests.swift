@@ -38,18 +38,13 @@ enum LotFixture {
         }
     }
 
-    /// Lotung eines Probanden (Runde 1 + 2) mit `answer` je Item.
+    /// Ganze Lotung eines Probanden mit `answer` je Wort.
     static func sound(_ stock: SoundingStock, seed: UInt64, precise: Bool = false,
                       answer: (SoundingItem, inout Plumb64) -> Bool) -> [SoundingAnswer] {
         var rng = Plumb64(seed: seed)
-        var answers: [SoundingAnswer] = []
-        for item in SoundingPlan.firstRound(stock: stock, rng: &rng) {
-            answers.append(SoundingAnswer(item: item, known: answer(item, &rng)))
-        }
-        for item in SoundingPlan.secondRound(stock: stock, after: answers, precise: precise, rng: &rng) {
-            answers.append(SoundingAnswer(item: item, known: answer(item, &rng)))
-        }
-        return answers
+        var pilot = SoundingPilot(stock: stock, precise: precise, rng: &rng)
+        while let item = pilot.current { pilot.answer(answer(item, &rng)) }
+        return pilot.answers
     }
 }
 
@@ -77,42 +72,30 @@ final class LotCoreRuleTests: XCTestCase {
         XCTAssertNotEqual(shuffled, Array(0..<50))
     }
 
-    // MARK: Korrektur, Rateneigung, Glättung
+    // MARK: Auswertung
 
-    func testGuessRateAndCorrection() {
+    func testGuessRate() {
         XCTAssertEqual(SoundingScore.guessRate(yes: 0, of: 12), 0.5 / 13, accuracy: 1e-12)
         XCTAssertEqual(SoundingScore.guessRate(yes: 3, of: 20), 3.5 / 21, accuracy: 1e-12)
-        XCTAssertEqual(SoundingScore.corrected(hit: 0.6, guess: 0.2), 0.5, accuracy: 1e-12)
-        XCTAssertEqual(SoundingScore.corrected(hit: 0.1, guess: 0.3), 0)
-        XCTAssertEqual(SoundingScore.corrected(hit: 1, guess: 0.3), 1, accuracy: 1e-12)
     }
 
-    func testPoolAdjacentViolatorsIsMonotoneAndKeepsWeightedMean() {
-        let values = [0.9, 0.95, 0.5, 0.6, 0.62, 0.1, 0.3]
-        let weights = [4.0, 4, 6, 6, 2, 4, 1]
-        let flat = SoundingScore.monotoneFalling(values, weights: weights)
-        XCTAssertEqual(flat.count, values.count)
-        for index in 1..<flat.count { XCTAssertLessThanOrEqual(flat[index], flat[index - 1] + 1e-12) }
-        let before = zip(values, weights).map(*).reduce(0, +)
-        let after = zip(flat, weights).map(*).reduce(0, +)
-        XCTAssertEqual(before, after, accuracy: 1e-9)
-        XCTAssertEqual(SoundingScore.monotoneFalling([1, 0.8, 0.2], weights: [1, 1, 1]), [1, 0.8, 0.2])
-    }
-
-    func testAllYesGivesUniverseAndAllNoGivesZero() {
+    func testAllYesGivesNearlyEverythingAndAllNoGivesZero() {
         let stock = LotFixture.stock()
         let yes = LotFixture.sound(stock, seed: 1) { item, _ in !item.isPseudo }
         let reading = SoundingScore.read(answers: yes, stock: stock)
-        XCTAssertEqual(reading.estimate, stock.universe)
+        XCTAssertGreaterThan(reading.estimate, stock.universe * 90 / 100)
+        XCTAssertGreaterThan(reading.high, stock.universe * 95 / 100)
+        XCTAssertLessThanOrEqual(reading.high, stock.universe)
         XCTAssertEqual(reading.trust, .solid)
 
         let everything = LotFixture.sound(stock, seed: 2) { _, _ in true }
-        XCTAssertEqual(SoundingScore.read(answers: everything, stock: stock).estimate, stock.universe)
+        XCTAssertEqual(SoundingScore.read(answers: everything, stock: stock).trust, .void)
 
         let none = LotFixture.sound(stock, seed: 3) { _, _ in false }
         let empty = SoundingScore.read(answers: none, stock: stock)
         XCTAssertEqual(empty.estimate, 0)
         XCTAssertEqual(empty.low, 0)
+        XCTAssertLessThan(empty.high, 2_000)
     }
 
     func testPseudoWordThresholds() {
@@ -133,57 +116,67 @@ final class LotCoreRuleTests: XCTestCase {
         XCTAssertEqual(reading(fakeYes: 5).guessRate, 5.5 / 13, accuracy: 1e-12)
     }
 
-    func testBootstrapIsDeterministicAndContainsEstimate() {
+    func testGuessingLowersTheEstimate() {
+        let stock = LotFixture.stock()
+        func estimate(fakeYes: Int) -> Int {
+            var odds: [SoundingAnswer] = []
+            for (index, band) in stock.bands.enumerated() {
+                for (place, word) in band.words.prefix(6).enumerated() {
+                    odds.append(SoundingAnswer(item: SoundingItem(text: word, band: index), known: index < 8 || place < 1))
+                }
+            }
+            for (index, fake) in stock.pseudo.prefix(20).enumerated() {
+                odds.append(SoundingAnswer(item: SoundingItem(text: fake, band: nil), known: index < fakeYes))
+            }
+            return SoundingScore.read(answers: odds, stock: stock).estimate
+        }
+        XCTAssertLessThan(estimate(fakeYes: 4), estimate(fakeYes: 0))
+    }
+
+    func testReadingIsDeterministicOrderedAndRounded() {
         let stock = LotFixture.stock()
         let answers = LotFixture.sound(stock, seed: 7) { item, rng in
             item.isPseudo ? rng.unit() < 0.05 : LotFixture.rank(of: item.text) < 15_000 || rng.unit() < 0.1
         }
         let first = SoundingScore.read(answers: answers, stock: stock)
-        let second = SoundingScore.read(answers: answers, stock: stock)
-        XCTAssertEqual(first, second)
+        XCTAssertEqual(first, SoundingScore.read(answers: answers.reversed(), stock: stock), "Reihenfolge ohne Einfluss")
         XCTAssertLessThanOrEqual(first.low, first.estimate)
         XCTAssertGreaterThanOrEqual(first.high, first.estimate)
         XCTAssertLessThan(first.low, first.high)
         XCTAssertEqual(first.estimate % 100, 0)
-        XCTAssertLessThanOrEqual(first.high, stock.universe)
+        for index in 1..<first.shares.count { XCTAssertLessThanOrEqual(first.shares[index], first.shares[index - 1] + 1e-9) }
+        XCTAssertLessThanOrEqual(first.shownLow, first.low)
+        XCTAssertGreaterThanOrEqual(first.shownHigh, min(first.high, stock.universe))
+        XCTAssertTrue((first.shownLow...first.shownHigh).contains(first.shownMiddle))
+        XCTAssertEqual(first.shownHigh % 500, 0)
     }
 
-    /// Simulierter Proband mit wahrer Kante 20.000 (scharfe logistische Kurve, 5 % Raten bei Pseudowörtern):
-    /// Median aus sieben Lotungen liegt innerhalb ±20 % der wahren Wortzahl und der Kante.
-    func testSimulatedRespondentWithEdgeTwentyThousand() {
+    /// Simulierte Probanden: fließend auslaufendes Wissen (Steigung 3), wahrer Wortschatz um 25.000, 5 % Raten.
+    /// Die vollständige Messung (1.500 Lotungen je Fall) läuft im Workflow wortlot-lotung.
+    func testSimulatedRespondentsLandNearTheirVocabulary() {
         let stock = LotFixture.stock()
-        let edge = 20_000.0
-        func knows(_ rank: Int) -> Double { 1 / (1 + exp(12 * (log(Double(rank)) - log(edge)))) }
-        var truth = 0.0
-        for rank in 1...stock.universe { truth += knows(rank) }
+        func knows(_ rank: Int) -> Double { 1 / (1 + pow(Double(rank) / 22_000, 3)) }
+        let truth = (1...stock.universe).reduce(0.0) { $0 + knows($1) }
         var estimates: [Int] = []
-        var edges: [Int] = []
-        for seed in 0..<7 {
-            let answers = LotFixture.sound(stock, seed: UInt64(1_000 + seed)) { item, rng in
-                item.isPseudo ? rng.unit() < 0.05 : rng.unit() < knows(LotFixture.rank(of: item.text))
+        var covered = 0
+        for seed in 0..<9 {
+            let answers = LotFixture.sound(stock, seed: UInt64(2_000 + seed)) { item, rng in
+                item.isPseudo ? rng.unit() < 0.05 : rng.unit() < 0.05 + 0.95 * knows(LotFixture.rank(of: item.text))
             }
             let reading = SoundingScore.read(answers: answers, stock: stock)
             estimates.append(reading.estimate)
-            edges.append(reading.edgeRank)
+            if Double(reading.low) <= truth && truth <= Double(reading.high) { covered += 1 }
         }
-        let medianEstimate = Double(estimates.sorted()[3])
-        let medianEdge = Double(edges.sorted()[3])
-        XCTAssertEqual(medianEstimate, truth, accuracy: truth * 0.2, "Schätzungen \(estimates), wahr \(Int(truth))")
-        XCTAssertEqual(medianEstimate, edge, accuracy: edge * 0.2)
-        XCTAssertEqual(medianEdge, edge, accuracy: edge * 0.35, "Kanten \(edges)")
+        XCTAssertEqual(Double(estimates.sorted()[4]), truth, accuracy: truth * 0.15, "Schätzungen \(estimates), wahr \(Int(truth))")
+        XCTAssertGreaterThanOrEqual(covered, 7, "Bereich enthält den wahren Wert")
     }
 
-    func testEdgeRankInterpolatesBetweenBandMiddles() {
-        let stock = LotFixture.stock(bandCount: 4, universe: 10_000)
-        let shares = [1.0, 0.8, 0.2, 0.0]
-        let rank = SoundingScore.edgeRank(shares: shares, stock: stock)
-        let lower = exp(stock.bands[1].logMiddle)
-        let upper = exp(stock.bands[2].logMiddle)
-        XCTAssertGreaterThan(Double(rank), lower)
-        XCTAssertLessThan(Double(rank), upper)
-        XCTAssertEqual(Double(rank), exp((stock.bands[1].logMiddle + stock.bands[2].logMiddle) / 2), accuracy: 2)
-        // Alles bekannt: Kante liegt hinter der Mitte des letzten Bandes.
-        XCTAssertGreaterThan(Double(SoundingScore.edgeRank(shares: [1, 1, 1, 1], stock: stock)), exp(stock.bands[3].logMiddle))
+    func testEdgeSitsWhereHalfTheWordsAreKnown() {
+        let stock = LotFixture.stock()
+        let answers = LotFixture.sound(stock, seed: 21) { item, _ in !item.isPseudo && LotFixture.rank(of: item.text) < 12_000 }
+        let reading = SoundingScore.read(answers: answers, stock: stock)
+        XCTAssertEqual(Double(reading.edgeRank), 12_000, accuracy: 3_000)
+        XCTAssertEqual(reading.edgeShown % 500, 0)
     }
 
     func testDepthStagesFollowShareOfUniverse() {
@@ -195,44 +188,43 @@ final class LotCoreRuleTests: XCTestCase {
 
     // MARK: Itemplan
 
-    func testFirstRoundCountsAndPseudoRules() {
+    func testPilotCountsAndPseudoRules() {
         let stock = LotFixture.stock()
-        var rng = Plumb64(seed: 5)
-        let items = SoundingPlan.firstRound(stock: stock, rng: &rng)
-        XCTAssertEqual(items.count, 14 * 4 + 12)
-        XCTAssertEqual(items.filter(\.isPseudo).count, 12)
-        XCTAssertFalse(items[0].isPseudo, "nie als erstes Item")
-        for index in 1..<items.count { XCTAssertFalse(items[index].isPseudo && items[index - 1].isPseudo, "zwei Pseudowörter bei \(index)") }
-        for band in 0..<14 { XCTAssertEqual(items.filter { $0.band == band }.count, 4) }
-        XCTAssertEqual(Set(items.map(\.text)).count, items.count)
+        for precise in [false, true] {
+            let items = LotFixture.sound(stock, seed: 5, precise: precise) { item, _ in !item.isPseudo && (item.band ?? 99) <= 7 }.map(\.item)
+            XCTAssertEqual(items.count, precise ? 144 : 106)
+            XCTAssertEqual(items.filter(\.isPseudo).count, precise ? 28 : 20)
+            XCTAssertFalse(items[0].isPseudo, "nie als erstes Wort")
+            for index in 1..<items.count {
+                XCTAssertFalse(items[index].isPseudo && items[index - 1].isPseudo, "zwei Pseudowörter bei \(index)")
+            }
+            for band in 0..<14 { XCTAssertGreaterThanOrEqual(items.filter { $0.band == band }.count, 2, "Auftakt Band \(band)") }
+            XCTAssertEqual(Set(items.map(\.text)).count, items.count, "kein Wort doppelt")
+        }
     }
 
-    func testSecondRoundIsAdaptiveAroundTheEdge() {
+    /// Nach dem Auftakt gehen die meisten Wörter dorthin, wo noch etwas zu klären ist: rund um die Kante.
+    func testPilotAdaptsToTheEdge() {
         let stock = LotFixture.stock()
-        var rng = Plumb64(seed: 6)
-        let first = SoundingPlan.firstRound(stock: stock, rng: &rng)
-        // Proband kennt die Bänder 0–7 sicher, ab 8 nichts → Kante um Band 7/8.
-        let answers = first.map { SoundingAnswer(item: $0, known: ($0.band ?? 99) <= 7) }
-        let edgeBand = SoundingPlan.roughEdgeBand(stock: stock, answers: answers)
-        XCTAssertTrue((7...8).contains(edgeBand), "Kante \(edgeBand)")
-        let second = SoundingPlan.secondRound(stock: stock, after: answers, precise: false, rng: &rng)
-        XCTAssertEqual(second.filter { !$0.isPseudo }.count, 30)
-        XCTAssertEqual(second.filter(\.isPseudo).count, 8)
-        let window = Set(SoundingPlan.edgeWindow(center: edgeBand, bandCount: 14))
-        XCTAssertTrue(second.compactMap(\.band).allSatisfy { window.contains($0) })
-        XCTAssertTrue(Set(second.map(\.text)).isDisjoint(with: Set(first.map(\.text))), "keine Wiederholung aus Runde 1")
-        XCTAssertFalse(second[0].isPseudo)
-        let precise = SoundingPlan.secondRound(stock: stock, after: answers, precise: true, rng: &rng)
-        XCTAssertEqual(precise.filter { !$0.isPseudo }.count, 60)
-        XCTAssertEqual(precise.filter(\.isPseudo).count, 16)
-        XCTAssertEqual(first.count + second.count, 106)
+        func counts(edgeBand: Int) -> [Int] {
+            let items = LotFixture.sound(stock, seed: 6) { item, _ in (item.band ?? 99) <= edgeBand }.map(\.item)
+            return (0..<14).map { band in items.filter { $0.band == band }.count }
+        }
+        let shallow = counts(edgeBand: 7)
+        let deep = counts(edgeBand: 11)
+        XCTAssertGreaterThan(shallow[6...9].reduce(0, +), 40, "\(shallow)")
+        XCTAssertGreaterThan(deep[10...13].reduce(0, +), 40, "\(deep)")
     }
 
-    func testEdgeWindowShiftsInsideAtTheBorders() {
-        XCTAssertEqual(SoundingPlan.edgeWindow(center: 0, bandCount: 14), [0, 1, 2, 3, 4])
-        XCTAssertEqual(SoundingPlan.edgeWindow(center: 13, bandCount: 14), [9, 10, 11, 12, 13])
-        XCTAssertEqual(SoundingPlan.edgeWindow(center: 6, bandCount: 14), [4, 5, 6, 7, 8])
-        XCTAssertEqual(SoundingPlan.edgeWindow(center: 1, bandCount: 3), [0, 1, 2])
+    func testPilotIsDeterministicAndSurvivesSmallStocks() {
+        let stock = LotFixture.stock()
+        let rule: (SoundingItem, inout Plumb64) -> Bool = { item, _ in (item.band ?? 99) < 9 }
+        XCTAssertEqual(LotFixture.sound(stock, seed: 11, answer: rule), LotFixture.sound(stock, seed: 11, answer: rule))
+        let tiny = SoundingStock(lang: "xx", version: "t", universe: 40, bands: [
+            SoundingBand(id: "0", rankFrom: 1, rankTo: 10, words: ["a", "b", "c"]),
+            SoundingBand(id: "1", rankFrom: 11, rankTo: 40, words: ["d", "e"])
+        ], pseudo: ["x"])
+        XCTAssertEqual(LotFixture.sound(tiny, seed: 1, answer: rule).count, 6)
     }
 
     // MARK: Duell-Code

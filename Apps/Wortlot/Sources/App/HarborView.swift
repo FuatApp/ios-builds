@@ -27,6 +27,7 @@ struct HarborView: View {
             PaywallScreen(door: door)
                 .environmentObject(logbook)
                 .environmentObject(kasse)
+                .modifier(RoomySheet())
         }
         .sheet(item: $helm.wordLink) { link in
             NavigationStack {
@@ -116,6 +117,17 @@ struct WideReading: ViewModifier {
     func body(content: Content) -> some View {
         if widthClass == .regular {
             content.dynamicTypeSize(.xxLarge...)
+        } else {
+            content
+        }
+    }
+}
+
+/// Blatt in Seitengröße statt als kleines Fenster (iPad). Auf dem iPhone ohne Wirkung.
+struct RoomySheet: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.presentationSizing(.page)
         } else {
             content
         }

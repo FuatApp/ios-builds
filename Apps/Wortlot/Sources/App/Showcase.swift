@@ -47,17 +47,25 @@ enum Showcase {
     /// Simulierter Proband mit scharfer Kante bei `edge`, kaum Raten.
     static func simulate(stock: SoundingStock, edge: Int, seed: UInt64) -> (reading: SoundingReading, known: [String]) {
         var rng = Plumb64(seed: seed)
-        var answers: [SoundingAnswer] = []
-        func answer(_ items: [SoundingItem]) {
-            for item in items {
-                answers.append(SoundingAnswer(item: item, known: knows(item, stock: stock, edge: edge, rng: &rng)))
-            }
+        var pilot = SoundingPilot(stock: stock, precise: false, rng: &rng)
+        while let item = pilot.current {
+            pilot.answer(knows(item, stock: stock, edge: edge, rng: &rng))
         }
-        answer(SoundingPlan.firstRound(stock: stock, rng: &rng))
-        answer(SoundingPlan.secondRound(stock: stock, after: answers, precise: false, rng: &rng))
+        let answers = pilot.answers
         let reading = SoundingScore.read(answers: answers, stock: stock)
         let known = answers.filter { !$0.item.isPseudo && $0.known }.map { GlossEntry.headKey($0.item.text) }
         return (reading, known)
+    }
+
+    /// Store-Bild 1: An dieser Stelle der Vorführ-Lotung steht ein reizvolles Wort, das wirklich im Testbestand ist.
+    static let starPosition = 23
+    static let starWords: [WordWorld: [String]] = [.de: [], .en: []]
+
+    static func starItem(_ world: WordWorld, stock: SoundingStock) -> SoundingItem? {
+        for word in starWords[world] ?? [] {
+            if let band = stock.bands.firstIndex(where: { $0.words.contains(word) }) { return SoundingItem(text: word, band: band) }
+        }
+        return nil
     }
 
     /// Antwort eines Probanden, der Wörter bis etwa `edge` kennt. Auch für den Schnelldurchlauf im UI-Test.

@@ -14,4 +14,9 @@ enum Lingo {
     static func count(_ value: Int) -> String {
         value.formatted(.number.grouping(.automatic))
     }
+
+    /// „18.000–27.000“
+    static func span(_ low: Int, _ high: Int) -> String {
+        count(low) + "–" + count(high)
+    }
 }

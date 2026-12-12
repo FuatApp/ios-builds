@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import LotCore
 
-/// Ergebniskarte als Tiefenkarte mit Lotzahl. Im Format 9:16, als Bild 1080×1920.
+/// Ergebniskarte als Tiefenkarte mit Stufe und Bereich. Im Format 9:16, als Bild 1080×1920.
 struct SoundingCard: View {
     let record: SoundingRecord
     let bands: [SoundingBand]
@@ -19,25 +19,25 @@ struct SoundingCard: View {
                     .overlay(Rectangle().stroke(ChartHue.ink, lineWidth: 0.8))
             }
             Spacer(minLength: 18)
+            Text(DepthWords.name(reading.depthStage))
+                .font(Letter.display(52))
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
             Text(Lingo.t("card.about"))
-                .font(Letter.serifItalic(18))
+                .font(Letter.serifItalic(17))
                 .foregroundStyle(ChartHue.pencil)
-            Text(verbatim: Lingo.count(reading.estimate))
-                .font(Letter.display(72))
-                .minimumScaleFactor(0.6)
+                .padding(.top, 10)
+            Text(verbatim: Lingo.span(reading.shownLow, reading.shownHigh))
+                .font(Letter.display(36))
+                .minimumScaleFactor(0.5)
                 .lineLimit(1)
             Text(Lingo.t("card.words"))
-                .font(Letter.serif(20))
-            Text(Lingo.f("card.range", Lingo.count(reading.low), Lingo.count(reading.high)))
-                .font(Letter.sounding(12))
-                .foregroundStyle(ChartHue.faint)
-                .padding(.top, 6)
+                .font(Letter.serif(18))
             Spacer(minLength: 18)
             DepthProfile(reading: reading, bands: bands)
                 .frame(height: 150)
             HStack(alignment: .firstTextBaseline) {
-                Text(DepthWords.name(reading.depthStage))
-                    .font(Letter.serifStrong(22))
+                Text(Lingo.t("profile.common")).font(Letter.sounding(11)).foregroundStyle(ChartHue.faint)
                 Spacer()
                 Text(Lingo.f("card.edge", Lingo.count(reading.edgeShown)))
                     .font(Letter.sounding(11))

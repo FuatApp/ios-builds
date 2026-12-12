@@ -16,6 +16,13 @@ struct SourcesScreen: View {
                             .padding(.top, 12)
                         block(Lingo.t("sources.words.caption"), Lingo.t("sources.words.body"))
                             .accessibilityIdentifier("sources.words")
+                        if let wordData = ShoreLinks.wordData {
+                            Link(Lingo.t("sources.words.download"), destination: wordData)
+                                .font(Letter.serifStrong(16))
+                                .foregroundStyle(ChartHue.deep)
+                                .accessibilityIdentifier("sources.words.download")
+                                .padding(.top, 10)
+                        }
                         if let attribution = logbook.shelf.bundledText("ATTRIBUTION", "txt") {
                             Text(attribution)
                                 .font(Letter.sounding(11))

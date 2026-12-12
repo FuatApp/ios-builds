@@ -5,6 +5,8 @@ import LotCore
 enum ShoreLinks {
     static let eula = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
     static let privacy = URL(string: "https://fuatapp.github.io/appsjedewoche-legal/wortlot/privacy.html")
+    /// Dieselben Lexikon-Dateien wie in der App, unverschlüsselt (CC BY-SA 4.0, Abschnitt 3(b)(3)).
+    static let wordData = URL(string: "https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/index.html")
     static let support = URL(string: "https://fuatapp.github.io/appsjedewoche-legal/wortlot/index.html")
 }
 
@@ -15,6 +17,7 @@ struct PaywallScreen: View {
     @EnvironmentObject private var kasse: Kasse
     @Environment(\.dismiss) private var closeSheet
     let door: ProDoor
+    @Environment(\.horizontalSizeClass) private var widthClass
     @State private var choice = Kasse.yearly
 
     private static let perks = ["kasse.perk.ads", "kasse.perk.count", "kasse.perk.reviews", "kasse.perk.worlds",
@@ -43,6 +46,7 @@ struct PaywallScreen: View {
                             plans
                             perkList
                         }
+                        .padding(.vertical, widthClass == .regular ? 28 : 0)
                         .padding(.horizontal, 24)
                         .padding(.bottom, 12)
                     }
