@@ -145,14 +145,19 @@ final class Werkbuch: ObservableObject {
     }
 
     /// Bahn ins Freie Bauen übernehmen. Was dort stand, kommt ins Regal; ist das voll, passiert nichts (`false`).
+    /// `original`: geschickte Bahn, von der nur ein Teil übernommen wird; sie wird mit abgelegt.
     @discardableResult
-    func weiterbauen(_ teile: [Setzling], ausFach: UUID? = nil) -> Bool {
+    func weiterbauen(_ teile: [Setzling], ausFach: UUID? = nil, original: [Setzling]? = nil) -> Bool {
         var neu = seite.regal
         neu.removeAll { $0.id == ausFach }
         let alt = seite.wiese
         if !alt.isEmpty, alt != teile, !neu.contains(where: { $0.teile == alt }) {
             guard neu.count < Self.regalplaetze else { return false }
             neu.insert(Regalbahn(teile: alt, herkunft: .werkbank), at: 0)
+        }
+        if let original, !original.isEmpty, !neu.contains(where: { $0.teile == original }) {
+            guard neu.count < Self.regalplaetze else { return false }
+            neu.insert(Regalbahn(teile: original, herkunft: .post), at: 0)
         }
         seite.regal = neu
         seite.wiese = teile

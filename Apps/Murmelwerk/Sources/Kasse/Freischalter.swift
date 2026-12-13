@@ -86,6 +86,8 @@ final class Freischalter: ObservableObject {
         }
         if let angebot {
             preisText = angebot.displayPrice
+            // Preis ist da: eine alte Störungsmeldung daneben wäre falsch.
+            meldung = nil
         } else if vollversion || probe {
             preisText = Self.ersatzpreis()
         } else {

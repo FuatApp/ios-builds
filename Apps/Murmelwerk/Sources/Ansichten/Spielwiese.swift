@@ -121,24 +121,29 @@ struct Spielwiese: View {
 
     private var leiste: some View {
         HStack(spacing: 10) {
+            if regler.linkshaendig { losKnopf }
             knopf("arrow.uturn.backward", "tisch.zurueck", runde.kannRueckgaengig) { runde.rueckgaengig() }
             knopf("rotate.left", "tisch.drehen.links", runde.auswahl != nil) { runde.drehe(1) }
             knopf("rotate.right", "tisch.drehen.rechts", runde.auswahl != nil) { runde.drehe(-1) }
             knopf("trash", "tisch.abraeumen", !runde.stuecke.isEmpty) { runde.abraeumen() }
-            Button {
-                switch runde.gang {
-                case .bauen: runde.los()
-                default: runde.anhalten()
-                }
-            } label: {
-                Label(runde.gang == .bauen ? LocalizedStringKey("tisch.los") : LocalizedStringKey("tisch.halt"),
-                      systemImage: runde.gang == .bauen ? "play.fill" : "stop.fill")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(Holzknopf(gross: true))
-            .accessibilityIdentifier("wiese.los")
+            if !regler.linkshaendig { losKnopf }
         }
         .padding(.horizontal, 12)
+    }
+
+    private var losKnopf: some View {
+        Button {
+            switch runde.gang {
+            case .bauen: runde.los()
+            default: runde.anhalten()
+            }
+        } label: {
+            Label(runde.gang == .bauen ? LocalizedStringKey("tisch.los") : LocalizedStringKey("tisch.halt"),
+                  systemImage: runde.gang == .bauen ? "play.fill" : "stop.fill")
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(Holzknopf(gross: true))
+        .accessibilityIdentifier("wiese.los")
     }
 
     private func knopf(_ bild: String, _ kennung: String, _ aktiv: Bool, _ tun: @escaping () -> Void) -> some View {

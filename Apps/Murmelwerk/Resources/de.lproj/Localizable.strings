@@ -118,6 +118,7 @@
 "versand.pro" = "In dieser Bahn steckt: %@. Abspielen kann sie jeder. Zum Weiterbauen mit diesen Teilen ist Murmelwerk Pro nötig.";
 "versand.zugross" = "Diese Bahn ist zu groß für einen Link. Verschicken lassen sich Bahnen mit bis zu %d Teilen. Die Karte kannst du trotzdem teilen.";
 "vorspiel.titel" = "Eine Bahn für dich";
+"vorspiel.stumm" = "Kein Ton? Schau nach dem Stummschalter am iPhone.";
 "vorspiel.titel.regal" = "Aus deinem Regal";
 "vorspiel.zeile" = "Hör sie dir an, bau sie um und schick sie zurück.";
 "vorspiel.nochmal" = "Noch mal abspielen";

@@ -138,6 +138,8 @@ struct Kassenblatt: View {
 
 /// Einstellungen: Ton, Haptik, Linkshänder-Leiste, Pro, Werbung (Gratis), Rechtliches.
 struct Werkzeugschrank: View {
+    /// Ergebnis von „Kauf wiederherstellen“, nur für diesen Schrank (keine alten Meldungen der Bezahlseite).
+    @State private var abgleich: String?
     @EnvironmentObject private var regler: Werkstattregler
     @EnvironmentObject private var kasse: Freischalter
     @EnvironmentObject private var halle: Hallendienst
@@ -166,7 +168,20 @@ struct Werkzeugschrank: View {
                         }
                         .accessibilityIdentifier("schrank.pro")
                     }
-                    Button("kasse.wiederherstellen") { Task { await kasse.wiederherstellen() } }
+                    Button("kasse.wiederherstellen") {
+                        Task {
+                            abgleich = nil
+                            kasse.meldung = nil
+                            await kasse.wiederherstellen()
+                            abgleich = kasse.istPro ? nil : kasse.meldung
+                            kasse.meldung = nil
+                        }
+                    }
+                    if let abgleich {
+                        Text(verbatim: abgleich)
+                            .font(.werk(.footnote))
+                            .accessibilityIdentifier("schrank.abgleich")
+                    }
                 } header: {
                     Text(verbatim: "Murmelwerk Pro")
                 }

@@ -118,6 +118,7 @@
 "versand.pro" = "This run uses: %@. Anyone can play it. Building on it with these parts needs Murmelwerk Pro.";
 "versand.zugross" = "This run is too big for a link. Runs with up to %d parts can be sent. You can still share the card.";
 "vorspiel.titel" = "A marble run for you";
+"vorspiel.stumm" = "No sound? Check the silent switch on your iPhone.";
 "vorspiel.titel.regal" = "From your shelf";
 "vorspiel.zeile" = "Listen, change it and send it back.";
 "vorspiel.nochmal" = "Play again";

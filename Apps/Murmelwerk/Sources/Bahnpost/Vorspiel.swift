@@ -127,7 +127,13 @@ private struct Bahnvorspiel: View {
                 .buttonStyle(Holzknopf())
                 .accessibilityIdentifier("vorspiel.kasse")
             }
-            if herkunft == .post { ablageknopf }
+            if herkunft == .post {
+                ablageknopf
+                Text("vorspiel.stumm")
+                    .font(.werk(.footnote))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if !buch.wiese.isEmpty {
                 Text("vorspiel.sicher")
                     .font(.werk(.footnote))
@@ -169,12 +175,11 @@ private struct Bahnvorspiel: View {
             var fach: UUID?
             // Nur wer die ganze Bahn übernimmt, holt sie aus dem Regal; sonst bleibt das Original liegen.
             if case .regal(let id) = herkunft, auswahl == teile { fach = id }
-            guard buch.weiterbauen(auswahl, ausFach: fach) else {
+            // Wer nur einen Teil übernimmt, findet das geschickte Original im Regal; ist es voll, sagt die App das vorher.
+            guard buch.weiterbauen(auswahl, ausFach: fach, original: auswahl == teile ? nil : teile) else {
                 regalVoll = true
                 return
             }
-            // Wer nur einen Teil übernimmt, findet das geschickte Original im Regal (solange dort Platz ist).
-            if auswahl != teile { buch.insRegal(teile, herkunft: .post) }
             halle.zurWiese()
         } label: {
             Label(titel, systemImage: "hammer").frame(maxWidth: .infinity)

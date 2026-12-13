@@ -175,6 +175,22 @@ final class BahnpostTests: XCTestCase {
         XCTAssertEqual(buch.regal.count, 1)
     }
 
+    /// „Ohne diese Teile weiterbauen“: Das geschickte Original landet im Regal, oder es passiert gar nichts.
+    func testTeiluebernahmeBehaeltDasOriginal() {
+        let buch = Werkbuch(fluechtig: true)
+        XCTAssertTrue(buch.weiterbauen([rampe], original: Schaubild.postbahn))
+        XCTAssertEqual(buch.wiese, [rampe])
+        XCTAssertEqual(buch.regal.map(\.teile), [Schaubild.postbahn])
+        let voll = Werkbuch(fluechtig: true)
+        for i in 0..<Werkbuch.regalplaetze {
+            XCTAssertTrue(voll.insRegal([Setzling(teil: .rampe, x: 180, y: 400, dreh: i % 24), Setzling(teil: .rampe, x: 100, y: Double(i), dreh: 0)],
+                                        herkunft: .werkbank))
+        }
+        XCTAssertFalse(voll.weiterbauen([rampe], original: Schaubild.postbahn), "kein Platz fürs Original")
+        XCTAssertTrue(voll.wiese.isEmpty)
+        XCTAssertEqual(voll.regal.count, Werkbuch.regalplaetze)
+    }
+
     func testVollesRegalWirftNichtsWeg() {
         let buch = Werkbuch(fluechtig: true)
         for i in 0..<Werkbuch.regalplaetze {
