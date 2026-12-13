@@ -173,6 +173,8 @@ private struct Bahnvorspiel: View {
                 regalVoll = true
                 return
             }
+            // Wer nur einen Teil übernimmt, findet das geschickte Original im Regal (solange dort Platz ist).
+            if auswahl != teile { buch.insRegal(teile, herkunft: .post) }
             halle.zurWiese()
         } label: {
             Label(titel, systemImage: "hammer").frame(maxWidth: .infinity)

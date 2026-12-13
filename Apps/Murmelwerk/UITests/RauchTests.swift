@@ -83,7 +83,7 @@ final class RauchTests: XCTestCase {
         element(app, "eingang.wiese").tap()
         XCTAssertTrue(element(app, "tisch.brett").waitForExistence(timeout: 10))
         XCTAssertTrue(element(app, "wiese.vorrat.0").exists)
-        XCTAssertFalse(element(app, "wiese.versand").isEnabled, "leere Bahn lässt sich nicht verschicken")
+        XCTAssertFalse(app.buttons["wiese.versand"].firstMatch.isEnabled, "leere Bahn lässt sich nicht verschicken")
     }
 
     /// Knopf ins Bild holen (das Vorspiel scrollt auf kleinen Geräten) und tippen.

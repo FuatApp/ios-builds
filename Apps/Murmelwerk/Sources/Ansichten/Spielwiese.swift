@@ -70,8 +70,8 @@ struct Spielwiese: View {
         }
         .sheet(item: $blatt) { welches in
             switch welches {
-            case .versand: Versandblatt(teile: runde.gesetzt)
-            case .regal: Regalblatt(jetzige: runde.gesetzt)
+            case .versand: Versandblatt(teile: runde.gesetzt).modifier(Seitengross())
+            case .regal: Regalblatt(jetzige: runde.gesetzt).modifier(Seitengross())
             }
         }
         .onChange(of: halle.vorspiel) { _, stueck in

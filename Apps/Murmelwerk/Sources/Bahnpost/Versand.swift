@@ -7,6 +7,17 @@ enum Wiesenblatt: String, Identifiable {
     var id: String { rawValue }
 }
 
+/// Auf dem iPad so groß wie eine Seite, damit Karte und beide Knöpfe ohne Scrollen zu sehen sind (ab iOS 18).
+struct Seitengross: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.presentationSizing(.page)
+        } else {
+            content
+        }
+    }
+}
+
 /// Bahn verschicken: Vorschau der Karte, Link, Karte als Bild.
 struct Versandblatt: View {
     let teile: [Setzling]
