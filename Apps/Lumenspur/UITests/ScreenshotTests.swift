@@ -34,6 +34,14 @@ final class ScreenshotTests: XCTestCase {
                 let marker = app.descendants(matching: .any)[entry.marker].firstMatch
                 XCTAssertTrue(marker.waitForExistence(timeout: 180), "\(entry.scene) (\(language)) erscheint nicht")
                 sleep(entry.settle)
+                if entry.scene == "finder" {
+                    // Bedienung muss ganz auf dem Bildschirm liegen (iPhone und iPad).
+                    let screen = app.windows.firstMatch.frame
+                    for id in ["finder.close", "finder.shutter", "finder.steadyBadge"] {
+                        let control = app.descendants(matching: .any)[id].firstMatch
+                        XCTAssertTrue(control.exists && screen.contains(control.frame), "\(id) außerhalb: \(control.frame)")
+                    }
+                }
                 let shot = XCTAttachment(screenshot: app.screenshot())
                 shot.name = "\(language)-\(entry.name)"
                 shot.lifetime = .keepAlways

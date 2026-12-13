@@ -78,8 +78,9 @@ struct ClipPanel: View {
             }
         }
         .aspectRatio(9.0 / 16, contentMode: .fit)
-        .frame(maxHeight: widthClass == .regular ? 760 : 560)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Look.seam, lineWidth: 1))
+        .frame(maxHeight: widthClass == .regular ? 760 : 560)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clip.stage")
     }

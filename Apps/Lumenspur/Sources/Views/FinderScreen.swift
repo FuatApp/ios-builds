@@ -7,6 +7,10 @@ struct FinderScreen: View {
     let model: FinderModel
     @Environment(Workbench.self) private var bench
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var widthClass
+
+    /// Auf dem iPad das ganze Bild zeigen: gefüllt fehlte oben und unten rund ein Viertel der Aufnahme.
+    private var showsWhole: Bool { widthClass == .regular }
 
     var body: some View {
         ZStack {
@@ -43,11 +47,18 @@ struct FinderScreen: View {
         case .broken: blockedCard(titleKey: "finder.broken.title", bodyKey: "finder.broken.body", settings: false)
         default:
             ZStack {
-                if !bench.boot.showcase { LensPreview(session: model.rig.session) }
+                if !bench.boot.showcase { LensPreview(session: model.rig.session, whole: showsWhole) }
                 if let live = model.live {
-                    Image(uiImage: live)
-                        .resizable()
-                        .scaledToFill()
+                    // Als Auflage: Ein bildfüllendes Foto ist größer als der Bildschirm und schöbe sonst
+                    // Auslöser und Schließen-Knopf über den Rand.
+                    Color.clear
+                        .overlay {
+                            Image(uiImage: live)
+                                .resizable()
+                                .aspectRatio(contentMode: showsWhole ? .fit : .fill)
+                        }
+                        .clipped()
+                        .allowsHitTesting(false)
                         .accessibilityIdentifier("finder.live")
                 }
                 if case .counting(let n) = model.phase {
@@ -200,15 +211,17 @@ struct FinderScreen: View {
 /// Kamerabild vor dem Start (AVCaptureVideoPreviewLayer).
 struct LensPreview: UIViewRepresentable {
     let session: AVCaptureSession
+    let whole: Bool
 
     func makeUIView(context: Context) -> PreviewPane {
         let pane = PreviewPane()
         pane.glass.session = session
-        pane.glass.videoGravity = .resizeAspectFill
         return pane
     }
 
-    func updateUIView(_ uiView: PreviewPane, context: Context) {}
+    func updateUIView(_ uiView: PreviewPane, context: Context) {
+        uiView.glass.videoGravity = whole ? .resizeAspect : .resizeAspectFill
+    }
 
     final class PreviewPane: UIView {
         override class var layerClass: AnyClass { return AVCaptureVideoPreviewLayer.self }

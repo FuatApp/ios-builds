@@ -246,6 +246,10 @@ final class ClipFlowTests: XCTestCase {
         session.startClip(.free) { session.keepClip(in: archive) }
         try await wait(for: session)
         guard case .ready(let file) = session.clipStage else { return XCTFail("\(session.clipStage)") }
+        let proof = XCTAttachment(contentsOfFile: file) // zum Ansehen im Testergebnis
+        proof.name = "so-entstand-es"
+        proof.lifetime = .keepAlways
+        add(proof)
         let intake = try await ReelIntake.open(file)
         XCTAssertEqual(intake.rawSize, PlateSize(width: 1080, height: 1920))
         XCTAssertEqual(intake.duration, 6, accuracy: 0.05)
