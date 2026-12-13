@@ -72,6 +72,8 @@ final class Litfass {
     private(set) var takt: Pausentakt
     /// Ein Belohnungsvideo ist geladen und darf angeboten werden.
     private(set) var tippBereit = false
+    /// Pause und Tipp sind beim SDK bestellt.
+    private var bestellt = false
     /// Ein Vollbild (Pause oder Tipp) liegt gerade über dem Spiel.
     private(set) var laeuftGerade = false
 
@@ -129,6 +131,7 @@ final class Litfass {
         lage.pro = pro
         if pro { tippBereit = false }
         motorAnwerfenFallsFaellig()
+        nachschubBestellen()
     }
 
     /// Knopf „Weiter“ auf der Vorab-Karte: merken, iOS fragen lassen (nur solange offen), SDK starten.
@@ -205,7 +208,13 @@ final class Litfass {
 
     private func motorMeldet(_ geklappt: Bool) {
         lage.motor = geklappt ? .laeuft : .gescheitert
-        guard geklappt, let konzession else { return }
+        nachschubBestellen()
+    }
+
+    /// Vorladen, aber nie für Pro: Wer kauft, während das SDK noch startet, bekommt keine Anzeige mehr geladen.
+    private func nachschubBestellen() {
+        guard lage.vollbildErlaubt, !bestellt, let konzession else { return }
+        bestellt = true
         plakat?.vorladen(pause: konzession.pausenEinheit, tipp: konzession.tippEinheit) { [weak self] in
             self?.tippLageLesen()
         }

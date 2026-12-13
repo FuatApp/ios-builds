@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Freies Bauen: keine Aufgabe, acht Glocken der C-Dur-Leiter, unbegrenzter Vorrat.
 /// Gratis mit Rampe, Bogen, Trichter, Trampolin; Pro mit allen acht Teilen und Video-Export.
+/// Verschicken (Link, Karte) und Bahnregal gehören beiden, siehe Sources/Bahnpost.
 struct Spielwiese: View {
     @EnvironmentObject private var halle: Hallendienst
     @EnvironmentObject private var buch: Werkbuch
@@ -12,18 +13,8 @@ struct Spielwiese: View {
     @State private var brettRahmen: CGRect = .zero
     @State private var dreht = false
     @State private var film: URL?
-    @State private var standbild: Image?
+    @State private var blatt: Wiesenblatt?
     @State private var panne = false
-
-    static let wiesenplan: Bahnplan = {
-        let glocken = (0..<8).map { i in
-            Bahnplan.Glocke(x: 52 + Double(i) * 36, y: 300 - Double(i) * 18 + (i % 2 == 0 ? 0 : 24), ton: i)
-        }
-        return Bahnplan(id: "wiese", welt: 1, nr: 0,
-                        start: .init(x: 46, y: 568, vx: 60, vy: 0, murmeln: [0, 1, 2]),
-                        schalen: [.init(x: 70, y: 24, farbe: -1), .init(x: 290, y: 24, farbe: -1)],
-                        glocken: glocken)
-    }()
 
     /// Für das Store-Bild: drei Murmeln, vier Glocken, beide Schalen (gerechnet mit tools/murmel_sim.py).
     static let vorfuehrmaschine: [Setzling] = [
@@ -38,7 +29,7 @@ struct Spielwiese: View {
         let stuecke = gemerkt.map { teil in
             Werkstueck(vorrat: alle.firstIndex(of: teil.teil) ?? 0, teil: teil)
         }
-        _runde = StateObject(wrappedValue: Tischrunde(plan: Spielwiese.wiesenplan, wiesenTeile: alle, gemerkt: stuecke))
+        _runde = StateObject(wrappedValue: Tischrunde(plan: Wiesenbrett.plan, wiesenTeile: alle, gemerkt: stuecke))
     }
 
     private let farben = Werkfarben.werkbank
@@ -48,6 +39,7 @@ struct Spielwiese: View {
             Brettansicht(runde: runde)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, 8)
+            if case .fertig = runde.gang, !runde.stuecke.isEmpty { nachDemLauf }
             leiste
             vorratsleiste
         }
@@ -58,13 +50,13 @@ struct Spielwiese: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                if let standbild {
-                    ShareLink(item: standbild, preview: SharePreview("wiese.titel", image: standbild)) {
-                        Image(systemName: "photo")
-                    }
-                    .accessibilityLabel(Text("wiese.bild"))
-                    .accessibilityIdentifier("wiese.bild")
-                }
+                Button { zeige(.regal) } label: { Image(systemName: "books.vertical") }
+                    .accessibilityLabel(Text("regal.titel"))
+                    .accessibilityIdentifier("wiese.regal")
+                Button { zeige(.versand) } label: { Image(systemName: "square.and.arrow.up") }
+                    .disabled(runde.stuecke.isEmpty)
+                    .accessibilityLabel(Text("versand.titel"))
+                    .accessibilityIdentifier("wiese.versand")
                 Button(action: videoMachen) {
                     if dreht { ProgressView() } else { Image(systemName: kasse.istPro ? "film" : "film.badge.plus") }
                 }
@@ -76,6 +68,19 @@ struct Spielwiese: View {
         .sheet(item: Binding(get: { film.map(Filmrolle.init) }, set: { film = $0?.url })) { rolle in
             Filmblatt(url: rolle.url)
         }
+        .sheet(item: $blatt) { welches in
+            switch welches {
+            case .versand: Versandblatt(teile: runde.gesetzt)
+            case .regal: Regalblatt(jetzige: runde.gesetzt)
+            }
+        }
+        .onChange(of: halle.vorspiel) { _, stueck in
+            // Eine Bahn zum Vorspielen geht vor: Blätter zu, Lauf anhalten.
+            guard stueck != nil else { return }
+            blatt = nil
+            film = nil
+            if runde.gang != .bauen { runde.anhalten() }
+        }
         .alert(Text("wiese.panne"), isPresented: $panne) { Button("wiese.ok", role: .cancel) {} }
         .onAppear {
             runde.orgel = halle.orgel
@@ -86,17 +91,33 @@ struct Spielwiese: View {
                 runde.vorspulen(sekunden: 2.5)
                 runde.einfrieren()
             }
-            neuesStandbild()
+            if Schaubild.szene == "versand" && runde.stuecke.isEmpty {
+                runde.vorfuehren(Schaubild.postbahn)
+                blatt = .versand
+            }
         }
-        .onChange(of: runde.stuecke) { _, neu in
-            buch.merkeWiese(neu.map(\.teil))
-            neuesStandbild()
-        }
+        .onChange(of: runde.stuecke) { _, neu in buch.merkeWiese(neu.map(\.teil)) }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("wiese.root")
     }
 
     private var erlaubt: Set<Bauteil> { kasse.istPro ? Set(Bauteil.allCases) : Set(Bauteil.werkbankSatz) }
+
+    private func zeige(_ welches: Wiesenblatt) {
+        if runde.gang != .bauen { runde.anhalten() }
+        blatt = welches
+    }
+
+    /// Nach einem Lauf liegt das Verschicken direkt unter dem Brett.
+    private var nachDemLauf: some View {
+        Button { zeige(.versand) } label: {
+            Label("versand.titel", systemImage: "square.and.arrow.up")
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(Holzknopf())
+        .padding(.horizontal, 12)
+        .accessibilityIdentifier("wiese.nachlauf")
+    }
 
     private var leiste: some View {
         HStack(spacing: 10) {
@@ -202,12 +223,6 @@ struct Spielwiese: View {
     private func brettPunkt(_ ort: CGPoint) -> (Double, Double)? {
         guard brettRahmen.width > 0, brettRahmen.contains(ort) else { return nil }
         return Zeichenwerk.brettPunkt(ort, in: brettRahmen)
-    }
-
-    private func neuesStandbild() {
-        var szene = Brettszene(plan: runde.plan)
-        szene.gesetzt = runde.gesetzt
-        standbild = Image(uiImage: Bandaufnahme.standbild(szene))
     }
 
     private func videoMachen() {

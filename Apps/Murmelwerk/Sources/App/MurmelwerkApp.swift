@@ -16,10 +16,36 @@ final class Hallendienst: ObservableObject {
     @Published var schrankOffen = false
     /// Welt, die auf der Karte hervorgehoben wird (nach Level 20 die Welt 2).
     @Published var blickAufWelt: Int?
+    /// Bahn aus einem Link oder dem Regal, die gerade über allem vorgespielt wird.
+    @Published var vorspiel: Vorspielstueck?
+    /// Zählt hoch, wenn das Freie Bauen eine andere Bahn bekommt (baut die Ansicht neu auf).
+    @Published private(set) var wiesenstand = 0
     let orgel: Klangorgel
 
     init(stumm: Bool) {
         orgel = Klangorgel(stumm: stumm)
+    }
+
+    /// Geöffneter Link. Fremde Adressen werden übergangen. Der Werkzeugschrank geht zu; eine offene Bezahlseite
+    /// bleibt (dort kann ein Kauf laufen), das Vorspiel wartet dahinter.
+    func linkGeoeffnet(_ adresse: URL) {
+        switch Bahnpost.oeffnen(adresse) {
+        case .bahn(let teile): vorspiel = Vorspielstueck(herkunft: .post, inhalt: .bahn(teile))
+        case .mangel(let mangel): vorspiel = Vorspielstueck(herkunft: .post, inhalt: .mangel(mangel))
+        case nil: return
+        }
+        schrankOffen = false
+    }
+
+    func vorlegen(_ fach: Regalbahn) {
+        vorspiel = Vorspielstueck(herkunft: .regal(fach.id), inhalt: .bahn(fach.teile))
+    }
+
+    /// Nach dem Übernehmen: Freies Bauen frisch aufbauen und zeigen.
+    func zurWiese() {
+        wiesenstand += 1
+        pfad = [.wiese]
+        vorspiel = nil
     }
 
     /// Nach einem gelösten Level weiter: nächstes Level oder am Weltende die Karte.
@@ -87,6 +113,22 @@ struct Werkhalle: View {
     @EnvironmentObject private var kasse: Freischalter
 
     var body: some View {
+        ZStack {
+            stapel
+                .accessibilityHidden(halle.vorspiel != nil)
+            if let stueck = halle.vorspiel {
+                Vorspiel(stueck: stueck)
+                    .id(stueck.id)
+                    .zIndex(1)
+            }
+        }
+        .fullScreenCover(isPresented: $halle.kasseOffen) { Kassenblatt() }
+        .sheet(isPresented: $halle.schrankOffen) { Werkzeugschrank() }
+        .onOpenURL { halle.linkGeoeffnet($0) }
+        .onAppear(perform: szeneAufbauen)
+    }
+
+    private var stapel: some View {
         NavigationStack(path: $halle.pfad) {
             Eingang()
                 .navigationDestination(for: Ziel.self) { ziel in
@@ -100,17 +142,16 @@ struct Werkhalle: View {
                         }
                     case .wiese:
                         Spielwiese(gemerkt: buch.wiese)
+                            .id(halle.wiesenstand)
                     }
                 }
         }
         .tint(Color(Werkfarben.werkbank.akzent))
-        .fullScreenCover(isPresented: $halle.kasseOffen) { Kassenblatt() }
-        .sheet(isPresented: $halle.schrankOffen) { Werkzeugschrank() }
-        .onAppear(perform: szeneAufbauen)
     }
 
     /// Screenshot-Szenen (nur mit -murmelSchaubild): Fortschritt vorbelegen, Ziel öffnen.
     private func szeneAufbauen() {
+        if let post = Anlaufzettel.jetzt.post { halle.linkGeoeffnet(post) }
         guard let szene = Anlaufzettel.jetzt.szene else { return }
         var sterne: [String: Int] = [:]
         for plan in Levelregal.alle where plan.welt == 1 || (plan.welt == 2 && plan.nr <= 7) {
@@ -123,6 +164,8 @@ struct Werkhalle: View {
         case "bau": halle.pfad = [.karte, .tisch(Schaubild.bauLevel)]
         case "ergebnis": halle.pfad = [.karte, .tisch(Schaubild.ergebnisLevel)]
         case "wiese": halle.pfad = [.wiese]
+        case "versand": halle.pfad = [.wiese]
+        case "post": halle.vorspiel = Vorspielstueck(herkunft: .post, inhalt: .bahn(Schaubild.postbahn))
         case "kasse": halle.kasseOffen = true
         default: break
         }
@@ -134,6 +177,17 @@ enum Schaubild {
     static let laufLevel = "w2-20"
     static let bauLevel = "w1-19"
     static let ergebnisLevel = "w2-02"
+
+    /// Bahn aus vier Gratis-Teilarten, 21 Töne, sieben der acht Glocken, alle Murmeln in den Schalen (gerechnet mit tools/murmel_sim.py).
+    static let postbahn: [Setzling] = [
+        Setzling(teil: .bogen, x: 120, y: 240, dreh: 2),
+        Setzling(teil: .trampolin, x: 320, y: 110, dreh: 21),
+        Setzling(teil: .trichter, x: 300, y: 130, dreh: 1),
+        Setzling(teil: .rampe, x: 190, y: 150, dreh: 11),
+        Setzling(teil: .trampolin, x: 270, y: 300, dreh: 12),
+        Setzling(teil: .trichter, x: 180, y: 170, dreh: 1),
+    ]
+    static let postSekunden = 2.2
 
     static var szene: String? { Anlaufzettel.jetzt.szene }
 }

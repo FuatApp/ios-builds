@@ -95,7 +95,7 @@ struct LitfassHinweis: View {
 /// Tracking-Erlaubnis und der Weg in die iOS-Einstellungen. Einen eigenen Schalter gibt es nicht.
 struct LitfassSchrankZeilen: View {
     @Environment(Litfass.self) private var litfass
-    @Environment(\.scenePhase) private var phase
+    @Environment(\.scenePhase) private var szenenphase
 
     var body: some View {
         if litfass.schrankSichtbar {
@@ -118,7 +118,7 @@ struct LitfassSchrankZeilen: View {
                 Text("aushang.schrank.fuss")
             }
             .onAppear { litfass.neuGelesen() }
-            .onChange(of: phase) { _, neu in
+            .onChange(of: szenenphase) { _, neu in
                 if neu == .active { litfass.neuGelesen() }
             }
         }

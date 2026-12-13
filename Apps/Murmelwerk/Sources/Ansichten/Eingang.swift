@@ -61,7 +61,8 @@ struct Eingang: View {
             .frame(maxWidth: 420)
             .padding(.horizontal, 28)
             Spacer(minLength: 0)
-            LitfassStreifen(ort: .eingang)
+            // Unter einer vorgespielten Bahn läuft kein Banner weiter.
+            if halle.vorspiel == nil { LitfassStreifen(ort: .eingang) }
         }
         .background(Papiergrund(welt: 1))
         .toolbar(.hidden, for: .navigationBar)

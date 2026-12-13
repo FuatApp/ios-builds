@@ -12,15 +12,22 @@ private final class Attrappenplakat: Plakatierer {
     private(set) var gemeldeteEinwilligungen: [Bool] = []
     private(set) var pausen = 0
     private(set) var tipps = 0
+    private(set) var bestellungen = 0
+    /// Startet das SDK erst, wenn der Test es sagt.
+    var zoegerlich = false
+    private(set) var fertigMelden: (@MainActor (Bool) -> Void)?
 
     func anwerfen(schluessel: String, persoenlich: Bool, fertig: @escaping @MainActor (Bool) -> Void) {
         starts.append((schluessel, persoenlich))
-        fertig(startErgebnis)
+        if zoegerlich { fertigMelden = fertig } else { fertig(startErgebnis) }
     }
 
     func einwilligen(persoenlich: Bool) { gemeldeteEinwilligungen.append(persoenlich) }
 
-    func vorladen(pause: String?, tipp: String?, bescheid: @escaping @MainActor () -> Void) { bescheid() }
+    func vorladen(pause: String?, tipp: String?, bescheid: @escaping @MainActor () -> Void) {
+        bestellungen += 1
+        bescheid()
+    }
 
     func pauseZeigen(danach: @escaping @MainActor () -> Void) -> Bool {
         pausen += 1
@@ -197,6 +204,38 @@ final class LitfassTests: XCTestCase {
         litfass.tippAnsehen { antwort = $0 }
         XCTAssertEqual(antwort, false)
         XCTAssertEqual(plakat.tipps, 0)
+    }
+
+    /// 1.1: Kauf, während das SDK noch hochfährt. Danach darf keine Anzeige mehr geladen werden.
+    func testKaufWaehrendDesSdkStartsLaedtNichts() async {
+        let plakat = Attrappenplakat()
+        plakat.zoegerlich = true
+        let litfass = bauen(plakat: plakat, spur: Attrappenspur(), ablage: frischeAblage())
+        litfass.kaufstand(pro: false)
+        await litfass.hinweisBestaetigt()
+        XCTAssertEqual(plakat.starts.count, 1)
+        litfass.kaufstand(pro: true)
+        plakat.fertigMelden?(true)
+        XCTAssertEqual(plakat.bestellungen, 0, "für Pro wird nichts vorgeladen")
+        XCTAssertFalse(litfass.streifenSichtbar)
+        // Erstattung in derselben Sitzung: erst jetzt wird bestellt, und nur einmal.
+        litfass.kaufstand(pro: false)
+        litfass.kaufstand(pro: false)
+        XCTAssertEqual(plakat.bestellungen, 1)
+    }
+
+    /// Ohne geklärten Kaufstand startet nichts, auch wenn der Hinweis schon früher bestätigt wurde.
+    func testVorDerKaufpruefungStartetNichts() async {
+        let ablage = frischeAblage()
+        ablage.set(true, forKey: Litfass.gelesenSchluessel)
+        let plakat = Attrappenplakat()
+        let litfass = bauen(plakat: plakat, spur: Attrappenspur(stand: .erlaubt), ablage: ablage)
+        litfass.neuGelesen()
+        litfass.levelGeloest()
+        XCTAssertTrue(plakat.starts.isEmpty)
+        XCTAssertFalse(litfass.streifenSichtbar || litfass.streifenUnterwegs)
+        litfass.kaufstand(pro: false)
+        XCTAssertEqual(plakat.starts.count, 1)
     }
 
     // MARK: ATT-Ablauf

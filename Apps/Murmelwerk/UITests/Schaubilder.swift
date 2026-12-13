@@ -19,7 +19,8 @@ final class Schaubilder: XCTestCase {
         ("karte", "03_welten", "karte.root", true),
         ("ergebnis", "04_sterne", "urteil.root", true),
         ("wiese", "05_freibauen", "wiese.root", true),
-        ("kasse", "06_pro", "kasse.preis", false),
+        ("versand", "06_verschicken", "versand.karte", true),
+        ("post", "07_post", "vorspiel.weiterbauen", false),
     ]
 
     @MainActor
@@ -33,7 +34,7 @@ final class Schaubilder: XCTestCase {
                 app.launch()
                 let ziel = app.descendants(matching: .any)[eintrag.warte].firstMatch
                 XCTAssertTrue(ziel.waitForExistence(timeout: 30), "\(eintrag.szene) (\(sprache))")
-                sleep(eintrag.szene == "kasse" ? 7 : (eintrag.szene == "ergebnis" ? 3 : 2))
+                sleep(eintrag.szene == "ergebnis" ? 3 : 2)
                 let bild = XCTAttachment(screenshot: app.screenshot())
                 bild.name = "\(sprache)_\(eintrag.name)"
                 bild.lifetime = .keepAlways

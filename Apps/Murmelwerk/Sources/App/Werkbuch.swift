@@ -7,7 +7,8 @@ struct Anlaufzettel {
     let probe: Bool
     /// Screenshot-Lauf: vorbereitete Szene.
     let szene: String?
-    let sprache: String?
+    /// UI-Tests: dieser Link gilt beim Start als angetippt.
+    let post: URL?
 
     static let jetzt: Anlaufzettel = {
         let args = ProcessInfo.processInfo.arguments
@@ -17,7 +18,8 @@ struct Anlaufzettel {
         }
         let schaubild = args.contains("-murmelSchaubild")
         return Anlaufzettel(probe: args.contains("-murmelProbe") || schaubild,
-                            szene: wert("-murmelSzene"), sprache: nil)
+                            szene: wert("-murmelSzene"),
+                            post: wert("-murmelPost").flatMap { URL(string: $0) })
     }()
 }
 
@@ -25,6 +27,17 @@ struct Anlaufzettel {
 struct Werkstueck: Codable, Hashable {
     var vorrat: Int
     var teil: Setzling
+}
+
+/// Eine abgelegte Bahn im Bahnregal.
+struct Regalbahn: Codable, Identifiable, Equatable {
+    enum Herkunft: String, Codable {
+        case werkbank, post
+    }
+
+    var id = UUID()
+    var teile: [Setzling]
+    var herkunft: Herkunft
 }
 
 /// Spielstand: Sterne je Level, angefangene Bauten, das Freie Bauen. Lokal als JSON, kein Konto.
@@ -36,25 +49,40 @@ final class Werkbuch: ObservableObject {
         var wiese: [Setzling] = []
         var zuletzt: String?
         var geloesteSeitStart = 0
+        /// Seit 1.1; fehlt in älteren Spielständen.
+        var regal: [Regalbahn] = []
     }
+
+    /// Mehr Bahnen liegen nicht im Regal; es wird nie still etwas weggeworfen.
+    static let regalplaetze = 30
 
     @Published private(set) var seite: Seite
     private let datei: URL?
 
-    init(fluechtig: Bool) {
-        if fluechtig {
-            datei = nil
-            seite = Seite()
+    convenience init(fluechtig: Bool) {
+        guard !fluechtig else {
+            self.init(datei: nil)
             return
         }
         let ordner = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
         try? FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
-        let ziel = ordner.appendingPathComponent("murmelwerk-werkbuch.json")
-        datei = ziel
-        if let daten = try? Data(contentsOf: ziel), let gelesen = try? JSONDecoder().decode(Seite.self, from: daten) {
+        self.init(datei: ordner.appendingPathComponent("murmelwerk-werkbuch.json"))
+    }
+
+    init(datei: URL?) {
+        self.datei = datei
+        guard let datei, let daten = try? Data(contentsOf: datei) else {
+            seite = Seite()
+            return
+        }
+        if let gelesen = try? JSONDecoder().decode(Seite.self, from: daten) {
             seite = gelesen
         } else {
+            // Unlesbar: Original beiseitelegen, statt es beim nächsten Sichern zu überschreiben.
+            let beiseite = datei.appendingPathExtension("unlesbar")
+            try? FileManager.default.removeItem(at: beiseite)
+            try? FileManager.default.copyItem(at: datei, to: beiseite)
             seite = Seite()
         }
     }
@@ -95,6 +123,43 @@ final class Werkbuch: ObservableObject {
         sichern()
     }
 
+    // MARK: Bahnregal
+
+    var regal: [Regalbahn] { seite.regal }
+
+    func liegtImRegal(_ teile: [Setzling]) -> Bool { seite.regal.contains { $0.teile == teile } }
+
+    /// Legt eine Bahn ab (gleiche Bahn nur einmal). `false`, wenn kein Platz mehr ist.
+    @discardableResult
+    func insRegal(_ teile: [Setzling], herkunft: Regalbahn.Herkunft) -> Bool {
+        guard !teile.isEmpty, !liegtImRegal(teile) else { return true }
+        guard seite.regal.count < Self.regalplaetze else { return false }
+        seite.regal.insert(Regalbahn(teile: teile, herkunft: herkunft), at: 0)
+        sichern()
+        return true
+    }
+
+    func ausRegal(_ id: UUID) {
+        seite.regal.removeAll { $0.id == id }
+        sichern()
+    }
+
+    /// Bahn ins Freie Bauen übernehmen. Was dort stand, kommt ins Regal; ist das voll, passiert nichts (`false`).
+    @discardableResult
+    func weiterbauen(_ teile: [Setzling], ausFach: UUID? = nil) -> Bool {
+        var neu = seite.regal
+        neu.removeAll { $0.id == ausFach }
+        let alt = seite.wiese
+        if !alt.isEmpty, alt != teile, !neu.contains(where: { $0.teile == alt }) {
+            guard neu.count < Self.regalplaetze else { return false }
+            neu.insert(Regalbahn(teile: alt, herkunft: .werkbank), at: 0)
+        }
+        seite.regal = neu
+        seite.wiese = teile
+        sichern()
+        return true
+    }
+
     /// Ist das Level spielbar? Welt 1 der Reihe nach, Welt 2/3 nur mit Pro (dort ebenfalls der Reihe nach).
     func offen(_ plan: Bahnplan, pro: Bool) -> Bool {
         if plan.welt > 1 && !pro { return false }
@@ -113,6 +178,24 @@ final class Werkbuch: ObservableObject {
     /// Für Screenshot-Szenen: Fortschritt vorbelegen.
     func vorbelegen(_ sterne: [String: Int]) {
         seite.sterne = sterne
+    }
+}
+
+extension Werkbuch.Seite {
+    private enum Spalte: String, CodingKey {
+        case sterne, bauten, wiese, zuletzt, geloesteSeitStart, regal
+    }
+
+    /// Nachsichtig: Fehlt ein Feld (Spielstand aus 1.0) oder ist eines unlesbar, bleibt der Rest erhalten.
+    init(from decoder: Decoder) throws {
+        let blatt = try decoder.container(keyedBy: Spalte.self)
+        self.init()
+        sterne = (try? blatt.decode([String: Int].self, forKey: .sterne)) ?? [:]
+        bauten = (try? blatt.decode([String: [Werkstueck]].self, forKey: .bauten)) ?? [:]
+        wiese = (try? blatt.decode([Setzling].self, forKey: .wiese)) ?? []
+        zuletzt = try? blatt.decode(String.self, forKey: .zuletzt)
+        geloesteSeitStart = (try? blatt.decode(Int.self, forKey: .geloesteSeitStart)) ?? 0
+        regal = (try? blatt.decode([Regalbahn].self, forKey: .regal)) ?? []
     }
 }
 

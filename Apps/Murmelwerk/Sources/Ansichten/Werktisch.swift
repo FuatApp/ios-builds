@@ -66,8 +66,16 @@ struct Werktisch: View {
         .onChange(of: runde.gang) { _, gang in
             if case .fertig(let urteil) = gang, urteil.sterne > 0 {
                 buch.eintragen(plan.id, sterne: urteil.sterne)
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { litfass.levelGeloest() }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                    // Nur, wenn das Ergebnis noch dasteht: nicht im nächsten Level, nicht über einer Bahn per Link.
+                    guard case .fertig = runde.gang, halle.pfad.last == .tisch(plan.id),
+                          halle.vorspiel == nil, !halle.kasseOffen else { return }
+                    litfass.levelGeloest()
+                }
             }
+        }
+        .onChange(of: halle.vorspiel) { _, stueck in
+            if stueck != nil && runde.gang == .rollen { runde.anhalten() }
         }
     }
 
@@ -363,6 +371,11 @@ enum Teilnamen {
         case .band: return "teil.band"
         case .klangbrett: return "teil.klangbrett"
         }
+    }
+
+    /// Aufzählung im Satz: „Klangbrett und Wippe“.
+    static func liste(_ teile: [Bauteil]) -> String {
+        ListFormatter.localizedString(byJoining: teile.map { NSLocalizedString("teil." + $0.rawValue, comment: "") })
     }
 }
 

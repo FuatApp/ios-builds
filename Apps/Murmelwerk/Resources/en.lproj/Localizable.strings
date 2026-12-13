@@ -76,7 +76,6 @@
 "welt.teile.1" = "Ramp, curve, funnel, trampoline";
 "welt.teile.2" = "New: chime plank and seesaw";
 "welt.teile.3" = "New: conveyor and switch";
-"wiese.bild" = "Share picture";
 "wiese.ok" = "OK";
 "wiese.panne" = "The video could not be created.";
 "wiese.titel" = "Free Building";
@@ -104,3 +103,38 @@
 "kasse.fehler.ausstehend" = "The purchase is waiting for approval. Murmelwerk Pro unlocks as soon as it's approved.";
 "kasse.fehler.wiederherstellen" = "Couldn't sync with the App Store. Please check your connection.";
 "kasse.fehler.nichtsgefunden" = "No Murmelwerk Pro purchase was found for this Apple ID.";
+
+/* --- Bahnpost (1.1) --- */
+"gruss.titel" = "Listen to my marble run";
+"gruss.toene" = "notes played";
+"gruss.teile" = "parts used";
+"gruss.scannen" = "Scan to play it";
+"versand.titel" = "Send marble run";
+"versand.link" = "Send link";
+"versand.bild" = "Share card as picture";
+"versand.karte.bild" = "Card of your marble run with board, notes and QR code";
+"versand.nachricht" = "Listen to my marble run and build on it:";
+"versand.erklaerung" = "The link holds the whole marble run and nothing else. It opens a web page that plays it. With Murmelwerk it can be changed and sent back. The QR code on the card leads to the same run.";
+"versand.pro" = "This run uses: %@. Anyone can play it. Building on it with these parts needs Murmelwerk Pro.";
+"versand.zugross" = "This run is too big for a link. Runs with up to %d parts can be sent. You can still share the card.";
+"vorspiel.titel" = "A marble run for you";
+"vorspiel.titel.regal" = "From your shelf";
+"vorspiel.zeile" = "Listen, change it and send it back.";
+"vorspiel.nochmal" = "Play again";
+"vorspiel.weiterbauen" = "Build on it";
+"vorspiel.ohne" = "Build on it without these parts";
+"vorspiel.pro" = "Playing it is free, as often as you like. To build on it with every part you need Murmelwerk Pro, because it uses: %@.";
+"vorspiel.ablegen" = "Put on the shelf";
+"vorspiel.abgelegt" = "On the shelf";
+"vorspiel.sicher" = "Your current run in Free Building is safe: it moves to the shelf when you build on this one.";
+"vorspiel.kaputt" = "This link is incomplete or damaged. Ask for it to be sent again.";
+"vorspiel.neuer" = "This run was made with a newer version of Murmelwerk. You can open it after an update.";
+"regal.titel" = "Shelf";
+"regal.ablegen" = "Put current run on the shelf";
+"regal.leer" = "Still empty. Runs you keep or receive will sit here.";
+"regal.eigene" = "Yours";
+"regal.post" = "Received";
+"regal.weg" = "Discard run";
+"regal.weg.frage" = "Discard this run for good?";
+"regal.voll" = "The shelf is full. Discard a run from the shelf in Free Building first.";
+"kasse.neuladen" = "Reload price";

@@ -76,7 +76,6 @@
 "welt.teile.1" = "Rampe, Bogen, Trichter, Trampolin";
 "welt.teile.2" = "Neu: Klangbrett und Wippe";
 "welt.teile.3" = "Neu: Förderband und Weiche";
-"wiese.bild" = "Bild teilen";
 "wiese.ok" = "OK";
 "wiese.panne" = "Das Video konnte nicht erstellt werden.";
 "wiese.titel" = "Freies Bauen";
@@ -104,3 +103,38 @@
 "kasse.fehler.ausstehend" = "Der Kauf wartet noch auf eine Freigabe. Murmelwerk Pro schaltet sich frei, sobald sie da ist.";
 "kasse.fehler.wiederherstellen" = "Der Abgleich mit dem App Store hat nicht geklappt. Bitte prüfe die Verbindung.";
 "kasse.fehler.nichtsgefunden" = "Für diese Apple-ID ist kein Kauf von Murmelwerk Pro hinterlegt.";
+
+/* --- Bahnpost (1.1) --- */
+"gruss.titel" = "Hör dir meine Murmelbahn an";
+"gruss.toene" = "Töne im Lauf";
+"gruss.teile" = "Teile verbaut";
+"gruss.scannen" = "Scannen und abspielen";
+"versand.titel" = "Bahn verschicken";
+"versand.link" = "Link verschicken";
+"versand.bild" = "Karte als Bild teilen";
+"versand.karte.bild" = "Karte deiner Bahn mit Brett, Noten und QR-Code";
+"versand.nachricht" = "Hör dir meine Murmelbahn an und bau sie weiter:";
+"versand.erklaerung" = "Der Link enthält die ganze Bahn, sonst nichts. Er öffnet eine Webseite, die sie abspielt. Mit Murmelwerk lässt sie sich weiterbauen und zurückschicken. Der QR-Code auf der Karte führt zur selben Bahn.";
+"versand.pro" = "In dieser Bahn steckt: %@. Abspielen kann sie jeder. Zum Weiterbauen mit diesen Teilen ist Murmelwerk Pro nötig.";
+"versand.zugross" = "Diese Bahn ist zu groß für einen Link. Verschicken lassen sich Bahnen mit bis zu %d Teilen. Die Karte kannst du trotzdem teilen.";
+"vorspiel.titel" = "Eine Bahn für dich";
+"vorspiel.titel.regal" = "Aus deinem Regal";
+"vorspiel.zeile" = "Hör sie dir an, bau sie um und schick sie zurück.";
+"vorspiel.nochmal" = "Noch mal abspielen";
+"vorspiel.weiterbauen" = "Weiterbauen";
+"vorspiel.ohne" = "Ohne diese Teile weiterbauen";
+"vorspiel.pro" = "Abspielen ist gratis, so oft du willst. Zum Weiterbauen mit allen Teilen brauchst du Murmelwerk Pro, denn hier steckt drin: %@.";
+"vorspiel.ablegen" = "Ins Regal legen";
+"vorspiel.abgelegt" = "Liegt im Regal";
+"vorspiel.sicher" = "Deine jetzige Bahn aus dem Freien Bauen geht nicht verloren: Sie kommt beim Weiterbauen ins Regal.";
+"vorspiel.kaputt" = "Dieser Link ist unvollständig oder beschädigt. Lass ihn dir noch einmal schicken.";
+"vorspiel.neuer" = "Diese Bahn kommt aus einer neueren Version von Murmelwerk. Nach einem Update kannst du sie öffnen.";
+"regal.titel" = "Bahnregal";
+"regal.ablegen" = "Jetzige Bahn ins Regal legen";
+"regal.leer" = "Noch leer. Hier liegen Bahnen, die du aufhebst oder geschickt bekommst.";
+"regal.eigene" = "Von dir";
+"regal.post" = "Geschickt bekommen";
+"regal.weg" = "Bahn wegwerfen";
+"regal.weg.frage" = "Diese Bahn endgültig wegwerfen?";
+"regal.voll" = "Das Regal ist voll. Wirf im Freien Bauen erst eine Bahn aus dem Regal weg.";
+"kasse.neuladen" = "Preis neu laden";

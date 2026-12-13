@@ -102,7 +102,7 @@ struct Kassenblatt: View {
 
     private var preisblock: some View {
         VStack(spacing: 8) {
-            Text(verbatim: kasse.preisText ?? "…")
+            Text(verbatim: kasse.preisText ?? "—")
                 .font(.system(size: 40, weight: .bold, design: .rounded))
                 .accessibilityIdentifier("kasse.preis")
             Text("kasse.einmalkauf")
@@ -123,6 +123,15 @@ struct Kassenblatt: View {
             .buttonStyle(Holzknopf(gross: true))
             .disabled(!kasse.kaufMoeglich)
             .accessibilityIdentifier("kasse.kaufen")
+            if kasse.preisText == nil && kasse.meldung != nil {
+                Button("kasse.neuladen") {
+                    kasse.meldung = nil
+                    Task { await kasse.angebotLaden() }
+                }
+                .font(.werk(.subheadline, .semibold))
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("kasse.neuladen")
+            }
         }
     }
 }

@@ -16,16 +16,6 @@ enum Bandaufnahme {
     static let hoehe = 1200
     static let bilderJeSekunde = 30
 
-    /// Bild der aktuellen Szene (zum Teilen als PNG).
-    static func standbild(_ szene: Brettszene) -> UIImage {
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 2
-        let groesse = CGSize(width: 360, height: 600)
-        return UIGraphicsImageRenderer(size: groesse, format: format).image { kontext in
-            Zeichenwerk.zeichne(kontext.cgContext, rahmen: CGRect(origin: .zero, size: groesse), szene: szene)
-        }
-    }
-
     static func drehen(plan: Bahnplan, gesetzt: [Setzling]) async throws -> URL {
         try await Task.detached(priority: .userInitiated) {
             try Bandaufnahme.aufnehmen(plan: plan, gesetzt: gesetzt)
@@ -86,7 +76,7 @@ enum Bandaufnahme {
         return ziel
     }
 
-    private static func szeneZumZeitpunkt(_ werk: Rollwerk, plan: Bahnplan, gesetzt: [Setzling]) -> Brettszene {
+    static func szeneZumZeitpunkt(_ werk: Rollwerk, plan: Bahnplan, gesetzt: [Setzling]) -> Brettszene {
         var s = Brettszene(plan: plan)
         s.gesetzt = gesetzt
         s.kanten = werk.kanten

@@ -29,7 +29,7 @@ struct Weltkarte: View {
                 }
             }
         }
-        .safeAreaInset(edge: .bottom) { LitfassStreifen(ort: .weltkarte) }
+        .safeAreaInset(edge: .bottom) { if halle.vorspiel == nil { LitfassStreifen(ort: .weltkarte) } }
         .background(Papiergrund(welt: 1))
         .navigationTitle(Text("karte.titel"))
         .navigationBarTitleDisplayMode(.inline)

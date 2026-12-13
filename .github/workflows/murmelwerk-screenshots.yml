@@ -93,7 +93,7 @@ jobs:
                       subprocess.run(["magick", ziel, "-resize", mass + "!", "-alpha", "off", ziel], check=True)
                       gezaehlt += 1
           print(gezaehlt, "Bilder")
-          assert gezaehlt == 12, f"erwartet 12 Bilder, gefunden {gezaehlt}"
+          assert gezaehlt == 14, f"erwartet 14 Bilder, gefunden {gezaehlt}"
           PY
           ls -la "build/schaubilder/$GERAET"
 
