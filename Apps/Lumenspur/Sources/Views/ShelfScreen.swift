@@ -21,7 +21,7 @@ struct ShelfScreen: View {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 6) {
                         ForEach(bench.archive.items) { entry in
-                            ShelfThumb(url: bench.archive.thumbURL(entry.id))
+                            ShelfThumb(url: bench.archive.thumbURL(entry.id), hasClip: bench.archive.clipURL(entry.id) != nil)
                                 .onTapGesture { opened = entry }
                                 .accessibilityIdentifier("shelf.item")
                         }
@@ -42,6 +42,7 @@ struct ShelfScreen: View {
 /// Vorschaubild, von der Platte geladen.
 struct ShelfThumb: View {
     let url: URL
+    var hasClip = false
     @State private var image: UIImage?
 
     var body: some View {
@@ -50,23 +51,40 @@ struct ShelfThumb: View {
             .overlay {
                 if let image { Image(uiImage: image).resizable().scaledToFill() }
             }
+            .overlay(alignment: .bottomTrailing) {
+                if hasClip {
+                    Image(systemName: "play.circle.fill").font(.title3).foregroundStyle(Look.paper)
+                        .shadow(color: .black, radius: 3).padding(6).accessibilityHidden(true)
+                }
+            }
             .clipShape(RoundedRectangle(cornerRadius: 6))
             .task(id: url) { image = UIImage(contentsOfFile: url.path) }
     }
 }
 
-/// Einzelbild aus der Galerie: Teilen, nach „Fotos“ sichern, löschen.
+/// Einzelbild aus der Galerie, auf Wunsch mit seinem Clip: Teilen, nach „Fotos“ sichern, löschen.
 struct ShelfDetail: View {
     let entry: ArchivedExposure
     @Environment(Workbench.self) private var bench
     @Environment(\.dismiss) private var dismiss
     @State private var outcome: String?
     @State private var sharing: SharedFile?
+    @State private var facet = DevelopSession.Facet.photo
+
+    /// Was gerade gezeigt, geteilt und gesichert wird.
+    private var clip: URL? { facet == .clip ? bench.archive.clipURL(entry.id) : nil }
+    private var shownFile: URL { clip ?? bench.archive.pictureURL(entry.id) }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 14) {
-                if let image = UIImage(contentsOfFile: bench.archive.pictureURL(entry.id).path) {
+                if bench.archive.clipURL(entry.id) != nil {
+                    FacetSwitch(facet: $facet).onChange(of: facet) { _, _ in outcome = nil }
+                }
+                if let clip {
+                    LoopingReel(url: clip, poster: nil).aspectRatio(9.0 / 16, contentMode: .fit)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                } else if let image = UIImage(contentsOfFile: bench.archive.pictureURL(entry.id).path) {
                     Image(uiImage: image).resizable().scaledToFit()
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
@@ -75,7 +93,7 @@ struct ShelfDetail: View {
                 HStack(spacing: 10) {
                     Button {
                         Task {
-                            let result = await bench.courier.deliver(bench.archive.pictureURL(entry.id), kind: .still)
+                            let result = await bench.courier.deliver(shownFile, kind: clip == nil ? .still : .movie)
                             switch result {
                             case .success: outcome = "develop.saved"
                             case .failure(let snag): outcome = DevelopScreen.snagKey(snag)
@@ -83,7 +101,7 @@ struct ShelfDetail: View {
                         }
                     } label: { Label("develop.save", systemImage: "square.and.arrow.down") }
                         .buttonStyle(GlowPressStyle())
-                    Button { sharing = SharedFile(url: bench.archive.pictureURL(entry.id)) } label: {
+                    Button { sharing = SharedFile(url: shownFile) } label: {
                         Label("develop.share", systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(HairlinePressStyle())

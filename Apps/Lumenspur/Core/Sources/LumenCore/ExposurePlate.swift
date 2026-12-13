@@ -13,7 +13,7 @@ public protocol ExposurePlate: AnyObject {
     func absorb(_ pixels: CVPixelBuffer, turn: QuarterTurn) throws
     /// Zusammengesetztes Ergebnis vor der Kurve, RGB-Gleitkomma (Tests, HEIF-Ausgabe).
     func linearRGB() throws -> [Float]
-    /// Entwickeltes 8-Bit-Bild; `longEdge` verkleinert (Vorschau, Entstehungsvideo).
+    /// Entwickeltes 8-Bit-Bild; `longEdge` verkleinert (Vorschau, Clip).
     func develop(_ curve: DevelopCurve, longEdge: Int?) throws -> CGImage
     /// Beginnt von vorn.
     func clear()

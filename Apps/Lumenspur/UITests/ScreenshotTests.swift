@@ -12,13 +12,14 @@ final class ScreenshotTests: XCTestCase {
     /// Szene, Dateiname, Element, auf das gewartet wird, Pro-Vorschau, Wartezeit danach.
     private let scenes: [(scene: String, name: String, marker: String, pro: Bool, settle: UInt32)] = [
         ("develop-writing", "01-writing", "develop.picture", true, 2),
-        ("finder", "02-finder", "finder.clock", true, 6),
-        ("develop-trails", "03-trails", "develop.picture", true, 2),
-        ("develop-sparks", "04-fireworks", "develop.picture", true, 2),
-        ("develop-silk", "05-silk", "develop.picture", true, 2),
-        ("home-lightPaint", "06-home", "home.ready", true, 2),
-        ("shelf", "07-gallery", "shelf.item", true, 2),
-        ("leaflet", "08-pro", "leaflet.buy", false, 2),
+        ("clip-writing", "02-clip", "clip.share", false, 2),
+        ("finder", "03-finder", "finder.clock", true, 6),
+        ("develop-trails", "04-trails", "develop.picture", true, 2),
+        ("develop-sparks", "05-fireworks", "develop.picture", true, 2),
+        ("develop-silk", "06-silk", "develop.picture", true, 2),
+        // Gratis-Ansicht: Schlösser zeigen, welche Modi zu Pro gehören. Keine Pro-Seite (Preise).
+        ("home-lightPaint", "07-home", "home.ready", false, 2),
+        ("shelf", "08-gallery", "shelf.item", true, 2),
     ]
 
     @MainActor

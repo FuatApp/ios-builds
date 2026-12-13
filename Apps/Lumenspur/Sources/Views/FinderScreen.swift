@@ -21,7 +21,13 @@ struct FinderScreen: View {
             .padding(.horizontal, 16)
         }
         .task { await model.appear() }
-        .onDisappear { model.disappear() }
+        .onChange(of: model.phase.keepsScreenAwake, initial: true) { _, awake in
+            UIApplication.shared.isIdleTimerDisabled = awake
+        }
+        .onDisappear {
+            model.disappear()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { model.movedToBackground() }
             if phase == .active { model.returnedToForeground() }

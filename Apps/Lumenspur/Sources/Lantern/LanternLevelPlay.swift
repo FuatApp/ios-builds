@@ -49,6 +49,11 @@ final class LanternLevelPlay: LanternEngine {
         }
     }
 
+    func standDown() {
+        fullscreen = nil
+        bonusReel = nil
+    }
+
     var fullscreenLoaded: Bool { fullscreen?.isAdReady() ?? false }
     var bonusLoaded: Bool { bonusReel?.isAdReady() ?? false }
 

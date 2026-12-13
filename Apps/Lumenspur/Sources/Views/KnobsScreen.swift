@@ -25,7 +25,8 @@ struct KnobsScreen: View {
                         .disabled(bench.keyring.busy)
                         .accessibilityIdentifier("knobs.restore")
                     if let message = bench.keyring.message {
-                        Text(verbatim: message).font(Look.caption).foregroundStyle(Look.ash)
+                        Text(verbatim: message).font(.footnote).foregroundStyle(Look.paper)
+                            .accessibilityIdentifier("knobs.message")
                     }
                 } header: { Text("knobs.section.pro") }
 
@@ -86,7 +87,10 @@ struct KnobsScreen: View {
         .background(Look.night.ignoresSafeArea())
         .navigationTitle(Text("knobs.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { lantern.recheckStance() }
+        .onAppear {
+            lantern.recheckStance()
+            bench.keyring.forgetMessage()
+        }
         .accessibilityIdentifier("knobs.root")
     }
 }

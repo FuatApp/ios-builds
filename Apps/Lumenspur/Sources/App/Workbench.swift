@@ -9,7 +9,7 @@ enum LeafletReason: String, Identifiable {
     case lockedMode, longerExposure, importVideo, makingOf, heif, settings
     var id: String { rawValue }
     var headlineKey: String { "leaflet.reason.\(rawValue)" }
-    /// Für Import und Entstehungsvideo gibt es einen Probe-Gutschein per freiwilligem Video.
+    /// Für Import und langen Clip gibt es einen Probe-Gutschein per freiwilligem Video.
     var allowsVoucher: Bool { self == .importVideo || self == .makingOf }
 }
 
@@ -68,12 +68,14 @@ final class Workbench {
 
     @ObservationIgnored private var importJob: Task<Void, Never>?
     @ObservationIgnored private var stopImport = StopFlag()
+    @ObservationIgnored private var showcaseFacet = DevelopSession.Facet.photo
 
     init(boot: BootArgs) {
         self.boot = boot
         let shelf = boot.scripted ? UserKnobs.scratch(named: "lumenspur.scripted") : .standard
         knobs = UserKnobs(shelf: shelf)
         keyring = ProKeyring(boot: boot)
+        if !boot.scripted { LeftoverBroom.sweep() }
         lantern = AdLantern.assemble(boot: boot, shelf: shelf)
         let folder = boot.scripted
             ? FileManager.default.temporaryDirectory.appendingPathComponent("scripted-\(UUID().uuidString)")
@@ -100,8 +102,8 @@ final class Workbench {
     func openFinder(_ mode: ShotMode) {
         guard AccessRules.modeOpen(mode, pro: pro) else { leaflet = .lockedMode; return }
         let model = FinderModel(mode: mode, pro: pro, knobs: knobs, showcase: boot.showcase, lensless: boot.lensless)
-        model.delivered = { [weak self] run, limited in
-            self?.present(run: run, mode: mode, origin: .camera, hitFreeLimit: limited && !(self?.pro ?? false))
+        model.delivered = { [weak self] run, limited, halt in
+            self?.present(run: run, mode: mode, origin: .camera, hitFreeLimit: limited && !(self?.pro ?? false), halt: halt)
         }
         finder = model
         stage = .finder(mode)
@@ -129,10 +131,14 @@ final class Workbench {
 
     func runImport(_ url: URL, mode: ShotMode) {
         guard importAllowed(mode) else { leaflet = .importVideo; return }
-        if !pro {
-            if !knobs.firstImportUsed { knobs.firstImportUsed = true } else { knobs.vouchers = max(knobs.vouchers - 1, 0) }
-        }
         process(url: url, mode: mode, origin: .library)
+    }
+
+    /// Verbucht einen gelungenen Import: erst den Gratis-Import, danach einen Gutschein. Ein Video, das sich
+    /// nicht lesen ließ oder abgebrochen wurde, kostet nichts.
+    func settleImport() {
+        guard !pro else { return }
+        if !knobs.firstImportUsed { knobs.firstImportUsed = true } else { knobs.vouchers = max(knobs.vouchers - 1, 0) }
     }
 
     private func process(url: URL, mode: ShotMode, origin: ExposureOrigin) {
@@ -144,6 +150,8 @@ final class Workbench {
         let cap = AccessRules.secondsCap(pro: pro)
         let edge = AccessRules.longEdge(pro: pro, wantsUHD: knobs.wantsUHD)
         importJob = Task { [weak self] in
+            // Das importierte Video ist eine Kopie im Temp-Ordner; nach der Rechnung wird sie nicht mehr gebraucht.
+            defer { if origin == .library { try? FileManager.default.removeItem(at: url) } }
             do {
                 let length = (try? await ReelIntake.open(url))?.duration ?? 0
                 let run = try await ReelProcessor.process(
@@ -160,11 +168,15 @@ final class Workbench {
                         }
                     },
                     cancelled: { flag.raised })
-                guard let self, !flag.raised else { return }
+                guard let self, !flag.raised else {
+                    run.spool?.discard()
+                    return
+                }
+                if origin == .library { self.settleImport() }
                 let limited = run.report.ending == .reachedLimit && !self.pro
                 self.present(run: run, mode: mode, origin: origin, hitFreeLimit: limited)
             } catch {
-                self?.progress?.failed = true
+                if !flag.raised { self?.progress?.failed = true }
             }
         }
     }
@@ -178,9 +190,11 @@ final class Workbench {
 
     // MARK: Ergebnis
 
-    private func present(run: DevelopedRun, mode: ShotMode, origin: ExposureOrigin, hitFreeLimit: Bool) {
+    private func present(run: DevelopedRun, mode: ShotMode, origin: ExposureOrigin, hitFreeLimit: Bool,
+                         halt: FinderModel.Halt? = nil) {
         let session = DevelopSession(run: run, mode: mode, origin: origin, hitFreeLimit: hitFreeLimit,
-                                     preview: nil)
+                                     halt: halt)
+        session.facet = showcaseFacet
         develop?.close()
         develop = session
         finder = nil
@@ -190,7 +204,8 @@ final class Workbench {
     }
 
     /// Für Store-Bilder: Ergebnis eines Beispiel-Clips direkt öffnen.
-    func showcaseDevelop(_ mode: ShotMode) {
+    func showcaseDevelop(_ mode: ShotMode, facet: DevelopSession.Facet) {
+        showcaseFacet = facet
         guard let url = DemoGallery.clipURL(mode.demoClip) else { return }
         process(url: url, mode: mode, origin: .sample)
     }
@@ -214,14 +229,24 @@ final class Workbench {
         }
     }
 
-    /// Entstehungsvideo: Pro oder Probe-Gutschein; sonst die Pro-Seite.
-    func makingOf(_ session: DevelopSession) async {
-        guard AccessRules.makingOfOpen(pro: pro, vouchers: knobs.vouchers) else {
+    /// Was gerade voreingestellt ist: mit Pro die gewählten Optionen, sonst die Gratis-Fassung.
+    var usualClip: ClipWish {
+        pro ? ClipWish(long: knobs.longClip, captioned: knobs.clipCaption, signed: false) : .free
+    }
+
+    /// Clip „So entstand es“ rechnen. Was Pro braucht, öffnet ohne Pro und ohne Gutschein die Pro-Seite.
+    func makeClip(_ session: DevelopSession, wish: ClipWish) {
+        guard AccessRules.clipOpen(wish, pro: pro, vouchers: knobs.vouchers) else {
             leaflet = .makingOf
             return
         }
-        if !pro { knobs.vouchers = max(knobs.vouchers - 1, 0) }
-        await session.renderMakingOf()
+        let paysWithVoucher = wish.needsPro && !pro
+        session.startClip(wish) { [weak self] in
+            guard let self else { return }
+            // Der Gutschein zählt erst, wenn der Clip wirklich fertig ist.
+            if paysWithVoucher { self.knobs.vouchers = max(self.knobs.vouchers - 1, 0) }
+            session.keepClip(in: self.archive)
+        }
     }
 
     /// Freiwilliges Werbevideo → ein Probe-Gutschein.

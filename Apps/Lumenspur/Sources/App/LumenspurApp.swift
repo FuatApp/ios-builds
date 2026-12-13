@@ -36,10 +36,11 @@ extension Workbench {
         case "shelf": pages = [.shelf]
         case "knobs": pages = [.knobs]
         case "leaflet": leaflet = .longerExposure
-        case let name where name.hasPrefix("develop-"):
-            let mode = ShotMode.allCases.first { $0.demoClip == String(name.dropFirst(8)) } ?? .lightPaint
+        case let name where name.hasPrefix("develop-") || name.hasPrefix("clip-"):
+            let clip = name.split(separator: "-").last.map(String.init)
+            let mode = ShotMode.allCases.first { $0.demoClip == clip } ?? .lightPaint
             selected = mode
-            showcaseDevelop(mode)
+            showcaseDevelop(mode, facet: name.hasPrefix("clip-") ? .clip : .photo)
         case let name where name.hasPrefix("home-"):
             selected = ShotMode(rawValue: String(name.dropFirst(5))) ?? .lightPaint
         default: break

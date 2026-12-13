@@ -1,8 +1,8 @@
-import AVFoundation
+import CoreGraphics
 import LumenCore
 import XCTest
 
-/// Entstehungsvideo (begrenzter Vorrat, Länge 10–15 s) und Ablage in „Fotos“ über eine Attrappe.
+/// Zwischenstände für den Clip (begrenzter Vorrat) und Ablage in „Fotos“ über eine Attrappe.
 final class SpoolAndCourierTests: XCTestCase {
     private func scratch(_ name: String) -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-\(UUID().uuidString)", isDirectory: true)
@@ -23,7 +23,7 @@ final class SpoolAndCourierTests: XCTestCase {
         let spool = try TimelapseSpool(folder: scratch("spool"), capacity: 40)
         var renders = 0
         for i in 0 ..< 2_000 {
-            try spool.offer {
+            try spool.offer(at: Double(i)) {
                 renders += 1
                 return self.tinyImage(UInt8(i % 255))
             }
@@ -37,19 +37,14 @@ final class SpoolAndCourierTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: spool.folder.path))
     }
 
-    func testMakingOfVideoLastsBetweenTenAndFifteenSeconds() async throws {
-        let spool = try TimelapseSpool(folder: scratch("movie"), capacity: 60)
-        for i in 0 ..< 90 { try spool.offer { self.tinyImage(UInt8(i * 2)) } }
-        let out = scratch("movie-out").appendingPathExtension("mp4")
-        try await spool.render(to: out, final: tinyImage(250), canvas: PlateSize(width: 216, height: 384), fps: 30)
-        let asset = AVURLAsset(url: out)
-        let duration = try await asset.load(.duration).seconds
-        XCTAssertGreaterThanOrEqual(duration, 10)
-        XCTAssertLessThanOrEqual(duration, 15)
-        let track = try await asset.loadTracks(withMediaType: .video).first
-        let natural = try await XCTUnwrap(track).load(.naturalSize)
-        XCTAssertEqual(natural.width, 216)
-        XCTAssertEqual(natural.height, 384, "Hochformat 9:16")
+    func testStepsKeepTheirTimeAndSkipEverySecondFrame() throws {
+        let spool = try TimelapseSpool(folder: scratch("stride"), capacity: 8, firstStride: 2)
+        for i in 0 ..< 40 { try spool.offer(at: Double(i)) { self.tinyImage(9) } }
+        XCTAssertLessThanOrEqual(spool.keptCount, 8)
+        XCTAssertEqual(spool.steps.first?.seconds, 0)
+        let times = spool.steps.map(\.seconds)
+        XCTAssertEqual(times, times.sorted())
+        XCTAssertGreaterThanOrEqual(times.last ?? 0, 24)
         spool.discard()
     }
 

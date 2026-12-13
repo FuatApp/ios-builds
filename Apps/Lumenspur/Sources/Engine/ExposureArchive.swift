@@ -33,6 +33,30 @@ final class ExposureArchive {
 
     func pictureURL(_ id: UUID) -> URL { folder.appendingPathComponent("\(id.uuidString).jpg") }
     func thumbURL(_ id: UUID) -> URL { folder.appendingPathComponent("\(id.uuidString)-thumb.jpg") }
+    private func movieURL(_ id: UUID) -> URL { folder.appendingPathComponent("\(id.uuidString)-clip.mp4") }
+
+    /// Der zum Bild gehörende Clip, falls einer gemacht wurde.
+    func clipURL(_ id: UUID) -> URL? {
+        let url = movieURL(id)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
+    /// Legt eine Kopie des Clips neben das Bild; ein früherer wird ersetzt. Ohne Platz bleibt alles, wie es war.
+    @discardableResult
+    func attachClip(_ source: URL, to entry: ArchivedExposure) -> Bool {
+        let fresh = folder.appendingPathComponent("\(entry.id.uuidString)-clip.part")
+        try? FileManager.default.removeItem(at: fresh)
+        do {
+            try FileManager.default.copyItem(at: source, to: fresh)
+            try? FileManager.default.removeItem(at: movieURL(entry.id))
+            try FileManager.default.moveItem(at: fresh, to: movieURL(entry.id))
+            return true
+        } catch {
+            try? FileManager.default.removeItem(at: fresh)
+            return false
+        }
+    }
+
     private func notesURL(_ id: UUID) -> URL { folder.appendingPathComponent("\(id.uuidString).json") }
 
     func reload() {
@@ -57,7 +81,7 @@ final class ExposureArchive {
     }
 
     func remove(_ entry: ArchivedExposure) {
-        for url in [pictureURL(entry.id), thumbURL(entry.id), notesURL(entry.id)] {
+        for url in [pictureURL(entry.id), thumbURL(entry.id), notesURL(entry.id), movieURL(entry.id)] {
             try? FileManager.default.removeItem(at: url)
         }
         items.removeAll { $0.id == entry.id }

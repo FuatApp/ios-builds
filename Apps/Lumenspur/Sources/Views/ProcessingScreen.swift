@@ -48,5 +48,8 @@ struct ProcessingScreen: View {
             .padding(20)
             .frame(maxWidth: Look.columnWidth)
         }
+        // Lange Videos rechnen Minuten; mit gesperrtem Bildschirm dürfte die GPU nicht weiterrechnen.
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 }

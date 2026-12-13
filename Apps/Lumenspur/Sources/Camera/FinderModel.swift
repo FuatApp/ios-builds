@@ -19,6 +19,15 @@ final class FinderModel {
         case counting(Int)
         case exposing
         case finishing
+
+        /// Bildschirm wach halten: Auf dem Stativ tippt niemand, und mit der Bildschirmsperre ginge die App
+        /// in den Hintergrund und die Belichtung wäre zu Ende.
+        var keepsScreenAwake: Bool {
+            switch self {
+            case .counting, .exposing, .finishing: return true
+            default: return false
+            }
+        }
     }
 
     /// Warum eine Belichtung vorzeitig endete (Hinweis auf dem Ergebnis bzw. im Sucher).
@@ -52,7 +61,7 @@ final class FinderModel {
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
     @ObservationIgnored private var watchers: [NSObjectProtocol] = []
     /// Ergebnis an die Werkbank (Ergebnis-Bildschirm).
-    @ObservationIgnored var delivered: ((DevelopedRun, Bool) -> Void)?
+    @ObservationIgnored var delivered: ((DevelopedRun, Bool, Halt?) -> Void)?
 
     /// Freier Speicher, unter dem keine Belichtung startet.
     static let minimumFreeBytes: Int64 = 300_000_000
@@ -172,7 +181,7 @@ final class FinderModel {
             let run = try? await PlateDesk.shared.perform { tap.seal(ending: ending) }
             self.tap = nil
             if let run {
-                delivered?(run, ending == .reachedLimit)
+                delivered?(run, ending == .reachedLimit, reason)
             } else {
                 phase = .ready
             }

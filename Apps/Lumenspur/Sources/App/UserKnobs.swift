@@ -21,8 +21,12 @@ final class UserKnobs {
     var countdown: Int { didSet { shelf.set(countdown, forKey: Memo.countdown) } }
     /// Der erste Mediathek-Import ist auch ohne Pro frei.
     var firstImportUsed: Bool { didSet { shelf.set(firstImportUsed, forKey: Memo.firstImport) } }
-    /// Probe-Gutscheine aus freiwilligen Werbevideos (je einer für Import oder Entstehungsvideo).
+    /// Probe-Gutscheine aus freiwilligen Werbevideos (je einer für Import oder langen Clip).
     var vouchers: Int { didSet { shelf.set(vouchers, forKey: Memo.vouchers) } }
+    /// Clip in 12 statt 6 Sekunden (Pro).
+    var longClip: Bool { didSet { shelf.set(longClip, forKey: Memo.longClip) } }
+    /// Belichtungsuhr und Schlusszeile im Clip (Pro kann sie abschalten).
+    var clipCaption: Bool { didSet { shelf.set(clipCaption, forKey: Memo.clipCaption) } }
 
     enum Memo {
         static let format = "lumenspur.knob.format"
@@ -32,6 +36,8 @@ final class UserKnobs {
         static let countdown = "lumenspur.knob.countdown"
         static let firstImport = "lumenspur.knob.firstImport"
         static let vouchers = "lumenspur.knob.vouchers"
+        static let longClip = "lumenspur.knob.longClip"
+        static let clipCaption = "lumenspur.knob.clipCaption"
     }
 
     static let countdownChoices = [0, 3, 5, 10]
@@ -45,6 +51,8 @@ final class UserKnobs {
         countdown = shelf.object(forKey: Memo.countdown) as? Int ?? 3
         firstImportUsed = shelf.bool(forKey: Memo.firstImport)
         vouchers = shelf.integer(forKey: Memo.vouchers)
+        longClip = shelf.bool(forKey: Memo.longClip)
+        clipCaption = shelf.object(forKey: Memo.clipCaption) as? Bool ?? true
     }
 
     /// Für Testläufe: frischer Bereich ohne alte Werte.

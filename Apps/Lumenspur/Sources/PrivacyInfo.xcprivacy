@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- Lumenspur 1.0. Bilder, Videos und Kamerabild werden nur auf dem Gerät verarbeitet; die App selbst
+    <!-- Lumenspur. Bilder, Videos und Kamerabild werden nur auf dem Gerät verarbeitet; die App selbst
          spricht keinen Server an. Nur die Gratisversion lädt Werbung über Unity LevelPlay 9.5.0 (Netzwerk
          ironSource Ads): Banner in Galerie und Einstellungen, Interstitial nur nach dem Sichern, freiwilliges
          Rewarded-Video. Die Datentypen unten folgen Unitys Angaben zum Apple-Datenschutz-Fragebogen.
@@ -76,8 +76,17 @@
             </array>
         </dict>
         <dict>
+            <!-- Zeit seit dem Gerätestart (systemUptime): drosselt die Live-Vorschau auf etwa acht Bilder je Sekunde. -->
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>35F9.1</string>
+            </array>
+        </dict>
+        <dict>
             <!-- UserDefaults: Format, Auflösung, Ton, Countdown, gelesener Werbehinweis, Werbetakt,
-                 Probe-Gutschein. Nur Werte der App selbst. -->
+                 Probe-Gutschein, Clip-Länge und -Beschriftung. Nur Werte der App selbst. -->
             <key>NSPrivacyAccessedAPIType</key>
             <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
             <key>NSPrivacyAccessedAPITypeReasons</key>

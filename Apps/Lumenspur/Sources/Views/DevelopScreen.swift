@@ -3,15 +3,13 @@ import SwiftUI
 import UIKit
 
 /// Ergebnis: Vorher/Nachher (gedrückt halten), Regler für Spur und Schwarzpunkt, Sichern in „Fotos“,
-/// Teilen und Entstehungsvideo.
+/// Teilen. Zweite Ansicht: der Clip „So entstand es“ (ClipPanel).
 struct DevelopScreen: View {
     let session: DevelopSession
     @Environment(Workbench.self) private var bench
-    @Environment(AdLantern.self) private var lantern
+    @Environment(\.scenePhase) private var scenePhase
     @State private var comparing = false
     @State private var sharing: SharedFile?
-    @State private var movieSnag: CourierSnag?
-    @State private var movieSaved = false
 
     var body: some View {
         @Bindable var session = session
@@ -20,12 +18,17 @@ struct DevelopScreen: View {
             ScrollView {
                 VStack(spacing: 16) {
                     header
-                    picture
-                    if session.hitFreeLimit { limitCard }
-                    sliders(gain: $session.gain, black: $session.blackPoint)
-                    actions
-                    saveFeedback
-                    makingOfPanel
+                    if let halt = session.halt, session.archived != nil { haltCard(halt) }
+                    if session.hasClip { FacetSwitch(facet: $session.facet) }
+                    if session.facet == .clip {
+                        ClipPanel(session: session) { url in sharing = SharedFile(url: url) }
+                    } else {
+                        picture
+                        if session.hitFreeLimit { limitCard }
+                        sliders(gain: $session.gain, black: $session.blackPoint)
+                        actions
+                        saveFeedback
+                    }
                 }
                 .padding(16)
                 .frame(maxWidth: Look.columnWidth)
@@ -33,7 +36,21 @@ struct DevelopScreen: View {
             }
         }
         .sheet(item: $sharing) { file in HandOffSheet(items: [file.url]) }
+        .onChange(of: scenePhase) { _, phase in
+            // Endete die Belichtung im Hintergrund, wird das Bild jetzt entwickelt und abgelegt.
+            if phase == .active { Task { await session.settle(into: bench.archive) } }
+        }
         .accessibilityIdentifier("develop.root")
+    }
+
+    private func haltCard(_ halt: FinderModel.Halt) -> some View {
+        Label(LocalizedStringKey(halt.noteKey), systemImage: "exclamationmark.circle")
+            .font(.footnote)
+            .foregroundStyle(Look.paper)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .insetPanel()
+            .accessibilityIdentifier("develop.halt")
     }
 
     private var header: some View {
@@ -163,59 +180,6 @@ struct DevelopScreen: View {
         case .fileMissing: return "develop.snag.fileMissing"
         case .lowSpace: return "develop.snag.lowSpace"
         case .refused: return "develop.snag.refused"
-        }
-    }
-
-    @ViewBuilder
-    private var makingOfPanel: some View {
-        if session.hasMakingOf {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("develop.movie.title").font(.headline).foregroundStyle(Look.paper)
-                    Spacer()
-                    if !bench.pro {
-                        Text("home.proBadge").font(.caption.weight(.bold))
-                            .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Look.ember, in: Capsule()).foregroundStyle(Look.night)
-                    }
-                }
-                Text("develop.movie.body").font(.callout).foregroundStyle(Look.ash)
-                    .fixedSize(horizontal: false, vertical: true)
-                switch session.movieStage {
-                case .idle, .failed:
-                    Button { Task { await bench.makingOf(session) } } label: {
-                        Label("develop.movie.make", systemImage: "film")
-                    }
-                    .buttonStyle(HairlinePressStyle())
-                    .accessibilityIdentifier("develop.movie")
-                    if session.movieStage == .failed {
-                        Text("develop.movie.failed").font(Look.caption).foregroundStyle(Look.alarm)
-                    }
-                case .rendering:
-                    HStack { ProgressView().tint(Look.ember); Text("develop.movie.rendering").foregroundStyle(Look.ash) }
-                case .ready(let url):
-                    HStack(spacing: 10) {
-                        Button {
-                            Task {
-                                movieSnag = await session.saveMovie(courier: bench.courier)
-                                movieSaved = movieSnag == nil
-                            }
-                        } label: {
-                            Label(LocalizedStringKey(movieSaved ? "develop.saved" : "develop.movie.save"),
-                                  systemImage: "square.and.arrow.down")
-                        }
-                        .buttonStyle(GlowPressStyle())
-                        .disabled(movieSaved)
-                        .accessibilityIdentifier("develop.movie.ready")
-                        Button { sharing = SharedFile(url: url) } label: { Label("develop.share", systemImage: "square.and.arrow.up") }
-                            .buttonStyle(HairlinePressStyle())
-                    }
-                    if let movieSnag {
-                        Text(LocalizedStringKey(Self.snagKey(movieSnag))).font(Look.caption).foregroundStyle(Look.alarm)
-                    }
-                }
-            }
-            .insetPanel()
         }
     }
 }

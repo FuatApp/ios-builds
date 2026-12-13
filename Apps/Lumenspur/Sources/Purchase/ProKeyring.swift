@@ -39,12 +39,14 @@ final class ProKeyring {
     func fetchOffer() async {
         guard phase == .idle || phase == .unavailable else { return }
         if boot.scripted {
+            if boot.storeless, phase == .idle { phase = .unavailable; return }
             // Store-Bilder und UI-Tests haben keinen Store; der Betrag entspricht Lumenspur.storekit.
             let money = Locale.current.currency?.identifier ?? "EUR"
             priceLabel = Decimal(string: "9.99")?.formatted(.currency(code: money))
             phase = .ready
             return
         }
+        message = nil
         phase = .loading
         do {
             product = try await Product.products(for: [Self.productID]).first
@@ -59,6 +61,7 @@ final class ProKeyring {
 
     func buy() async {
         guard let product, !busy else { return }
+        message = nil
         busy = true
         defer { self.busy = false }
         do {
@@ -82,14 +85,26 @@ final class ProKeyring {
     }
 
     func recoverPurchase() async {
+        message = nil
         busy = true
         defer { self.busy = false }
+        var trouble: String?
         if !boot.scripted {
-            do { try await AppStore.sync() } catch { message = String(localized: "leaflet.error.restore") }
+            do {
+                try await AppStore.sync()
+            } catch StoreKitError.userCancelled {
+                return // Anmeldung abgebrochen: nichts zu melden
+            } catch {
+                trouble = String(localized: "leaflet.error.restore")
+            }
         }
         await refresh()
-        if !unlocked, message == nil { message = String(localized: "leaflet.restore.nothing") }
+        // Immer ein Ergebnis zeigen: wiederhergestellt, Störung oder kein früherer Kauf.
+        message = unlocked ? String(localized: "leaflet.restore.done") : trouble ?? String(localized: "leaflet.restore.nothing")
     }
+
+    /// Alte Meldung vergessen (Pro-Seite oder Einstellungen neu geöffnet).
+    func forgetMessage() { if !busy { message = nil } }
 
     /// Liest die gültigen Käufe neu. Testläufe folgen dem Schalter -lumenspurPro.
     func refresh() async {

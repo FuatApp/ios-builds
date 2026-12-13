@@ -33,7 +33,7 @@ final class ExposureTap {
         self.framesPerSecond = framesPerSecond
         self.cap = cap
         self.longEdge = longEdge
-        spool = spoolFolder.flatMap { try? TimelapseSpool(folder: $0) }
+        spool = spoolFolder.flatMap { try? TimelapseSpool(folder: $0, firstStride: 2) }
     }
 
     /// Ein Bild aufnehmen; `nil`, wenn die Belichtung schon geschlossen ist oder das Bild nicht passt.
@@ -50,7 +50,7 @@ final class ExposureTap {
         frames += 1
         seconds = max(stamp - start, 0) + 1 / max(framesPerSecond, 1)
         if before == nil { before = try? plate.develop(.neutral, longEdge: 1600) }
-        try? spool?.offer { try plate.develop(.neutral, longEdge: ReelProcessor.spoolEdge) }
+        try? spool?.offer(at: seconds) { try plate.develop(.neutral, longEdge: ReelProcessor.spoolEdge) }
         let reached = cap.map { seconds >= $0 } ?? false
         let preview = (pace.ready() || reached) ? (try? plate.develop(.neutral, longEdge: ReelProcessor.liveEdge)) : nil
         if reached { closed = true }

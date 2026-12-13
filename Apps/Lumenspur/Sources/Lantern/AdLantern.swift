@@ -12,6 +12,8 @@ protocol LanternEngine: AnyObject {
     func start(appKey: String, personalized: Bool, done: @escaping @MainActor (Bool) -> Void)
     func updateConsent(personalized: Bool)
     func prepare(interstitial: String?, rewarded: String?)
+    /// Pro gekauft: geladene Anzeigen loslassen, nichts mehr nachladen.
+    func standDown()
     var fullscreenLoaded: Bool { get }
     var bonusLoaded: Bool { get }
     /// Zeigt das Vollbild; `closed` kommt nach dem Schließen. `false`, wenn nichts geladen war.
@@ -125,8 +127,12 @@ final class AdLantern {
     /// Pro-Status steht fest oder hat sich geändert.
     func proSettled(_ pro: Bool) {
         state.pro = pro
-        if pro { bonusReady = false }
-        else if state.noticeRead && state.stance != .undecided { kindle() }
+        if pro {
+            bonusReady = false
+            engine?.standDown()
+        } else if state.engine == .running {
+            stockUp()
+        } else if state.noticeRead && state.stance != .undecided { kindle() }
     }
 
     /// Knopf „Weiter“ im Hinweis: dann fragt iOS (falls offen), dann startet das SDK.
@@ -188,8 +194,14 @@ final class AdLantern {
         engine.start(appKey: licence.appKey, personalized: state.personalized) { [weak self] ok in
             guard let owner = self else { return }
             owner.state.engine = ok ? .running : .failed
-            if ok { engine.prepare(interstitial: licence.fullscreenID, rewarded: licence.bonusID) }
+            owner.stockUp()
         }
+    }
+
+    /// Anzeigen laden, nur in der Gratisversion: Wurde Pro gekauft, während das SDK startete, lädt nichts mehr.
+    private func stockUp() {
+        guard state.canAir, let licence else { return }
+        engine?.prepare(interstitial: licence.fullscreenID, rewarded: licence.bonusID)
     }
 
     private func storeCadence() {

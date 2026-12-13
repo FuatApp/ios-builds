@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Pro-Seite: eigene Beispielbilder, was Pro freischaltet, Preis vom Store, Einmalkauf, Wiederherstellen,
-/// Nutzungsbedingungen und Datenschutz. Für Import und Entstehungsvideo zusätzlich ein freiwilliges
+/// Nutzungsbedingungen und Datenschutz. Für Import und langen Clip zusätzlich ein freiwilliges
 /// Werbevideo als Probe.
 struct ProLeaflet: View {
     let reason: LeafletReason
@@ -54,6 +54,7 @@ struct ProLeaflet: View {
         }
         .background(Look.night.ignoresSafeArea())
         .task {
+            bench.keyring.forgetMessage()
             await bench.keyring.fetchOffer()
             lantern.refreshReadiness()
         }
@@ -80,23 +81,33 @@ struct ProLeaflet: View {
 
     private var priceBlock: some View {
         VStack(spacing: 10) {
-            Button { Task { await bench.keyring.buy() } } label: {
-                if let price = bench.keyring.priceLabel {
-                    Text(String(format: String(localized: "leaflet.buy"), price))
-                } else {
-                    ProgressView().tint(Look.night)
+            if bench.keyring.phase == .unavailable {
+                Text("leaflet.storeMissing").font(.callout).foregroundStyle(Look.paper)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button { Task { await bench.keyring.fetchOffer() } } label: {
+                    Label("leaflet.reload", systemImage: "arrow.clockwise")
                 }
+                .buttonStyle(HairlinePressStyle())
+                .accessibilityIdentifier("leaflet.reload")
+            } else {
+                Button { Task { await bench.keyring.buy() } } label: {
+                    if let price = bench.keyring.priceLabel, !bench.keyring.busy {
+                        Text(String(format: String(localized: "leaflet.buy"), price))
+                    } else {
+                        ProgressView().tint(Look.night)
+                    }
+                }
+                .buttonStyle(GlowPressStyle())
+                .disabled(!(bench.keyring.canBuy || bench.boot.scripted))
+                .accessibilityIdentifier("leaflet.buy")
             }
-            .buttonStyle(GlowPressStyle())
-            .disabled(!(bench.keyring.canBuy || bench.boot.scripted))
-            .accessibilityIdentifier("leaflet.buy")
             Text("leaflet.once").font(Look.caption).foregroundStyle(Look.ash)
                 .accessibilityIdentifier("leaflet.once")
-            if bench.keyring.phase == .unavailable {
-                Text("leaflet.storeMissing").font(Look.caption).foregroundStyle(Look.alarm)
-            }
             if let message = bench.keyring.message {
-                Text(verbatim: message).font(Look.caption).foregroundStyle(Look.ash)
+                Text(verbatim: message).font(.footnote).foregroundStyle(Look.paper)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("leaflet.message")
             }
             Button { Task { await bench.keyring.recoverPurchase() } } label: { Text("leaflet.restore") }
                 .font(.subheadline)

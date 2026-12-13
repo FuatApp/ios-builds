@@ -12,13 +12,18 @@ final class LanternAndAccessTests: XCTestCase {
         var bonusLoaded = true
         var interstitialsShown = 0
         var answer = true
+        var holdsStart = false
+        var late: (@MainActor (Bool) -> Void)?
+        var prepared = 0
+        var stoodDown = 0
 
         func start(appKey: String, personalized: Bool, done: @escaping @MainActor (Bool) -> Void) {
             started.append((appKey, personalized))
-            done(answer)
+            if holdsStart { late = done } else { done(answer) }
         }
         func updateConsent(personalized: Bool) { consent.append(personalized) }
-        func prepare(interstitial: String?, rewarded: String?) {}
+        func prepare(interstitial: String?, rewarded: String?) { prepared += 1 }
+        func standDown() { stoodDown += 1 }
         func presentInterstitial(closed: @escaping @MainActor () -> Void) -> Bool {
             interstitialsShown += 1
             closed()
@@ -95,6 +100,34 @@ final class LanternAndAccessTests: XCTestCase {
         XCTAssertEqual(engine.interstitialsShown, 0)
     }
 
+    func testNothingStartsBeforeThePurchaseCheck() async {
+        let engine = FakeEngine()
+        let store = shelf()
+        store.set(true, forKey: AdLantern.noticeKey)
+        let lantern = AdLantern(licence: licence, engine: engine, gate: gate(.granted, answer: .granted),
+                                shelf: store, scripted: false)
+        lantern.recheckStance()
+        XCTAssertFalse(lantern.showsNotice)
+        XCTAssertTrue(engine.started.isEmpty, "Kaufstatus offen: kein SDK")
+        lantern.proSettled(false)
+        XCTAssertEqual(engine.started.count, 1)
+        XCTAssertEqual(engine.prepared, 1)
+    }
+
+    func testBuyingProWhileTheSDKStartsLoadsNoAds() async {
+        let engine = FakeEngine()
+        engine.holdsStart = true
+        let lantern = AdLantern(licence: licence, engine: engine, gate: gate(.declined, answer: .declined),
+                                shelf: shelf(), scripted: false)
+        lantern.proSettled(false)
+        await lantern.noticeConfirmed()
+        lantern.proSettled(true)
+        engine.late?(true)
+        XCTAssertEqual(engine.prepared, 0, "nach dem Kauf wird nichts mehr geladen")
+        XCTAssertEqual(engine.stoodDown, 1)
+        XCTAssertNil(lantern.bannerSlotID(at: .shelf))
+    }
+
     func testScriptedRunsAndMissingLicenceStayAdFree() {
         let engine = FakeEngine()
         let scripted = AdLantern(licence: licence, engine: engine, gate: gate(.undecided, answer: .granted),
@@ -159,8 +192,6 @@ final class LanternAndAccessTests: XCTestCase {
         XCTAssertTrue(AccessRules.importOpen(pro: false, firstImportUsed: false, vouchers: 0))
         XCTAssertFalse(AccessRules.importOpen(pro: false, firstImportUsed: true, vouchers: 0))
         XCTAssertTrue(AccessRules.importOpen(pro: false, firstImportUsed: true, vouchers: 1))
-        XCTAssertFalse(AccessRules.makingOfOpen(pro: false, vouchers: 0))
-        XCTAssertTrue(AccessRules.makingOfOpen(pro: true, vouchers: 0))
         XCTAssertFalse(AccessRules.heifOpen(pro: false))
         XCTAssertEqual(AccessRules.longEdge(pro: false, wantsUHD: true), 1920)
         XCTAssertEqual(AccessRules.longEdge(pro: true, wantsUHD: true), 3840)

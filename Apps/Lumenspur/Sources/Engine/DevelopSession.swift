@@ -9,12 +9,14 @@ import UniformTypeIdentifiers
 /// Woher eine Belichtung stammt.
 enum ExposureOrigin: Equatable { case camera, library, sample }
 
-/// Ein fertiges Langzeitbild auf dem Ergebnis-Bildschirm: Regler, Sichern, Teilen, Entstehungsvideo.
+/// Ein fertiges Langzeitbild auf dem Ergebnis-Bildschirm: Regler, Sichern, Teilen, Clip.
 @MainActor
 @Observable
 final class DevelopSession {
     enum SaveStage: Equatable { case idle, working, saved, failed(CourierSnag) }
-    enum MovieStage: Equatable { case idle, rendering, ready(URL), failed }
+    enum ClipStage: Equatable { case idle, rendering(Double), ready(URL), failed }
+    /// Was der Ergebnis-Bildschirm zeigt: das Foto oder seine Entstehung.
+    enum Facet: Hashable { case photo, clip }
 
     let mode: ShotMode
     let origin: ExposureOrigin
@@ -22,41 +24,63 @@ final class DevelopSession {
     let frames: Int
     /// Die Gratis-Belichtung hat die 15 s erreicht: Hinweiskarte auf Pro.
     let hitFreeLimit: Bool
+    /// Grund, falls die Belichtung nicht vom Nutzer beendet wurde (Anruf, Hintergrund, Hitze).
+    let halt: FinderModel.Halt?
     let before: UIImage?
 
-    var gain: Float = 1 { didSet { scheduleDevelop() } }
-    var blackPoint: Float = 0 { didSet { scheduleDevelop() } }
+    var facet = Facet.photo
+    var gain: Float = 1 { didSet { if gain != oldValue { lookChanged() } } }
+    var blackPoint: Float = 0 { didSet { if blackPoint != oldValue { lookChanged() } } }
     private(set) var picture: UIImage?
     private(set) var saveStage = SaveStage.idle
-    private(set) var movieStage = MovieStage.idle
+    private(set) var clipStage = ClipStage.idle
+    private(set) var clipSave = SaveStage.idle
+    private(set) var clipWish: ClipWish?
+    /// Zuletzt gemaltes Bild, während der Clip entsteht.
+    private(set) var clipFrame: UIImage?
+    private(set) var clipPoster: UIImage?
     private(set) var archived: ArchivedExposure?
     /// Datei zum Teilen (entwickelt mit den aktuellen Reglern).
     private(set) var shareFile: URL?
 
     @ObservationIgnored private let run: DevelopedRun
     @ObservationIgnored private var pending: Task<Void, Never>?
+    @ObservationIgnored private var clipJob: Task<Void, Never>?
+    @ObservationIgnored private var settling = false
 
-    init(run: DevelopedRun, mode: ShotMode, origin: ExposureOrigin, hitFreeLimit: Bool, preview: CGImage?) {
+    init(run: DevelopedRun, mode: ShotMode, origin: ExposureOrigin, hitFreeLimit: Bool, halt: FinderModel.Halt? = nil) {
         self.run = run
         self.mode = mode
         self.origin = origin
         seconds = run.report.seconds
         frames = run.report.frames
         self.hitFreeLimit = hitFreeLimit
+        self.halt = halt
         before = run.before.map { UIImage(cgImage: $0) }
-        picture = preview.map { UIImage(cgImage: $0) }
     }
 
     var curve: DevelopCurve { DevelopCurve(gain: gain, blackPoint: blackPoint) }
-    var hasMakingOf: Bool { run.spool != nil }
+    var hasClip: Bool { !(run.spool?.steps.isEmpty ?? true) }
 
-    /// Erste Entwicklung und Ablage in der App-Galerie (sofort, damit nichts verloren geht).
+    /// Erste Entwicklung und Ablage in der App-Galerie (sofort, damit nichts verloren geht). Endete die
+    /// Belichtung im Hintergrund, darf die GPU dort nicht rechnen; der Bildschirm ruft dann beim Zurückkommen erneut.
     func settle(into archive: ExposureArchive) async {
+        guard archived == nil, !settling else { return }
+        settling = true
+        defer { settling = false }
         await redevelop()
         guard archived == nil, let image = picture?.cgImage else { return }
         let thumb = try? await PlateDesk.shared.perform { [run] in try run.plate.develop(.neutral, longEdge: 480) }
         archived = try? archive.store(picture: image, thumbnail: thumb ?? image, mode: mode, seconds: seconds,
                                       frames: frames)
+        keepClip(in: archive)
+    }
+
+    /// Regler bewegt: Foto neu entwickeln; gesichertes Foto und Clip gelten nicht mehr.
+    private func lookChanged() {
+        scheduleDevelop()
+        dropClip()
+        if saveStage == .saved { saveStage = .idle }
     }
 
     private func scheduleDevelop() {
@@ -127,33 +151,82 @@ final class DevelopSession {
         return false
     }
 
-    /// Entstehungsvideo: die Lichtzeichnung baut sich in 12 s auf, danach steht das fertige Bild.
-    func renderMakingOf() async {
-        guard let spool = run.spool, movieStage != .rendering else { return }
-        movieStage = .rendering
+    // MARK: Clip „So entstand es“
+
+    /// Beginnt den Clip neu; ein laufender wird verworfen. `done` kommt nur bei Erfolg.
+    func startClip(_ wish: ClipWish, done: @escaping @MainActor () -> Void) {
+        guard let spool = run.spool else { return }
+        dropClip()
+        clipStage = .rendering(0)
+        clipWish = wish
         let look = curve
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("Lumenspur-\(Self.fileStamp.string(from: Date())).mp4")
-        do {
-            let final = try await PlateDesk.shared.perform { [run] in try run.plate.develop(look, longEdge: 1920) }
-            try await spool.render(to: url, final: final)
-            movieStage = .ready(url)
-        } catch {
-            movieStage = .failed
+        let recipe = wish.recipe(seconds: seconds)
+        let target = FileManager.default.temporaryDirectory
+            .appendingPathComponent("Lumenspur-\(Self.fileStamp.string(from: Date()))-\(UUID().uuidString.prefix(4)).mp4")
+        clipJob = Task { [weak self, run] in
+            do {
+                let final = try await PlateDesk.shared.perform { try run.plate.develop(look, longEdge: 1920) }
+                try await StoryClip.write(steps: spool.steps, final: final, look: look, recipe: recipe, to: target,
+                                          progress: { [weak self] share, shown in
+                    guard let shown else { return }
+                    let frame = UIImage(cgImage: shown)
+                    Task { @MainActor [weak self] in self?.showProgress(share, frame: frame, wish: wish) }
+                })
+                guard let self, !Task.isCancelled else {
+                    try? FileManager.default.removeItem(at: target)
+                    return
+                }
+                self.clipStage = .ready(target)
+                done()
+            } catch {
+                if !Task.isCancelled { self?.clipStage = .failed }
+            }
         }
     }
 
-    func saveMovie(courier: AlbumCourier) async -> CourierSnag? {
-        guard case .ready(let url) = movieStage else { return .fileMissing }
-        switch await courier.deliver(url, kind: .movie) {
-        case .success: return nil
-        case .failure(let snag): return snag
+    private func showProgress(_ share: Double, frame: UIImage, wish: ClipWish) {
+        guard clipWish == wish else { return }
+        // Standbild kurz vor dem Schluss: Store-Bilder und „Bewegung reduzieren“.
+        if share >= 0.62, clipPoster == nil { clipPoster = frame }
+        guard case .rendering = clipStage else { return }
+        clipStage = .rendering(share)
+        clipFrame = frame
+    }
+
+    /// Laufenden oder fertigen Clip verwerfen (Regler geändert, andere Fassung, Bildschirm zu).
+    func dropClip() {
+        clipJob?.cancel()
+        clipJob = nil
+        if case .ready(let url) = clipStage { try? FileManager.default.removeItem(at: url) }
+        clipStage = .idle
+        clipWish = nil
+        clipFrame = nil
+        clipPoster = nil
+        clipSave = .idle
+    }
+
+    /// Legt eine Kopie des fertigen Clips zum Bild in die App-Galerie.
+    func keepClip(in archive: ExposureArchive) {
+        guard case .ready(let url) = clipStage, let entry = archived else { return }
+        archive.attachClip(url, to: entry)
+    }
+
+    func saveClip(courier: AlbumCourier) async {
+        guard case .ready(let url) = clipStage, clipSave != .working else { return }
+        clipSave = .working
+        let outcome = await courier.deliver(url, kind: .movie)
+        // Wurde der Clip inzwischen neu gerechnet, gilt das Ergebnis nicht für den neuen.
+        guard clipStage == .ready(url) else { return }
+        switch outcome {
+        case .success: clipSave = .saved
+        case .failure(let snag): clipSave = .failed(snag)
         }
     }
 
     /// Räumt Zwischenstände weg, wenn der Bildschirm geschlossen wird.
     func close() {
         pending?.cancel()
+        dropClip()
         run.spool?.discard()
     }
 

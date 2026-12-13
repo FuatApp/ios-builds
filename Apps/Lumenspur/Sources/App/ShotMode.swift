@@ -61,8 +61,9 @@ enum AccessRules {
         pro || !firstImportUsed || vouchers > 0
     }
 
-    /// Entstehungsvideo: Pro oder ein Probe-Gutschein (freiwilliges Werbevideo).
-    static func makingOfOpen(pro: Bool, vouchers: Int) -> Bool { pro || vouchers > 0 }
+    /// Clip „So entstand es“: kurz und mit Schriftzug für alle. Lang oder ohne Schriftzug: Pro oder ein
+    /// Probe-Gutschein (freiwilliges Werbevideo).
+    static func clipOpen(_ wish: ClipWish, pro: Bool, vouchers: Int) -> Bool { !wish.needsPro || pro || vouchers > 0 }
 
     /// HEIF mit 10 Bit nur mit Pro; Gratis sichert JPEG.
     static func heifOpen(pro: Bool) -> Bool { pro }
