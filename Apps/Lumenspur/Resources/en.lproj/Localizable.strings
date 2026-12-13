@@ -78,7 +78,7 @@
 "develop.snag.noAccess" = "Lumenspur may not add to Photos. Allow “Add Photos Only” in Settings.";
 "develop.snag.fileMissing" = "The file could not be written. Try again.";
 "develop.snag.lowSpace" = "Not enough free space to save. Free up some space and try again.";
-"develop.snag.refused" = "Photos did not accept the file. Try again; Lumenspur then saves it as JPEG.";
+"develop.snag.refused" = "Photos did not accept the file. Try again.";
 "shelf.title" = "Gallery";
 "shelf.empty.title" = "No exposures yet";
 "shelf.empty.body" = "Every finished picture lands here first, right on your device.";
@@ -114,7 +114,7 @@
 "leaflet.reason.lockedMode" = "This mode is part of Lumenspur Pro";
 "leaflet.reason.longerExposure" = "Expose as long as you like";
 "leaflet.reason.importVideo" = "Turn any video into a long exposure";
-"leaflet.reason.makingOf" = "Show how it was made, in full length";
+"leaflet.reason.makingOf" = "Show how it was made in 12 seconds";
 "leaflet.reason.heif" = "Save in HEIF with 10 bits";
 "leaflet.reason.settings" = "Lumenspur Pro";
 "leaflet.perk.modes" = "All five modes: light painting, light trails, silky water, fireworks and flash at the end";
@@ -153,3 +153,4 @@
 "clip.closing.minutes" = "One photo from %@ minutes";
 "leaflet.reload" = "Reload price";
 "leaflet.restore.done" = "Your purchase is restored. Pro is active.";
+"develop.savedPlain" = "Saved to Photos.";

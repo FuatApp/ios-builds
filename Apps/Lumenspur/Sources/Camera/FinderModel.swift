@@ -57,6 +57,10 @@ final class FinderModel {
     @ObservationIgnored private let showcase: Bool
     @ObservationIgnored private let lensless: Bool
     @ObservationIgnored private var tap: ExposureTap?
+    @ObservationIgnored private weak var glass: AVCaptureVideoPreviewLayer?
+    @ObservationIgnored private var guide: LevelGuide?
+    /// Lage beim Start der Belichtung; gilt bis zum Ende.
+    @ObservationIgnored private var exposedAngle = LevelAngles.upright.photo
     @ObservationIgnored private var feeder: DemoFeeder?
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
     @ObservationIgnored private var watchers: [NSObjectProtocol] = []
@@ -89,11 +93,23 @@ final class FinderModel {
         case .ready:
             watch()
             rig.run()
+            followLevel()
             phase = .ready
         case .denied: phase = .denied
         case .noCamera: phase = .noCamera
         case .failed: phase = .broken
         }
+    }
+
+    /// Die Vorschau meldet ihre Ebene; zusammen mit der Kamera folgt sie ab dann der Gerätelage.
+    func show(on glass: AVCaptureVideoPreviewLayer) {
+        self.glass = glass
+        followLevel()
+    }
+
+    private func followLevel() {
+        guard let camera = rig.camera, let glass else { return }
+        guide = LevelGuide(camera: camera, glass: glass)
     }
 
     func disappear() {
@@ -142,8 +158,11 @@ final class FinderModel {
         UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
         rig.freezeSettings()
         let rate = showcase ? 30 : rig.framesPerSecond
+        let angles = guide?.angles ?? .upright
+        exposedAngle = angles.photo
         let fresh = ExposureTap(mode: mode, framesPerSecond: rate, cap: cap,
                                 longEdge: AccessRules.longEdge(pro: pro, wantsUHD: knobs.wantsUHD),
+                                turn: showcase ? .none : angles.plateTurn(delivered: rig.deliveredAngle),
                                 spoolFolder: ReelProcessor.freshSpoolFolder())
         tap = fresh
         seconds = 0
@@ -164,7 +183,10 @@ final class FinderModel {
     private func absorbBeat(_ beat: ExposureTap.Beat) {
         guard phase == .exposing else { return }
         seconds = beat.seconds
-        if let preview = beat.preview { live = UIImage(cgImage: preview) }
+        if let preview = beat.preview {
+            let lie = showcase ? .up : LevelAngles.liveOrientation(screen: guide?.angles.screen ?? exposedAngle, exposed: exposedAngle)
+            live = UIImage(cgImage: preview, scale: 1, orientation: lie)
+        }
         if beat.capReached { finish(ending: .reachedLimit) }
     }
 

@@ -39,6 +39,8 @@ final class DevelopSession {
     /// Zuletzt gemaltes Bild, während der Clip entsteht.
     private(set) var clipFrame: UIImage?
     private(set) var clipPoster: UIImage?
+    /// Dieser Clip liegt wirklich in der Galerie (Kopie gelungen).
+    private(set) var clipKept = false
     private(set) var archived: ArchivedExposure?
     /// Datei zum Teilen (entwickelt mit den aktuellen Reglern).
     private(set) var shareFile: URL?
@@ -46,6 +48,10 @@ final class DevelopSession {
     @ObservationIgnored private let run: DevelopedRun
     @ObservationIgnored private var pending: Task<Void, Never>?
     @ObservationIgnored private var clipJob: Task<Void, Never>?
+    /// Auch nach einem Abbruch: Der nächste Clip wartet, bis dieser Lauf wirklich zu Ende ist.
+    @ObservationIgnored private var lastClipJob: Task<Void, Never>?
+    /// In der Galerie liegt schon ein Clip ohne Schriftzug (Pro oder Gutschein).
+    @ObservationIgnored private var keptUnsigned = false
     @ObservationIgnored private var settling = false
 
     init(run: DevelopedRun, mode: ShotMode, origin: ExposureOrigin, hitFreeLimit: Bool, halt: FinderModel.Halt? = nil) {
@@ -163,8 +169,11 @@ final class DevelopSession {
         let recipe = wish.recipe(seconds: seconds)
         let target = FileManager.default.temporaryDirectory
             .appendingPathComponent("Lumenspur-\(Self.fileStamp.string(from: Date()))-\(UUID().uuidString.prefix(4)).mp4")
-        clipJob = Task { [weak self, run] in
+        let earlier = lastClipJob
+        let job = Task { [weak self, run] in
+            await earlier?.value
             do {
+                try Task.checkCancellation()
                 let final = try await PlateDesk.shared.perform { try run.plate.develop(look, longEdge: 1920) }
                 try await StoryClip.write(steps: spool.steps, final: final, look: look, recipe: recipe, to: target,
                                           progress: { [weak self] share, shown in
@@ -182,6 +191,8 @@ final class DevelopSession {
                 if !Task.isCancelled { self?.clipStage = .failed }
             }
         }
+        clipJob = job
+        lastClipJob = job
     }
 
     private func showProgress(_ share: Double, frame: UIImage, wish: ClipWish) {
@@ -203,12 +214,17 @@ final class DevelopSession {
         clipFrame = nil
         clipPoster = nil
         clipSave = .idle
+        clipKept = false
     }
 
-    /// Legt eine Kopie des fertigen Clips zum Bild in die App-Galerie.
+    /// Legt eine Kopie des fertigen Clips zum Bild in die App-Galerie. Ein Clip ohne Schriftzug wird dort nie durch
+    /// einen mit Schriftzug ersetzt. Clips entstehen nur, solange dieses Ergebnis offen ist; darum reicht das Merken hier.
     func keepClip(in archive: ExposureArchive) {
-        guard case .ready(let url) = clipStage, let entry = archived else { return }
-        archive.attachClip(url, to: entry)
+        guard case .ready(let url) = clipStage, let entry = archived, let wish = clipWish else { return }
+        if wish.signed && keptUnsigned { return }
+        guard archive.attachClip(url, to: entry) else { return }
+        clipKept = true
+        if !wish.signed { keptUnsigned = true }
     }
 
     func saveClip(courier: AlbumCourier) async {

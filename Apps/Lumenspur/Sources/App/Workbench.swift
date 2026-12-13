@@ -84,7 +84,13 @@ final class Workbench {
         demos = DemoGallery()
         let port: LibraryPort = boot.scripted ? ScriptedLibrary() : PhotosAddPort()
         courier = AlbumCourier(port: port, jpegFallback: DevelopSession.jpegTwin(of:))
-        keyring.onChange = { [weak self] pro in self?.lantern.proSettled(pro) }
+        keyring.onChange = { [weak self] pro in self?.proChanged(pro) }
+    }
+
+    /// Pro-Status geklärt oder geändert. Wer wegen des 12-Sekunden-Clips gekauft hat, bekommt ihn auch.
+    func proChanged(_ pro: Bool) {
+        if pro, leaflet == .makingOf { knobs.longClip = true }
+        lantern.proSettled(pro)
     }
 
     var pro: Bool { keyring.unlocked }
@@ -130,7 +136,13 @@ final class Workbench {
     }
 
     func runImport(_ url: URL, mode: ShotMode) {
-        guard importAllowed(mode) else { leaflet = .importVideo; return }
+        // Das Laden aus der Mediathek kann dauern. Ist inzwischen der Sucher oder ein Ergebnis offen, wird es
+        // nicht verdrängt; die Kopie wird gelöscht und nichts verbucht.
+        guard stage == nil, importAllowed(mode) else {
+            if stage == nil { leaflet = .importVideo }
+            try? FileManager.default.removeItem(at: url)
+            return
+        }
         process(url: url, mode: mode, origin: .library)
     }
 
@@ -142,6 +154,7 @@ final class Workbench {
     }
 
     private func process(url: URL, mode: ShotMode, origin: ExposureOrigin) {
+        stopImport.raise() // ein älterer Lauf darf kein Ergebnis mehr abliefern
         importJob?.cancel()
         let flag = StopFlag()
         stopImport = flag
@@ -159,7 +172,7 @@ final class Workbench {
                     spoolFolder: ReelProcessor.freshSpoolFolder(),
                     live: { image, pulse in
                         Task { @MainActor in
-                            guard let self, var now = self.progress else { return }
+                            guard let self, !flag.raised, var now = self.progress else { return }
                             now.preview = UIImage(cgImage: image)
                             now.seconds = pulse.seconds
                             let span = cap.map { min($0, length) } ?? length
@@ -234,12 +247,22 @@ final class Workbench {
         pro ? ClipWish(long: knobs.longClip, captioned: knobs.clipCaption, signed: false) : .free
     }
 
+    /// Reiter geöffnet: fehlenden Clip rechnen. Einer mit Schriftzug wird ersetzt, wenn inzwischen Pro gilt
+    /// (gekauft, während der Reiter zu war).
+    func openClip(_ session: DevelopSession) {
+        if session.clipStage == .idle || (pro && session.clipWish?.signed == true) {
+            makeClip(session, wish: usualClip)
+        }
+    }
+
     /// Clip „So entstand es“ rechnen. Was Pro braucht, öffnet ohne Pro und ohne Gutschein die Pro-Seite.
     func makeClip(_ session: DevelopSession, wish: ClipWish) {
         guard AccessRules.clipOpen(wish, pro: pro, vouchers: knobs.vouchers) else {
             leaflet = .makingOf
             return
         }
+        // Genau diese Fassung ist schon da oder entsteht gerade.
+        if session.clipWish == wish, session.clipStage != .failed { return }
         let paysWithVoucher = wish.needsPro && !pro
         session.startClip(wish) { [weak self] in
             guard let self else { return }

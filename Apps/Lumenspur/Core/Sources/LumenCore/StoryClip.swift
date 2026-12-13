@@ -68,21 +68,24 @@ public final class StoryPainter {
     private static let settle = 0.4
 
     /// `final` ist schon entwickelt; `look` (Regler des Nutzers) gilt für die Zwischenstände.
-    public init(steps: [TimelapseSpool.Interim], final: CGImage, look: DevelopCurve, recipe: StoryRecipe) {
+    /// `cancelled` bricht das Vorab-Lesen der Zwischenstände ab; der Maler ist dann nicht mehr zu gebrauchen.
+    public init(steps: [TimelapseSpool.Interim], final: CGImage, look: DevelopCurve, recipe: StoryRecipe,
+                cancelled: () -> Bool = { false }) {
         self.steps = steps
         self.final = final
         self.recipe = recipe
         table = look == .neutral ? nil : (0 ... 255).map { UInt8((look.apply(Float($0) / 255) * 255).rounded()) }
-        tempo = StoryTempo(growth: Self.growth(of: steps))
+        tempo = StoryTempo(growth: Self.growth(of: steps, cancelled: cancelled))
     }
 
     /// Wie stark sich aufeinanderfolgende Zwischenstände unterscheiden (kleine Graustufenbilder).
-    static func growth(of steps: [TimelapseSpool.Interim]) -> [Double] {
+    static func growth(of steps: [TimelapseSpool.Interim], cancelled: () -> Bool) -> [Double] {
         guard steps.count > 1 else { return [] }
         let side = 32
         var previous: [UInt8]?
         var out: [Double] = []
         for step in steps {
+            if cancelled() { break }
             autoreleasepool {
                 var gray = [UInt8](repeating: 0, count: side * side)
                 if let image = StillEncoder.load(step.file) {
@@ -296,7 +299,9 @@ public enum StoryClip {
         guard writer.startWriting() else { throw trouble(writer, "start") }
         writer.startSession(atSourceTime: .zero)
 
-        let painter = StoryPainter(steps: steps, final: final, look: look, recipe: recipe)
+        let painter = StoryPainter(steps: steps, final: final, look: look, recipe: recipe,
+                                   cancelled: { Task.isCancelled })
+        try Task.checkCancellation()
         let total = recipe.allTicks
         for tick in 0 ..< total {
             // Scheitert der Schreiber (App im Hintergrund), würde er nie wieder bereit: dann aufhören.

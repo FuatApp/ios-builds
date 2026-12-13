@@ -191,6 +191,17 @@ final class StoryClipTests: XCTestCase {
         XCTAssertEqual(count, 180)
     }
 
+    func testReadingAheadStopsAsSoonAsCancelled() throws {
+        let spool = try spoolWithPause()
+        defer { spool.discard() }
+        var asked = 0
+        _ = StoryPainter(steps: spool.steps, final: column(1), look: .neutral, recipe: recipe(), cancelled: {
+            asked += 1
+            return asked > 3
+        })
+        XCTAssertEqual(asked, 4, "nach dem Abbruch wird kein weiterer der 60 Zwischenstände gelesen")
+    }
+
     func testCancelLeavesNoFile() async throws {
         let spool = try spoolWithPause()
         defer { spool.discard() }
@@ -270,6 +281,122 @@ final class ClipFlowTests: XCTestCase {
         archive.remove(entry)
         XCTAssertFalse(FileManager.default.fileExists(atPath: kept.path), "Löschen nimmt den Clip mit")
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: archive.folder.path), [])
+    }
+
+    func testBuyingProReplacesTheSignedClipWhenTheTabOpens() async throws {
+        let bench = Workbench(boot: BootArgs(["-lumenspurUITest", "-lumenspurPro"]))
+        let session = try await exposure(.lightPaint, spool: place("pro"))
+        defer { session.close() }
+        await session.settle(into: bench.archive)
+        // Stand vor dem Kauf: Gratis-Clip ist fertig, der Reiter ist zu.
+        session.startClip(.free) { session.keepClip(in: bench.archive) }
+        try await wait(for: session)
+        XCTAssertTrue(session.clipKept)
+        bench.openClip(session)
+        XCTAssertEqual(session.clipWish, .free, "ohne Pro bleibt der fertige Clip")
+        guard case .ready = session.clipStage else { return XCTFail("\(session.clipStage)") }
+        await bench.keyring.refresh()
+        XCTAssertTrue(bench.pro)
+        bench.openClip(session)
+        XCTAssertEqual(session.clipWish?.signed, false, "mit Pro wird ohne Schriftzug neu gerechnet")
+        bench.openClip(session)
+        try await wait(for: session)
+        XCTAssertTrue(session.clipKept)
+        let entry = try XCTUnwrap(session.archived)
+        let unsigned = try Data(contentsOf: XCTUnwrap(bench.archive.clipURL(entry.id)))
+
+        // Danach ein Clip mit Schriftzug: Er ersetzt den ohne Schriftzug in der Galerie nicht.
+        session.startClip(.free) { session.keepClip(in: bench.archive) }
+        try await wait(for: session)
+        XCTAssertFalse(session.clipKept, "dann behauptet die App auch nicht, er liege in der Galerie")
+        XCTAssertEqual(try Data(contentsOf: XCTUnwrap(bench.archive.clipURL(entry.id))), unsigned)
+    }
+
+    func testBuyingForTheLongClipTurnsItOn() {
+        let bench = Workbench(boot: BootArgs(["-lumenspurUITest"]))
+        bench.leaflet = .settings
+        bench.proChanged(true)
+        XCTAssertFalse(bench.knobs.longClip)
+        bench.leaflet = .makingOf
+        bench.proChanged(false)
+        XCTAssertFalse(bench.knobs.longClip)
+        bench.proChanged(true)
+        XCTAssertTrue(bench.knobs.longClip)
+    }
+
+    func testLateImportDoesNotPushAsideWhatIsOpen() throws {
+        let bench = Workbench(boot: BootArgs(["-lumenspurUITest"]))
+        let copy = place("late").appendingPathExtension("mp4")
+        try Data([1]).write(to: copy)
+        bench.stage = .finder(.lightPaint)
+        bench.runImport(copy, mode: .lightPaint)
+        XCTAssertEqual(bench.stage, .finder(.lightPaint))
+        XCTAssertNil(bench.progress)
+        XCTAssertFalse(bench.knobs.firstImportUsed)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: copy.path), "die Kopie bleibt nicht liegen")
+    }
+
+    // MARK: Lage
+
+    func testAnglesForEveryWayToHoldTheDevice() {
+        // Oberfläche dreht mit (iPad): Foto aufrecht, Anzeige gerade.
+        let lies: [(Double, QuarterTurn)] = [(90, .clockwise), (0, .none), (180, .half), (270, .counterClockwise)]
+        for (angle, turn) in lies {
+            XCTAssertEqual(LevelAngles(photo: angle, screen: angle).plateTurn(delivered: 0), turn)
+            XCTAssertEqual(LevelAngles.liveOrientation(screen: angle, exposed: angle), .up)
+        }
+        // iPhone quer auf dem Stativ, Oberfläche bleibt hochkant: Foto quer, im Sucher deckungsgleich mit der Vorschau.
+        XCTAssertEqual(LevelAngles.liveOrientation(screen: 90, exposed: 0), .right)
+        XCTAssertEqual(LevelAngles.liveOrientation(screen: 90, exposed: 180), .left)
+        XCTAssertEqual(LevelAngles.liveOrientation(screen: 90, exposed: 270), .down)
+        // Dreht die Verbindung schon selbst, wird nicht doppelt gedreht; krumme Werte rasten ein.
+        XCTAssertEqual(LevelAngles.upright.plateTurn(delivered: 90), QuarterTurn.none)
+        XCTAssertEqual(LevelAngles(photo: 360, screen: 90).plateTurn(delivered: 0), QuarterTurn.none)
+        XCTAssertEqual(LevelAngles(photo: 88.7, screen: 90).plateTurn(delivered: 0), .clockwise)
+        XCTAssertEqual(LevelAngles(photo: 0, screen: 90).plateTurn(delivered: 90), .counterClockwise)
+    }
+
+    /// Sensorbild mit heller linker oberer Ecke: Foto, Vorher-Bild und Zwischenstände müssen in jeder Lage gleich liegen.
+    func testExposureKeepsOneOrientationFromStartToEnd() throws {
+        var made: CVPixelBuffer?
+        CVPixelBufferCreate(nil, 64, 32, kCVPixelFormatType_32BGRA, nil, &made)
+        let buffer = try XCTUnwrap(made)
+        CVPixelBufferLockBaseAddress(buffer, [])
+        let base = try XCTUnwrap(CVPixelBufferGetBaseAddress(buffer)).assumingMemoryBound(to: UInt8.self)
+        let row = CVPixelBufferGetBytesPerRow(buffer)
+        for y in 0 ..< 32 { for x in 0 ..< 64 { for c in 0 ..< 4 { base[y * row + x * 4 + c] = x < 32 && y < 16 ? 255 : 0 } } }
+        CVPixelBufferUnlockBaseAddress(buffer, [])
+        // Wo die helle Ecke im aufrechten Foto liegt: (rechts?, unten?)
+        let corners: [(QuarterTurn, Int, Int, Bool, Bool)] = [(.none, 64, 32, false, false), (.clockwise, 32, 64, true, false),
+                                                              (.half, 64, 32, true, true), (.counterClockwise, 32, 64, false, true)]
+        for (turn, width, height, right, below) in corners {
+            let tap = ExposureTap(mode: .lightPaint, framesPerSecond: 30, cap: nil, longEdge: 1920, turn: turn,
+                                  spoolFolder: place("turn"))
+            for i in 0 ..< 4 { XCTAssertNotNil(tap.ingest(buffer, stamp: Double(i) / 30)) }
+            let run = try XCTUnwrap(tap.seal(ending: .stopped))
+            let step = try XCTUnwrap(run.spool?.steps.first.flatMap { StillEncoder.load($0.file) })
+            let images = [try run.plate.develop(.neutral, longEdge: nil), try XCTUnwrap(run.before), step]
+            for image in images {
+                XCTAssertEqual([image.width, image.height], [width, height], "\(turn)")
+                XCTAssertGreaterThan(level(image, right: right, below: below), 200, "\(turn)")
+                XCTAssertLessThan(level(image, right: !right, below: !below), 60, "\(turn)")
+            }
+            run.spool?.discard()
+        }
+    }
+
+    /// Helligkeit in der Mitte eines Bildviertels.
+    private func level(_ image: CGImage, right: Bool, below: Bool) -> Int {
+        var bytes = [UInt8](repeating: 0, count: image.width * image.height * 4)
+        bytes.withUnsafeMutableBytes { raw in
+            let context = CGContext(data: raw.baseAddress, width: image.width, height: image.height, bitsPerComponent: 8,
+                                    bytesPerRow: image.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                    bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+            context?.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        }
+        let x = image.width * (right ? 3 : 1) / 4
+        let y = image.height * (below ? 3 : 1) / 4
+        return Int(bytes[(y * image.width + x) * 4])
     }
 
     func testPicturesFromVersionOneStayReadable() throws {

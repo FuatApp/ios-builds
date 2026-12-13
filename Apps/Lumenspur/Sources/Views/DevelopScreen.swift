@@ -24,7 +24,7 @@ struct DevelopScreen: View {
                         ClipPanel(session: session) { url in sharing = SharedFile(url: url) }
                     } else {
                         picture
-                        if session.hitFreeLimit { limitCard }
+                        if session.hitFreeLimit, session.archived != nil { limitCard }
                         sliders(gain: $session.gain, black: $session.blackPoint)
                         actions
                         saveFeedback
@@ -36,7 +36,7 @@ struct DevelopScreen: View {
             }
         }
         .sheet(item: $sharing) { file in HandOffSheet(items: [file.url]) }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase, initial: true) { _, phase in
             // Endete die Belichtung im Hintergrund, wird das Bild jetzt entwickelt und abgelegt.
             if phase == .active { Task { await session.settle(into: bench.archive) } }
         }
@@ -164,12 +164,14 @@ struct DevelopScreen: View {
                             .buttonStyle(HairlinePressStyle())
                     }
                 }
-                Text("develop.keptInGallery").font(Look.caption).foregroundStyle(Look.ash)
+                if session.archived != nil {
+                    Text("develop.keptInGallery").font(Look.caption).foregroundStyle(Look.ash)
+                }
             }
             .padding(14)
             .background(Look.alarm.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
         } else if session.saveStage == .saved {
-            Text("develop.savedNote").font(Look.caption).foregroundStyle(Look.ash)
+            Text(LocalizedStringKey(session.archived != nil ? "develop.savedNote" : "develop.savedPlain")).font(Look.caption).foregroundStyle(Look.ash)
                 .accessibilityIdentifier("develop.savedNote")
         }
     }

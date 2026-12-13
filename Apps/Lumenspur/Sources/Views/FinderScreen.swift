@@ -47,7 +47,7 @@ struct FinderScreen: View {
         case .broken: blockedCard(titleKey: "finder.broken.title", bodyKey: "finder.broken.body", settings: false)
         default:
             ZStack {
-                if !bench.boot.showcase { LensPreview(session: model.rig.session, whole: showsWhole) }
+                if !bench.boot.showcase { LensPreview(model: model, whole: showsWhole) }
                 if let live = model.live {
                     // Als Auflage: Ein bildfüllendes Foto ist größer als der Bildschirm und schöbe sonst
                     // Auslöser und Schließen-Knopf über den Rand.
@@ -210,12 +210,13 @@ struct FinderScreen: View {
 
 /// Kamerabild vor dem Start (AVCaptureVideoPreviewLayer).
 struct LensPreview: UIViewRepresentable {
-    let session: AVCaptureSession
+    let model: FinderModel
     let whole: Bool
 
     func makeUIView(context: Context) -> PreviewPane {
         let pane = PreviewPane()
-        pane.glass.session = session
+        pane.glass.session = model.rig.session
+        model.show(on: pane.glass)
         return pane
     }
 

@@ -34,7 +34,7 @@ targets:
       properties:
         CFBundleDisplayName: Lumenspur
         CFBundleShortVersionString: "1.1"
-        CFBundleVersion: "2"
+        CFBundleVersion: "3"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         LSHasLocalizedDisplayName: true
@@ -51,7 +51,7 @@ targets:
         CFBundleIconName: AppIcon
         ITSAppUsesNonExemptEncryption: false
         # Zweckangaben; Deutsch in de.lproj/InfoPlist.strings.
-        NSCameraUsageDescription: "Lumenspur uses the camera to take long exposures: it adds up the frames while you paint with light and shows the picture growing live. Nothing leaves your device."
+        NSCameraUsageDescription: "Lumenspur uses the camera to take long exposures: it adds up the frames while you paint with light and shows the picture growing live. The camera image never leaves your device."
         NSPhotoLibraryAddUsageDescription: "Lumenspur saves your finished long exposures and making-of clips to Photos. It only adds new items and never reads your library."
         NSUserTrackingUsageDescription: "Only for ads in the free version: if you allow it, Unity LevelPlay can show ads that fit your interests. If not, you see general ads. Your pictures stay on your device, and Lumenspur Pro has no ads."
         # Werbe-Zugang (AdKit): LumenspurAdKit = levelplay | off. "off" oder leer = werbefrei, SDK startet nie.
@@ -69,7 +69,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.lumenspur
         MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
         SWIFT_STRICT_CONCURRENCY: minimal

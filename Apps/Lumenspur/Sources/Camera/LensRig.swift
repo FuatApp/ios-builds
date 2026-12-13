@@ -2,7 +2,7 @@ import AVFoundation
 import CoreVideo
 import Foundation
 
-/// Die Rückkamera für Langzeitbelichtungen: BGRA-Bilder hochkant, Bildstabilisierung aus, auf Wunsch
+/// Die Rückkamera für Langzeitbelichtungen: BGRA-Bilder in Sensorlage, Bildstabilisierung aus, auf Wunsch
 /// Belichtung, Fokus und Weißabgleich gesperrt. Bilder kommen auf der Warteschlange des PlateDesk an.
 final class LensRig: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     enum Setup: Equatable { case ready, noCamera, denied, failed }
@@ -12,7 +12,9 @@ final class LensRig: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     var onFrame: ((CVPixelBuffer, Double) -> Void)?
     private(set) var framesPerSecond: Double = 30
 
-    private var camera: AVCaptureDevice?
+    private(set) var camera: AVCaptureDevice?
+    /// Drehung, die die Verbindung selbst schon anwendet (gewollt 0: gedreht wird erst im Stapel).
+    private(set) var deliveredAngle: Double = 0
     private let control = DispatchQueue(label: "de.appsjedewoche.lumenspur.lens")
     private let output = AVCaptureVideoDataOutput()
 
@@ -56,7 +58,9 @@ final class LensRig: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
         guard session.canAddOutput(output) else { return .failed }
         session.addOutput(output)
         if let link = output.connection(with: .video) {
-            if link.isVideoRotationAngleSupported(90) { link.videoRotationAngle = 90 }
+            // Keine Drehung an der Verbindung: Ein Wechsel mitten im Bilderstrom lieferte Bilder in zwei Lagen.
+            if link.isVideoRotationAngleSupported(0) { link.videoRotationAngle = 0 }
+            deliveredAngle = Double(link.videoRotationAngle)
             if link.isVideoStabilizationSupported { link.preferredVideoStabilizationMode = .off }
         }
         camera = device

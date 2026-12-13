@@ -53,10 +53,8 @@ struct ClipPanel: View {
             feedback
             versions
         }
-        .onChange(of: session.clipStage, initial: true) { _, now in
-            // Öffnen oder Regler geändert: Clip in der üblichen Fassung rechnen.
-            if now == .idle { bench.makeClip(session, wish: bench.usualClip) }
-        }
+        // Öffnen oder Regler geändert: Clip in der üblichen Fassung rechnen.
+        .onChange(of: session.clipStage, initial: true) { _, _ in bench.openClip(session) }
         // Länge oder Beschriftung umgestellt, oder Pro gerade gekauft.
         .onChange(of: bench.usualClip) { _, wish in bench.makeClip(session, wish: wish) }
     }
@@ -117,7 +115,7 @@ struct ClipPanel: View {
     @ViewBuilder
     private var feedback: some View {
         if session.clipSave == .saved {
-            Text("clip.savedNote").font(Look.caption).foregroundStyle(Look.ash).accessibilityIdentifier("clip.savedNote")
+            Text(LocalizedStringKey(session.clipKept ? "clip.savedNote" : "develop.savedPlain")).font(Look.caption).foregroundStyle(Look.ash).accessibilityIdentifier("clip.savedNote")
         } else if case .failed(let snag) = session.clipSave {
             VStack(spacing: 8) {
                 Text(LocalizedStringKey(DevelopScreen.snagKey(snag))).font(.callout).foregroundStyle(Look.paper)
@@ -166,12 +164,14 @@ struct LoopingReel: View {
     let url: URL
     let poster: UIImage?
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.scenePhase) private var scenePhase
     @State private var playing: Bool?
 
     var body: some View {
         let running = playing ?? !calm
         ZStack {
-            ReelLayer(url: url, running: running)
+            // iOS hält das Video beim Verlassen der App an; der Wechsel zurück auf „aktiv“ startet es wieder.
+            ReelLayer(url: url, running: running && scenePhase == .active)
             if let poster, playing == nil, calm { Image(uiImage: poster).resizable().scaledToFit() }
             if !running {
                 Image(systemName: "play.fill").font(.title).foregroundStyle(Look.paper)

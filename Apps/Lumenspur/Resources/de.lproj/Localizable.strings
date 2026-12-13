@@ -78,7 +78,7 @@
 "develop.snag.noAccess" = "Lumenspur darf nichts zu „Fotos“ hinzufügen. Erlaube „Nur Fotos hinzufügen“ in den Einstellungen.";
 "develop.snag.fileMissing" = "Die Datei ließ sich nicht schreiben. Versuche es noch einmal.";
 "develop.snag.lowSpace" = "Zu wenig freier Speicher zum Sichern. Schaffe Platz und versuche es noch einmal.";
-"develop.snag.refused" = "„Fotos“ hat die Datei nicht angenommen. Versuche es noch einmal; Lumenspur sichert dann als JPEG.";
+"develop.snag.refused" = "„Fotos“ hat die Datei nicht angenommen. Versuche es noch einmal.";
 "shelf.title" = "Galerie";
 "shelf.empty.title" = "Noch keine Belichtungen";
 "shelf.empty.body" = "Jedes fertige Bild landet zuerst hier, direkt auf deinem Gerät.";
@@ -114,7 +114,7 @@
 "leaflet.reason.lockedMode" = "Dieser Modus gehört zu Lumenspur Pro";
 "leaflet.reason.longerExposure" = "Belichte so lange du willst";
 "leaflet.reason.importVideo" = "Mach aus jedem Video eine Langzeitbelichtung";
-"leaflet.reason.makingOf" = "Zeig die Entstehung in voller Länge";
+"leaflet.reason.makingOf" = "Zeig die Entstehung in 12 Sekunden";
 "leaflet.reason.heif" = "Sichere als HEIF mit 10 Bit";
 "leaflet.reason.settings" = "Lumenspur Pro";
 "leaflet.perk.modes" = "Alle fünf Modi: Lichtmalerei, Lichtspuren, Seidiges Wasser, Feuerwerk und Blitz am Ende";
@@ -153,3 +153,4 @@
 "clip.closing.minutes" = "Ein Foto aus %@ Minuten";
 "leaflet.reload" = "Preis neu laden";
 "leaflet.restore.done" = "Dein Kauf ist wiederhergestellt. Pro ist aktiv.";
+"develop.savedPlain" = "In „Fotos“ gesichert.";

@@ -18,6 +18,8 @@ final class ExposureTap {
     let framesPerSecond: Double
     let cap: Double?
     let longEdge: Int
+    /// Drehung ins Aufrechte, für die ganze Belichtung fest.
+    let turn: QuarterTurn
 
     private(set) var plate: ExposurePlate?
     private(set) var before: CGImage?
@@ -28,11 +30,13 @@ final class ExposureTap {
     private var pace = PaceKeeper(interval: 0.12)
     private var closed = false
 
-    init(mode: ShotMode, framesPerSecond: Double, cap: Double?, longEdge: Int, spoolFolder: URL?) {
+    init(mode: ShotMode, framesPerSecond: Double, cap: Double?, longEdge: Int, turn: QuarterTurn = .none,
+         spoolFolder: URL?) {
         self.mode = mode
         self.framesPerSecond = framesPerSecond
         self.cap = cap
         self.longEdge = longEdge
+        self.turn = turn
         spool = spoolFolder.flatMap { try? TimelapseSpool(folder: $0, firstStride: 2) }
     }
 
@@ -40,11 +44,11 @@ final class ExposureTap {
     func ingest(_ pixels: CVPixelBuffer, stamp: Double) -> Beat? {
         guard !closed else { return nil }
         if plate == nil {
-            let size = PlateSize(width: CVPixelBufferGetWidth(pixels), height: CVPixelBufferGetHeight(pixels))
+            let size = turn.upright(width: CVPixelBufferGetWidth(pixels), height: CVPixelBufferGetHeight(pixels))
                 .fitted(longEdge: longEdge)
             plate = PlateFoundry.make(law: mode.law(framesPerSecond: framesPerSecond), size: size)
         }
-        guard let plate, (try? plate.absorb(pixels, turn: .none)) != nil else { return nil }
+        guard let plate, (try? plate.absorb(pixels, turn: turn)) != nil else { return nil }
         let start = origin ?? stamp
         origin = start
         frames += 1
