@@ -1,0 +1,6 @@
+/* Lokalisierter App-Name (DE) */
+"CFBundleDisplayName" = "Fangbuch";
+/* Lokalisierte System-Permission-Texte (DE) — Kamera nur nach expliziter Nutzer-Wahl (§7) */
+"NSCameraUsageDescription" = "Fangbuch nutzt die Kamera nur, um ein Foto deines Fangs aufzunehmen.";
+/* App-Tracking-Transparenz — nur nach „Ja, erlauben“ in der Gratisversion */
+"NSUserTrackingUsageDescription" = "Nur für das Banner der Gratisversion und nur, wenn du in Fangbuch zugestimmt hast: Der Werbepartner darf die Werbe-ID dieses Geräts nutzen. Deine Fänge, Gewässer und Fotos werden nie weitergegeben. Fangbuch Pro ist werbefrei.";

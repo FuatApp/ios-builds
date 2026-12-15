@@ -1,0 +1,301 @@
+/* ============================ StudioKit base (EN) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.delete" = "Delete";
+
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"paywall.cta" = "Continue";
+"paywall.restore" = "Restore";
+"paywall.terms" = "Terms";
+"paywall.privacy" = "Privacy";
+"paywall.duration.oneTime" = "one-time";
+"paywall.intro.freeTrial %@" = "%@ free trial";
+"paywall.autorenew.disclosure" = "Any free trial converts to a paid subscription unless cancelled at least 24 hours before it ends. The subscription auto-renews until cancelled; cancel anytime in Settings. Payment is charged to your Apple Account.";
+
+"length.day" = "1 day";
+"length.days %lld" = "%lld days";
+"length.week" = "1 week";
+"length.weeks %lld" = "%lld weeks";
+"length.month" = "1 month";
+"length.months %lld" = "%lld months";
+"length.year" = "1 year";
+"length.years %lld" = "%lld years";
+"paywall.restore.failed.title" = "Nothing to restore";
+"paywall.restore.failed.message" = "We couldn't find an active subscription for this Apple Account.";
+"paywall.purchase.failed.title" = "Purchase failed";
+"paywall.purchase.failed.message" = "Your purchase couldn't be completed. Please try again.";
+"paywall.load.failed" = "Couldn't load offers. Please check your internet connection.";
+"paywall.retry" = "Try again";
+
+"period.day" = "per day";
+"period.days %lld" = "every %lld days";
+"period.week" = "per week";
+"period.weeks %lld" = "every %lld weeks";
+"period.month" = "per month";
+"period.months %lld" = "every %lld months";
+"period.year" = "per year";
+"period.years %lld" = "every %lld years";
+
+"settings.title" = "Settings";
+"settings.section.subscription" = "Subscription";
+"settings.section.about" = "About";
+"settings.pro.active" = "Pro is active";
+"settings.unlockPro" = "Unlock Pro";
+"settings.restore" = "Restore purchases";
+"settings.manage" = "Manage subscription";
+"settings.rate" = "Rate the app";
+"settings.contact" = "Contact support";
+"settings.terms" = "Terms of Use";
+"settings.privacy" = "Privacy Policy";
+"settings.version" = "Version";
+
+"share.button" = "Share";
+
+/* ============================ Fangbuch app (EN) ============================ */
+"tab.catches" = "Catches";
+"tab.trips" = "Trips";
+"tab.waters" = "Waters";
+"tab.stats" = "Statistics";
+"tab.settings" = "Settings";
+
+"catch.empty.title" = "No catches yet";
+"catch.empty.subtitle" = "Your first entry takes 30 seconds.";
+"catch.empty.cta" = "Log a catch";
+"catch.add.title" = "New catch";
+"catch.edit.title" = "Edit catch";
+"catch.field.species" = "Species";
+"catch.field.count" = "Count";
+"catch.field.water" = "Water";
+"catch.field.newWater" = "New water…";
+"catch.field.date" = "Date & time";
+"catch.field.length" = "Length (cm)";
+"catch.field.weight" = "Weight";
+"catch.field.bait" = "Bait";
+"catch.field.photo" = "Photo";
+"catch.photo.pro" = "Photos are Pro";
+"catch.field.weather" = "Weather (optional)";
+"catch.field.temp" = "Air temperature";
+"catch.field.notes" = "Notes";
+"catch.photo.add" = "Add photo";
+"catch.photo.change" = "Change photo";
+"catch.photo.remove" = "Remove photo";
+"catch.photo.library" = "Photo Library";
+"catch.photo.camera" = "Camera";
+"catch.freeLimit.hint %lld" = "%lld of 15 free catches this year";
+"catch.delete.confirm" = "Delete this catch?";
+"catch.field.moon" = "Moon phase";
+"catch.pb.badge" = "Personal best";
+"catch.pb.detail %@" = "Your record for %@ — biggest catch on file.";
+"catch.ruleHint.title %@" = "According to your rules for “%@”:";
+"catch.ruleHint.closed %@ %@" = "Closed season %1$@ – %2$@";
+"catch.ruleHint.minSize %@" = "Minimum size %@";
+"catch.ruleHint.footer" = "Your own rule entry for this water — Fangbuch does not check official regulations and never blocks saving.";
+
+/* Trips (B1) */
+"trip.empty.title" = "No trips yet";
+"trip.empty.subtitle" = "Log every fishing day — blank days count too, for your success rate and the angling days in the club PDF.";
+"trip.empty.cta" = "Log a trip";
+"trip.add.title" = "New trip";
+"trip.edit.title" = "Edit trip";
+"trip.quickBlank" = "Blank day";
+"trip.blankTag" = "Blank day";
+"trip.row.fish %lld" = "%lld fish";
+"trip.field.duration" = "Duration";
+"trip.field.duration.footer" = "Optional, in 30-minute steps.";
+"trip.delete.confirm" = "Delete this trip? Catches are kept.";
+
+/* Species rules (B3) */
+"rule.section.title" = "Rules per species";
+"rule.section.footer" = "Your own entries from your permit — Fangbuch does not check official closed seasons or size limits.";
+"rule.add.button" = "Add rule";
+"rule.add.title" = "New rule";
+"rule.edit.title" = "Edit rule";
+"rule.field.minLength" = "Minimum size (cm)";
+"rule.field.closedSeason" = "Add closed season";
+"rule.field.closedFrom" = "From";
+"rule.field.closedTo" = "To";
+"rule.closedSeason.footer" = "Recurs every year (day/month). Your own entry — your permit rules remain authoritative.";
+"rule.row.closed %@ %@" = "Closed season %1$@ – %2$@";
+"rule.row.minSize %@" = "min. %@";
+
+"water.empty.title" = "No waters yet";
+"water.empty.subtitle" = "Add your club water — every catch belongs to one.";
+"water.empty.cta" = "Add water";
+"water.add.title" = "New water";
+"water.edit.title" = "Edit water";
+"water.field.name" = "Name";
+"water.field.rules" = "My rules";
+"water.field.notes" = "Notes";
+"water.rules.placeholder" = "e.g. closed seasons & size limits from your permit — your own notes";
+"water.rules.footer" = "Your own notes — Fangbuch does not check closed seasons or size limits.";
+"water.row.catches %lld" = "%lld catches";
+"water.row.last %@" = "last: %@";
+"water.row.catchCount" = "Catches";
+"water.delete.confirm" = "Delete this water?";
+"water.delete.blocked.title" = "Cannot delete water";
+"water.delete.blocked %@ %lld" = "“%1$@” has %2$lld catches. Delete or reassign them first.";
+
+"stats.summary" = "Summary";
+"stats.entries" = "Entries";
+"stats.fish" = "Fish total";
+"stats.biggest" = "Biggest catch";
+"stats.species" = "Species";
+"stats.species.other" = "Other";
+"stats.months" = "Best months";
+"stats.baits" = "Best baits";
+"stats.allYears" = "All years";
+"stats.empty.hint" = "Log a few catches and this gets interesting.";
+"stats.trips" = "Trips";
+"stats.trips.successRate" = "Success rate";
+"stats.trips.count" = "Trips";
+"stats.trips.blank" = "Blank days";
+"stats.trips.anglingDays" = "Angling days";
+"stats.trips.fishPerTrip" = "Fish per trip";
+"stats.trips.perWater" = "Angling days per water";
+"stats.trips.days %lld" = "%lld days";
+"stats.pb" = "Personal bests";
+"stats.pb.footer" = "Bests within the selected year — see “All years” for all-time records.";
+"stats.patterns.title" = "When do YOU get bites?";
+"stats.patterns.subtitle" = "Your patterns from your own catches — not a forecast.";
+"stats.timeOfDay" = "Catches by time of day";
+"stats.weather" = "Catches by weather";
+"stats.moon" = "Catches by moon phase";
+"stats.baitBySpecies" = "Best bait per species";
+
+"report.button" = "Catch list";
+"report.title %lld" = "Catch List %lld";
+"report.year" = "Year";
+"report.preview" = "Preview";
+"report.allWaters" = "All waters";
+"report.export" = "Export as PDF";
+"report.empty" = "No catches in this period.";
+"report.total %lld %lld" = "Total: %1$lld entries · %2$lld fish";
+"report.anglingDays %lld %lld" = "Angling days: %1$lld · without a catch: %2$lld";
+"report.blankNotice" = "Blank report: no catches in this period — angling days are still reported.";
+"report.created %@" = "Created %@";
+"report.page %lld %lld" = "Page %1$lld/%2$lld";
+"report.footer" = "Created with Fangbuch — self-reported records.";
+"report.col.date" = "Date";
+"report.col.water" = "Water";
+"report.col.species" = "Species";
+"report.col.count" = "Count";
+"report.col.length" = "Length (cm)";
+"report.col.weight" = "Weight";
+
+"paywall.context.report" = "Your club is waiting for the catch list? Pro exports your complete annual report as a PDF.";
+
+"settings.section.angler" = "Angler & club";
+"settings.angler.name" = "Name";
+"settings.angler.club" = "Club";
+"settings.angler.member" = "Member no.";
+"settings.angler.footer" = "Appears only in your catch list header — stays on your device.";
+"settings.section.notice" = "Notice";
+"settings.notice" = "Your catches, waters and photos stay on your device. Fangbuch does not check closed seasons or size limits — your permit rules apply.";
+
+/* Backup & CSV (B5) */
+"settings.section.backup" = "Backup";
+"settings.backup.export" = "Create backup";
+"settings.backup.import" = "Restore backup";
+"settings.backup.footer" = "Saves catches, trips, waters, rules and photos as one file — for a new phone or reinstall. Your data belongs to you.";
+"settings.section.csv" = "CSV export";
+"settings.csv.export" = "Export catch log as CSV";
+"settings.csv.pro" = "CSV export is Pro";
+"settings.csv.footer" = "All catches as a spreadsheet (CSV) — for Excel, Numbers or your own archive.";
+"backup.result.title" = "Backup restored";
+"backup.result.message %lld %lld" = "%1$lld entries imported, %2$lld already present.";
+"backup.failed.title" = "Couldn't read backup";
+"backup.failed.message" = "The file is not a valid Fangbuch backup or comes from a newer version.";
+
+/* Moon phases (B4, computed offline) */
+"moon.newMoon" = "New moon";
+"moon.waxingCrescent" = "Waxing crescent";
+"moon.firstQuarter" = "First quarter";
+"moon.waxingGibbous" = "Waxing gibbous";
+"moon.fullMoon" = "Full moon";
+"moon.waningGibbous" = "Waning gibbous";
+"moon.lastQuarter" = "Last quarter";
+"moon.waningCrescent" = "Waning crescent";
+
+/* Arten-Chips (§6.3.1 — reine UI-Vorschläge) */
+"species.pike" = "Pike";
+"species.zander" = "Zander";
+"species.perch" = "Perch";
+"species.carp" = "Carp";
+"species.trout" = "Trout";
+"species.rainbowTrout" = "Rainbow Trout";
+"species.eel" = "Eel";
+"species.catfish" = "Catfish";
+"species.tench" = "Tench";
+"species.bream" = "Bream";
+"species.roach" = "Roach";
+"species.chub" = "Chub";
+"species.barbel" = "Barbel";
+"species.cod" = "Cod";
+"species.herring" = "Herring";
+"species.mackerel" = "Mackerel";
+
+/* Wetter (manuell, §4.1) */
+"weather.sunny" = "Sunny";
+"weather.partlyCloudy" = "Partly cloudy";
+"weather.cloudy" = "Cloudy";
+"weather.rain" = "Rain";
+"weather.storm" = "Storm";
+"weather.snow" = "Snow";
+
+/* Share cards (1.1) */
+"share.card.button" = "Share catch";
+"share.season.button" = "Share season";
+"share.preview.title" = "Share card";
+"share.preview.a11y" = "Preview of the share card";
+"share.design.picker" = "Design";
+"share.design.midnight" = "Dark";
+"share.design.daylight" = "Light";
+"share.design.permit" = "Permit";
+"share.season.title" = "Season";
+"share.season.topWater" = "Top water";
+
+/* Kamera (§7) */
+"camera.denied.title" = "Camera access is off";
+"camera.denied" = "Camera access is off. Enable it in Settings or pick a photo from your library.";
+"camera.openSettings" = "Open Settings";
+"camera.chooseLibrary" = "Choose from Photos";
+"camera.unavailable.title" = "No camera available";
+"camera.unavailable.message" = "This device has no camera. Pick a photo from your library instead.";
+
+/* AppConfig content (English = key) */
+"Your catches. Your device. Your club report." = "Your catches. Your device. Your club report.";
+"Your catch log. No cloud, no account." = "Your catch log. No cloud, no account.";
+"Log every catch in 30 seconds — species, size, bait, photo. Your log stays on your iPhone." = "Log every catch in 30 seconds — species, size, bait, photo. Your log stays on your iPhone.";
+"Know what bites where." = "Know what bites where.";
+"Species, best months, best baits — statistics built from your own catches." = "Species, best months, best baits — statistics built from your own catches.";
+"The catch list your club asks for." = "The catch list your club asks for.";
+"Export your annual catch report as a clean PDF — date, water, species, count, size. Fangbuch keeps your records — your permit rules remain authoritative." = "Export your annual catch report as a clean PDF — date, water, species, count, size. Fangbuch keeps your records — your permit rules remain authoritative.";
+"Unlimited catches per year" = "Unlimited catches per year";
+"Ad-free: no banner under your catches" = "Ad-free: no banner under your catches";
+"Club catch list as PDF (annual report)" = "Club catch list as PDF (annual report)";
+"A photo with every catch" = "A photo with every catch";
+"Multi-year statistics, patterns & personal bests" = "Multi-year statistics, patterns & personal bests";
+"CSV export of your catch log" = "CSV export of your catch log";
+
+/* Cross-Promo (StudioKit) */
+"settings.section.moreFromUs" = "More from us";
+"settings.moreFromUs.footer" = "More apps from our studio.";
+"Hive Log — Beekeeping" = "Hive Log — Beekeeping";
+"Warranty Vault" = "Warranty Vault";
+"Shelf: Reading Tracker" = "Shelf: Reading Tracker";
+"Inspections, treatments, harvest" = "Inspections, treatments, harvest";
+"Receipts for your gear, warranties kept" = "Receipts for your gear, warranties kept";
+"Reading log, TBR & stats" = "Reading log, TBR & stats";
+
+/* Werbung in der Gratisversion (ab 1.2) */
+"jetty.ask.title" = "Ads run below your catches";
+"jetty.ask.body" = "May our ad partner use your device's ad identifier to pick it? Your catches, waters and photos are never shared with it.";
+"jetty.ask.yes" = "Yes, allow";
+"jetty.ask.no" = "No, keep it neutral";
+"jetty.dummy" = "Ad space (test)";
+"jetty.settings.section" = "Ads in the free version";
+"jetty.settings.personal" = "Personalized ads";
+"jetty.settings.footer" = "On: the ad partner may use your device's ad identifier (iOS asks once more). Off: neutral ads only. Your catch log is never shared. Fangbuch Pro has no ads at all.";

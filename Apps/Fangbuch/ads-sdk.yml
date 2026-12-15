@@ -1,0 +1,16 @@
+# Fangbuch: Werbe-SDK nur fuer den Release-Build. Eingebunden ueber project.yml, wenn
+# FANGBUCH_ADS_SDK=true. XcodeGen fuehrt Paket, Abhaengigkeit und Linker-Flag mit project.yml zusammen.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Fangbuch:
+    dependencies:
+      # Produkt UnityMediationSDK liefert das Swift-Modul IronSource (statische Bibliothek).
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Pflicht laut LevelPlay-Doku; SPM setzt -ObjC nicht selbst.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

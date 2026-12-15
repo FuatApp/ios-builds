@@ -1,0 +1,308 @@
+/* ============================ StudioKit base (DE) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Abbrechen";
+"common.save" = "Sichern";
+"common.delete" = "Löschen";
+
+"onboarding.next" = "Weiter";
+"onboarding.start" = "Los geht's";
+
+"paywall.cta" = "Weiter";
+"paywall.restore" = "Wiederherstellen";
+"paywall.terms" = "AGB";
+"paywall.privacy" = "Datenschutz";
+"paywall.duration.oneTime" = "einmalig";
+"paywall.intro.freeTrial %@" = "%@ gratis";
+"paywall.autorenew.disclosure" = "Eine Gratis-Testphase geht automatisch in ein kostenpflichtiges Abo über, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Das Abo verlängert sich automatisch, bis es gekündigt wird; jederzeit in den Einstellungen kündbar. Die Zahlung erfolgt über dein Apple-Konto.";
+
+"length.day" = "1 Tag";
+"length.days %lld" = "%lld Tage";
+"length.week" = "1 Woche";
+"length.weeks %lld" = "%lld Wochen";
+"length.month" = "1 Monat";
+"length.months %lld" = "%lld Monate";
+"length.year" = "1 Jahr";
+"length.years %lld" = "%lld Jahre";
+"paywall.restore.failed.title" = "Nichts wiederherzustellen";
+"paywall.restore.failed.message" = "Wir konnten kein aktives Abo für dieses Apple-Konto finden.";
+"paywall.purchase.failed.title" = "Kauf nicht möglich";
+"paywall.purchase.failed.message" = "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es erneut.";
+"paywall.load.failed" = "Angebote konnten nicht geladen werden. Bitte prüfe deine Internetverbindung.";
+"paywall.retry" = "Erneut versuchen";
+
+"period.day" = "pro Tag";
+"period.days %lld" = "alle %lld Tage";
+"period.week" = "pro Woche";
+"period.weeks %lld" = "alle %lld Wochen";
+"period.month" = "pro Monat";
+"period.months %lld" = "alle %lld Monate";
+"period.year" = "pro Jahr";
+"period.years %lld" = "alle %lld Jahre";
+
+"settings.title" = "Einstellungen";
+"settings.section.subscription" = "Abo";
+"settings.section.about" = "Info";
+"settings.pro.active" = "Pro ist aktiv";
+"settings.unlockPro" = "Pro freischalten";
+"settings.restore" = "Käufe wiederherstellen";
+"settings.manage" = "Abo verwalten";
+"settings.rate" = "App bewerten";
+"settings.contact" = "Support kontaktieren";
+"settings.terms" = "Nutzungsbedingungen";
+"settings.privacy" = "Datenschutzerklärung";
+"settings.version" = "Version";
+
+"share.button" = "Teilen";
+
+/* ============================ Fangbuch app (DE) ============================ */
+"tab.catches" = "Fänge";
+"tab.trips" = "Ausflüge";
+"tab.waters" = "Gewässer";
+"tab.stats" = "Statistik";
+"tab.settings" = "Einstellungen";
+
+"catch.empty.title" = "Noch kein Fang";
+"catch.empty.subtitle" = "Der erste Eintrag dauert 30 Sekunden.";
+"catch.empty.cta" = "Fang erfassen";
+"catch.add.title" = "Neuer Fang";
+"catch.edit.title" = "Fang bearbeiten";
+"catch.field.species" = "Fischart";
+"catch.field.count" = "Anzahl";
+"catch.field.water" = "Gewässer";
+"catch.field.newWater" = "Neues Gewässer …";
+"catch.field.date" = "Datum & Zeit";
+"catch.field.length" = "Länge (cm)";
+"catch.field.weight" = "Gewicht";
+"catch.field.bait" = "Köder";
+"catch.field.photo" = "Foto";
+"catch.photo.pro" = "Fotos sind Pro";
+"catch.field.weather" = "Wetter (optional)";
+"catch.field.temp" = "Lufttemperatur";
+"catch.field.notes" = "Notizen";
+"catch.photo.add" = "Foto hinzufügen";
+"catch.photo.change" = "Foto ändern";
+"catch.photo.remove" = "Foto entfernen";
+"catch.photo.library" = "Fotomediathek";
+"catch.photo.camera" = "Kamera";
+"catch.freeLimit.hint %lld" = "%lld von 15 kostenlosen Fängen dieses Jahr";
+"catch.delete.confirm" = "Diesen Fang löschen?";
+"catch.field.moon" = "Mondphase";
+"catch.pb.badge" = "Persönlicher Rekord";
+"catch.pb.detail %@" = "Dein Rekord für %@ — größter dokumentierter Fang.";
+"catch.ruleHint.title %@" = "Laut deinen Regeln für „%@“:";
+"catch.ruleHint.closed %@ %@" = "Schonzeit %1$@ – %2$@";
+"catch.ruleHint.minSize %@" = "Mindestmaß %@";
+"catch.ruleHint.footer" = "Dein eigener Regel-Eintrag für dieses Gewässer — Fangbuch prüft keine amtlichen Regeln und blockiert nichts.";
+
+/* Ausflüge (B1) */
+"trip.empty.title" = "Noch kein Ausflug";
+"trip.empty.subtitle" = "Halte jeden Angeltag fest — auch Schneidertage zählen für deine Erfolgsquote und die Angeltage im Vereins-PDF.";
+"trip.empty.cta" = "Ausflug erfassen";
+"trip.add.title" = "Neuer Ausflug";
+"trip.edit.title" = "Ausflug bearbeiten";
+"trip.quickBlank" = "Schneidertag";
+"trip.blankTag" = "Schneidertag";
+"trip.row.fish %lld" = "%lld Fische";
+"trip.field.duration" = "Dauer";
+"trip.field.duration.footer" = "Optional, in 30-Minuten-Schritten.";
+"trip.delete.confirm" = "Diesen Ausflug löschen? Fänge bleiben erhalten.";
+
+/* Regeln je Art (B3) */
+"rule.section.title" = "Regeln je Art";
+"rule.section.footer" = "Deine eigenen Einträge laut deiner Gewässerordnung — Fangbuch prüft keine amtlichen Schonzeiten oder Mindestmaße.";
+"rule.add.button" = "Regel hinzufügen";
+"rule.add.title" = "Neue Regel";
+"rule.edit.title" = "Regel bearbeiten";
+"rule.field.minLength" = "Mindestmaß (cm)";
+"rule.field.closedSeason" = "Schonzeit eintragen";
+"rule.field.closedFrom" = "Von";
+"rule.field.closedTo" = "Bis";
+"rule.closedSeason.footer" = "Jährlich wiederkehrend (Tag/Monat). Deine eigene Angabe — maßgeblich bleibt deine Gewässerordnung.";
+"rule.row.closed %@ %@" = "Schonzeit %1$@ – %2$@";
+"rule.row.minSize %@" = "min. %@";
+
+"water.empty.title" = "Noch kein Gewässer";
+"water.empty.subtitle" = "Lege dein Vereinsgewässer an — jeder Fang gehört zu einem Gewässer.";
+"water.empty.cta" = "Gewässer anlegen";
+"water.add.title" = "Neues Gewässer";
+"water.edit.title" = "Gewässer bearbeiten";
+"water.field.name" = "Name";
+"water.field.rules" = "Meine Regeln";
+"water.field.notes" = "Notizen";
+"water.rules.placeholder" = "z. B. Schonzeiten & Mindestmaße laut deiner Gewässerordnung — deine eigenen Notizen";
+"water.rules.footer" = "Deine eigenen Angaben — Fangbuch prüft keine Schonzeiten oder Mindestmaße.";
+"water.row.catches %lld" = "%lld Fänge";
+"water.row.last %@" = "letzter: %@";
+"water.row.catchCount" = "Fänge";
+"water.delete.confirm" = "Dieses Gewässer löschen?";
+"water.delete.blocked.title" = "Gewässer kann nicht gelöscht werden";
+"water.delete.blocked %@ %lld" = "„%1$@“ hat %2$lld Fänge. Lösche zuerst die Fänge oder ordne sie um.";
+
+"stats.summary" = "Zusammenfassung";
+"stats.entries" = "Einträge";
+"stats.fish" = "Fische gesamt";
+"stats.biggest" = "Größter Fang";
+"stats.species" = "Arten";
+"stats.species.other" = "Weitere";
+"stats.months" = "Beste Monate";
+"stats.baits" = "Beste Köder";
+"stats.allYears" = "Alle Jahre";
+"stats.empty.hint" = "Ab ein paar Fängen wird's hier spannend.";
+"stats.trips" = "Ausflüge";
+"stats.trips.successRate" = "Erfolgsquote";
+"stats.trips.count" = "Ausflüge";
+"stats.trips.blank" = "Schneidertage";
+"stats.trips.anglingDays" = "Angeltage";
+"stats.trips.fishPerTrip" = "Fische pro Ausflug";
+"stats.trips.perWater" = "Angeltage je Gewässer";
+"stats.trips.days %lld" = "%lld Tage";
+"stats.pb" = "Personal Bests";
+"stats.pb.footer" = "Bestwerte im gewählten Jahr — Allzeit-Rekorde siehst du unter „Alle Jahre“.";
+"stats.patterns.title" = "Wann beißt es bei dir?";
+"stats.patterns.subtitle" = "Deine Muster aus deinen eigenen Fängen — keine Vorhersage.";
+"stats.timeOfDay" = "Fänge nach Tageszeit";
+"stats.weather" = "Fänge je Wetterlage";
+"stats.moon" = "Fänge je Mondphase";
+"stats.baitBySpecies" = "Bester Köder je Art";
+
+"report.button" = "Fangliste";
+"report.title %lld" = "Fangliste %lld";
+"report.year" = "Jahr";
+"report.preview" = "Vorschau";
+"report.allWaters" = "Alle Gewässer";
+"report.export" = "Als PDF exportieren";
+"report.empty" = "Keine Fänge in diesem Zeitraum.";
+"report.total %lld %lld" = "Gesamt: %1$lld Einträge · %2$lld Fische";
+"report.anglingDays %lld %lld" = "Angeltage: %1$lld · davon ohne Fang: %2$lld";
+"report.blankNotice" = "Leermeldung: keine Fänge im Zeitraum — die Angeltage werden trotzdem gemeldet.";
+"report.created %@" = "Erstellt am %@";
+"report.page %lld %lld" = "Seite %1$lld/%2$lld";
+"report.footer" = "Erstellt mit Fangbuch — dokumentiert nach eigenen Angaben.";
+"report.col.date" = "Datum";
+"report.col.water" = "Gewässer";
+"report.col.species" = "Fischart";
+"report.col.count" = "Anzahl";
+"report.col.length" = "Länge (cm)";
+"report.col.weight" = "Gewicht";
+
+"paywall.context.report" = "Dein Verein wartet auf die Fangliste? Mit Pro exportierst du die komplette Jahres-Fangmeldung als PDF.";
+
+"settings.section.angler" = "Angler & Verein";
+"settings.angler.name" = "Name";
+"settings.angler.club" = "Verein";
+"settings.angler.member" = "Mitgliedsnummer";
+"settings.angler.footer" = "Erscheint nur im Kopf deiner Fangliste — bleibt auf deinem Gerät.";
+"settings.section.notice" = "Hinweis";
+"settings.notice" = "Deine Fänge, Gewässer und Fotos bleiben auf deinem Gerät. Fangbuch prüft keine Schonzeiten oder Mindestmaße — maßgeblich ist deine Gewässerordnung.";
+
+/* Backup & CSV (B5) */
+"settings.section.backup" = "Backup";
+"settings.backup.export" = "Backup erstellen";
+"settings.backup.import" = "Backup einspielen";
+"settings.backup.footer" = "Sichert Fänge, Ausflüge, Gewässer, Regeln und Fotos als eine Datei — für Handywechsel oder Neuinstallation. Deine Daten gehören dir.";
+"settings.section.csv" = "CSV-Export";
+"settings.csv.export" = "Fangliste als CSV exportieren";
+"settings.csv.pro" = "CSV-Export ist Pro";
+"settings.csv.footer" = "Alle Fänge als Tabelle (CSV) — für Excel, Numbers oder dein eigenes Archiv.";
+"backup.result.title" = "Backup eingespielt";
+"backup.result.message %lld %lld" = "%1$lld Einträge importiert, %2$lld bereits vorhanden.";
+"backup.failed.title" = "Backup konnte nicht gelesen werden";
+"backup.failed.message" = "Die Datei ist kein gültiges Fangbuch-Backup oder stammt aus einer neueren Version.";
+
+/* Mondphasen (B4, offline berechnet) */
+"moon.newMoon" = "Neumond";
+"moon.waxingCrescent" = "Zunehmende Sichel";
+"moon.firstQuarter" = "Erstes Viertel";
+"moon.waxingGibbous" = "Zunehmender Mond";
+"moon.fullMoon" = "Vollmond";
+"moon.waningGibbous" = "Abnehmender Mond";
+"moon.lastQuarter" = "Letztes Viertel";
+"moon.waningCrescent" = "Abnehmende Sichel";
+
+/* Arten-Chips (§6.3.1 — reine UI-Vorschläge) */
+"species.pike" = "Hecht";
+"species.zander" = "Zander";
+"species.perch" = "Barsch";
+"species.carp" = "Karpfen";
+"species.trout" = "Forelle";
+"species.rainbowTrout" = "Regenbogenforelle";
+"species.eel" = "Aal";
+"species.catfish" = "Wels";
+"species.tench" = "Schleie";
+"species.bream" = "Brachse";
+"species.roach" = "Rotauge";
+"species.chub" = "Döbel";
+"species.barbel" = "Barbe";
+"species.cod" = "Dorsch";
+"species.herring" = "Hering";
+"species.mackerel" = "Makrele";
+
+/* Wetter (manuell, §4.1) */
+"weather.sunny" = "Sonnig";
+"weather.partlyCloudy" = "Teils bewölkt";
+"weather.cloudy" = "Bewölkt";
+"weather.rain" = "Regen";
+"weather.storm" = "Gewitter";
+"weather.snow" = "Schnee";
+
+/* Share-Cards (1.1) */
+"share.card.button" = "Fang teilen";
+"share.season.button" = "Saison teilen";
+"share.preview.title" = "Karte teilen";
+"share.preview.a11y" = "Vorschau der Share-Karte";
+"share.design.picker" = "Design";
+"share.design.midnight" = "Dunkel";
+"share.design.daylight" = "Hell";
+"share.design.permit" = "Angelschein";
+"share.season.title" = "Saison";
+"share.season.topWater" = "Top-Gewässer";
+
+/* Kamera (§7) */
+"camera.denied.title" = "Kamera-Zugriff ist deaktiviert";
+"camera.denied" = "Der Kamera-Zugriff ist aus. Aktiviere ihn in den Einstellungen oder wähle ein Foto aus der Mediathek.";
+"camera.openSettings" = "Einstellungen öffnen";
+"camera.chooseLibrary" = "Aus Fotos wählen";
+"camera.unavailable.title" = "Keine Kamera verfügbar";
+"camera.unavailable.message" = "Dieses Gerät hat keine Kamera. Wähle stattdessen ein Foto aus der Mediathek.";
+
+/* AppConfig-Inhalt (englischer Satz = Schlüssel) */
+"Your catches. Your device. Your club report." = "Deine Fänge. Dein Gerät. Deine Vereinsliste.";
+"Your catch log. No cloud, no account." = "Dein Fangbuch. Ohne Cloud, ohne Konto.";
+"Log every catch in 30 seconds — species, size, bait, photo. Your log stays on your iPhone." = "Erfasse jeden Fang in 30 Sekunden — Art, Maße, Köder, Foto. Dein Fangbuch bleibt auf deinem iPhone.";
+"Know what bites where." = "Wisse, was wo beißt.";
+"Species, best months, best baits — statistics built from your own catches." = "Arten, beste Monate, beste Köder — Statistik aus deinen eigenen Fängen.";
+"The catch list your club asks for." = "Die Fangliste, die dein Verein verlangt.";
+"Export your annual catch report as a clean PDF — date, water, species, count, size. Fangbuch keeps your records — your permit rules remain authoritative." = "Exportiere deine Jahres-Fangmeldung als sauberes PDF — Datum, Gewässer, Art, Anzahl, Maße. Fangbuch dokumentiert deine Fänge — maßgeblich bleibt deine Gewässerordnung.";
+"Unlimited catches per year" = "Unbegrenzte Fänge pro Jahr";
+"Ad-free: no banner under your catches" = "Werbefrei: kein Banner unter deinen Fängen";
+"Club catch list as PDF (annual report)" = "Vereins-Fangliste als PDF (Jahres-Fangmeldung)";
+"A photo with every catch" = "Ein Foto zu jedem Fang";
+"Multi-year statistics, patterns & personal bests" = "Mehrjahres-Statistik, Beiß-Muster & Personal Bests";
+"CSV export of your catch log" = "CSV-Export deiner Fangliste";
+
+// Screenshot-Offer (StudioKit PaywallView, -uiScreenshots)
+"Monthly" = "Monatlich";
+"Yearly" = "Jährlich";
+"1 month" = "1 Monat";
+"1 year" = "1 Jahr";
+"7 days free" = "7 Tage gratis";
+
+/* Cross-Promo (StudioKit) */
+"settings.section.moreFromUs" = "Mehr von uns";
+"settings.moreFromUs.footer" = "Weitere Apps aus unserem Studio.";
+"Hive Log — Beekeeping" = "Hive Log — Beekeeping";
+"Warranty Vault" = "Warranty Vault";
+"Shelf: Reading Tracker" = "Shelf: Reading Tracker";
+"Inspections, treatments, harvest" = "Durchsichten, Behandlungen, Ernte";
+"Receipts for your gear, warranties kept" = "Belege fürs Tackle, Garantien im Griff";
+"Reading log, TBR & stats" = "Lesetagebuch, Leseliste & Statistik";
+
+/* Werbung in der Gratisversion (ab 1.2) */
+"jetty.ask.title" = "Unter deinen Fängen läuft Werbung";
+"jetty.ask.body" = "Darf unser Werbepartner dafür die Werbe-ID deines Geräts nutzen? Deine Fänge, Gewässer und Fotos bekommt er nie.";
+"jetty.ask.yes" = "Ja, erlauben";
+"jetty.ask.no" = "Nein, neutral bleiben";
+"jetty.dummy" = "Werbeplatz (Test)";
+"jetty.settings.section" = "Werbung in der Gratisversion";
+"jetty.settings.personal" = "Personalisierte Werbung";
+"jetty.settings.footer" = "An: Der Werbepartner darf die Werbe-ID deines Geräts nutzen (iOS fragt noch einmal nach). Aus: nur neutrale Werbung. Dein Fangbuch wird nie weitergegeben. Fangbuch Pro ist komplett werbefrei.";
