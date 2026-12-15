@@ -1,0 +1,5 @@
+/* Localized system texts (EN) */
+"CFBundleDisplayName" = "Warranty Vault";
+"NSCameraUsageDescription" = "Warranty Vault uses the camera to photograph your receipts so you can attach them to a purchase.";
+"NSUserTrackingUsageDescription" = "Only for the banner in the free version: your advertising ID lets Unity LevelPlay show ads that suit you better. Without it, ads stay neutral. Your receipts, amounts and photos are never shared. Warranty Vault Pro has no ads.";
+"NSPhotoLibraryAddUsageDescription" = "Warranty Vault saves your value card to your photo library only when you choose Save Image in the share sheet.";

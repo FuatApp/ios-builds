@@ -1,0 +1,17 @@
+# Werbe-SDK fuer Belegtresor ab 1.2. Nur aktiv mit BELEGTRESOR_ADS_SDK=true (siehe project.yml):
+# XcodeGen fuehrt diese Datei dann mit project.yml zusammen (Listen werden angehaengt).
+# Unity LevelPlay 9.5.0, Paket-Tag 9.5.0 (Binary IronSource9.5.0.zip).
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Belegtresor:
+    dependencies:
+      # SPM-Produkt UnityMediationSDK = Swift-Modul IronSource. Nur die App, nie das Widget.
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Statisches SDK mit ObjC-Kategorien: braucht -ObjC, das SPM nicht selbst setzen kann.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

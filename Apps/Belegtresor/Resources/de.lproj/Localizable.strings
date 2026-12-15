@@ -1,0 +1,260 @@
+/* ============================ StudioKit base (DE) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Abbrechen";
+"common.save" = "Sichern";
+"common.delete" = "Löschen";
+"common.done" = "Fertig";
+"common.openSettings" = "Einstellungen öffnen";
+
+"onboarding.next" = "Weiter";
+"onboarding.start" = "Los geht's";
+
+"paywall.cta" = "Weiter";
+"paywall.restore" = "Wiederherstellen";
+"paywall.terms" = "AGB";
+"paywall.privacy" = "Datenschutz";
+"paywall.duration.oneTime" = "einmalig";
+"paywall.intro.freeTrial %@" = "%@ gratis";
+"paywall.autorenew.disclosure" = "Eine Gratis-Testphase geht automatisch in ein kostenpflichtiges Abo über, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Das Abo verlängert sich automatisch, bis es gekündigt wird; jederzeit in den Einstellungen kündbar. Die Zahlung erfolgt über dein Apple-Konto.";
+
+"length.day" = "1 Tag";
+"length.days %lld" = "%lld Tage";
+"length.week" = "1 Woche";
+"length.weeks %lld" = "%lld Wochen";
+"length.month" = "1 Monat";
+"length.months %lld" = "%lld Monate";
+"length.year" = "1 Jahr";
+"length.years %lld" = "%lld Jahre";
+"paywall.restore.failed.title" = "Nichts wiederherzustellen";
+"paywall.restore.failed.message" = "Wir konnten kein aktives Abo für dieses Apple-Konto finden.";
+"paywall.purchase.failed.title" = "Kauf nicht möglich";
+"paywall.purchase.failed.message" = "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es erneut.";
+"paywall.load.failed" = "Angebote konnten nicht geladen werden. Bitte prüfe deine Internetverbindung.";
+"paywall.retry" = "Erneut versuchen";
+
+"period.day" = "pro Tag";
+"period.days %lld" = "alle %lld Tage";
+"period.week" = "pro Woche";
+"period.weeks %lld" = "alle %lld Wochen";
+"period.month" = "pro Monat";
+"period.months %lld" = "alle %lld Monate";
+"period.year" = "pro Jahr";
+"period.years %lld" = "alle %lld Jahre";
+
+"settings.title" = "Einstellungen";
+"settings.section.subscription" = "Abo";
+"settings.section.about" = "Info";
+"settings.pro.active" = "Pro ist aktiv";
+"settings.unlockPro" = "Pro freischalten";
+"settings.restore" = "Käufe wiederherstellen";
+"settings.manage" = "Abo verwalten";
+"settings.rate" = "App bewerten";
+"settings.contact" = "Support kontaktieren";
+"settings.terms" = "Nutzungsbedingungen";
+"settings.privacy" = "Datenschutzerklärung";
+"settings.version" = "Version";
+
+"share.button" = "Teilen";
+
+/* ============================ AppConfig (DE) ============================ */
+"config.tagline" = "Jeder Beleg. Jede Frist. Rechtzeitig.";
+
+"onboarding.1.title" = "Nie wieder Garantie verschenken.";
+"onboarding.1.subtitle" = "Beleg fotografieren, Kaufdatum eintragen — Belegtresor kennt jede Frist. Deine Belege bleiben auf deinem iPhone.";
+"onboarding.2.title" = "Erinnert, bevor es zu spät ist.";
+"onboarding.2.subtitle" = "30 und 7 Tage vor Ablauf meldet sich die App — genug Zeit für Prüfung und Reklamation.";
+"onboarding.3.title" = "Reklamations-PDF in Sekunden.";
+"onboarding.3.subtitle" = "Beleg + Kaufdaten + Garantiestatus als fertiges PDF — direkt an den Händler mailen.";
+
+"paywall.benefit.unlimited" = "Unbegrenzte Einträge statt 10";
+"paywall.benefit.adfree" = "Komplett werbefrei, ohne Werbe-SDK";
+"paywall.benefit.photos" = "Mehrere Beleg-Fotos pro Kauf";
+"paywall.benefit.pdf" = "Reklamations-PDF zum Mailen an den Händler";
+"paywall.benefit.stats" = "Kategorien-Statistik & CSV-Archiv-Export";
+
+/* ============================ Tabs ============================ */
+"tab.vault" = "Tresor";
+"tab.expiring" = "Ablaufend";
+"tab.settings" = "Einstellungen";
+
+/* ============================ Tresor-Tab ============================ */
+"vault.header.title" = "Gesamtwert geschützter Käufe";
+"vault.header.count %lld" = "%lld aktive Garantien";
+"vault.header.receiptOnly %lld" = "%lld × Nur Beleg verwahrt";
+"vault.search.prompt" = "Produkt, Händler, Notiz…";
+"vault.section.expiring" = "Läuft bald ab";
+"vault.section.active" = "Aktiv";
+"vault.section.receiptOnly" = "Nur Beleg";
+"vault.section.expired" = "Abgelaufen (Archiv)";
+"vault.empty.title" = "Noch keine Belege";
+"vault.empty.subtitle" = "Fotografiere deinen ersten Kaufbeleg und trag die Garantiedauer ein — Belegtresor erinnert dich rechtzeitig.";
+"add.first" = "Ersten Beleg ablegen";
+
+"notifications.denied.banner" = "Erinnerungen sind deaktiviert — du verpasst Garantie-Abläufe.";
+
+"badge.expired" = "Abgelaufen";
+"badge.receiptOnly" = "Nur Beleg";
+"badge.today" = "Letzter Tag";
+"badge.days %lld" = "noch %lld Tage";
+"badge.until %@" = "bis %@";
+
+"delete.confirm.title" = "Eintrag löschen?";
+"delete.confirm.message" = "Der Eintrag und alle zugehörigen Beleg-Fotos werden dauerhaft gelöscht.";
+
+/* ============================ Add / Edit ============================ */
+"add.title" = "Neuer Eintrag";
+"edit.title" = "Eintrag bearbeiten";
+"add.section.purchase" = "Kauf";
+"add.name" = "Produktname";
+"add.retailer" = "Händler (optional)";
+"add.serialNumber" = "Seriennummer (optional)";
+"add.purchaseDate" = "Kaufdatum";
+"add.price" = "Preis";
+"add.category" = "Kategorie";
+"add.section.warranty" = "Garantie";
+"add.warrantyMonths" = "Garantiedauer";
+"add.extraWarranty" = "Zusatzgarantie";
+"add.months %lld" = "%lld Monate";
+"add.warrantyEnd" = "Garantie bis";
+"add.receiptOnly.hint" = "0 Monate = „Nur Beleg“: zum reinen Aufbewahren, z. B. Steuerbelege oder Barquittungen — ohne Frist, ohne Erinnerungen, dauerhaft im Tresor.";
+"add.extraWarranty.hint" = "z. B. gekaufte Händler- oder Herstellergarantie-Verlängerung";
+"warranty.legalHint" = "Hinweis: Beim Kauf vom Händler gilt in der EU eine gesetzliche Gewährleistung von 24 Monaten (Mängelhaftung des Verkäufers). Eine Herstellergarantie ist freiwillig und kann kürzer oder länger sein — trag ein, was für deinen Kauf gilt. Diese App dokumentiert nur Fristen und ist keine Rechtsberatung.";
+"add.section.photos" = "Beleg-Fotos";
+"photo.takePhoto" = "Foto aufnehmen";
+"photo.scanReceipt" = "Beleg scannen";
+"photo.importPDF" = "PDF-Rechnung importieren";
+"photo.pickPhoto" = "Aus Fotos wählen";
+"add.prefilled.hint" = "Preis und Datum wurden aus dem Beleg übernommen – bitte kurz prüfen.";
+"pdf.import.failed.title" = "PDF nicht lesbar";
+"pdf.import.failed.message" = "Die Datei ist kein lesbares PDF (evtl. passwortgeschützt). Du kannst stattdessen einen Screenshot der Rechnung hinzufügen.";
+"add.section.note" = "Notiz";
+"add.note" = "Notiz (optional)";
+
+"photo.save.failed.title" = "Foto konnte nicht gespeichert werden";
+"photo.save.failed.message" = "Der Eintrag wurde ohne das Foto gesichert. Bitte prüfe den freien Speicher und versuche es erneut.";
+
+"camera.denied.title" = "Kamerazugriff benötigt";
+"camera.denied.message" = "Erlaube den Kamerazugriff in den Einstellungen, um Belege zu fotografieren. Der Fotos-Picker funktioniert weiterhin ohne Berechtigung.";
+
+/* ============================ Detail ============================ */
+"detail.warrantyUntil %@" = "Garantie bis %@";
+"detail.remaining %lld" = "noch %lld Tage";
+"detail.expired.hint" = "Die Garantie ist abgelaufen. Der Eintrag bleibt als Kaufnachweis im Archiv.";
+"detail.receiptOnly.hint" = "Beleg ohne Garantiefrist — z. B. Steuerbeleg oder Barquittung. Er bleibt dauerhaft sicher im Tresor und landet nie im Archiv.";
+"detail.retailer" = "Händler";
+"detail.purchaseDate" = "Kaufdatum";
+"detail.price" = "Preis";
+"detail.category" = "Kategorie";
+"detail.warranty" = "Garantie";
+"detail.warranty.monthsPlus %lld %lld" = "%lld + %lld Monate";
+"detail.warranty.none" = "Keine Garantiefrist (nur Beleg)";
+"detail.serialNumber" = "Seriennummer";
+"detail.note" = "Notiz";
+"detail.reminders.on" = "Erinnerungen: 30 & 7 Tage vorher";
+"detail.reminders.off" = "Erinnerungen: Aus — in Einstellungen aktivieren";
+"detail.reminders.expired" = "Keine Erinnerungen — Garantie abgelaufen";
+"detail.reminders.receiptOnly" = "Keine Erinnerungen — Beleg ohne Garantiefrist";
+"dial.caption.day" = "Tag übrig";
+"dial.caption.days" = "Tage übrig";
+"detail.pdf" = "Reklamations-PDF erstellen";
+"detail.addPhoto" = "Foto hinzufügen";
+"photo.missing" = "Foto nicht mehr vorhanden";
+
+/* ============================ Ablaufend-Tab ============================ */
+"expiring.protected %@" = "%@ an Käufen geschützt";
+"expiring.empty" = "Nichts läuft in den nächsten 90 Tagen ab.";
+"expiring.counts %lld %lld" = "%lld aktiv · %lld abgelaufen";
+"expiring.receiptOnly %lld" = "%lld × Nur Beleg (ohne Frist)";
+
+"stats.title" = "Kategorien-Statistik";
+"stats.locked" = "Mit Pro freischalten";
+"stats.empty" = "Noch keine Einträge.";
+"stats.count %lld" = "%lld Einträge";
+
+/* ============================ Kategorien ============================ */
+"category.electronics" = "Elektronik";
+"category.household" = "Haushalt";
+"category.furniture" = "Möbel";
+"category.tools" = "Werkzeug";
+"category.clothing" = "Kleidung";
+"category.other" = "Sonstiges";
+
+/* ============================ Share-Karte ============================ */
+"card.protected %@" = "%@ geschützt";
+"card.subtitle %lld" = "%lld Käufe mit aktiver Garantie";
+"card.hint" = "Garantiefristen im Griff";
+
+/* ============================ Einstellungen (Extra-Sektion) ============================ */
+"settings.section.belegtresor" = "Belegtresor";
+"settings.reminders.on" = "Erinnerungen sind aktiv (30 & 7 Tage vorher)";
+"settings.reminders.off" = "Erinnerungen deaktiviert — in Einstellungen aktivieren";
+"settings.export" = "Archiv als CSV exportieren";
+
+"settings.section.backup" = "Backup";
+"settings.backup.export" = "Voll-Backup exportieren (mit Fotos)";
+"settings.backup.import" = "Backup wiederherstellen";
+"settings.backup.footer" = "Eine Datei mit allen Einträgen und Beleg-Fotos. Bewahre sie z. B. in iCloud Drive auf — so übersteht dein Tresor Gerätewechsel und App-Löschung.";
+"backup.result.title" = "Backup wiederhergestellt";
+"backup.result.message %lld %lld" = "%1$lld Einträge importiert, %2$lld übersprungen (bereits im Tresor).";
+"backup.failed.title" = "Wiederherstellung fehlgeschlagen";
+"backup.failed.message" = "Die Datei ist kein gültiges Belegtresor-Backup.";
+
+/* ============================ Notifications ============================ */
+"notification.title" = "Garantie läuft ab";
+"notification.body.30" = "Die Garantie für %@ endet in 30 Tagen (am %@). Jetzt prüfen und ggf. reklamieren.";
+"notification.body.7" = "Die Garantie für %@ endet in 7 Tagen (am %@). Jetzt prüfen und ggf. reklamieren.";
+
+/* ============================ Reklamations-PDF ============================ */
+"pdf.title" = "Reklamation / Garantiefall";
+"pdf.subtitle" = "Kaufnachweis & Garantiestatus";
+"pdf.product" = "Produkt";
+"pdf.retailer" = "Händler";
+"pdf.purchaseDate" = "Kaufdatum";
+"pdf.price" = "Preis";
+"pdf.category" = "Kategorie";
+"pdf.serialNumber" = "Seriennummer";
+"pdf.warrantyDuration" = "Garantiedauer";
+"pdf.warranty.months" = "%lld Monate";
+"pdf.warranty.extra" = "+ %lld Monate Zusatzgarantie";
+"pdf.warranty.none" = "Keine Garantiefrist (nur Beleg)";
+"pdf.warrantyUntil" = "Garantie bis";
+"pdf.status" = "Status";
+"pdf.status.active" = "Aktiv — noch %lld Tage";
+"pdf.status.expired" = "Abgelaufen seit %@";
+"pdf.status.receiptOnly" = "Beleg verwahrt — keine Garantiefrist";
+"pdf.note" = "Notiz";
+"pdf.receipts" = "Beleg-Fotos";
+"pdf.photoMissing" = "Beleg-Foto nicht mehr vorhanden";
+"pdf.footer" = "Erstellt mit Belegtresor";
+"pdf.disclaimer" = "Diese Zusammenstellung dient als Kaufnachweis und ist keine Rechtsberatung.";
+"pdf.filename.prefix" = "Reklamation";
+
+// Screenshot-Offer (StudioKit PaywallView, -uiScreenshots)
+"Monthly" = "Monatlich";
+"Yearly" = "Jährlich";
+"1 month" = "1 Monat";
+"1 year" = "1 Jahr";
+"7 days free" = "7 Tage gratis";
+
+/* Cross-Promo (StudioKit) */
+"settings.section.moreFromUs" = "Mehr von uns";
+"settings.moreFromUs.footer" = "Weitere Apps aus unserem Studio.";
+"Emergency Binder & Legacy" = "Emergency Binder & Legacy";
+"Absetzbar: Home Receipts" = "Absetzbar: Home Receipts";
+"PetVault: Pet Health Record" = "PetVault: Pet Health Record";
+"Documents ready when it matters" = "Dokumente griffbereit im Ernstfall";
+"Household service receipts sorted" = "Handwerker-Belege sauber sortiert";
+"Vaccines, meds & vet visits" = "Impfungen, Medikamente & Tierarzt";
+
+/* Werbung in der Gratisversion (ab 1.2) */
+"showcase.intro.title" = "Gratisversion, finanziert durch ein kleines Banner";
+"showcase.intro.body" = "Belege, Beträge und Fotos bekommt der Werbepartner nie zu sehen. Ob er für die Werbung deine Werbe-ID nutzen darf, entscheidest du anschließend im Dialog von iOS.";
+"showcase.intro.continue" = "Weiter";
+"showcase.mock" = "Werbeplatz (Test)";
+"showcase.settings.header" = "Werbung";
+"showcase.settings.permission" = "Werbe-ID für Werbung";
+"showcase.settings.permission.granted" = "Freigegeben";
+"showcase.settings.permission.withheld" = "Nicht freigegeben";
+"showcase.settings.permission.notAskedYet" = "Noch offen";
+"showcase.settings.system" = "In iOS ändern";
+"showcase.settings.footer" = "Die Freigabe liegt bei iOS: Einstellungen > Datenschutz & Sicherheit > Tracking. Ohne Freigabe zeigt das Banner ausschließlich neutrale Werbung. Belege, Beträge und Fotos werden nie weitergegeben. Belegtresor Pro ist komplett werbefrei.";

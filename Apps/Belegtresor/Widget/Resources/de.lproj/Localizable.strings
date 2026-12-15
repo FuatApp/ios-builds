@@ -1,0 +1,7 @@
+"widget.name" = "Belegtresor";
+"widget.description" = "Zeigt die nächste ablaufende Garantie und die Resttage.";
+"widget.label" = "Nächster Ablauf";
+"widget.days %lld" = "in %lld Tagen";
+"widget.today" = "heute";
+"widget.expired" = "Abgelaufen";
+"widget.empty" = "Keine aktiven Garantien";

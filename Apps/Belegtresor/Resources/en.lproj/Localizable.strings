@@ -1,0 +1,253 @@
+/* ============================ StudioKit base (EN) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.delete" = "Delete";
+"common.done" = "Done";
+"common.openSettings" = "Open Settings";
+
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"paywall.cta" = "Continue";
+"paywall.restore" = "Restore";
+"paywall.terms" = "Terms";
+"paywall.privacy" = "Privacy";
+"paywall.duration.oneTime" = "one-time";
+"paywall.intro.freeTrial %@" = "%@ free trial";
+"paywall.autorenew.disclosure" = "Any free trial converts to a paid subscription unless cancelled at least 24 hours before it ends. The subscription auto-renews until cancelled; cancel anytime in Settings. Payment is charged to your Apple Account.";
+
+"length.day" = "1 day";
+"length.days %lld" = "%lld days";
+"length.week" = "1 week";
+"length.weeks %lld" = "%lld weeks";
+"length.month" = "1 month";
+"length.months %lld" = "%lld months";
+"length.year" = "1 year";
+"length.years %lld" = "%lld years";
+"paywall.restore.failed.title" = "Nothing to restore";
+"paywall.restore.failed.message" = "We couldn't find an active subscription for this Apple Account.";
+"paywall.purchase.failed.title" = "Purchase failed";
+"paywall.purchase.failed.message" = "Your purchase couldn't be completed. Please try again.";
+"paywall.load.failed" = "Couldn't load offers. Please check your internet connection.";
+"paywall.retry" = "Try again";
+
+"period.day" = "per day";
+"period.days %lld" = "every %lld days";
+"period.week" = "per week";
+"period.weeks %lld" = "every %lld weeks";
+"period.month" = "per month";
+"period.months %lld" = "every %lld months";
+"period.year" = "per year";
+"period.years %lld" = "every %lld years";
+
+"settings.title" = "Settings";
+"settings.section.subscription" = "Subscription";
+"settings.section.about" = "About";
+"settings.pro.active" = "Pro is active";
+"settings.unlockPro" = "Unlock Pro";
+"settings.restore" = "Restore purchases";
+"settings.manage" = "Manage subscription";
+"settings.rate" = "Rate the app";
+"settings.contact" = "Contact support";
+"settings.terms" = "Terms of Use";
+"settings.privacy" = "Privacy Policy";
+"settings.version" = "Version";
+
+"share.button" = "Share";
+
+/* ============================ AppConfig (EN) ============================ */
+"config.tagline" = "Every receipt. Every deadline. On time.";
+
+"onboarding.1.title" = "Never lose a warranty again.";
+"onboarding.1.subtitle" = "Snap the receipt, add the purchase date — Warranty Vault knows every deadline. Your receipts stay on your iPhone.";
+"onboarding.2.title" = "Reminded before it's too late.";
+"onboarding.2.subtitle" = "The app pings you 30 and 7 days before expiry — plenty of time to check and claim.";
+"onboarding.3.title" = "A claim PDF in seconds.";
+"onboarding.3.subtitle" = "Receipt + purchase data + warranty status as a ready-to-send PDF for the seller.";
+
+"paywall.benefit.unlimited" = "Unlimited items instead of 10";
+"paywall.benefit.adfree" = "No ads at all, the ad SDK never starts";
+"paywall.benefit.photos" = "Multiple receipt photos per purchase";
+"paywall.benefit.pdf" = "Claim PDF ready to email the seller";
+"paywall.benefit.stats" = "Category stats & CSV archive export";
+
+/* ============================ Tabs ============================ */
+"tab.vault" = "Vault";
+"tab.expiring" = "Expiring";
+"tab.settings" = "Settings";
+
+/* ============================ Vault tab ============================ */
+"vault.header.title" = "Total value of protected purchases";
+"vault.header.count %lld" = "%lld active warranties";
+"vault.header.receiptOnly %lld" = "%lld × receipt only stored";
+"vault.search.prompt" = "Product, retailer, note…";
+"vault.section.expiring" = "Expiring soon";
+"vault.section.active" = "Active";
+"vault.section.receiptOnly" = "Receipt only";
+"vault.section.expired" = "Expired (archive)";
+"vault.empty.title" = "No receipts yet";
+"vault.empty.subtitle" = "Snap your first receipt and enter the warranty period — Warranty Vault reminds you in time.";
+"add.first" = "Add your first receipt";
+
+"notifications.denied.banner" = "Reminders are turned off — you will miss warranty deadlines.";
+
+"badge.expired" = "Expired";
+"badge.receiptOnly" = "Receipt only";
+"badge.today" = "Last day";
+"badge.days %lld" = "%lld days left";
+"badge.until %@" = "until %@";
+
+"delete.confirm.title" = "Delete item?";
+"delete.confirm.message" = "The item and all of its receipt photos will be deleted permanently.";
+
+/* ============================ Add / Edit ============================ */
+"add.title" = "New item";
+"edit.title" = "Edit item";
+"add.section.purchase" = "Purchase";
+"add.name" = "Product name";
+"add.retailer" = "Retailer (optional)";
+"add.serialNumber" = "Serial number (optional)";
+"add.purchaseDate" = "Purchase date";
+"add.price" = "Price";
+"add.category" = "Category";
+"add.section.warranty" = "Warranty";
+"add.warrantyMonths" = "Warranty period";
+"add.extraWarranty" = "Extended warranty";
+"add.months %lld" = "%lld months";
+"add.warrantyEnd" = "Warranty until";
+"add.receiptOnly.hint" = "0 months = receipt only: for pure safekeeping, e.g. tax or cash receipts — no deadline, no reminders, kept in your vault for good.";
+"add.extraWarranty.hint" = "e.g. a purchased retailer or manufacturer warranty extension";
+"warranty.legalHint" = "Note: In the EU, purchases from a seller come with a 2-year statutory warranty. A manufacturer's warranty is voluntary and may differ — enter whatever applies to your purchase. This app only tracks deadlines and is not legal advice.";
+"add.section.photos" = "Receipt photos";
+"photo.takePhoto" = "Take photo";
+"photo.scanReceipt" = "Scan receipt";
+"photo.importPDF" = "Import PDF invoice";
+"photo.pickPhoto" = "Choose from Photos";
+"add.prefilled.hint" = "Price and date were read from your receipt — please double-check.";
+"pdf.import.failed.title" = "Couldn't read PDF";
+"pdf.import.failed.message" = "This file is not a readable PDF (it may be password-protected). You can add a screenshot of the invoice instead.";
+"add.section.note" = "Note";
+"add.note" = "Note (optional)";
+
+"photo.save.failed.title" = "Photo could not be saved";
+"photo.save.failed.message" = "The item was saved without the photo. Please check your free storage and try again.";
+
+"camera.denied.title" = "Camera access needed";
+"camera.denied.message" = "Allow camera access in Settings to photograph receipts. The photo picker keeps working without permission.";
+
+/* ============================ Detail ============================ */
+"detail.warrantyUntil %@" = "Warranty until %@";
+"detail.remaining %lld" = "%lld days left";
+"detail.expired.hint" = "The warranty has expired. The item stays in the archive as proof of purchase.";
+"detail.receiptOnly.hint" = "Receipt without a warranty period — e.g. a tax or cash receipt. It stays safely in your vault and never moves to the archive.";
+"detail.retailer" = "Retailer";
+"detail.purchaseDate" = "Purchase date";
+"detail.price" = "Price";
+"detail.category" = "Category";
+"detail.warranty" = "Warranty";
+"detail.warranty.monthsPlus %lld %lld" = "%lld + %lld months";
+"detail.warranty.none" = "No warranty period (receipt only)";
+"detail.serialNumber" = "Serial number";
+"detail.note" = "Note";
+"detail.reminders.on" = "Reminders: 30 & 7 days before expiry";
+"detail.reminders.off" = "Reminders: Off — enable in Settings";
+"detail.reminders.expired" = "No reminders — warranty expired";
+"detail.reminders.receiptOnly" = "No reminders — receipt without warranty period";
+"dial.caption.day" = "day left";
+"dial.caption.days" = "days left";
+"detail.pdf" = "Create claim PDF";
+"detail.addPhoto" = "Add photo";
+"photo.missing" = "Photo no longer available";
+
+/* ============================ Expiring tab ============================ */
+"expiring.protected %@" = "%@ in purchases protected";
+"expiring.empty" = "Nothing expires in the next 90 days.";
+"expiring.counts %lld %lld" = "%lld active · %lld expired";
+"expiring.receiptOnly %lld" = "%lld × receipt only (no deadline)";
+
+"stats.title" = "Category stats";
+"stats.locked" = "Unlock with Pro";
+"stats.empty" = "No items yet.";
+"stats.count %lld" = "%lld items";
+
+/* ============================ Categories ============================ */
+"category.electronics" = "Electronics";
+"category.household" = "Household";
+"category.furniture" = "Furniture";
+"category.tools" = "Tools";
+"category.clothing" = "Clothing";
+"category.other" = "Other";
+
+/* ============================ Share card ============================ */
+"card.protected %@" = "%@ protected";
+"card.subtitle %lld" = "%lld purchases under warranty";
+"card.hint" = "Warranties under control";
+
+/* ============================ Settings (extra section) ============================ */
+"settings.section.belegtresor" = "Warranty Vault";
+"settings.reminders.on" = "Reminders are on (30 & 7 days before)";
+"settings.reminders.off" = "Reminders off — enable in Settings";
+"settings.export" = "Export archive as CSV";
+
+"settings.section.backup" = "Backup";
+"settings.backup.export" = "Export full backup (with photos)";
+"settings.backup.import" = "Restore backup";
+"settings.backup.footer" = "One file with every item and receipt photo. Keep it in iCloud Drive or anywhere safe — your vault survives a new device or deleting the app.";
+"backup.result.title" = "Backup restored";
+"backup.result.message %lld %lld" = "%1$lld items imported, %2$lld skipped (already in your vault).";
+"backup.failed.title" = "Restore failed";
+"backup.failed.message" = "This file is not a valid Warranty Vault backup.";
+
+/* ============================ Notifications ============================ */
+"notification.title" = "Warranty expiring";
+"notification.body.30" = "The warranty for %@ ends in 30 days (on %@). Check it now and claim if needed.";
+"notification.body.7" = "The warranty for %@ ends in 7 days (on %@). Check it now and claim if needed.";
+
+/* ============================ Claim PDF ============================ */
+"pdf.title" = "Warranty Claim";
+"pdf.subtitle" = "Proof of purchase & warranty status";
+"pdf.product" = "Product";
+"pdf.retailer" = "Retailer";
+"pdf.purchaseDate" = "Purchase date";
+"pdf.price" = "Price";
+"pdf.category" = "Category";
+"pdf.serialNumber" = "Serial number";
+"pdf.warrantyDuration" = "Warranty period";
+"pdf.warranty.months" = "%lld months";
+"pdf.warranty.extra" = "+ %lld months extended warranty";
+"pdf.warranty.none" = "No warranty period (receipt only)";
+"pdf.warrantyUntil" = "Warranty until";
+"pdf.status" = "Status";
+"pdf.status.active" = "Active — %lld days left";
+"pdf.status.expired" = "Expired since %@";
+"pdf.status.receiptOnly" = "Receipt stored — no warranty period";
+"pdf.note" = "Note";
+"pdf.receipts" = "Receipt photos";
+"pdf.photoMissing" = "Receipt photo no longer available";
+"pdf.footer" = "Created with Warranty Vault";
+"pdf.disclaimer" = "This document serves as proof of purchase and is not legal advice.";
+"pdf.filename.prefix" = "Warranty-Claim";
+
+/* Cross-Promo (StudioKit) */
+"settings.section.moreFromUs" = "More from us";
+"settings.moreFromUs.footer" = "More apps from our studio.";
+"Emergency Binder & Legacy" = "Emergency Binder & Legacy";
+"Absetzbar: Home Receipts" = "Absetzbar: Home Receipts";
+"PetVault: Pet Health Record" = "PetVault: Pet Health Record";
+"Documents ready when it matters" = "Documents ready when it matters";
+"Household service receipts sorted" = "Household service receipts sorted";
+"Vaccines, meds & vet visits" = "Vaccines, meds & vet visits";
+
+/* Werbung in der Gratisversion (ab 1.2) */
+"showcase.intro.title" = "Free version, paid for by a small ad";
+"showcase.intro.body" = "The ad partner never gets to see your receipts, amounts or photos. Whether it may use your advertising ID is your call in the iOS dialog that follows.";
+"showcase.intro.continue" = "Continue";
+"showcase.mock" = "Ad space (test)";
+"showcase.settings.header" = "Ads";
+"showcase.settings.permission" = "Advertising ID for ads";
+"showcase.settings.permission.granted" = "Permitted";
+"showcase.settings.permission.withheld" = "Not permitted";
+"showcase.settings.permission.notAskedYet" = "Not decided yet";
+"showcase.settings.system" = "Change in iOS";
+"showcase.settings.footer" = "iOS holds this setting: Settings > Privacy & Security > Tracking. Without it, the banner shows neutral ads only. Receipts, amounts and photos are never passed on. Warranty Vault Pro has no ads at all.";

@@ -1,0 +1,7 @@
+"widget.name" = "Warranty Vault";
+"widget.description" = "Shows the next expiring warranty and the days left.";
+"widget.label" = "Next expiry";
+"widget.days %lld" = "in %lld days";
+"widget.today" = "today";
+"widget.expired" = "Expired";
+"widget.empty" = "No active warranties";

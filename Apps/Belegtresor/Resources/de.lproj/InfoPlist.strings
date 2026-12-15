@@ -1,0 +1,5 @@
+/* Lokalisierte System-Texte (DE) */
+"CFBundleDisplayName" = "Belegtresor";
+"NSCameraUsageDescription" = "Belegtresor verwendet die Kamera, um deine Kaufbelege zu fotografieren und am Eintrag zu speichern.";
+"NSUserTrackingUsageDescription" = "Nur für das Werbebanner der Gratisversion: Mit deiner Werbe-ID kann Unity LevelPlay dir passendere Werbung zeigen. Ohne Freigabe bleibt die Werbung neutral. Belege, Beträge und Fotos werden nie weitergegeben. Belegtresor Pro ist werbefrei.";
+"NSPhotoLibraryAddUsageDescription" = "Belegtresor speichert deine Wert-Karte nur dann in deiner Fotomediathek, wenn du im Teilen-Menü „Bild sichern“ wählst.";
