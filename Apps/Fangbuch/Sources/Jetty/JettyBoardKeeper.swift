@@ -94,17 +94,14 @@ final class JettyBoardKeeper {
             volatile.removeObject(forKey: noticeKey)
             store = volatile
         }
-        // Tests und Screenshot-Läufe fragen iOS nie; dort gilt „noch nicht gefragt“.
-        let reader: @MainActor () -> JettyTrackingAnswer = automated
-            ? { JettyTrackingAnswer.open }
-            : { JettyBoardKeeper.systemTrackingAnswer() }
         return JettyBoardKeeper(config: JettyBoardSetup(infoPlist: Bundle.main.infoDictionary),
                                 automated: automated,
                                 dummy: JettyBoardRules.wantsDummy(arguments: arguments),
                                 forcedPro: JettyBoardRules.forcesPro(arguments: arguments),
                                 store: store,
                                 feed: feed,
-                                readTracking: reader,
+                                // Tests und Screenshot-Läufe fragen iOS nie; dort gilt „noch nicht gefragt“.
+                                readTracking: { automated ? .open : JettyBoardKeeper.systemTrackingAnswer() },
                                 requestTracking: JettyBoardKeeper.systemTrackingPrompt)
     }
 
