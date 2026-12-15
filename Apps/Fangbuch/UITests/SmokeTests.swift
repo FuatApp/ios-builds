@@ -72,6 +72,11 @@ final class SmokeTests: XCTestCase {
         let waterName = app.textFields["water.form.name"]
         XCTAssertTrue(waterName.waitForExistence(timeout: 5), "Gewässer-Namensfeld fehlt.")
         waterName.tap()
+        // CI-Simulator vergibt den Fokus manchmal erst beim zweiten Tippen (Lauf 49432766661).
+        for _ in 0..<3 where (waterName.value(forKey: "hasKeyboardFocus") as? Bool) != true {
+            sleep(1)
+            waterName.tap()
+        }
         waterName.typeText("Vereinssee")
         XCTAssertTrue((waterName.value as? String)?.contains("Vereinssee") == true,
                       "Gewässer-Namensfeld nimmt keinen Text an.")
@@ -216,7 +221,10 @@ final class SmokeTests: XCTestCase {
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(any(app, "jetty.settings.tracking").waitForExistence(timeout: 10),
                       "Tracking-Stand in den Einstellungen fehlt.")
-        XCTAssertTrue(any(app, "jetty.settings.open").exists, "Weg in die iOS-Einstellungen fehlt.")
+        // Die Liste rendert lazy: Knopf kann unterhalb des sichtbaren Bereichs liegen.
+        let openSettings = any(app, "jetty.settings.open")
+        if !openSettings.waitForExistence(timeout: 3) { app.swipeUp() }
+        XCTAssertTrue(openSettings.waitForExistence(timeout: 5), "Weg in die iOS-Einstellungen fehlt.")
     }
 
     @MainActor
