@@ -298,11 +298,14 @@
 "Reading log, TBR & stats" = "Lesetagebuch, Leseliste & Statistik";
 
 /* Werbung in der Gratisversion (ab 1.2) */
-"jetty.ask.title" = "Unter deinen Fängen läuft Werbung";
-"jetty.ask.body" = "Darf unser Werbepartner dafür die Werbe-ID deines Geräts nutzen? Deine Fänge, Gewässer und Fotos bekommt er nie.";
-"jetty.ask.yes" = "Ja, erlauben";
-"jetty.ask.no" = "Nein, neutral bleiben";
+"jetty.notice.title" = "Hier erscheint bald ein kleines Banner";
+"jetty.notice.body" = "So bleibt Fangbuch gratis. Deine Fänge, Gewässer und Fotos bekommt der Werbepartner nie. Fangbuch Pro ist werbefrei.";
+"jetty.notice.next" = "Weiter";
 "jetty.dummy" = "Werbeplatz (Test)";
 "jetty.settings.section" = "Werbung in der Gratisversion";
-"jetty.settings.personal" = "Personalisierte Werbung";
-"jetty.settings.footer" = "An: Der Werbepartner darf die Werbe-ID deines Geräts nutzen (iOS fragt noch einmal nach). Aus: nur neutrale Werbung. Dein Fangbuch wird nie weitergegeben. Fangbuch Pro ist komplett werbefrei.";
+"jetty.settings.tracking" = "Werbe-ID für den Werbepartner";
+"jetty.settings.tracking.allowed" = "Erlaubt";
+"jetty.settings.tracking.declined" = "Nicht erlaubt";
+"jetty.settings.tracking.open" = "Noch nicht gefragt";
+"jetty.settings.open" = "In den iOS-Einstellungen ändern";
+"jetty.settings.footer" = "Das entscheidest du in iOS unter Einstellungen > Datenschutz & Sicherheit > Tracking. Ohne Erlaubnis zeigt das Banner nur neutrale Werbung. Dein Fangbuch wird nie weitergegeben. Fangbuch Pro ist komplett werbefrei.";

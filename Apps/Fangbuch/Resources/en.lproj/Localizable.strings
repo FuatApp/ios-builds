@@ -291,11 +291,14 @@
 "Reading log, TBR & stats" = "Reading log, TBR & stats";
 
 /* Werbung in der Gratisversion (ab 1.2) */
-"jetty.ask.title" = "Ads run below your catches";
-"jetty.ask.body" = "May our ad partner use your device's ad identifier to pick it? Your catches, waters and photos are never shared with it.";
-"jetty.ask.yes" = "Yes, allow";
-"jetty.ask.no" = "No, keep it neutral";
+"jetty.notice.title" = "A small banner will appear here";
+"jetty.notice.body" = "It keeps Fangbuch free. Your catches, waters and photos are never shared with the ad partner. Fangbuch Pro has no ads.";
+"jetty.notice.next" = "Continue";
 "jetty.dummy" = "Ad space (test)";
 "jetty.settings.section" = "Ads in the free version";
-"jetty.settings.personal" = "Personalized ads";
-"jetty.settings.footer" = "On: the ad partner may use your device's ad identifier (iOS asks once more). Off: neutral ads only. Your catch log is never shared. Fangbuch Pro has no ads at all.";
+"jetty.settings.tracking" = "Ad identifier for the ad partner";
+"jetty.settings.tracking.allowed" = "Allowed";
+"jetty.settings.tracking.declined" = "Not allowed";
+"jetty.settings.tracking.open" = "Not asked yet";
+"jetty.settings.open" = "Change in iOS Settings";
+"jetty.settings.footer" = "You decide this in iOS under Settings > Privacy & Security > Tracking. Without permission the banner only shows neutral ads. Your catch log is never shared. Fangbuch Pro has no ads at all.";

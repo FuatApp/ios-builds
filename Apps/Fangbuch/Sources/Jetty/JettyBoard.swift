@@ -11,8 +11,8 @@ struct JettyBoard: View {
         switch desk.slot {
         case .none:
             EmptyView()
-        case .question:
-            consentPrompt
+        case .notice:
+            noticeStrip
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("jetty.strip")
         case .pending:
@@ -48,26 +48,27 @@ struct JettyBoard: View {
         #endif
     }
 
-    /// Kompakte Leiste statt Pop-up: sitzt genau dort, wo später das Banner erscheint.
-    private var consentPrompt: some View {
-        VStack(alignment: .leading, spacing: StudioSpacing.xs) {
-            Label("jetty.ask.title", systemImage: "fish")
-                .font(.studioCaption.weight(.semibold))
+    /// Reiner Hinweis in einer Zeile über der Tab-Leiste, keine Wahl: Nach „Weiter“ entscheidet
+    /// ausschließlich der iOS-Dialog über die Werbe-ID.
+    private var noticeStrip: some View {
+        HStack(alignment: .center, spacing: StudioSpacing.sm) {
+            Image(systemName: "fish")
                 .foregroundStyle(config.accent)
-            Text("jetty.ask.body")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: StudioSpacing.sm) {
-                Button("jetty.ask.yes") { Task { await desk.answer(.personal) } }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("jetty.ask.yes")
-                Button("jetty.ask.no") { Task { await desk.answer(.neutral) } }
-                    .buttonStyle(.bordered)
-                    .accessibilityIdentifier("jetty.ask.no")
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("jetty.notice.title")
+                    .font(.studioCaption.weight(.semibold))
+                Text("jetty.notice.body")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .font(.footnote)
-            .controlSize(.small)
+            Spacer(minLength: StudioSpacing.xs)
+            Button("jetty.notice.next") { Task { await desk.continueFromNotice() } }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .font(.footnote)
+                .accessibilityIdentifier("jetty.notice.next")
         }
         .padding(.horizontal, StudioSpacing.md)
         .padding(.vertical, StudioSpacing.sm)
@@ -76,10 +77,12 @@ struct JettyBoard: View {
     }
 }
 
-/// Startet den Werbe-Ablauf nach der eigenen Kaufprüfung und folgt danach jedem Pro-Wechsel.
+/// Startet den Werbe-Ablauf nach der eigenen Kaufprüfung, folgt jedem Pro-Wechsel und liest die
+/// iOS-Tracking-Entscheidung neu, wenn die App wieder nach vorne kommt.
 struct JettyBoardActivation: ViewModifier {
     @Environment(JettyBoardKeeper.self) private var desk
     @Environment(SubscriptionManager.self) private var subs
+    @Environment(\.scenePhase) private var phase
 
     func body(content: Content) -> some View {
         content
@@ -90,6 +93,9 @@ struct JettyBoardActivation: ViewModifier {
             }
             .onChange(of: subs.isPro) { _, nowPro in
                 Task { await desk.proStatusChanged(nowPro) }
+            }
+            .onChange(of: phase) { _, now in
+                if now == .active { desk.appBecameActive() }
             }
     }
 }

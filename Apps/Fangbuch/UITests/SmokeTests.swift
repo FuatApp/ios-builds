@@ -181,10 +181,11 @@ final class SmokeTests: XCTestCase {
     func testFreeVersionShowsAdSpaceButNotInPaywall() throws {
         let app = launchForAds([])
 
-        // Gratis: zuerst die Einwilligungsfrage am Werbeplatz, danach der Platz selbst.
+        // Gratis: zuerst der Hinweis am Werbeplatz (nur „Weiter“, keine eigene Wahl), danach der Platz.
         XCTAssertTrue(any(app, "jetty.strip").waitForExistence(timeout: 10),
-                      "Werbeplatz (Frage) fehlt in der Gratisversion.")
-        app.buttons["jetty.ask.no"].tap()
+                      "Werbeplatz (Hinweis) fehlt in der Gratisversion.")
+        XCTAssertFalse(app.buttons["jetty.ask.no"].exists, "Eigene Ja/Nein-Frage vor ATT ist entfernt.")
+        app.buttons["jetty.notice.next"].tap()
         XCTAssertTrue(any(app, "jetty.banner").waitForExistence(timeout: 10),
                       "Werbeplatz nach der Antwort fehlt.")
 
@@ -192,16 +193,17 @@ final class SmokeTests: XCTestCase {
         app.buttons["catch.list.reportButton"].tap()
         XCTAssertTrue(app.buttons["Restore"].waitForExistence(timeout: 10), "Paywall erscheint nicht.")
         XCTAssertFalse(any(app, "jetty.banner").exists, "Werbeplatz trotz offener Paywall.")
-        XCTAssertFalse(any(app, "jetty.strip").exists, "Werbefrage trotz offener Paywall.")
+        XCTAssertFalse(any(app, "jetty.strip").exists, "Werbehinweis trotz offener Paywall.")
         app.swipeDown()
 
-        // Statistik zeigt den Platz ebenfalls; Einstellungen bieten den Schalter.
+        // Statistik zeigt den Platz ebenfalls; Einstellungen zeigen den iOS-Tracking-Stand.
         app.tabBars.buttons["Statistics"].tap()
         XCTAssertTrue(any(app, "jetty.banner").waitForExistence(timeout: 10),
                       "Werbeplatz in der Statistik fehlt.")
         app.tabBars.buttons["Settings"].tap()
-        XCTAssertTrue(any(app, "jetty.settings.personal").waitForExistence(timeout: 10),
-                      "Schalter „Personalisierte Werbung“ fehlt.")
+        XCTAssertTrue(any(app, "jetty.settings.tracking").waitForExistence(timeout: 10),
+                      "Tracking-Stand in den Einstellungen fehlt.")
+        XCTAssertTrue(any(app, "jetty.settings.open").exists, "Weg in die iOS-Einstellungen fehlt.")
     }
 
     @MainActor
@@ -215,7 +217,7 @@ final class SmokeTests: XCTestCase {
         XCTAssertFalse(any(app, "jetty.strip").waitForExistence(timeout: 3),
                        "Werbeplatz trotz Vollversion (Statistik).")
         app.tabBars.buttons["Settings"].tap()
-        XCTAssertFalse(any(app, "jetty.settings.personal").waitForExistence(timeout: 3),
+        XCTAssertFalse(any(app, "jetty.settings.tracking").waitForExistence(timeout: 3),
                        "Werbe-Schalter trotz Vollversion.")
     }
 }

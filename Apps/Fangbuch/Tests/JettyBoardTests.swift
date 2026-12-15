@@ -6,26 +6,38 @@ import Testing
 
 @MainActor
 private final class RecordingAdSource: JettyAdSource {
-    var bootResult = true
-    private(set) var bootedKeys: [String] = []
-    private(set) var bootedPersonal: [Bool] = []
-    private(set) var consentUpdates: [Bool] = []
+    var startResult = true
+    private(set) var startedKeys: [String] = []
+    private(set) var startedMatched: [Bool] = []
+    private(set) var signalUpdates: [Bool] = []
 
-    func boot(appKey: String, personal: Bool) async -> Bool {
-        bootedKeys.append(appKey)
-        bootedPersonal.append(personal)
-        return bootResult
+    func start(key: String, matched: Bool) async -> Bool {
+        startedKeys.append(key)
+        startedMatched.append(matched)
+        return startResult
     }
 
-    func applyConsent(personal: Bool) {
-        consentUpdates.append(personal)
+    func updateSignals(matched: Bool) {
+        signalUpdates.append(matched)
     }
 }
 
+/// Spielt iOS: aktueller ATT-Stand und die Antwort, die der Dialog liefern würde.
 @MainActor
-private final class PromptCounter {
-    private(set) var count = 0
-    func hit() { count += 1 }
+private final class FakeTracking {
+    var answer: JettyTrackingAnswer
+    private let reply: JettyTrackingAnswer
+    private(set) var asked = 0
+
+    init(start: JettyTrackingAnswer = .open, reply: JettyTrackingAnswer = .declined) {
+        self.answer = start
+        self.reply = reply
+    }
+
+    func ask() {
+        asked += 1
+        if answer == .open { answer = reply }
+    }
 }
 
 @Suite("JettyBoardRules")
@@ -55,37 +67,42 @@ struct JettyBoardRulesTests {
         #expect(shipped?.unitID == "hh696cja2ktcxnwx")
     }
 
-    @Test func bootNeedsEveryCondition() {
-        #expect(JettyBoardRules.mayBootSDK(purchasesVerified: true, isPro: false, automated: false,
-                                           config: setup, consent: .neutral))
-        #expect(JettyBoardRules.mayBootSDK(purchasesVerified: true, isPro: false, automated: false,
-                                           config: setup, consent: .personal))
-        #expect(!JettyBoardRules.mayBootSDK(purchasesVerified: false, isPro: false, automated: false,
-                                            config: setup, consent: .neutral))
-        #expect(!JettyBoardRules.mayBootSDK(purchasesVerified: true, isPro: true, automated: false,
-                                            config: setup, consent: .neutral))
-        #expect(!JettyBoardRules.mayBootSDK(purchasesVerified: true, isPro: false, automated: true,
-                                            config: setup, consent: .neutral))
-        #expect(!JettyBoardRules.mayBootSDK(purchasesVerified: true, isPro: false, automated: false,
-                                            config: nil, consent: .neutral))
-        #expect(!JettyBoardRules.mayBootSDK(purchasesVerified: true, isPro: false, automated: false,
-                                            config: setup, consent: nil))
+    @Test func networkWakesOnlyWhenEverythingHolds() {
+        #expect(JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
+                                               setup: setup, noticeSeen: true))
+        #expect(!JettyBoardRules.canWakeNetwork(storeChecked: false, paid: false, underTest: false,
+                                                setup: setup, noticeSeen: true))
+        #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: true, underTest: false,
+                                                setup: setup, noticeSeen: true))
+        #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: true,
+                                                setup: setup, noticeSeen: true))
+        #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
+                                                setup: nil, noticeSeen: true))
+        #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
+                                                setup: setup, noticeSeen: false))
     }
 
     @Test func slotRule() {
-        #expect(JettyBoardRules.reservesSlot(isPro: false, automated: false, canServe: true, dummy: false))
-        #expect(!JettyBoardRules.reservesSlot(isPro: true, automated: false, canServe: true, dummy: false))
-        #expect(!JettyBoardRules.reservesSlot(isPro: true, automated: true, canServe: false, dummy: true))
-        #expect(!JettyBoardRules.reservesSlot(isPro: false, automated: true, canServe: true, dummy: false))
-        #expect(!JettyBoardRules.reservesSlot(isPro: false, automated: false, canServe: false, dummy: false))
-        #expect(JettyBoardRules.reservesSlot(isPro: false, automated: true, canServe: false, dummy: true))
+        #expect(JettyBoardRules.holdsSlot(paid: false, underTest: false, servable: true, dummy: false))
+        #expect(!JettyBoardRules.holdsSlot(paid: true, underTest: false, servable: true, dummy: false))
+        #expect(!JettyBoardRules.holdsSlot(paid: true, underTest: true, servable: false, dummy: true))
+        #expect(!JettyBoardRules.holdsSlot(paid: false, underTest: true, servable: true, dummy: false))
+        #expect(!JettyBoardRules.holdsSlot(paid: false, underTest: false, servable: false, dummy: false))
+        #expect(JettyBoardRules.holdsSlot(paid: false, underTest: true, servable: false, dummy: true))
     }
 
-    @Test func trackingOnlyAfterYes() {
-        #expect(JettyBoardRules.mayAskTracking(consent: .personal, automated: false, isPro: false))
-        #expect(!JettyBoardRules.mayAskTracking(consent: .neutral, automated: false, isPro: false))
-        #expect(!JettyBoardRules.mayAskTracking(consent: .personal, automated: true, isPro: false))
-        #expect(!JettyBoardRules.mayAskTracking(consent: .personal, automated: false, isPro: true))
+    @Test func systemDialogWheneverIOSHasNotAskedYet() {
+        #expect(JettyBoardRules.showsSystemDialog(for: .open, underTest: false, paid: false))
+        #expect(!JettyBoardRules.showsSystemDialog(for: .allowed, underTest: false, paid: false))
+        #expect(!JettyBoardRules.showsSystemDialog(for: .declined, underTest: false, paid: false))
+        #expect(!JettyBoardRules.showsSystemDialog(for: .open, underTest: true, paid: false))
+        #expect(!JettyBoardRules.showsSystemDialog(for: .open, underTest: false, paid: true))
+    }
+
+    @Test func matchedAdsOnlyWhenIOSAllows() {
+        #expect(JettyBoardRules.matchedAds(.allowed))
+        #expect(!JettyBoardRules.matchedAds(.declined))
+        #expect(!JettyBoardRules.matchedAds(.open))
     }
 
     @Test func automationFlagsAreRecognised() {
@@ -116,58 +133,88 @@ struct JettyBoardKeeperTests {
 
     private func keeper(_ source: RecordingAdSource?, store: UserDefaults,
                         config: JettyBoardSetup?? = .none, automated: Bool = false,
-                        onTracking: @escaping @MainActor () async -> Void = {}) -> JettyBoardKeeper {
-        JettyBoardKeeper(config: config ?? setup, automated: automated, store: store,
-                         feed: source, requestTracking: onTracking)
+                        ios given: FakeTracking? = nil) -> JettyBoardKeeper {
+        let ios = given ?? FakeTracking()
+        return JettyBoardKeeper(config: config ?? setup, automated: automated, store: store,
+                         feed: source,
+                         readTracking: { ios.answer },
+                         requestTracking: { ios.ask() })
     }
 
     @Test func nothingBeforePurchaseCheck() async {
         let source = RecordingAdSource()
         let board = keeper(source, store: freshStore())
         #expect(board.slot == .none)
-        await board.answer(.neutral)
-        #expect(source.bootedKeys.isEmpty)
+        await board.continueFromNotice()
+        #expect(source.startedKeys.isEmpty)
         #expect(board.slot == .none)
+        #expect(!board.noticeSeen)
     }
 
-    @Test func freeUserGetsQuestionThenBanner() async {
+    @Test func noticeThenSystemDialogThenBanner() async {
+        let ios = FakeTracking(reply: .declined)
         let source = RecordingAdSource()
-        let board = keeper(source, store: freshStore())
+        let board = keeper(source, store: freshStore(), ios: ios)
         await board.purchasesVerified(isPro: false)
-        #expect(board.slot == .question)
-        #expect(source.bootedKeys.isEmpty)
-        await board.answer(.neutral)
-        #expect(source.bootedKeys == ["key1"])
-        #expect(source.bootedPersonal == [false])
+        #expect(board.slot == .notice)
+        #expect(source.startedKeys.isEmpty)
+        #expect(ios.asked == 0)
+        await board.continueFromNotice()
+        // Nach „Weiter“ fragt immer iOS — Fangbuch selbst bietet keine Wahl.
+        #expect(ios.asked == 1)
+        #expect(source.startedKeys == ["key1"])
+        #expect(source.startedMatched == [false])
         #expect(board.slot == .live(unitID: "unit1"))
     }
 
-    @Test func trackingPromptOnlyAfterYes() async {
-        let prompts = PromptCounter()
+    @Test func matchedAdsOnlyAfterIOSAllows() async {
+        let ios = FakeTracking(reply: .allowed)
         let source = RecordingAdSource()
-        let board = keeper(source, store: freshStore(), onTracking: { prompts.hit() })
+        let board = keeper(source, store: freshStore(), ios: ios)
         await board.purchasesVerified(isPro: false)
-        await board.answer(.neutral)
-        #expect(prompts.count == 0)
-        await board.answer(.personal)
-        #expect(prompts.count == 1)
-        // SDK läuft schon: nur die Einwilligung wird nachgereicht, kein zweiter Start.
-        #expect(source.bootedKeys.count == 1)
-        #expect(source.consentUpdates == [true])
+        await board.continueFromNotice()
+        #expect(ios.asked == 1)
+        #expect(source.startedMatched == [true])
+        #expect(board.tracking == .allowed)
+    }
+
+    @Test func noSecondDialogWhenIOSAlreadyDecided() async {
+        let ios = FakeTracking(start: .declined)
+        let source = RecordingAdSource()
+        let board = keeper(source, store: freshStore(), ios: ios)
+        await board.purchasesVerified(isPro: false)
+        await board.continueFromNotice()
+        #expect(ios.asked == 0)
+        #expect(source.startedMatched == [false])
+    }
+
+    @Test func changeInIOSSettingsReachesRunningSdk() async {
+        let ios = FakeTracking(reply: .declined)
+        let source = RecordingAdSource()
+        let board = keeper(source, store: freshStore(), ios: ios)
+        await board.purchasesVerified(isPro: false)
+        await board.continueFromNotice()
+        ios.answer = .allowed
+        board.appBecameActive()
+        #expect(board.tracking == .allowed)
+        #expect(source.signalUpdates == [true])
+        #expect(source.startedKeys.count == 1)
+        board.appBecameActive()
+        #expect(source.signalUpdates == [true])
     }
 
     @Test func proNeverBoots() async {
+        let ios = FakeTracking(reply: .allowed)
         let source = RecordingAdSource()
         let store = freshStore()
-        store.set(JettyConsent.personal.rawValue, forKey: JettyBoardKeeper.consentKey)
-        let prompts = PromptCounter()
-        let board = keeper(source, store: store, onTracking: { prompts.hit() })
+        store.set(true, forKey: JettyBoardKeeper.noticeKey)
+        let board = keeper(source, store: store, ios: ios)
         await board.purchasesVerified(isPro: true)
-        await board.answer(.personal)
+        await board.continueFromNotice()
         #expect(board.slot == .none)
-        #expect(!board.offersConsentSetting)
-        #expect(source.bootedKeys.isEmpty)
-        #expect(prompts.count == 0)
+        #expect(!board.offersAdSettings)
+        #expect(source.startedKeys.isEmpty)
+        #expect(ios.asked == 0)
     }
 
     @Test func purchaseOrRestoreClearsSlotAndNextLaunchStaysQuiet() async {
@@ -175,49 +222,51 @@ struct JettyBoardKeeperTests {
         let first = RecordingAdSource()
         let board = keeper(first, store: store)
         await board.purchasesVerified(isPro: false)
-        await board.answer(.neutral)
+        await board.continueFromNotice()
         #expect(board.slot == .live(unitID: "unit1"))
         await board.proStatusChanged(true)
         #expect(board.slot == .none)
-        #expect(!board.offersConsentSetting)
+        #expect(!board.offersAdSettings)
 
-        // Nächster Start als Käufer: Antwort liegt gespeichert vor, trotzdem kein SDK-Start.
+        // Nächster Start als Käufer: Hinweis war gesehen, trotzdem kein SDK-Start.
         let second = RecordingAdSource()
         let relaunch = keeper(second, store: store)
         await relaunch.purchasesVerified(isPro: true)
         #expect(relaunch.slot == .none)
-        #expect(second.bootedKeys.isEmpty)
+        #expect(second.startedKeys.isEmpty)
     }
 
-    @Test func savedAnswerSkipsQuestion() async {
+    @Test func seenNoticeSkipsStrip() async {
         let store = freshStore()
-        store.set(JettyConsent.neutral.rawValue, forKey: JettyBoardKeeper.consentKey)
+        store.set(true, forKey: JettyBoardKeeper.noticeKey)
         let source = RecordingAdSource()
         let board = keeper(source, store: store)
         await board.purchasesVerified(isPro: false)
         #expect(board.slot == .live(unitID: "unit1"))
-        #expect(source.bootedKeys == ["key1"])
+        #expect(source.startedKeys == ["key1"])
     }
 
     @Test func failedBootHidesSlotWithoutRetryLoop() async {
         let source = RecordingAdSource()
-        source.bootResult = false
+        source.startResult = false
         let board = keeper(source, store: freshStore())
         await board.purchasesVerified(isPro: false)
-        await board.answer(.neutral)
+        await board.continueFromNotice()
         #expect(board.slot == .none)
         await board.proStatusChanged(false)
-        await board.answer(.personal)
-        #expect(source.bootedKeys.count == 1)
+        await board.continueFromNotice()
+        #expect(source.startedKeys.count == 1)
     }
 
     @Test func automationNeverShowsOrBoots() async {
+        let ios = FakeTracking(reply: .allowed)
         let source = RecordingAdSource()
-        let board = keeper(source, store: freshStore(), automated: true)
+        let board = keeper(source, store: freshStore(), automated: true, ios: ios)
         await board.purchasesVerified(isPro: false)
-        await board.answer(.personal)
+        await board.continueFromNotice()
         #expect(board.slot == .none)
-        #expect(source.bootedKeys.isEmpty)
+        #expect(source.startedKeys.isEmpty)
+        #expect(ios.asked == 0)
     }
 
     @Test func missingSetupOrSdkMeansAdFree() async {
@@ -225,23 +274,25 @@ struct JettyBoardKeeperTests {
         await noSetup.purchasesVerified(isPro: false)
         #expect(noSetup.slot == .none)
 
-        let noSdk = JettyBoardKeeper(config: setup, automated: false, store: freshStore(),
-                                     feed: nil, requestTracking: {})
+        let noSdk = keeper(nil, store: freshStore())
         await noSdk.purchasesVerified(isPro: false)
         #expect(noSdk.slot == .none)
-        #expect(!noSdk.offersConsentSetting)
+        #expect(!noSdk.offersAdSettings)
     }
 
-    @Test func dummyModeShowsSpaceWithoutSdkButNotForPro() async {
+    @Test func dummyModeShowsSpaceWithoutSdkOrDialogButNotForPro() async {
+        let ios = FakeTracking(reply: .allowed)
         let free = JettyBoardKeeper(config: setup, automated: true, dummy: true, store: freshStore(),
-                                    feed: nil, requestTracking: {})
+                                    feed: nil, readTracking: { ios.answer }, requestTracking: { ios.ask() })
         await free.purchasesVerified(isPro: false)
-        #expect(free.slot == .question)
-        await free.answer(.neutral)
+        #expect(free.slot == .notice)
+        await free.continueFromNotice()
         #expect(free.slot == .dummy)
+        #expect(ios.asked == 0)
 
         let pro = JettyBoardKeeper(config: setup, automated: true, dummy: true, forcedPro: true,
-                                   store: freshStore(), feed: nil, requestTracking: {})
+                                   store: freshStore(), feed: nil,
+                                   readTracking: { .open }, requestTracking: {})
         await pro.purchasesVerified(isPro: false)
         #expect(pro.slot == .none)
     }
@@ -253,13 +304,13 @@ struct JettyBoardKeeperTests {
         #expect(live.slot == .none)
     }
 
-    @Test func onlyAppKeyAndConsentReachTheSdk() async {
+    @Test func onlyAppKeyAndMatchedFlagReachTheSdk() async {
         // Fang-/Gewässer-/Standortdaten haben keinen Weg ins SDK: die Schnittstelle kennt nur diese zwei Werte.
         let source = RecordingAdSource()
-        let board = keeper(source, store: freshStore())
+        let board = keeper(source, store: freshStore(), ios: FakeTracking(reply: .allowed))
         await board.purchasesVerified(isPro: false)
-        await board.answer(.personal)
-        #expect(source.bootedKeys == ["key1"])
-        #expect(source.bootedPersonal == [true])
+        await board.continueFromNotice()
+        #expect(source.startedKeys == ["key1"])
+        #expect(source.startedMatched == [true])
     }
 }

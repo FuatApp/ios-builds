@@ -5,7 +5,8 @@
     <!-- Ab 1.2: Gratisversion zeigt ein 320x50-Banner über Unity LevelPlay 9.5.0 (Netzwerk ironSource Ads).
          Was das SDK laut Unity-Angaben für Apples Datenschutz-Fragebogen erhebt, steht unten, jeweils
          für Werbung Dritter und nicht mit der Identität verknüpft. Die Geräte-Werbe-ID gilt als Tracking
-         und fließt nur nach „Ja, erlauben" in Fangbuch UND der ATT-Freigabe von iOS.
+         und fließt nur nach der ATT-Freigabe von iOS (Dialog nach „Weiter“ am Werbehinweis).
+         Grobe Region (aus der IP) sowie Absturz-/Diagnosedaten erhebt das SDK selbst (Stand 15.12.2026).
          Fangbuch selbst sendet nichts: Fänge, Gewässer, Ausflüge, Regeln und Fotos bleiben lokal in
          SwiftData, einen Standort nutzt die App nicht. Käufe laufen über StoreKit 2 direkt mit Apple.
          Fangbuch Pro: das SDK wird nie initialisiert. -->
@@ -66,6 +67,42 @@
                 <string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
             </array>
         </dict>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeCrashData</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeOtherDiagnosticData</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+            </array>
+        </dict>
     </array>
     <key>NSPrivacyAccessedAPITypes</key>
     <array>
@@ -81,7 +118,7 @@
         </dict>
         <dict>
             <!-- UserDefaults (@AppStorage: Onboarding-Flag, Angler/Verein-Kopfdaten,
-                 zuletzt gewähltes Gewässer, Antwort auf die Werbe-Frage). Keine App Group. -->
+                 zuletzt gewähltes Gewässer, Werbehinweis gesehen). Keine App Group. -->
             <key>NSPrivacyAccessedAPIType</key>
             <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
             <key>NSPrivacyAccessedAPITypeReasons</key>

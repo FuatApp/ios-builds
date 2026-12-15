@@ -1,5 +1,5 @@
 #if canImport(IronSource)
-import IronSource
+@preconcurrency import IronSource
 import SwiftUI
 import UIKit
 
@@ -10,12 +10,12 @@ import UIKit
 final class LevelPlayJettySource: JettyAdSource {
     private var booted = false
 
-    func boot(appKey: String, personal: Bool) async -> Bool {
+    func start(key: String, matched: Bool) async -> Bool {
         if booted { return true }
         // Datenschutz-Signale vor der Initialisierung setzen. Fangbuch ist keine Kinder-App.
         LPMPrivacySettings.setCOPPA(false)
-        applyConsent(personal: personal)
-        let request = LPMInitRequestBuilder(appKey: appKey).build()
+        updateSignals(matched: matched)
+        let request = LPMInitRequestBuilder(appKey: key).build()
         let ok = await withCheckedContinuation { (done: CheckedContinuation<Bool, Never>) in
             // @Sendable: der Callback kann von einem Hintergrund-Thread kommen; ohne die Markierung
             // würde Swift 6 ihn dem MainActor zuordnen und zur Laufzeit abbrechen.
@@ -27,10 +27,11 @@ final class LevelPlayJettySource: JettyAdSource {
         return ok
     }
 
-    /// DSGVO-Einwilligung nur bei „Ja"; ohne Ja gilt für CCPA „nicht verkaufen".
-    func applyConsent(personal: Bool) {
-        LPMPrivacySettings.setGDPRConsent(personal)
-        LPMPrivacySettings.setCCPA(!personal)
+    /// Einwilligung für passende Werbung nur, wenn iOS (ATT) „erlaubt“ meldet;
+    /// sonst gilt für CCPA „nicht verkaufen“.
+    func updateSignals(matched: Bool) {
+        LPMPrivacySettings.setGDPRConsent(matched)
+        LPMPrivacySettings.setCCPA(!matched)
     }
 }
 

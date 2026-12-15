@@ -5,14 +5,20 @@ import Foundation
 //
 // Was das Werbe-SDK NIE bekommt: Fänge, Gewässer, Ausflüge, Regeln, Fotos, Angler-/Vereinsdaten.
 // Fangbuch nutzt keinen Standort. Die Schnittstelle `JettyAdSource` nimmt nur den appKey und
-// das Einwilligungs-Flag entgegen; es gibt schlicht keinen Weg, App-Daten durchzureichen.
+// ein Ja/Nein für passende Werbung entgegen; es gibt schlicht keinen Weg, App-Daten durchzureichen.
+//
+// Ab Build 7: Fangbuch stellt KEINE eigene Ja/Nein-Frage mehr. Am Werbeplatz steht ein Hinweis
+// mit einem einzigen Knopf „Weiter“; danach entscheidet allein der iOS-Dialog
+// (App-Tracking-Transparenz). Passende Werbung gibt es nur, wenn iOS „erlaubt“ meldet.
 
-/// Antwort auf „Darf der Werbepartner Geräte-Kennungen nutzen?".
-enum JettyConsent: String, CaseIterable, Sendable {
-    /// Ja: personalisierte Werbung, danach fragt iOS per App-Tracking-Transparenz.
-    case personal
-    /// Nein: neutrale Werbung ohne Kennungen, kein ATT-Dialog.
-    case neutral
+/// Was iOS zur App-Tracking-Transparenz für Fangbuch gerade meldet.
+enum JettyTrackingAnswer: Sendable, Equatable {
+    /// iOS hat noch nicht gefragt.
+    case open
+    /// Erlaubt — der Werbepartner darf die Werbe-ID nutzen.
+    case allowed
+    /// Abgelehnt oder durch Gerät/Profil gesperrt — nur neutrale Werbung.
+    case declined
 }
 
 /// Banner-Einrichtung aus der Info.plist:
@@ -30,10 +36,10 @@ struct JettyBoardSetup: Equatable, Sendable {
     let unitID: String
 
     init?(provider: Any?, appKey: Any?, unitID: Any?) {
-        guard let name = JettyBoardRules.usable(provider),
+        guard let name = JettyBoardRules.plistValue(provider),
               name.lowercased() == Self.supportedProvider,
-              let key = JettyBoardRules.usable(appKey),
-              let unit = JettyBoardRules.usable(unitID) else { return nil }
+              let key = JettyBoardRules.plistValue(appKey),
+              let unit = JettyBoardRules.plistValue(unitID) else { return nil }
         self.appKey = key
         self.unitID = unit
     }
@@ -53,9 +59,9 @@ enum JettyBoardRules {
     /// UI-Test: App verhält sich wie gekauft (wirkt nur zusammen mit `-uitest`).
     static let proArgument = "-fbProUnlocked"
 
-    /// Ein Info.plist-Wert ist nur brauchbar, wenn er getrimmt nicht leer ist, keine
+    /// Ein Info.plist-Wert zählt nur, wenn er getrimmt nicht leer ist, keine
     /// unaufgelöste Build-Variable `$(…)` und kein Platzhalter.
-    static func usable(_ raw: Any?) -> String? {
+    static func plistValue(_ raw: Any?) -> String? {
         guard let text = (raw as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
               !text.isEmpty, !text.hasPrefix("$(") else { return nil }
         let folded = text.lowercased()
@@ -78,22 +84,28 @@ enum JettyBoardRules {
         arguments.contains("-uitest") && arguments.contains(proArgument)
     }
 
-    /// Die harte Regel für den SDK-Start. Alle Bedingungen müssen gleichzeitig gelten:
-    /// Käufe geprüft, kein Pro, keine Automation, vollständige Einrichtung, Frage beantwortet.
-    static func mayBootSDK(purchasesVerified: Bool, isPro: Bool, automated: Bool,
-                           config: JettyBoardSetup?, consent: JettyConsent?) -> Bool {
-        purchasesVerified && !isPro && !automated && config != nil && consent != nil
+    /// Wann das Werbenetz aufwachen darf. Alles muss gleichzeitig gelten:
+    /// Käufe geprüft, kein Pro, keine Automation, vollständige Einrichtung, Hinweis gesehen.
+    static func canWakeNetwork(storeChecked: Bool, paid: Bool, underTest: Bool,
+                               setup: JettyBoardSetup?, noticeSeen: Bool) -> Bool {
+        storeChecked && !paid && !underTest && setup != nil && noticeSeen
     }
 
-    /// Ob überhaupt ein Werbeplatz (Frage oder Banner) existiert.
-    static func reservesSlot(isPro: Bool, automated: Bool, canServe: Bool, dummy: Bool) -> Bool {
-        guard !isPro else { return false }
+    /// Ob überhaupt ein Werbeplatz (Hinweis oder Banner) existiert.
+    static func holdsSlot(paid: Bool, underTest: Bool, servable: Bool, dummy: Bool) -> Bool {
+        guard !paid else { return false }
         if dummy { return true }
-        return canServe && !automated
+        return servable && !underTest
     }
 
-    /// ATT nur nach einem „Ja", nie in Automation, nie für Pro.
-    static func mayAskTracking(consent: JettyConsent, automated: Bool, isPro: Bool) -> Bool {
-        consent == .personal && !automated && !isPro
+    /// Der iOS-Dialog kommt nach „Weiter“ immer, solange iOS noch nicht gefragt hat —
+    /// nie in Automation, nie für Pro.
+    static func showsSystemDialog(for answer: JettyTrackingAnswer, underTest: Bool, paid: Bool) -> Bool {
+        answer == .open && !underTest && !paid
+    }
+
+    /// Passende (personalisierte) Werbung ausschließlich bei „erlaubt“ von iOS.
+    static func matchedAds(_ answer: JettyTrackingAnswer) -> Bool {
+        answer == .allowed
     }
 }

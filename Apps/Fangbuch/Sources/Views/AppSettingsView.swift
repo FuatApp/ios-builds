@@ -10,6 +10,7 @@ struct AppSettingsView: View {
     @Environment(SubscriptionManager.self) private var subs
     @Environment(JettyBoardKeeper.self) private var jetty
     @Environment(\.modelContext) private var context
+    @Environment(\.openURL) private var openURL
     @Query private var catches: [Catch]
     @Query private var waters: [Water]
     @Query private var trips: [Trip]
@@ -44,11 +45,22 @@ struct AppSettingsView: View {
 
                 backupSection
 
-                // Nur Gratisversion mit Werbeplatz: Wahl jederzeit änderbar (DSGVO-Widerruf).
-                if jetty.offersConsentSetting {
+                // Nur Gratisversion mit Werbeplatz: zeigt die iOS-Entscheidung (ATT) und führt zum
+                // Ändern in die iOS-Einstellungen. Fangbuch hat keinen eigenen Schalter dafür.
+                if jetty.offersAdSettings {
                     Section {
-                        Toggle("jetty.settings.personal", isOn: personalAdsBinding)
-                            .accessibilityIdentifier("jetty.settings.personal")
+                        LabeledContent("jetty.settings.tracking") {
+                            Text(trackingLabel)
+                        }
+                        .accessibilityIdentifier("jetty.settings.tracking")
+                        Button {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        } label: {
+                            Label("jetty.settings.open", systemImage: "gear")
+                        }
+                        .accessibilityIdentifier("jetty.settings.open")
                     } header: {
                         Text("jetty.settings.section")
                     } footer: {
@@ -111,11 +123,12 @@ struct AppSettingsView: View {
         }
     }
 
-    private var personalAdsBinding: Binding<Bool> {
-        Binding(
-            get: { jetty.consent == .personal },
-            set: { wanted in Task { await jetty.answer(wanted ? .personal : .neutral) } }
-        )
+    private var trackingLabel: LocalizedStringKey {
+        switch jetty.tracking {
+        case .allowed: "jetty.settings.tracking.allowed"
+        case .declined: "jetty.settings.tracking.declined"
+        case .open: "jetty.settings.tracking.open"
+        }
     }
 
     // MARK: - Backup (B5, Free)

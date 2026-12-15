@@ -25,7 +25,7 @@ Compliance-Versprechen je Bundesland.
 ```
 Dein Fangbuch gehört dir — nicht einer Cloud.
 
-Fangbuch ist das Angeltagebuch für Vereinsangler: jeden Fang offline am Wasser festhalten, wissen, was wo beißt — und am Jahresende die Fangliste für den Gewässerwart als PDF exportieren. Kein Konto, kein Server, keine Community. Dein Fangbuch bleibt auf deinem iPhone.
+Fangbuch ist das Angeltagebuch für Vereinsangler: jeden Fang offline am Wasser festhalten, wissen, was wo beißt — und am Jahresende die Fangliste für den Gewässerwart als PDF exportieren. Kein Konto, kein Fangbuch-Server, keine Community. Dein Fangbuch bleibt auf deinem iPhone.
 
 IN 30 SEKUNDEN ERFASST
 • Fischart, Anzahl, Länge und Gewicht — mit Schnellauswahl für die häufigsten Arten
@@ -66,7 +66,7 @@ Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes
 ```
 Fangbuch bleibt gratis — mit einem kleinen Banner:
 • Die Gratisversion zeigt unter Fangliste und Statistik ein dezentes Werbebanner
-• Du entscheidest beim ersten Mal, ob der Werbepartner die Werbe-ID deines Geräts nutzen darf; änderbar unter Einstellungen
+• Ob der Werbepartner die Werbe-ID deines Geräts nutzen darf, entscheidest du im iOS-Dialog; änderbar in den iOS-Einstellungen
 • Deine Fänge, Gewässer und Fotos bleiben auf deinem iPhone und werden nie weitergegeben
 • Fangbuch Pro ist komplett werbefrei
 Petri Heil!
@@ -95,7 +95,7 @@ Petri Heil — wir freuen uns über dein Feedback!
 
 ## 🇬🇧 English
 
-**App Name** (≤30): `Catch Log: Fishing Journal` (26)
+**App Name** (≤30): `Catch Log – Fishing Diary` (25)
 
 **Subtitle** (≤30): `Carp, pike, trout & bass diary` (30)
 
@@ -109,7 +109,7 @@ Petri Heil — wir freuen uns über dein Feedback!
 ```
 Your catch log belongs to you — not to a cloud.
 
-Fangbuch is the fishing diary for club anglers: log every catch offline at the water, learn what bites where — and export your annual catch report as a PDF for your club at the end of the season. No account, no server, no social feed. Your log stays on your iPhone.
+Fangbuch is the fishing diary for club anglers: log every catch offline at the water, learn what bites where — and export your annual catch report as a PDF for your club at the end of the season. No account, no Fangbuch server, no social feed. Your log stays on your iPhone.
 
 LOGGED IN 30 SECONDS
 • Species, count, length and weight — with quick-pick chips for common species
@@ -150,7 +150,7 @@ Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/st
 ```
 Fangbuch stays free — with one small banner:
 • The free version now shows a discreet ad banner below your catch list and statistics
-• The first time, you decide whether the ad partner may use your device's ad identifier; change it anytime in Settings
+• Whether the ad partner may use your device's ad identifier is up to you in the iOS prompt; change it anytime in iOS Settings
 • Your catches, waters and photos stay on your iPhone and are never shared
 • Fangbuch Pro has no ads at all
 Tight lines!
@@ -182,7 +182,7 @@ Tight lines — we'd love your feedback!
 ```
 Version 1.2 adds a single 320x50 banner ad (Unity LevelPlay SDK 9.5.0, network: ironSource Ads) to the FREE version only. It appears at the bottom of the Catches list and the Statistics tab. There are no ads in onboarding, on the paywall, during purchase, in any sheet, or in Settings.
 
-Before the ad SDK starts, the app shows an in-app question in the banner space: "Yes, allow" (personalized ads) or "No, keep it neutral". The App Tracking Transparency prompt is shown ONLY after "Yes, allow". The choice can be changed anytime in Settings > "Ads in the free version" > "Personalized ads".
+Before the ad SDK starts, the banner space shows a short informational note with a single "Continue" button (no choice is offered in the app). Tapping it always shows the system App Tracking Transparency prompt if iOS has not asked yet. Personalized ads are used only if ATT is "Allow"; otherwise the SDK serves non-personalized ads. Settings > "Ads in the free version" shows the current ATT status and links to iOS Settings to change it. NSAllowsArbitraryLoads is set because the LevelPlay documentation requires it for ad creatives served over HTTP; Fangbuch itself loads nothing from the network.
 
 Fangbuch Pro subscribers (monthly or yearly), including after Restore Purchases, never see ads: the ad SDK is not initialized for them. Entitlements are checked with StoreKit 2 before the SDK may start.
 

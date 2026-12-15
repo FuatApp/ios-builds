@@ -3,4 +3,4 @@
 /* Localized system-permission texts (EN) — camera only after explicit user choice (§7) */
 "NSCameraUsageDescription" = "Fangbuch uses the camera only to take a photo of your catch.";
 /* App Tracking Transparency — asked only after "Yes, allow" in the free version */
-"NSUserTrackingUsageDescription" = "Only for the banner in the free version, and only if you said yes in Fangbuch: lets the ad partner use this device's ad identifier. Your catches, waters and photos are never shared. Fangbuch Pro has no ads.";
+"NSUserTrackingUsageDescription" = "Only for the banner in the free version: lets the ad partner use this device's ad identifier to show more relevant ads. Your catches, waters and photos are never shared. Fangbuch Pro has no ads.";

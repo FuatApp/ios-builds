@@ -37,7 +37,7 @@ targets:
       properties:
         CFBundleDisplayName: Fangbuch
         CFBundleShortVersionString: "1.2"
-        CFBundleVersion: "6"
+        CFBundleVersion: "7"
         UILaunchScreen: {}
         # Pflicht für den App-Store-Upload (Fehler 90713), da das Info.plist statisch ist.
         CFBundleIconName: AppIcon
@@ -51,8 +51,8 @@ targets:
         FBJettyAds: "levelplay"
         FBJettyAdsKey: "2987eb13d"
         FBJettyAdsUnit: "hh696cja2ktcxnwx"
-        # ATT erscheint nur nach "Ja, erlauben" am Werbeplatz (JettyBoardKeeper.answer). DE in InfoPlist.strings.
-        NSUserTrackingUsageDescription: "Only for the banner in the free version, and only if you said yes in Fangbuch: lets the ad partner use this device's ad identifier. Your catches, waters and photos are never shared. Fangbuch Pro has no ads."
+        # ATT erscheint nach "Weiter" am Werbehinweis (JettyBoardKeeper.continueFromNotice), sofern iOS noch nicht gefragt hat. DE in InfoPlist.strings.
+        NSUserTrackingUsageDescription: "Only for the banner in the free version: lets the ad partner use this device's ad identifier to show more relevant ads. Your catches, waters and photos are never shared. Fangbuch Pro has no ads."
         # LevelPlay-Doku: Werbemittel kommen teils ueber HTTP. Fangbuch selbst laedt nichts aus dem Netz.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
@@ -63,7 +63,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.fangbuch
         MARKETING_VERSION: "1.2"
-        CURRENT_PROJECT_VERSION: "6"
+        CURRENT_PROJECT_VERSION: "7"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"

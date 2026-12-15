@@ -5,22 +5,23 @@ import StoreKit
 import AppTrackingTransparency
 #endif
 
-/// Verbindung zum Werbe-SDK. Bewusst nur appKey + Einwilligung: Fang-, Gewässer- oder
-/// Standortdaten können über diese Schnittstelle gar nicht ans SDK gelangen.
+/// Verbindung zum Werbe-SDK. Bewusst nur appKey + „passende Werbung ja/nein“: Fang-, Gewässer-
+/// oder Standortdaten können über diese Schnittstelle gar nicht ans SDK gelangen.
 @MainActor
 protocol JettyAdSource: AnyObject {
     /// Initialisiert das SDK einmalig. `true` = bereit für Banner.
-    func boot(appKey: String, personal: Bool) async -> Bool
-    /// Einwilligung nachträglich ändern (Schalter in den Einstellungen).
-    func applyConsent(personal: Bool)
+    func start(key: String, matched: Bool) async -> Bool
+    /// iOS-Entscheidung hat sich geändert (z. B. in den iOS-Einstellungen).
+    func updateSignals(matched: Bool)
 }
 
 /// Steuert den Werbeplatz der Gratisversion.
 ///
 /// Reihenfolge, die nie umgangen wird:
 ///  1. `purchasesVerified(isPro:)` — erst wenn StoreKit geantwortet hat, gibt es überhaupt einen Platz.
-///  2. Gratisnutzer sieht die Frage am Werbeplatz; erst die Antwort erlaubt den SDK-Start.
-///  3. ATT nur nach „Ja".
+///  2. Gratisnutzer sieht am Werbeplatz einen Hinweis mit nur einem Knopf „Weiter“.
+///  3. Danach fragt iOS (ATT), sofern noch offen. Passende Werbung nur bei „erlaubt“.
+///  4. Erst dann startet das SDK.
 /// Pro (auch nach Wiederherstellen) räumt den Platz sofort; beim nächsten Start bootet nichts.
 @MainActor
 @Observable
@@ -28,8 +29,8 @@ final class JettyBoardKeeper {
     enum Slot: Equatable {
         /// Nichts anzeigen (Pro, keine Einrichtung, Automation, Käufe ungeprüft, SDK-Fehler).
         case none
-        /// Die Einwilligungsfrage steht dort, wo später das Banner sitzt.
-        case question
+        /// Hinweis mit „Weiter“ dort, wo später das Banner sitzt.
+        case notice
         /// SDK bootet; Platz wird freigehalten.
         case pending
         /// Banner für diese Unit laden.
@@ -38,12 +39,13 @@ final class JettyBoardKeeper {
         case dummy
     }
 
-    private enum BootState { case idle, running, ready, failed }
+    private enum NetState { case asleep, waking, awake, broken }
 
-    static let consentKey = "fangbuch.jetty.consent"
+    static let noticeKey = "fangbuch.jetty.noticeSeen"
 
     private(set) var slot: Slot = .none
-    private(set) var consent: JettyConsent?
+    private(set) var noticeSeen: Bool
+    private(set) var tracking: JettyTrackingAnswer
 
     let config: JettyBoardSetup?
     private let automated: Bool
@@ -51,11 +53,12 @@ final class JettyBoardKeeper {
     private let forcedPro: Bool
     private let store: UserDefaults
     private let feed: JettyAdSource?
+    private let readTracking: @MainActor () -> JettyTrackingAnswer
     private let requestTracking: @MainActor () async -> Void
 
     private var verified = false
     private var isPro = false
-    @ObservationIgnored private var bootState: BootState = .idle
+    @ObservationIgnored private var net: NetState = .asleep
 
     init(config: JettyBoardSetup?,
          automated: Bool,
@@ -63,6 +66,7 @@ final class JettyBoardKeeper {
          forcedPro: Bool = false,
          store: UserDefaults,
          feed: JettyAdSource?,
+         readTracking: @escaping @MainActor () -> JettyTrackingAnswer,
          requestTracking: @escaping @MainActor () async -> Void) {
         self.config = config
         self.automated = automated
@@ -70,8 +74,10 @@ final class JettyBoardKeeper {
         self.forcedPro = forcedPro
         self.store = store
         self.feed = feed
+        self.readTracking = readTracking
         self.requestTracking = requestTracking
-        self.consent = store.string(forKey: Self.consentKey).flatMap(JettyConsent.init(rawValue:))
+        self.noticeSeen = store.bool(forKey: Self.noticeKey)
+        self.tracking = readTracking()
     }
 
     /// Echte App: Einrichtung aus der Info.plist, LevelPlay nur, wenn das Paket gelinkt ist
@@ -85,16 +91,33 @@ final class JettyBoardKeeper {
         #endif
         var store = UserDefaults.standard
         if automated, let volatile = UserDefaults(suiteName: "fangbuch.jetty.automation") {
-            volatile.removeObject(forKey: consentKey)
+            volatile.removeObject(forKey: noticeKey)
             store = volatile
         }
+        // Tests und Screenshot-Läufe fragen iOS nie; dort gilt „noch nicht gefragt“.
+        let reader: @MainActor () -> JettyTrackingAnswer = automated
+            ? { JettyTrackingAnswer.open }
+            : { JettyBoardKeeper.systemTrackingAnswer() }
         return JettyBoardKeeper(config: JettyBoardSetup(infoPlist: Bundle.main.infoDictionary),
-                           automated: automated,
-                           dummy: JettyBoardRules.wantsDummy(arguments: arguments),
-                           forcedPro: JettyBoardRules.forcesPro(arguments: arguments),
-                           store: store,
-                           feed: feed,
-                           requestTracking: JettyBoardKeeper.systemTrackingPrompt)
+                                automated: automated,
+                                dummy: JettyBoardRules.wantsDummy(arguments: arguments),
+                                forcedPro: JettyBoardRules.forcesPro(arguments: arguments),
+                                store: store,
+                                feed: feed,
+                                readTracking: reader,
+                                requestTracking: JettyBoardKeeper.systemTrackingPrompt)
+    }
+
+    private static func systemTrackingAnswer() -> JettyTrackingAnswer {
+        #if canImport(AppTrackingTransparency)
+        switch ATTrackingManager.trackingAuthorizationStatus {
+        case .authorized: return .allowed
+        case .notDetermined: return .open
+        default: return .declined
+        }
+        #else
+        return .declined
+        #endif
     }
 
     private static func systemTrackingPrompt() async {
@@ -104,10 +127,10 @@ final class JettyBoardKeeper {
         #endif
     }
 
-    /// Ob die Einstellungen den Schalter „Personalisierte Werbung" zeigen.
-    var offersConsentSetting: Bool {
-        verified && JettyBoardRules.reservesSlot(isPro: isPro, automated: automated,
-                                               canServe: config != nil && feed != nil, dummy: dummy)
+    /// Ob die Einstellungen den Abschnitt „Werbung in der Gratisversion“ zeigen.
+    var offersAdSettings: Bool {
+        verified && JettyBoardRules.holdsSlot(paid: isPro, underTest: automated,
+                                              servable: config != nil && feed != nil, dummy: dummy)
     }
 
     // MARK: Ereignisse
@@ -125,50 +148,63 @@ final class JettyBoardKeeper {
         await settle()
     }
 
-    /// Antwort am Werbeplatz oder Schalter in den Einstellungen.
-    func answer(_ newConsent: JettyConsent) async {
-        consent = newConsent
-        store.set(newConsent.rawValue, forKey: Self.consentKey)
-        if JettyBoardRules.mayAskTracking(consent: newConsent, automated: automated || dummy, isPro: isPro) {
+    /// Einziger Knopf am Hinweis. Danach fragt iOS selbst, sofern es noch nicht gefragt hat.
+    func continueFromNotice() async {
+        guard offersAdSettings else { return }
+        noticeSeen = true
+        store.set(true, forKey: Self.noticeKey)
+        if JettyBoardRules.showsSystemDialog(for: tracking, underTest: automated || dummy, paid: isPro) {
             await requestTracking()
         }
-        if bootState == .ready { feed?.applyConsent(personal: newConsent == .personal) }
+        reloadTracking()
         await settle()
+    }
+
+    /// App wieder im Vordergrund: Die Entscheidung kann in den iOS-Einstellungen geändert worden sein.
+    func appBecameActive() {
+        reloadTracking()
+    }
+
+    private func reloadTracking() {
+        let now = readTracking()
+        guard now != tracking else { return }
+        tracking = now
+        if net == .awake { feed?.updateSignals(matched: JettyBoardRules.matchedAds(now)) }
     }
 
     // MARK: Zustand
 
     private func settle() async {
-        guard offersConsentSetting else {
+        guard offersAdSettings else {
             slot = .none
             return
         }
-        guard let consent else {
-            slot = .question
+        guard noticeSeen else {
+            slot = .notice
             return
         }
         if dummy {
             slot = .dummy
             return
         }
-        switch bootState {
-        case .ready:
+        switch net {
+        case .awake:
             if let config { slot = .live(unitID: config.unitID) }
-        case .failed:
+        case .broken:
             slot = .none
-        case .running:
+        case .waking:
             slot = .pending
-        case .idle:
-            guard JettyBoardRules.mayBootSDK(purchasesVerified: verified, isPro: isPro, automated: automated,
-                                           config: config, consent: consent),
+        case .asleep:
+            guard JettyBoardRules.canWakeNetwork(storeChecked: verified, paid: isPro, underTest: automated,
+                                                 setup: config, noticeSeen: noticeSeen),
                   let config, let feed else {
                 slot = .none
                 return
             }
-            bootState = .running
+            net = .waking
             slot = .pending
-            let ok = await feed.boot(appKey: config.appKey, personal: consent == .personal)
-            bootState = ok ? .ready : .failed
+            let ok = await feed.start(key: config.appKey, matched: JettyBoardRules.matchedAds(tracking))
+            net = ok ? .awake : .broken
             await settle()
         }
     }
