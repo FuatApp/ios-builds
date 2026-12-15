@@ -172,6 +172,19 @@ final class SmokeTests: XCTestCase {
         return app
     }
 
+    /// Sheet sicher schließen: `swipeDown()` scrollt in langen Sheets oft nur den Inhalt,
+    /// darum zusätzlich vom oberen Sheet-Rand nach unten ziehen, bis der Marker weg ist.
+    @MainActor
+    private func closeSheet(_ app: XCUIApplication, marker: XCUIElement) {
+        for _ in 0..<3 where marker.exists {
+            let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
+            let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98))
+            top.press(forDuration: 0.1, thenDragTo: bottom)
+            _ = marker.waitForNonExistence(timeout: 3)
+        }
+        XCTAssertFalse(marker.exists, "Sheet ließ sich nicht schließen.")
+    }
+
     @MainActor
     private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any)[id].firstMatch
@@ -194,7 +207,7 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Restore"].waitForExistence(timeout: 10), "Paywall erscheint nicht.")
         XCTAssertFalse(any(app, "jetty.banner").exists, "Werbeplatz trotz offener Paywall.")
         XCTAssertFalse(any(app, "jetty.strip").exists, "Werbehinweis trotz offener Paywall.")
-        app.swipeDown()
+        closeSheet(app, marker: app.buttons["Restore"])
 
         // Statistik zeigt den Platz ebenfalls; Einstellungen zeigen den iOS-Tracking-Stand.
         app.tabBars.buttons["Statistics"].tap()
