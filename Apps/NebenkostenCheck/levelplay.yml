@@ -1,0 +1,17 @@
+# Werbe-SDK fuer Nebenkosten-Check. Wird von project.yml nur eingebunden, wenn
+# NEBENKOSTENCHECK_LEVELPLAY=true ist (Release). XcodeGen fuehrt Abhaengigkeit und Settings
+# mit dem App-Target aus project.yml zusammen.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  NebenkostenCheck:
+    dependencies:
+      # Produkt UnityMediationSDK liefert das Swift-Modul IronSource (statisch gelinkt).
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Das statische SDK braucht -ObjC; SPM kann das Linker-Flag nicht selbst setzen.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

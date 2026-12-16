@@ -1,0 +1,114 @@
+name: NebenkostenCheck
+options:
+  bundleIdPrefix: de.appsjedewoche
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+
+packages:
+  StudioKit:
+    path: ../../StudioKit
+
+# Werbung der Gratisversion (ab 1.2): Unity LevelPlay 9.5.0, nur Banner. Das Paket steht in
+# levelplay.yml und wird NUR verlinkt, wenn NEBENKOSTENCHECK_LEVELPLAY=true (Release-Workflow,
+# generate.sh). CI- und Screenshot-Laeufe setzen false: dort ist kein Werbe-Code im Prozess.
+# Der Swift-Code fragt `#if canImport(IronSource)`; ohne Paket bleibt die App werbefrei.
+include:
+  - path: levelplay.yml
+    enable: ${NEBENKOSTENCHECK_LEVELPLAY}
+
+targets:
+  # ---------------------------------------------------------------- App
+  NebenkostenCheck:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Info.plist"
+      - Resources
+    dependencies:
+      - package: StudioKit
+        product: StudioKit
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Nebenkosten-Check
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "6"
+        UILaunchScreen: {}
+        # Pflicht für den App-Store-Upload (Fehler 90713), da das Info.plist statisch ist.
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
+        # VisionKit-Dokumentenscanner (Abrechnung scannen → Positionen vorbefüllen).
+        # EN-Basis; DE liegt in de.lproj/InfoPlist.strings.
+        NSCameraUsageDescription: "Nebenkosten-Check uses the camera to scan your utility bill so cost lines can be pre-filled for you."
+        # Werbe-Schalter (ab 1.2). NKWerbenetz = levelplay | off. "off", leer oder Platzhalter
+        # = werbefrei, kein SDK-Start (WerbeRegel.brauchbar). LevelPlay-App "Nebenkosten-Check"
+        # (iOS, Store-URL id6792398295, COPPA 0), per Platform-API angelegt 13.11.2026.
+        NKWerbenetz: "levelplay"
+        NKWerbenetzSchluessel: "2987e77b5"
+        NKWerbenetzBanner: "25g9y9bre155x63n"
+        # ATT erscheint nach der Aufklaerung am Werbeplatz ("Weiter"), sofern iOS noch nicht gefragt hat.
+        # EN-Basis; DE in de.lproj/InfoPlist.strings.
+        NSUserTrackingUsageDescription: "Only for the banner in the free version: your advertising ID lets Unity LevelPlay show more relevant ads. Without it, ads stay neutral. Your bills stay on your iPhone. Pro has no ads."
+        # LevelPlay-Integrationsdoku: Werbemittel kommen teils ueber HTTP. Die App selbst laedt nichts.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # ironSource Ads, einziges aktives Netz in LevelPlay.
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.nebenkostencheck
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "6"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        # DEVELOPMENT_TEAM: XXXXXXXXXX   # <- via Codemagic env / Xcode automatisch
+
+  # -------------------------------------------------------------- Tests
+  NebenkostenCheckTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: NebenkostenCheck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.nebenkostencheck.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+  # ---------------------------------------------------- UI-Smoke-Tests
+  # Startet die App im Simulator und klickt die Kern-Flows durch —
+  # fängt Runtime-Crashes in CI, weil niemand manuell testet.
+  NebenkostenCheckUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: NebenkostenCheck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.nebenkostencheck.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: NebenkostenCheck
+
+schemes:
+  NebenkostenCheck:
+    build:
+      targets:
+        NebenkostenCheck: all
+    run:
+      config: Debug
+    test:
+      targets:
+        - NebenkostenCheckTests
+        - NebenkostenCheckUITests

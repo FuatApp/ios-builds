@@ -1,0 +1,462 @@
+/* ============================ StudioKit base (EN) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.done" = "Done";
+"common.openSettings" = "Open Settings";
+
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"paywall.cta" = "Continue";
+"paywall.restore" = "Restore";
+"paywall.terms" = "Terms";
+"paywall.privacy" = "Privacy";
+"paywall.duration.oneTime" = "one-time";
+"paywall.intro.freeTrial %@" = "%@ free trial";
+"paywall.autorenew.disclosure" = "Any free trial converts to a paid subscription unless cancelled at least 24 hours before it ends. The subscription auto-renews until cancelled; cancel anytime in Settings. Payment is charged to your Apple Account.";
+"paywall.comparison.free" = "Free";
+"paywall.comparison.pro" = "Pro";
+
+"length.day" = "1 day";
+"length.days %lld" = "%lld days";
+"length.week" = "1 week";
+"length.weeks %lld" = "%lld weeks";
+"length.month" = "1 month";
+"length.months %lld" = "%lld months";
+"length.year" = "1 year";
+"length.years %lld" = "%lld years";
+"paywall.restore.failed.title" = "Nothing to restore";
+"paywall.restore.failed.message" = "We couldn't find an active subscription for this Apple Account.";
+"paywall.purchase.failed.title" = "Purchase failed";
+"paywall.purchase.failed.message" = "Your purchase couldn't be completed. Please try again.";
+"paywall.load.failed" = "Couldn't load offers. Please check your internet connection.";
+"paywall.retry" = "Try again";
+
+"period.day" = "per day";
+"period.days %lld" = "every %lld days";
+"period.week" = "per week";
+"period.weeks %lld" = "every %lld weeks";
+"period.month" = "per month";
+"period.months %lld" = "every %lld months";
+"period.year" = "per year";
+"period.years %lld" = "every %lld years";
+
+"settings.title" = "Settings";
+"settings.section.subscription" = "Subscription";
+"settings.section.about" = "About";
+"settings.pro.active" = "Pro is active";
+"settings.unlockPro" = "Unlock Pro";
+"settings.restore" = "Restore purchases";
+"settings.manage" = "Manage subscription";
+"settings.rate" = "Rate the app";
+"settings.contact" = "Contact support";
+"settings.terms" = "Terms of Use";
+"settings.privacy" = "Privacy Policy";
+"settings.version" = "Version";
+"settings.section.moreFromUs" = "More from us";
+"settings.moreFromUs.footer" = "More apps from our studio — just as private, everything stays on your device.";
+
+/* ============================ Nebenkosten-Check: Config (EN) ============================
+   Honest positioning: a tool for GERMAN rental law (Betriebskostenabrechnung),
+   in English for expats and international tenants living in Germany. */
+"config.tagline" = "Understand your German utility bill (Nebenkostenabrechnung) — and know where asking questions pays off.";
+
+"onboarding.page1.title" = "Every second bill deserves a closer look.";
+"onboarding.page1.subtitle" = "German consumer associations have long reported that about half of all Nebenkosten bills contain errors. Nebenkosten-Check helps you understand and check yours — built for German rental law.";
+"onboarding.page2.title" = "Every cost type, explained in plain language.";
+"onboarding.page2.subtitle" = "The complete German operating-costs catalog (§ 2 BetrKV): What is this line? May it be charged to tenants at all? Plus the classics that don't belong on your bill.";
+"onboarding.page3.title" = "Benchmarks, deadlines and the tax bonus.";
+"onboarding.page3.subtitle" = "Traffic-light comparison with nationwide averages, a deadline reminder for your objection period — and the §35a tax extract most tenants in Germany never claim.";
+"onboarding.page4.title" = "Your bills never leave your iPhone.";
+"onboarding.page4.subtitle" = "No account, no cloud, no upload — scanning and checking run entirely on device. The app provides general information, not individual legal advice.";
+
+"paywall.benefit.ampel" = "Full check: chargeability + benchmark traffic light per line";
+"paywall.benefit.para35a" = "§35a tax extract — items for your German tax return";
+"paywall.benefit.pdf" = "Check report as PDF — for your landlord or tenants' association";
+"paywall.benefit.mehrere" = "Multiple bills: compare apartments & years";
+
+"paywall.free.abrechnung" = "Enter 1 bill completely";
+"paywall.free.formal" = "Formal check: period & deadlines";
+"paywall.free.fristen" = "Deadline reminder for your objection period";
+"paywall.free.katalog" = "The complete explainer catalog";
+
+/* ============================ Tabs (EN) ============================ */
+"tab.pruefen" = "Check";
+"tab.wissen" = "Learn";
+"tab.fristen" = "Deadlines";
+"tab.settings" = "Settings";
+
+/* ============================ Check (EN) ============================ */
+"pruefen.title" = "Check";
+"pruefen.empty.title" = "Your first bill";
+"pruefen.empty.subtitle" = "Enter your German utility bill (Nebenkostenabrechnung) — period, date received, apartment size and the cost lines. The app then checks formalities, chargeability and benchmarks.";
+"pruefen.empty.cta" = "Add a bill";
+"pruefen.empty.privacy" = "Your bills stay on your iPhone — no upload, no account.";
+"pruefen.row.positionen %lld" = "%lld line items";
+
+/* ============================ Bill form (EN) ============================ */
+"form.title.neu" = "New bill";
+"form.title.bearbeiten" = "Edit bill";
+"form.section.allgemein" = "Apartment";
+"form.titel.placeholder" = "Title, e.g. Musterstraße 12";
+"form.wohnflaeche.placeholder" = "Living space in m²";
+"form.section.zeitraum" = "Period & receipt";
+"form.zeitraumBeginn" = "Period from";
+"form.zeitraumEnde" = "Period to";
+"form.zugang" = "Bill received on";
+"form.zugang.hinweis" = "What counts is the day the bill reached you (mailbox/email) — not the date printed on it. Keep the envelope.";
+"form.section.vorauszahlungen" = "Advance payments (optional)";
+"form.vz.geleistet" = "Actually paid during the period (€)";
+"form.vz.abgezogen" = "Deducted on the bill (€)";
+"form.vz.hinweis" = "Add up your monthly advance payments — the app compares them with the amount deducted on the bill (a frequent issue).";
+
+/* ============================ Bill detail (EN) ============================ */
+"detail.bearbeiten" = "Edit";
+"detail.section.stammdaten" = "Key data";
+"detail.zeitraum" = "Period";
+"detail.zugang" = "Received on";
+"detail.wohnflaeche" = "Living space";
+"detail.vz.geleistet" = "Advance payments made";
+"detail.vz.abgezogen" = "Advance payments deducted";
+"detail.section.positionen" = "Cost lines";
+"detail.positionen.empty" = "No lines yet. Type them in from your bill or let the scan/PDF import pre-fill them.";
+"detail.position.add" = "Add line";
+"detail.scan" = "Scan or import PDF";
+"detail.positionen.hinweis" = "Enter your share per line as shown on the bill. The scan is only a pre-fill — please double-check every line.";
+"detail.bericht" = "View check report";
+"detail.bericht.hinweis" = "The formal check is free. Benchmark traffic light, chargeability check, §35a extract and PDF are part of Pro.";
+
+/* ============================ Line editor (EN) ============================ */
+"position.title.neu" = "New line";
+"position.title.bearbeiten" = "Edit line";
+"position.section.kategorie" = "Cost type";
+"position.kategorie.waehlen" = "Choose cost type";
+"position.section.betraege" = "Amounts";
+"position.bezeichnung.placeholder" = "Label as shown on the bill";
+"position.mieteranteil.placeholder" = "Your share (€)";
+"position.gesamtkosten.placeholder" = "Total costs for the building (€, optional)";
+"position.schluessel" = "Allocation key";
+"position.schluessel.hinweis" = "Shown on the bill (e.g. “by living space”). If it differs from your rental contract, that's worth checking.";
+"position.section.lohnanteil" = "Labor cost share (€, optional)";
+"position.lohnanteil.placeholder" = "Labor share as stated (€)";
+"position.lohnanteil.hinweis" = "For §35a, only a labor share STATED on the bill or invoice may be used — the app never estimates. If it's missing, you can ask your landlord for a breakdown.";
+
+"schluessel.wohnflaeche" = "Living space";
+"schluessel.personen" = "Number of persons";
+"schluessel.einheiten" = "Units";
+"schluessel.verbrauch" = "Consumption";
+"schluessel.unbekannt" = "Not stated";
+
+/* ============================ Catalog UI (EN) ============================ */
+"katalog.section.umlagefaehig" = "Operating-costs catalog (§ 2 BetrKV)";
+"katalog.section.nichtUmlagefaehig" = "Usually doesn't belong on the bill";
+"katalog.suche" = "Search cost types";
+"katalog.quelle.dmb" = "Benchmarks: German Tenants' Association (DMB) operating-costs index, billing year 2024 (published 12/2025). Nationwide averages — regional differences are normal.";
+
+"badge.umlagefaehig" = "Chargeable to tenants";
+"badge.nurWennVereinbart" = "Only if named in the rental contract";
+"badge.nichtUmlagefaehig" = "Usually not chargeable";
+"badge.strittig" = "Often disputed";
+
+"wissen.title" = "Learn";
+"wissen.umlagefaehig.hinweis" = "These cost types may generally be passed on to tenants — provided your rental contract says so (§ 556 BGB, German Civil Code).";
+
+"kategorie.section.falle" = "Typical pitfall";
+"kategorie.referenzwert" = "Avg. benchmark per m² and month";
+"kategorie.section.35a" = "Tax (§ 35a EStG)";
+"kategorie.35a.haushaltsnah" = "May qualify as a household-related service";
+"kategorie.35a.teilweise" = "May partly qualify (walkway yes, road no)";
+"kategorie.35a.handwerker" = "May qualify as a tradesman service";
+"kategorie.35a.lohnanteil" = "The stated labor share may qualify";
+"kategorie.35a.einzelfall" = "May qualify — classification case by case";
+
+/* ============================ Scan/Import (EN) ============================ */
+"scan.title" = "Scan & import";
+"scan.intro" = "Scan your bill or import it as a PDF. The app detects cost lines and suggests them for import — you confirm every line.";
+"scan.kamera" = "Scan bill";
+"scan.pdf" = "Import PDF";
+"scan.privacy" = "Recognition runs entirely on your iPhone.";
+"scan.laeuft" = "Detecting cost lines …";
+"scan.keineZeilen" = "No cost lines detected. You can enter the lines manually — it only takes a few minutes.";
+"scan.kategorieOffen" = "Please assign the cost type in the next step";
+"scan.ergebnis.header" = "Detected lines";
+"scan.ergebnis.hinweis" = "Pre-fill only: please compare amounts and cost types with the original. Every line stays editable.";
+"scan.uebernehmen %lld" = "Import %lld lines";
+"scan.fehler.titel" = "Import not possible";
+"scan.fehler.text" = "The file couldn't be read (damaged or password-protected). Try a scan instead, or enter the lines manually.";
+
+/* ============================ Check report (EN) ============================ */
+"bericht.title" = "Check report";
+"bericht.section.formal" = "Formal check";
+"bericht.formal.zeitraum" = "Billing period (max. 12 months)";
+"bericht.formal.vermieterfrist" = "Landlord's billing deadline";
+"bericht.formal.vermieterfrist.detail %@" = "Must reach you by %@ (12 months after the period ends)";
+"bericht.formal.einwendung" = "Your objection period (12 months from receipt)";
+"bericht.formal.vzDifferenz %@" = "Advance payments: %@ difference between paid and deducted — worth checking.";
+"bericht.formal.hinweis" = "Basis: § 556 (3) BGB. Deadlines calculated to the day per §§ 187, 188 BGB, without weekend/holiday extension (conservative display).";
+
+"formal.hinweis.zeitraumUnplausibel" = "The period end is not after its start — please check the dates.";
+"formal.hinweis.zeitraumZuLang" = "The billing period is longer than 12 months. Such bills are frequently considered formally defective — a good point for your landlord or tenants' association.";
+"formal.hinweis.verspaetet" = "The bill arrived after the 12-month deadline. Additional payment demands are then usually excluded — unless the landlord is not responsible for the delay. A credit is generally not affected by this.";
+
+"bericht.section.umlage" = "Chargeability check";
+"bericht.umlage.keine" = "No line matches the classic list of non-chargeable costs.";
+"bericht.umlage.summe %@" = "Flagged lines add up to %@ — a good reason to ask your landlord or involve the tenants' association.";
+"umlage.hinweis.nichtUmlagefaehig" = "Under § 1 (2) BetrKV, this cost type does not normally belong on a residential utility bill — it stands out. Clarify this line with your landlord or the tenants' association.";
+"umlage.hinweis.nurWennVereinbart" = "“Other operating costs” are only chargeable if the specific cost type is individually named in your rental contract. Take a look at your contract.";
+"umlage.hinweis.strittig" = "There is no settled supreme-court line for this cost type — often disputed. When in doubt, ask the tenants' association.";
+
+"bericht.section.ampel" = "Comparison with average values";
+"ampel.stufe.gruen" = "Within the usual range";
+"ampel.stufe.gelb" = "Above average";
+"ampel.stufe.rot" = "Well above average";
+"ampel.referenz %@" = "Avg. %@ €/m²";
+"ampel.keineReferenz" = "No published benchmark";
+"bericht.ampel.gesamt" = "Total (“second rent”)";
+"ampel.hinweis.gesamtHoch" = "The sum of all lines is above the upper range of the DMB index (3.68 €/m²/month) — a look into the individual receipts may pay off.";
+"ampel.hinweis.hauswartDoppel" = "Caretaker AND cleaning/garden/winter service are billed separately — check whether services are counted twice. The benchmark was lowered accordingly.";
+"ampel.hinweis.heizungVerbrauch" = "Heating costs depend heavily on the energy source, price year and your own consumption — a deviation is not a billing error. Heating bills must allocate 50–70 percent by consumption (Heating Costs Ordinance).";
+"ampel.hinweis.kabelTV" = "Cable TV fees may no longer be passed on via utility bills for periods from July 2024 (end of the “Nebenkostenprivileg”, German telecom reform). A pro-rata charge for January–June 2024 remains possible — worth checking.";
+"ampel.hinweis.grundsteuerReform" = "Since 2025, the reformed property tax applies; the benchmark is from 2024 (old law). Jumps can be lawful — when in doubt, compare with the property-tax assessment.";
+"ampel.hinweis.wasserKombi" = "The water benchmark includes sewage — with separate lines, the comparison is milder than it should be.";
+"ampel.pflichthinweis" = "The benchmarks are nationwide averages (German Tenants' Association operating-costs index, billing year 2024). Your actual costs depend on region, building and consumption — an upward deviation is no proof of an error, and a green value is no guarantee. Germany's Federal Court of Justice has ruled that merely exceeding such averages does not establish a billing error (judgment of 6 July 2011, VIII ZR 340/10). The traffic light shows you where a closer look makes sense: you may ask your landlord and inspect the original receipts (§ 259 BGB) — you have 12 months from receipt to raise objections (§ 556 (3) sentence 5 BGB).";
+
+"bericht.section.35a" = "Tax extract (§ 35a EStG)";
+"bericht.35a.haushaltsnah" = "Household-related services";
+"bericht.35a.handwerker" = "Tradesman services";
+"bericht.35a.ohneLohn" = "No stated labor share (not usable)";
+"bericht.35a.leer" = "No lines detected that typically qualify under § 35a EStG.";
+"bericht.35a.beispiel %@" = "Example calculation: up to %@ tax reduction (20 %% of qualifying amounts, legally capped). Not a guaranteed amount — your result depends on your tax return.";
+"para35a.hinweis.gehweg" = "The walkway/property share qualifies, the public road does not.";
+"para35a.hinweis.lohnanteil" = "Only the stated labor share was used.";
+"para35a.hinweis.aufschluesselung" = "A stated labor share is missing here. You can ask your landlord for a breakdown into labor and material — several German courts have held that tenants may request this.";
+"para35a.hinweis.einzelfall" = "May qualify; classification case by case — clarify with a tax advisor if unsure.";
+"para35a.disclaimer" = "General information on typical cases, not tax or legal advice for your individual situation. Whether and how much of § 35a EStG you can use is decided in your German tax return — on your own responsibility or with a tax advisor. Your utility bill usually suffices as evidence (Federal Fiscal Court, VI R 24/20).";
+
+"bericht.pdf" = "Share check report as PDF";
+"bericht.pdf.hinweis" = "The PDF is created on your device and never uploaded. Handy for asking your landlord or for the tenants' association appointment.";
+
+"bericht.section.pro" = "Full check (Pro)";
+"bericht.pro.ampel" = "Traffic-light comparison with DMB benchmarks per line";
+"bericht.pro.umlage" = "Chargeability check: the classics that don't belong on the bill";
+"bericht.pro.35a" = "§35a tax extract for your German tax return";
+"bericht.pro.pdf" = "Check report as PDF";
+"bericht.pro.socialproof %@" = "German consumer associations report that about every second bill contains errors — on average several hundred euros. Your bill: %@.";
+"bericht.pro.cta" = "Unlock the full check";
+
+"rdg.disclaimer" = "Nebenkosten-Check provides general information and calculation aids for checking your own bill — not legal advice for individual cases (§ 2 RDG, German Legal Services Act). For disputes, contact a local tenants' association (Mieterverein) or a lawyer for German rental law.";
+
+/* ============================ Deadlines (EN) ============================ */
+"fristen.title" = "Deadlines";
+"fristen.empty.title" = "No deadlines yet";
+"fristen.empty.subtitle" = "Add a bill in the Check tab — from the period and the receipt date the app calculates your objection period and the landlord's billing deadline.";
+"fristen.einwendung.titel" = "Objection period";
+"fristen.tage %lld" = "%lld days left";
+"fristen.abgelaufen" = "Deadline has likely passed";
+"fristen.einwendung.datum %@" = "Raise objections presumably by %@ (12 months from receipt, § 556 (3) BGB). Written form recommended.";
+"fristen.vermieter.ok %@" = "The bill arrived in time (landlord's deadline: %@).";
+"fristen.vermieter.verspaetet %@" = "The bill arrived after the landlord's deadline (%@).";
+"fristen.erinnerung" = "Remind me of the objection period";
+"fristen.erinnerung.hinweis" = "Reminders 90, 30 and 7 days before the deadline — local on your device, with a discreet text.";
+"fristen.erinnerung.denied" = "Notifications are disabled. Allow them in iOS Settings to get reminded.";
+"fristen.disclaimer" = "Deadlines are calculated to the day per §§ 187, 188 BGB, without extension to the next working day (legally disputed — the app deliberately shows the earlier date). All information without guarantee; not legal advice.";
+
+"notification.title" = "Quick reminder";
+"notification.body" = "A deadline in your app is coming up — take a look.";
+
+/* ============================ Settings (EN) ============================ */
+"settings.nkcheck.section" = "Nebenkosten-Check";
+"settings.quellen.titel" = "Data sources & reference year";
+"settings.deleteAll" = "Delete all data";
+"settings.deleteAll.confirm.title" = "Really delete all data?";
+"settings.deleteAll.confirm.action" = "Delete permanently";
+"settings.deleteAll.confirm.message" = "All bills and cost lines will be removed from this device. This cannot be undone.";
+
+/* ============================ PDF (EN) ============================ */
+"pdf.titel" = "Utility Bill Check Report";
+"pdf.erstellt %@" = "Created on %@";
+"pdf.footer" = "Created with Nebenkosten-Check — entirely on device.";
+"pdf.ok" = "unremarkable";
+"pdf.auffaellig" = "worth checking";
+"pdf.formal.zeitraum %@ %@" = "Billing period %@: %@";
+"pdf.formal.vermieterfrist %@ %@" = "Landlord's billing deadline (receipt by %@): %@";
+"pdf.formal.einwendung %@" = "Tenant's objection period: presumably until %@ (12 months from receipt, § 556 (3) s. 5 BGB)";
+"pdf.stamm.flaeche %@" = "Living space: %@ m²";
+"pdf.stamm.zugang %@" = "Received on: %@";
+"pdf.stamm.summe %@" = "Sum of entered tenant shares: %@";
+"pdf.stamm.vzDifferenz %@" = "Advance-payment comparison: difference %@ — worth checking";
+"pdf.kopf.position" = "Line";
+"pdf.kopf.betrag" = "Share";
+"pdf.kopf.proQm" = "€/m²·mo.";
+"pdf.kopf.referenz" = "Avg. ref.";
+"pdf.kopf.stufe" = "Rating";
+"pdf.gesamt %@ %@" = "Total: %@ €/m²·month — %@";
+"pdf.35a.haushaltsnah %@" = "Household-related services (§ 35a (2) EStG): %@";
+"pdf.35a.handwerker %@" = "Tradesman services (§ 35a (3) EStG): %@";
+"pdf.35a.ohneLohn" = "No stated labor share (not usable — ask the landlord for a breakdown):";
+"pdf.35a.beispiel %@" = "Example tax reduction (20 %%, capped): up to %@ — not a guaranteed amount.";
+
+/* ============================ BetrKV catalog (EN) ============================
+   REVIEW-PENDING: ALL catalog texts await the professional review by the tax
+   advisor (docs/NEBENKOSTEN-CHECK-CONTENT.md, chapters 1–3). German legal terms
+   are kept in parentheses on purpose — this is a tool for German rental law. */
+
+"katalog.grundsteuer.titel" = "Property tax (Grundsteuer)";
+"katalog.grundsteuer.erklaerung" = "Taxes and charges the municipality levies on the property every year — partly apportioned if the building has commercial units.";
+"katalog.grundsteuer.falle" = "Only RECURRING charges are chargeable: one-off development or road-construction levies are not. Since 2025 the reformed property tax applies — compare jumps with the assessment notice.";
+
+"katalog.wasser.titel" = "Water supply";
+"katalog.wasser.erklaerung" = "Everything around cold water: water fees and base charges, meter rental/calibration, consumption metering, operation of the building's water system.";
+"katalog.wasser.falle" = "Repairing pipes or pumps is maintenance — not chargeable. Newly installed meters are an acquisition; only rental and calibration are recurring.";
+
+"katalog.entwaesserung.titel" = "Sewage / drainage";
+"katalog.entwaesserung.erklaerung" = "Sewage fees for waste and rain water: sewer charges, rainwater fee, operation of a lifting/pump system.";
+"katalog.entwaesserung.falle" = "Clearing a one-off pipe blockage is maintenance — not chargeable. Regular preventive pipe cleaning can be agreed as “other operating costs”.";
+
+"katalog.heizung.titel" = "Heating (incl. central hot water)";
+"katalog.heizung.erklaerung" = "Everything heating costs on an ongoing basis: fuel, operating electricity, operation and care, regular inspection, cleaning, rental of metering devices, cost of the consumption bill.";
+"katalog.heizung.falle" = "Servicing yes, repairs no: replacing the burner, pump or thermostat valves is maintenance. The heating bill must allocate 50–70 percent by consumption (Heating Costs Ordinance), otherwise a 15 percent reduction right exists. CO₂ costs must be split between landlord and tenant since 2023.";
+
+"katalog.warmwasser.titel" = "Hot water";
+"katalog.warmwasser.erklaerung" = "Costs of central hot-water preparation; for devices (boilers, instant heaters) the regular cleaning, servicing and adjustment.";
+"katalog.warmwasser.falle" = "Replacing a broken boiler is maintenance. Check for double counting with the water supply — hot water also falls under the Heating Costs Ordinance.";
+
+"katalog.heizungswartung.titel" = "Heating service/maintenance";
+"katalog.heizungswartung.erklaerung" = "The regular servicing of the heating system by a professional — chargeable as part of heating costs and often shown as its own line.";
+"katalog.heizungswartung.falle" = "Full-service contracts often include repair shares — those must be deducted. For §35a, only a stated labor share counts.";
+
+"katalog.aufzug.titel" = "Elevator";
+"katalog.aufzug.erklaerung" = "Running costs of the lift: operating electricity, supervision, care, regular inspection (incl. TÜV), emergency call system, cleaning.";
+"katalog.aufzug.falle" = "Classic pitfall full-service contract: it also covers repairs and spare parts — that share must be deducted (courts often accept flat-rate deductions). Ground-floor tenants must usually pay too if the contract says so.";
+
+"katalog.strassenreinigung.titel" = "Street cleaning";
+"katalog.strassenreinigung.erklaerung" = "Public street-cleaning fees or costs of private providers for walkways and access paths.";
+"katalog.strassenreinigung.falle" = "For tax (§ 35a), only the walkway share qualifies, not the public road.";
+
+"katalog.muellbeseitigung.titel" = "Waste collection";
+"katalog.muellbeseitigung.erklaerung" = "Waste fees, operation of waste compactors, waste-volume metering — ongoing “waste management” (checking bin sorting) can also qualify.";
+"katalog.muellbeseitigung.falle" = "A one-off clear-out (e.g. after a move-out) is not recurring and doesn't belong on the bill. Regularly recurring bulky-waste collection, however, can be chargeable.";
+
+"katalog.winterdienst.titel" = "Winter service";
+"katalog.winterdienst.erklaerung" = "Snow clearing and gritting on walkways and access paths — chargeable as part of street-cleaning costs.";
+"katalog.winterdienst.falle" = "For tax (§ 35a) the walkway/property share qualifies, the public road does not. On bills it's practically always property areas — which is why the app suggests it as qualifying.";
+
+"katalog.gebaeudereinigung.titel" = "Building cleaning";
+"katalog.gebaeudereinigung.erklaerung" = "Cleaning of shared areas: staircase, corridors, cellar, laundry room, elevator car.";
+"katalog.gebaeudereinigung.falle" = "Doesn't apply if tenants clean themselves per contract. Cleaning after construction work belongs to building costs; graffiti removal is maintenance. Check for overlap with the caretaker line.";
+
+"katalog.gartenpflege.titel" = "Garden maintenance";
+"katalog.gartenpflege.erklaerung" = "Care of outdoor areas including replacing plants, care of playgrounds and of access paths and driveways.";
+"katalog.gartenpflege.falle" = "Care yes, new landscaping no: first-time creation or complete redesign is not chargeable. Felling a rotten tree counts as garden care per the Federal Court — felling for redesign does not.";
+
+"katalog.beleuchtung.titel" = "Common electricity / lighting";
+"katalog.beleuchtung.erklaerung" = "Electricity for outdoor lighting and shared areas: staircase, corridors, cellar, laundry room.";
+"katalog.beleuchtung.falle" = "Electricity for vacant flats or the landlord's office doesn't belong here. Replacing broken lamps is mostly classified as maintenance.";
+
+"katalog.schornsteinfeger.titel" = "Chimney sweep";
+"katalog.schornsteinfeger.erklaerung" = "Sweeping fees per the fee schedule plus emission measurements, unless already included in heating costs.";
+"katalog.schornsteinfeger.falle" = "Check for double billing: the measurement may not appear both under heating AND here. Structural chimney renovation is not chargeable.";
+
+"katalog.versicherung.titel" = "Property & liability insurance";
+"katalog.versicherung.erklaerung" = "Building insurance (fire, storm, water, natural hazards), glass insurance, liability for building, oil tank and elevator.";
+"katalog.versicherung.falle" = "Not chargeable: the landlord's legal-expenses, household-contents and standalone rent-loss insurance. A rent-loss component inside the combined building insurance is judged inconsistently — worth checking.";
+
+"katalog.hauswart.titel" = "Caretaker / janitor";
+"katalog.hauswart.erklaerung" = "Wages and social contributions of the caretaker for cleaning, garden care and small inspection tasks.";
+"katalog.hauswart.falle" = "Double pitfall: shares for repairs and ADMINISTRATION must be deducted by law — and if the caretaker does work that's already billed as its own line (cleaning, garden, winter service), nothing may be counted twice. A flat rate without a breakdown is a typical checkpoint.";
+
+"katalog.antenneKabel.titel" = "Shared antenna / cable TV";
+"katalog.antenneKabel.erklaerung" = "Operating electricity and inspection of the shared antenna or broadband system; historically also the monthly cable-TV base fees.";
+"katalog.antenneKabel.falle" = "Since July 2024, recurring cable-TV fees may no longer be passed on via utility bills — even in old contracts (end of the “Nebenkostenprivileg”, telecom reform). For periods up to June 2024, a pro-rata charge remains possible.";
+
+"katalog.waeschepflege.titel" = "Shared laundry room";
+"katalog.waeschepflege.erklaerung" = "Operating electricity, care and regular inspection of shared washing machines, plus the laundry room's water costs.";
+"katalog.waeschepflege.falle" = "Buying or repairing the machines is not chargeable — only ongoing operation.";
+
+"katalog.ungeziefer.titel" = "Pest control (recurring)";
+"katalog.ungeziefer.erklaerung" = "Ongoing, preventive pest control in shared areas — chargeable as part of building cleaning.";
+"katalog.ungeziefer.falle" = "A one-off acute exterminator call (wasp nest, single infestation) is not recurring and therefore not chargeable.";
+
+"katalog.sonstige.titel" = "Other operating costs";
+"katalog.sonstige.erklaerung" = "Catch-all for recurring costs missing from nos. 1–16 — e.g. gutter cleaning, smoke-detector or fire-extinguisher servicing, legionella testing.";
+"katalog.sonstige.falle" = "Only chargeable if the specific cost type is INDIVIDUALLY named in the rental contract — the bare clause “other operating costs” is not enough (Federal Court). Renting/buying smoke detectors is not chargeable per the Federal Court; their servicing is.";
+
+"katalog.verwaltung.titel" = "Administration costs";
+"katalog.verwaltung.erklaerung" = "Property management, executive and supervision — the costs of managing the building.";
+"katalog.verwaltung.falle" = "Explicitly excluded by law (§ 1 (2) BetrKV). Even a separately shown “administration flat fee” has been rejected by the Federal Court for standard rental contracts. If this line shows up: it stands out — clarify.";
+
+"katalog.instandhaltung.titel" = "Maintenance / repairs";
+"katalog.instandhaltung.erklaerung" = "Fixing defects from wear, ageing and weather — from a broken burner to façade renovation.";
+"katalog.instandhaltung.falle" = "The landlord's job — that's what the base rent covers. Watch out: repair shares often hide inside full-service contracts (elevator, heating) and must be deducted.";
+
+"katalog.bankgebuehren.titel" = "Bank fees / account charges";
+"katalog.bankgebuehren.erklaerung" = "The landlord's account-keeping fees and payment costs.";
+"katalog.bankgebuehren.falle" = "Part of administration costs — not chargeable. Still shows up on bills regularly.";
+
+"katalog.portoBuero.titel" = "Postage / office / bill preparation";
+"katalog.portoBuero.erklaerung" = "Postage, phone, office supplies and the cost of preparing the bill itself.";
+"katalog.portoBuero.falle" = "Administration costs — not chargeable. Exception: the legally required consumption billing for heating/water (metering service) runs under its own cost type.";
+
+"katalog.leerstand.titel" = "Vacancy costs";
+"katalog.leerstand.erklaerung" = "The share of operating costs attributable to vacant flats.";
+"katalog.leerstand.falle" = "The LANDLORD bears it — vacant flats must stay in the allocation key (Federal Court). Clue: the total area in the key is smaller than the building.";
+
+"katalog.mietausfallwagnis.titel" = "Rent-loss risk charge";
+"katalog.mietausfallwagnis.erklaerung" = "A calculated line for the risk of uncollectible rents.";
+"katalog.mietausfallwagnis.falle" = "Explicitly not an operating cost. A narrow exception exists only for price-controlled housing.";
+
+"katalog.anschaffung.titel" = "Acquisition / device rental";
+"katalog.anschaffung.erklaerung" = "Buying or renting devices: smoke-detector rental, meter purchase, waste-container purchase.";
+"katalog.anschaffung.falle" = "Acquisition costs are not operating costs; even RENTING smoke detectors is not chargeable per the Federal Court. Ongoing servicing of the same devices can be.";
+
+"katalog.versicherungPersoenlich.titel" = "Legal-expenses / contents insurance";
+"katalog.versicherungPersoenlich.erklaerung" = "Insurance protecting the landlord personally: legal expenses, household contents, standalone rent-loss cover.";
+"katalog.versicherungPersoenlich.falle" = "Not covered by § 2 no. 13 BetrKV — only property and liability insurance of the BUILDING are chargeable.";
+
+"katalog.einmalleistungen.titel" = "One-off measures";
+"katalog.einmalleistungen.erklaerung" = "Clear-outs, acute exterminator calls, one-off blockage removal, graffiti removal.";
+"katalog.einmalleistungen.falle" = "Operating costs must be RECURRING (§ 1 BetrKV) — one-off costs are almost never chargeable and are usually maintenance at the same time.";
+
+"katalog.wachdienst.titel" = "Security service / concierge";
+"katalog.wachdienst.erklaerung" = "Security or doorman services for the building.";
+"katalog.wachdienst.falle" = "Not a catalog item; mostly protection of property. Only if the service concretely benefits tenants AND is individually agreed as “other operating costs” is it sometimes accepted — often disputed.";
+
+/* ============================ Cross-Promo (StudioKit) ============================ */
+"Warranty Vault" = "Warranty Vault";
+"Absetzbar" = "Absetzbar";
+"Envelopes: Budget Planner" = "Envelopes: Budget Planner";
+"Receipts & warranty deadlines" = "Receipts & warranty deadlines";
+"Tax deductions, collected all year" = "Tax deductions, collected all year";
+"Cash-style envelope budgeting" = "Cash-style envelope budgeting";
+
+/* ============================ Demo data (only -uiScreenshots) ============================ */
+"demo.titel" = "Musterstraße 12 · 2024";
+"demo.pos.grundsteuer" = "Property tax";
+"demo.pos.wasser" = "Water / sewage";
+"demo.pos.heizung" = "Heating & hot water";
+"demo.pos.heizungswartung" = "Heating service";
+"demo.pos.aufzug" = "Elevator (full service)";
+"demo.pos.muell" = "Waste collection";
+"demo.pos.reinigung" = "Staircase cleaning";
+"demo.pos.garten" = "Garden maintenance";
+"demo.pos.strom" = "Common electricity";
+"demo.pos.schornstein" = "Chimney sweep";
+"demo.pos.versicherung" = "Building insurance";
+"demo.pos.hauswart" = "Caretaker";
+"demo.pos.kabel" = "Cable TV";
+"demo.pos.verwaltung" = "Administration costs";
+
+/* Ads (since 1.2): banner in the free version only, only on the Learn overview */
+"paywall.benefit.werbefrei" = "Ad-free — no banner, no ad SDK";
+"werbung.aufklaerung.titel" = "A quick word about ads";
+"werbung.aufklaerung.text" = "The knowledge catalog stays free thanks to a small banner down here. The ad partner never sees your bills, amounts or scans. Whether it may use your advertising ID is up to you in the iOS dialog that follows.";
+"werbung.aufklaerung.weiter" = "Continue";
+"werbung.attrappe" = "Ad area (test)";
+"werbung.einstellung.titel" = "Ads";
+"werbung.einstellung.freigabe" = "Advertising ID (iOS)";
+"werbung.einstellung.freigabe.erteilt" = "Allowed";
+"werbung.einstellung.freigabe.verweigert" = "Not allowed";
+"werbung.einstellung.freigabe.ungefragt" = "Not asked yet";
+"werbung.einstellung.ios" = "Change in iOS Settings";
+"werbung.einstellung.hinweis" = "The free version shows a Unity LevelPlay banner at the bottom of the Learn tab. Whether your advertising ID may be used is set in iOS (Settings > Privacy & Security > Tracking); without it, ads stay neutral. Bill data never goes to the ad partner. Pro is ad-free.";

@@ -1,0 +1,4 @@
+/* Lokalisierte System-Texte (DE) */
+"CFBundleDisplayName" = "Nebenkosten-Check";
+"NSCameraUsageDescription" = "Nebenkosten-Check verwendet die Kamera, um deine Abrechnung zu scannen und die Kostenzeilen für dich vorzubefüllen.";
+"NSUserTrackingUsageDescription" = "Nur für das Werbebanner der Gratisversion: Mit deiner Werbe-ID kann Unity LevelPlay dir passendere Werbung zeigen. Ohne Freigabe bleibt die Werbung neutral. Deine Abrechnungen bleiben auf dem iPhone. Mit Pro gibt es keine Werbung.";

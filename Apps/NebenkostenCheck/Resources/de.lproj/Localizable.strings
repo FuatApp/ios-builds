@@ -1,0 +1,468 @@
+/* ============================ StudioKit base (DE) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Abbrechen";
+"common.save" = "Sichern";
+"common.done" = "Fertig";
+"common.openSettings" = "Einstellungen öffnen";
+
+"onboarding.next" = "Weiter";
+"onboarding.start" = "Los geht's";
+
+"paywall.cta" = "Weiter";
+"paywall.restore" = "Wiederherstellen";
+"paywall.terms" = "Nutzungsbedingungen";
+"paywall.privacy" = "Datenschutz";
+"paywall.duration.oneTime" = "einmalig";
+"paywall.intro.freeTrial %@" = "%@ gratis testen";
+"paywall.autorenew.disclosure" = "Ein Gratis-Test geht in ein kostenpflichtiges Abo über, wenn er nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Das Abo verlängert sich automatisch, bis es gekündigt wird; kündbar jederzeit in den Einstellungen. Die Zahlung wird über deinen Apple Account abgerechnet.";
+"paywall.comparison.free" = "Gratis";
+"paywall.comparison.pro" = "Pro";
+
+"length.day" = "1 Tag";
+"length.days %lld" = "%lld Tage";
+"length.week" = "1 Woche";
+"length.weeks %lld" = "%lld Wochen";
+"length.month" = "1 Monat";
+"length.months %lld" = "%lld Monate";
+"length.year" = "1 Jahr";
+"length.years %lld" = "%lld Jahre";
+"paywall.restore.failed.title" = "Nichts wiederherzustellen";
+"paywall.restore.failed.message" = "Für diesen Apple Account wurde kein aktives Abo gefunden.";
+"paywall.purchase.failed.title" = "Kauf fehlgeschlagen";
+"paywall.purchase.failed.message" = "Der Kauf konnte nicht abgeschlossen werden. Bitte versuch es erneut.";
+"paywall.load.failed" = "Angebote konnten nicht geladen werden. Bitte prüfe deine Internetverbindung.";
+"paywall.retry" = "Erneut versuchen";
+
+"period.day" = "pro Tag";
+"period.days %lld" = "alle %lld Tage";
+"period.week" = "pro Woche";
+"period.weeks %lld" = "alle %lld Wochen";
+"period.month" = "pro Monat";
+"period.months %lld" = "alle %lld Monate";
+"period.year" = "pro Jahr";
+"period.years %lld" = "alle %lld Jahre";
+
+"settings.title" = "Einstellungen";
+"settings.section.subscription" = "Abo";
+"settings.section.about" = "Über";
+"settings.pro.active" = "Pro ist aktiv";
+"settings.unlockPro" = "Pro freischalten";
+"settings.restore" = "Käufe wiederherstellen";
+"settings.manage" = "Abo verwalten";
+"settings.rate" = "App bewerten";
+"settings.contact" = "Support kontaktieren";
+"settings.terms" = "Nutzungsbedingungen";
+"settings.privacy" = "Datenschutzerklärung";
+"settings.version" = "Version";
+"settings.section.moreFromUs" = "Mehr von uns";
+"settings.moreFromUs.footer" = "Weitere Apps aus unserem Studio — genauso privat, alles bleibt auf deinem Gerät.";
+
+/* ============================ Nebenkosten-Check: Config (DE) ============================ */
+"config.tagline" = "Versteh deine Nebenkostenabrechnung — und weißt, wo Nachfragen sich lohnt.";
+
+"onboarding.page1.title" = "Jede zweite Abrechnung lohnt einen genauen Blick.";
+"onboarding.page1.subtitle" = "Verbraucherverbände berichten seit Jahren, dass rund die Hälfte aller Nebenkostenabrechnungen Fehler enthält. Nebenkosten-Check hilft dir, deine selbst zu verstehen und zu prüfen.";
+"onboarding.page2.title" = "Alle Kostenarten in Klartext erklärt.";
+"onboarding.page2.subtitle" = "Der komplette Betriebskosten-Katalog (§ 2 BetrKV): Was ist das? Ist es überhaupt umlagefähig? Plus die Klassiker, die nicht in die Abrechnung gehören.";
+"onboarding.page3.title" = "Vergleichswerte, Fristen und der Steuer-Bonus.";
+"onboarding.page3.subtitle" = "Ampel-Vergleich mit bundesweiten Durchschnittswerten, Fristen-Wecker für deine Einwendungsfrist — und der §35a-Auszug für die Steuererklärung, den fast jeder Mieter verschenkt.";
+"onboarding.page4.title" = "Deine Abrechnungen verlassen dein iPhone nie.";
+"onboarding.page4.subtitle" = "Kein Konto, keine Cloud, kein Upload — Scan und Prüfung laufen komplett auf dem Gerät. Die App liefert allgemeine Informationen, keine Rechtsberatung im Einzelfall.";
+
+"paywall.benefit.ampel" = "Voll-Prüfung: Umlagefähigkeit + Ampel-Vergleich je Position";
+"paywall.benefit.para35a" = "§35a-Steuerauszug — Posten für die Steuererklärung";
+"paywall.benefit.pdf" = "Prüfprotokoll als PDF — für Vermieter oder Mieterverein";
+"paywall.benefit.mehrere" = "Mehrere Abrechnungen: Wohnungen & Jahre vergleichen";
+
+/* Free-vs-Pro-Tabelle — nur, was Free WIRKLICH kann */
+"paywall.free.abrechnung" = "1 Abrechnung komplett erfassen";
+"paywall.free.formal" = "Formal-Check: Zeitraum & Fristen";
+"paywall.free.fristen" = "Fristen-Wecker für die Einwendungsfrist";
+"paywall.free.katalog" = "Der komplette Erklär-Katalog";
+
+/* ============================ Tabs (DE) ============================ */
+"tab.pruefen" = "Prüfen";
+"tab.wissen" = "Wissen";
+"tab.fristen" = "Fristen";
+"tab.settings" = "Einstellungen";
+
+/* ============================ Prüfen (DE) ============================ */
+"pruefen.title" = "Prüfen";
+"pruefen.empty.title" = "Deine erste Abrechnung";
+"pruefen.empty.subtitle" = "Leg deine Nebenkostenabrechnung an — Zeitraum, Zugang, Wohnfläche und die Kostenzeilen. Danach prüft die App Formalien, Umlagefähigkeit und Vergleichswerte.";
+"pruefen.empty.cta" = "Abrechnung anlegen";
+"pruefen.empty.privacy" = "Deine Abrechnungen bleiben auf deinem iPhone — kein Upload, kein Konto.";
+"pruefen.row.positionen %lld" = "%lld Positionen";
+
+/* ============================ Abrechnungs-Formular (DE) ============================ */
+"form.title.neu" = "Neue Abrechnung";
+"form.title.bearbeiten" = "Abrechnung bearbeiten";
+"form.section.allgemein" = "Wohnung";
+"form.titel.placeholder" = "Titel, z. B. Musterstraße 12";
+"form.wohnflaeche.placeholder" = "Wohnfläche in m²";
+"form.section.zeitraum" = "Zeitraum & Zugang";
+"form.zeitraumBeginn" = "Zeitraum von";
+"form.zeitraumEnde" = "Zeitraum bis";
+"form.zugang" = "Abrechnung erhalten am";
+"form.zugang.hinweis" = "Es zählt der Tag, an dem die Abrechnung bei dir angekommen ist (Briefkasten/E-Mail) — nicht das Datum auf dem Papier. Umschlag aufbewahren.";
+"form.section.vorauszahlungen" = "Vorauszahlungen (optional)";
+"form.vz.geleistet" = "Tatsächlich gezahlt im Zeitraum (€)";
+"form.vz.abgezogen" = "In der Abrechnung abgezogen (€)";
+"form.vz.hinweis" = "Rechne deine monatlichen Vorauszahlungen zusammen — die App vergleicht sie mit dem abgezogenen Betrag (ein häufiger Prüfpunkt).";
+
+/* ============================ Abrechnungs-Detail (DE) ============================ */
+"detail.bearbeiten" = "Bearbeiten";
+"detail.section.stammdaten" = "Eckdaten";
+"detail.zeitraum" = "Zeitraum";
+"detail.zugang" = "Zugegangen am";
+"detail.wohnflaeche" = "Wohnfläche";
+"detail.vz.geleistet" = "Vorauszahlungen gezahlt";
+"detail.vz.abgezogen" = "Vorauszahlungen abgezogen";
+"detail.section.positionen" = "Kostenpositionen";
+"detail.positionen.empty" = "Noch keine Positionen. Tipp sie aus der Abrechnung ab oder lass sie per Scan/PDF vorbefüllen.";
+"detail.position.add" = "Position hinzufügen";
+"detail.scan" = "Scannen oder PDF importieren";
+"detail.positionen.hinweis" = "Erfasse je Zeile deinen Anteil laut Abrechnung. Der Scan ist nur eine Vorbefüllung — bitte jede Zeile kurz gegenprüfen.";
+"detail.bericht" = "Prüfbericht ansehen";
+"detail.bericht.hinweis" = "Formal-Check ist gratis. Ampel-Vergleich, Umlage-Check, §35a-Auszug und PDF sind Teil von Pro.";
+
+/* ============================ Positions-Editor (DE) ============================ */
+"position.title.neu" = "Neue Position";
+"position.title.bearbeiten" = "Position bearbeiten";
+"position.section.kategorie" = "Kostenart";
+"position.kategorie.waehlen" = "Kostenart wählen";
+"position.section.betraege" = "Beträge";
+"position.bezeichnung.placeholder" = "Bezeichnung laut Abrechnung";
+"position.mieteranteil.placeholder" = "Dein Anteil (€)";
+"position.gesamtkosten.placeholder" = "Gesamtkosten des Hauses (€, optional)";
+"position.schluessel" = "Umlageschlüssel";
+"position.schluessel.hinweis" = "Steht in der Abrechnung (z. B. „nach Wohnfläche“). Weicht er vom Mietvertrag ab, ist das ein Prüfpunkt.";
+"position.section.lohnanteil" = "Arbeits-/Lohnkostenanteil (€, optional)";
+"position.lohnanteil.placeholder" = "Ausgewiesener Lohnanteil (€)";
+"position.lohnanteil.hinweis" = "Nur ein in der Abrechnung oder Rechnung AUSGEWIESENER Lohnanteil darf für §35a übernommen werden — die App schätzt grundsätzlich nicht. Fehlt er, kannst du die Aufschlüsselung beim Vermieter erbitten.";
+
+"schluessel.wohnflaeche" = "Wohnfläche";
+"schluessel.personen" = "Personenzahl";
+"schluessel.einheiten" = "Wohneinheiten";
+"schluessel.verbrauch" = "Verbrauch";
+"schluessel.unbekannt" = "Nicht angegeben";
+
+/* ============================ Katalog-UI (DE) ============================ */
+"katalog.section.umlagefaehig" = "Betriebskosten-Katalog (§ 2 BetrKV)";
+"katalog.section.nichtUmlagefaehig" = "Gehört meist nicht in die Abrechnung";
+"katalog.suche" = "Kostenart suchen";
+"katalog.quelle.dmb" = "Vergleichswerte: Betriebskostenspiegel des Deutschen Mieterbunds, Abrechnungsjahr 2024 (veröffentlicht 12/2025). Bundesweite Durchschnitte — regionale Abweichungen sind normal.";
+
+"badge.umlagefaehig" = "Umlagefähig";
+"badge.nurWennVereinbart" = "Nur wenn im Mietvertrag benannt";
+"badge.nichtUmlagefaehig" = "Meist nicht umlagefähig";
+"badge.strittig" = "Häufig strittig";
+
+"wissen.title" = "Wissen";
+"wissen.umlagefaehig.hinweis" = "Diese Kostenarten dürfen grundsätzlich umgelegt werden — vorausgesetzt, der Mietvertrag sieht die Umlage vor (§ 556 BGB).";
+
+"kategorie.section.falle" = "Typische Falle";
+"kategorie.referenzwert" = "Ø-Vergleichswert pro m² und Monat";
+"kategorie.section.35a" = "Steuer (§ 35a EStG)";
+"kategorie.35a.haushaltsnah" = "Kann als haushaltsnahe Dienstleistung begünstigt sein";
+"kategorie.35a.teilweise" = "Kann teilweise begünstigt sein (Gehweg ja, Fahrbahn nein)";
+"kategorie.35a.handwerker" = "Kann als Handwerkerleistung begünstigt sein";
+"kategorie.35a.lohnanteil" = "Begünstigt kann der ausgewiesene Lohnanteil sein";
+"kategorie.35a.einzelfall" = "Kann begünstigt sein — Zuordnung im Einzelfall";
+
+/* ============================ Scan/Import (DE) ============================ */
+"scan.title" = "Scan & Import";
+"scan.intro" = "Scanne die Abrechnung oder importiere sie als PDF. Die App erkennt Kostenzeilen und schlägt sie zur Übernahme vor — du bestätigst jede Zeile.";
+"scan.kamera" = "Abrechnung scannen";
+"scan.pdf" = "PDF importieren";
+"scan.privacy" = "Die Erkennung läuft komplett auf deinem iPhone.";
+"scan.laeuft" = "Kostenzeilen werden erkannt …";
+"scan.keineZeilen" = "Keine Kostenzeilen erkannt. Du kannst die Positionen manuell erfassen — das dauert nur wenige Minuten.";
+"scan.kategorieOffen" = "Kostenart bitte im nächsten Schritt zuordnen";
+"scan.ergebnis.header" = "Erkannte Zeilen";
+"scan.ergebnis.hinweis" = "Nur eine Vorbefüllung: Beträge und Kostenarten bitte kurz mit dem Original vergleichen. Jede Zeile bleibt danach bearbeitbar.";
+"scan.uebernehmen %lld" = "%lld Zeilen übernehmen";
+"scan.fehler.titel" = "Import nicht möglich";
+"scan.fehler.text" = "Die Datei konnte nicht gelesen werden (beschädigt oder passwortgeschützt). Versuch es mit einem Scan oder erfasse die Positionen manuell.";
+
+/* ============================ Prüfbericht (DE) ============================ */
+"bericht.title" = "Prüfbericht";
+"bericht.section.formal" = "Formal-Check";
+"bericht.formal.zeitraum" = "Abrechnungszeitraum (max. 12 Monate)";
+"bericht.formal.vermieterfrist" = "Abrechnungsfrist des Vermieters";
+"bericht.formal.vermieterfrist.detail %@" = "Zugang spätestens bis %@ (12 Monate nach Zeitraum-Ende)";
+"bericht.formal.einwendung" = "Deine Einwendungsfrist (12 Monate ab Zugang)";
+"bericht.formal.vzDifferenz %@" = "Vorauszahlungen: Differenz von %@ zwischen gezahlt und abgezogen — prüfenswert.";
+"bericht.formal.hinweis" = "Grundlage: § 556 Abs. 3 BGB. Fristen tag-genau nach §§ 187, 188 BGB berechnet, ohne Wochenend-/Feiertagsverlängerung (konservative Anzeige).";
+
+"formal.hinweis.zeitraumUnplausibel" = "Das Zeitraum-Ende liegt nicht nach dem Beginn — bitte Datumsangaben prüfen.";
+"formal.hinweis.zeitraumZuLang" = "Der Abrechnungszeitraum ist länger als 12 Monate. Solche Abrechnungen gelten häufig als formell fehlerhaft — ein guter Punkt für Vermieter oder Mieterverein.";
+"formal.hinweis.verspaetet" = "Die Abrechnung ging nach Ablauf der 12-Monats-Frist zu. Nachforderungen sind dann regelmäßig ausgeschlossen — außer der Vermieter hat die Verspätung nicht zu vertreten. Ein Guthaben bleibt davon in der Regel unberührt.";
+
+"bericht.section.umlage" = "Umlage-Check";
+"bericht.umlage.keine" = "Keine Position aus der Klassiker-Liste der nicht umlagefähigen Kosten erkannt.";
+"bericht.umlage.summe %@" = "Auffällige Positionen zusammen: %@ — ein guter Anlass, beim Vermieter nachzufragen oder den Mieterverein einzubinden.";
+"umlage.hinweis.nichtUmlagefaehig" = "Diese Kostenart gehört nach § 1 Abs. 2 BetrKV in der Regel nicht in eine Nebenkostenabrechnung — fällt auf. Kläre die Position mit deinem Vermieter oder dem Mieterverein.";
+"umlage.hinweis.nurWennVereinbart" = "„Sonstige Betriebskosten“ sind nur umlagefähig, wenn die konkrete Kostenart im Mietvertrag einzeln benannt ist. Wirf einen Blick in deinen Mietvertrag.";
+"umlage.hinweis.strittig" = "Für diese Kostenart gibt es keine gefestigte höchstrichterliche Linie — häufig strittig. Im Zweifel beim Mieterverein nachfragen.";
+
+"bericht.section.ampel" = "Vergleich mit Durchschnittswerten";
+"ampel.stufe.gruen" = "Im üblichen Rahmen";
+"ampel.stufe.gelb" = "Über dem Durchschnitt";
+"ampel.stufe.rot" = "Deutlich über dem Durchschnitt";
+"ampel.referenz %@" = "Ø %@ €/m²";
+"ampel.keineReferenz" = "Kein Vergleichswert publiziert";
+"bericht.ampel.gesamt" = "Gesamt („zweite Miete“)";
+"ampel.hinweis.gesamtHoch" = "Die Summe aller Positionen liegt über der oberen Spanne des Betriebskostenspiegels (3,68 €/m²/Monat) — ein Blick in die Einzelbelege kann sich lohnen.";
+"ampel.hinweis.hauswartDoppel" = "Hauswart UND Reinigung/Garten/Winterdienst werden abgerechnet — prüfe, ob Leistungen doppelt erfasst sind. Der Vergleichswert wurde entsprechend niedriger angesetzt.";
+"ampel.hinweis.heizungVerbrauch" = "Heizkosten hängen stark von Energieträger, Preisjahr und deinem Verbrauch ab — eine Abweichung ist kein Abrechnungsfehler. Die Heizkostenabrechnung muss zu 50–70 % nach Verbrauch verteilt sein (HeizkostenV).";
+"ampel.hinweis.kabelTV" = "Kabel-TV-Kosten dürfen für Zeiträume ab Juli 2024 nicht mehr über die Nebenkosten umgelegt werden (Ende des Nebenkostenprivilegs, TKG-Reform). Für Januar–Juni 2024 bleibt eine anteilige Umlage möglich — prüfenswert.";
+"ampel.hinweis.grundsteuerReform" = "Seit 2025 gilt die reformierte Grundsteuer; der Vergleichswert stammt aus 2024 (altes Recht). Sprünge können rechtmäßig sein — bei Zweifeln den Grundsteuerbescheid abgleichen.";
+"ampel.hinweis.wasserKombi" = "Der Vergleichswert für Wasser enthält auch Abwasser — bei getrennten Positionen fällt der Vergleich milder aus, als er sein müsste.";
+"ampel.pflichthinweis" = "Die Vergleichswerte sind bundesweite Durchschnitte (Betriebskostenspiegel des Deutschen Mieterbunds, Abrechnungsjahr 2024). Deine tatsächlichen Kosten hängen von Region, Gebäude und Verbrauch ab — eine Abweichung nach oben ist kein Beweis für einen Fehler, ein grüner Wert keine Garantie. Auch der Bundesgerichtshof hat entschieden, dass die Überschreitung solcher Durchschnittswerte allein noch keinen Abrechnungsfehler belegt (Urteil vom 06.07.2011, VIII ZR 340/10). Die Ampel zeigt dir, wo genaueres Hinsehen sinnvoll ist: Du kannst beim Vermieter nachfragen und die Original-Belege einsehen (§ 259 BGB) — dafür hast du ab Zugang 12 Monate Zeit für Einwendungen (§ 556 Abs. 3 Satz 5 BGB).";
+
+"bericht.section.35a" = "Steuer-Auszug (§ 35a EStG)";
+"bericht.35a.haushaltsnah" = "Haushaltsnahe Dienstleistungen";
+"bericht.35a.handwerker" = "Handwerkerleistungen";
+"bericht.35a.ohneLohn" = "Ohne ausgewiesenen Lohnanteil (nicht ansetzbar)";
+"bericht.35a.leer" = "Keine Positionen erkannt, die typischerweise nach § 35a EStG begünstigt sind.";
+"bericht.35a.beispiel %@" = "Beispielrechnung: bis zu %@ Steuerermäßigung (20 %% der begünstigten Beträge, gesetzlich gedeckelt). Kein zugesicherter Betrag — dein Ergebnis hängt von deiner Steuererklärung ab.";
+"para35a.hinweis.gehweg" = "Begünstigt ist der Gehweg-/Grundstücksanteil, nicht die Fahrbahn.";
+"para35a.hinweis.lohnanteil" = "Angesetzt wurde nur der ausgewiesene Lohnanteil.";
+"para35a.hinweis.aufschluesselung" = "Hier fehlt ein ausgewiesener Lohnanteil. Du kannst deinen Vermieter um eine Aufschlüsselung nach Lohn- und Materialanteil bitten — nach Rechtsprechung mehrerer Gerichte können Mieter das verlangen.";
+"para35a.hinweis.einzelfall" = "Begünstigung möglich, Zuordnung im Einzelfall — im Zweifel mit steuerlichem Berater klären.";
+"para35a.disclaimer" = "Allgemeine Information zu typischen Fällen, keine Steuer- oder Rechtsberatung im Einzelfall. Ob und in welcher Höhe du § 35a EStG nutzen kannst, entscheidet sich in deiner Steuererklärung — in eigener Verantwortung oder mit steuerlichem Berater. Als Nachweis genügt regelmäßig die Nebenkostenabrechnung (BFH VI R 24/20).";
+
+"bericht.pdf" = "Prüfprotokoll als PDF teilen";
+"bericht.pdf.hinweis" = "Das PDF wird auf deinem Gerät erstellt und nirgendwohin hochgeladen. Praktisch für die Nachfrage beim Vermieter oder den Termin beim Mieterverein.";
+
+"bericht.section.pro" = "Voll-Prüfung (Pro)";
+"bericht.pro.ampel" = "Ampel-Vergleich mit Betriebskostenspiegel-Werten je Position";
+"bericht.pro.umlage" = "Umlage-Check: die Klassiker, die nicht in die Abrechnung gehören";
+"bericht.pro.35a" = "§35a-Steuerauszug für deine Steuererklärung";
+"bericht.pro.pdf" = "Prüfprotokoll als PDF";
+"bericht.pro.socialproof %@" = "Verbraucherverbände berichten, dass rund jede zweite Abrechnung Fehler enthält — im Schnitt geht es um mehrere hundert Euro. Deine Abrechnung: %@.";
+"bericht.pro.cta" = "Voll-Prüfung freischalten";
+
+"rdg.disclaimer" = "Nebenkosten-Check liefert allgemeine Informationen und Rechenhilfen zur Selbst-Prüfung — keine Rechtsberatung im Einzelfall (§ 2 RDG). Bei Streitfragen helfen ein örtlicher Mieterverein oder eine Kanzlei für Mietrecht.";
+
+/* ============================ Fristen (DE) ============================ */
+"fristen.title" = "Fristen";
+"fristen.empty.title" = "Noch keine Fristen";
+"fristen.empty.subtitle" = "Leg im Tab „Prüfen“ eine Abrechnung an — aus Zeitraum und Zugangsdatum berechnet die App deine Einwendungsfrist und die Abrechnungsfrist des Vermieters.";
+"fristen.einwendung.titel" = "Einwendungsfrist";
+"fristen.tage %lld" = "Noch %lld Tage";
+"fristen.abgelaufen" = "Frist voraussichtlich abgelaufen";
+"fristen.einwendung.datum %@" = "Einwendungen bis voraussichtlich %@ mitteilen (12 Monate ab Zugang, § 556 Abs. 3 BGB). Textform empfohlen.";
+"fristen.vermieter.ok %@" = "Abrechnung kam rechtzeitig (Frist des Vermieters: %@).";
+"fristen.vermieter.verspaetet %@" = "Abrechnung kam nach der Vermieter-Frist (%@).";
+"fristen.erinnerung" = "An die Einwendungsfrist erinnern";
+"fristen.erinnerung.hinweis" = "Erinnerungen 90, 30 und 7 Tage vor Ablauf — lokal auf deinem Gerät, mit diskretem Text.";
+"fristen.erinnerung.denied" = "Mitteilungen sind deaktiviert. Erlaube sie in den iOS-Einstellungen, um erinnert zu werden.";
+"fristen.disclaimer" = "Fristen werden tag-genau nach §§ 187, 188 BGB berechnet, ohne Verlängerung auf den nächsten Werktag (rechtlich umstritten — die App zeigt bewusst das frühere Datum). Alle Angaben ohne Gewähr, keine Rechtsberatung.";
+
+"notification.title" = "Kurze Erinnerung";
+"notification.body" = "Eine Frist in deiner App läuft bald ab — wirf einen Blick hinein.";
+
+/* ============================ Einstellungen (DE) ============================ */
+"settings.nkcheck.section" = "Nebenkosten-Check";
+"settings.quellen.titel" = "Datenquellen & Referenzjahr";
+"settings.deleteAll" = "Alle Daten löschen";
+"settings.deleteAll.confirm.title" = "Wirklich alle Daten löschen?";
+"settings.deleteAll.confirm.action" = "Endgültig löschen";
+"settings.deleteAll.confirm.message" = "Alle Abrechnungen und Positionen werden von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.";
+
+/* ============================ PDF (DE) ============================ */
+"pdf.titel" = "Prüfprotokoll Nebenkostenabrechnung";
+"pdf.erstellt %@" = "Erstellt am %@";
+"pdf.footer" = "Erstellt mit Nebenkosten-Check — komplett auf dem Gerät.";
+"pdf.ok" = "unauffällig";
+"pdf.auffaellig" = "prüfenswert";
+"pdf.formal.zeitraum %@ %@" = "Abrechnungszeitraum %@: %@";
+"pdf.formal.vermieterfrist %@ %@" = "Abrechnungsfrist des Vermieters (Zugang bis %@): %@";
+"pdf.formal.einwendung %@" = "Einwendungsfrist des Mieters: voraussichtlich bis %@ (12 Monate ab Zugang, § 556 Abs. 3 S. 5 BGB)";
+"pdf.stamm.flaeche %@" = "Wohnfläche: %@ m²";
+"pdf.stamm.zugang %@" = "Zugegangen am: %@";
+"pdf.stamm.summe %@" = "Summe der erfassten Mieteranteile: %@";
+"pdf.stamm.vzDifferenz %@" = "Vorauszahlungs-Abgleich: Differenz %@ — prüfenswert";
+"pdf.kopf.position" = "Position";
+"pdf.kopf.betrag" = "Anteil";
+"pdf.kopf.proQm" = "€/m²·Mon.";
+"pdf.kopf.referenz" = "Ø Ref.";
+"pdf.kopf.stufe" = "Einordnung";
+"pdf.gesamt %@ %@" = "Gesamt: %@ €/m²·Monat — %@";
+"pdf.35a.haushaltsnah %@" = "Haushaltsnahe Dienstleistungen (§ 35a Abs. 2 EStG): %@";
+"pdf.35a.handwerker %@" = "Handwerkerleistungen (§ 35a Abs. 3 EStG): %@";
+"pdf.35a.ohneLohn" = "Ohne ausgewiesenen Lohnanteil (nicht ansetzbar — Aufschlüsselung beim Vermieter erbitten):";
+"pdf.35a.beispiel %@" = "Beispielrechnung Steuerermäßigung (20 %%, gedeckelt): bis zu %@ — kein zugesicherter Betrag.";
+
+/* ============================ BetrKV-Katalog (DE) ============================ */
+/* REVIEW-PENDING: ALLE Katalog-Texte warten auf den fachlichen Review durch den
+   Steuerberater (docs/NEBENKOSTEN-CHECK-CONTENT.md, Kapitel 1–3). Nach dem Review
+   werden nur diese Strings + BetrKVKatalog.swift getauscht. */
+
+"katalog.grundsteuer.titel" = "Grundsteuer";
+"katalog.grundsteuer.erklaerung" = "Steuern und Abgaben, die die Gemeinde jedes Jahr für das Grundstück erhebt — bei Mischnutzung (Gewerbe im Haus) ggf. anteilig.";
+"katalog.grundsteuer.falle" = "Nur LAUFENDE Lasten sind umlagefähig: einmalige Erschließungs- oder Straßenausbaubeiträge nicht. Seit 2025 gilt die reformierte Grundsteuer — Sprünge mit dem Grundsteuerbescheid abgleichen.";
+
+"katalog.wasser.titel" = "Wasserversorgung";
+"katalog.wasser.erklaerung" = "Alles rund ums Kaltwasser: Wassergeld und Grundgebühren, Miete/Eichung der Wasserzähler, Verbrauchserfassung, Betrieb der Hauswasseranlage.";
+"katalog.wasser.falle" = "Reparatur der Wasserleitung oder der Pumpe ist Instandsetzung — nicht umlagefähig. Neueinbau von Zählern ist Anschaffung; nur Miete und Eichung laufen.";
+
+"katalog.entwaesserung.titel" = "Entwässerung / Abwasser";
+"katalog.entwaesserung.erklaerung" = "Abwassergebühren für Schmutz- und Regenwasser: Kanalgebühren, Niederschlagswassergebühr, Betrieb einer Hebeanlage.";
+"katalog.entwaesserung.falle" = "Die einmalige Beseitigung einer Rohrverstopfung ist Instandsetzung — nicht umlagefähig. Regelmäßige vorbeugende Rohrreinigung kann als „sonstige Betriebskosten“ vereinbart sein.";
+
+"katalog.heizung.titel" = "Heizung (inkl. Warmwasser zentral)";
+"katalog.heizung.erklaerung" = "Alles, was das Heizen laufend kostet: Brennstoff, Betriebsstrom, Bedienung und Pflege, regelmäßige Prüfung, Reinigung, Miete der Erfassungsgeräte, Kosten der Verbrauchsabrechnung.";
+"katalog.heizung.falle" = "Wartung ja, Reparatur nein: Austausch von Brenner, Pumpe oder Thermostatventilen ist Instandsetzung. Die Abrechnung muss zu 50–70 Prozent nach Verbrauch verteilt sein (HeizkostenV), sonst besteht ein Kürzungsrecht von 15 Prozent. CO₂-Kosten sind seit 2023 zwischen Vermieter und Mieter aufzuteilen.";
+
+"katalog.warmwasser.titel" = "Warmwasser";
+"katalog.warmwasser.erklaerung" = "Kosten der zentralen Warmwasserbereitung; bei Geräten (Boiler, Durchlauferhitzer) die regelmäßige Reinigung, Wartung und Einstellung.";
+"katalog.warmwasser.falle" = "Austausch eines defekten Boilers ist Instandsetzung. Doppelerfassung mit der Wasserversorgung prüfen — Warmwasser fällt ebenfalls unter die HeizkostenV.";
+
+"katalog.heizungswartung.titel" = "Heizungswartung";
+"katalog.heizungswartung.erklaerung" = "Die regelmäßige Wartung der Heizungsanlage durch eine Fachkraft — als Teil der Heizkosten umlagefähig und oft als eigene Zeile ausgewiesen.";
+"katalog.heizungswartung.falle" = "Vollwartungsverträge enthalten oft Reparaturanteile — die sind herauszurechnen. Für §35a zählt nur ein ausgewiesener Lohnanteil.";
+
+"katalog.aufzug.titel" = "Aufzug";
+"katalog.aufzug.erklaerung" = "Laufende Kosten des Fahrstuhls: Betriebsstrom, Überwachung, Pflege, regelmäßige Prüfung (inkl. TÜV), Notrufsystem, Reinigung der Anlage.";
+"katalog.aufzug.falle" = "Klassiker Vollwartungsvertrag: Er enthält auch Reparaturen und Ersatzteile — dieser Anteil ist herauszurechnen (Gerichte akzeptieren häufig pauschale Abzüge). Auch Erdgeschoss-Mieter müssen bei entsprechender Vertragsklausel mitzahlen.";
+
+"katalog.strassenreinigung.titel" = "Straßenreinigung";
+"katalog.strassenreinigung.erklaerung" = "Öffentliche Straßenreinigungsgebühren oder Kosten privater Dienstleister für Gehweg und Zufahrten.";
+"katalog.strassenreinigung.falle" = "Für die Steuer (§ 35a) ist nur der Gehweg-Anteil begünstigt, nicht die Fahrbahn.";
+
+"katalog.muellbeseitigung.titel" = "Müllbeseitigung";
+"katalog.muellbeseitigung.erklaerung" = "Müllgebühren, Betrieb von Müllkompressoren, Müllmengenerfassung — auch ein laufendes „Müllmanagement“ (Kontrolle der Mülltrennung) kann dazugehören.";
+"katalog.muellbeseitigung.falle" = "Eine einmalige Entrümpelung (z. B. nach Auszug) ist nicht laufend und gehört nicht in die Abrechnung. Regelmäßig wiederkehrende Sperrmüllabfuhr kann dagegen umlagefähig sein.";
+
+"katalog.winterdienst.titel" = "Winterdienst";
+"katalog.winterdienst.erklaerung" = "Schneeräumen und Streuen auf Gehwegen und Zugängen — als Teil der Straßenreinigungskosten umlagefähig.";
+"katalog.winterdienst.falle" = "Für die Steuer (§ 35a) ist der Gehweg-/Grundstücksanteil begünstigt, die Fahrbahn nicht. In Abrechnungen praktisch immer Grundstücksflächen — deshalb schlägt die App die Position als begünstigt vor.";
+
+"katalog.gebaeudereinigung.titel" = "Gebäudereinigung";
+"katalog.gebaeudereinigung.erklaerung" = "Reinigung der gemeinschaftlich genutzten Gebäudeteile: Treppenhaus, Flure, Keller, Waschküche, Fahrkorb.";
+"katalog.gebaeudereinigung.falle" = "Entfällt, wenn die Mieter laut Vertrag selbst putzen. Reinigung nach Handwerkerarbeiten gehört zu den Baukosten, Graffitientfernung ist Instandsetzung. Doppelung mit der Hauswart-Position prüfen.";
+
+"katalog.gartenpflege.titel" = "Gartenpflege";
+"katalog.gartenpflege.erklaerung" = "Pflege der Außenanlagen einschließlich Erneuerung von Pflanzen, Pflege von Spielplätzen und von Zugängen/Zufahrten.";
+"katalog.gartenpflege.falle" = "Pflege ja, Neuanlage nein: Erstanlage oder komplette Umgestaltung ist nicht umlagefähig. Die Fällung eines morschen Baums zählt laut BGH zur Gartenpflege — die Fällung zur reinen Umgestaltung nicht.";
+
+"katalog.beleuchtung.titel" = "Allgemeinstrom / Beleuchtung";
+"katalog.beleuchtung.erklaerung" = "Strom für Außenbeleuchtung und gemeinschaftlich genutzte Bereiche: Treppenhaus, Flure, Keller, Waschküche.";
+"katalog.beleuchtung.falle" = "Strom leerstehender Wohnungen oder des Vermieterbüros gehört nicht hinein. Der Austausch defekter Leuchten wird überwiegend als Instandhaltung eingeordnet.";
+
+"katalog.schornsteinfeger.titel" = "Schornsteinfeger";
+"katalog.schornsteinfeger.erklaerung" = "Kehrgebühren nach der Gebührenordnung sowie Immissionsschutz-Messungen, soweit nicht schon in den Heizkosten enthalten.";
+"katalog.schornsteinfeger.falle" = "Doppelabrechnung prüfen: Die Messung darf nicht zugleich bei den Heizkosten UND hier auftauchen. Bauliche Sanierung des Schornsteins ist nicht umlagefähig.";
+
+"katalog.versicherung.titel" = "Sach- & Haftpflichtversicherung";
+"katalog.versicherung.erklaerung" = "Versicherungen fürs Gebäude: Gebäudeversicherung (Feuer, Sturm, Wasser, Elementar), Glasversicherung, Haftpflicht für Gebäude, Öltank und Aufzug.";
+"katalog.versicherung.falle" = "Nicht umlagefähig: Rechtsschutz-, Hausrat- und eigenständige Mietausfallversicherungen des Vermieters. Ein Mietverlust-Baustein in der verbundenen Gebäudeversicherung wird unterschiedlich beurteilt — prüfenswert.";
+
+"katalog.hauswart.titel" = "Hauswart / Hausmeister";
+"katalog.hauswart.erklaerung" = "Vergütung und Sozialbeiträge des Hausmeisters für Reinigung, Gartenpflege und kleine Kontrollaufgaben.";
+"katalog.hauswart.falle" = "Doppelte Falle: Anteile für Reparaturen und VERWALTUNG sind laut Gesetz herauszurechnen — und erledigt der Hauswart Arbeiten, die schon als eigene Position abgerechnet werden (Reinigung, Garten, Winterdienst), darf nichts doppelt angesetzt sein. Eine Pauschale ohne Aufschlüsselung ist ein typischer Prüfpunkt.";
+
+"katalog.antenneKabel.titel" = "Gemeinschaftsantenne / Kabel-TV";
+"katalog.antenneKabel.erklaerung" = "Betriebsstrom und Prüfung der Gemeinschafts-Antennen- oder Breitbandanlage; historisch auch die monatlichen Kabel-TV-Grundgebühren.";
+"katalog.antenneKabel.falle" = "Seit Juli 2024 dürfen laufende Kabel-TV-Entgelte nicht mehr über die Nebenkosten umgelegt werden — auch nicht in alten Verträgen (Ende des Nebenkostenprivilegs, TKG-Reform). Für Zeiträume bis Juni 2024 bleibt die anteilige Umlage möglich.";
+
+"katalog.waeschepflege.titel" = "Gemeinschafts-Waschküche";
+"katalog.waeschepflege.erklaerung" = "Betriebsstrom, Pflege und regelmäßige Prüfung der Gemeinschafts-Waschmaschinen, dazu die Wasserkosten der Waschküche.";
+"katalog.waeschepflege.falle" = "Anschaffung oder Reparatur der Maschinen ist nicht umlagefähig — nur der laufende Betrieb.";
+
+"katalog.ungeziefer.titel" = "Ungezieferbekämpfung (laufend)";
+"katalog.ungeziefer.erklaerung" = "Laufende, vorbeugende Schädlingsbekämpfung an Gemeinschaftsflächen — als Teil der Gebäudereinigung umlagefähig.";
+"katalog.ungeziefer.falle" = "Der einmalige akute Kammerjäger-Einsatz (Wespennest, einmaliger Befall) ist nicht laufend und damit nicht umlagefähig.";
+
+"katalog.sonstige.titel" = "Sonstige Betriebskosten";
+"katalog.sonstige.erklaerung" = "Auffangposition für laufende Kosten, die in Nr. 1–16 fehlen — z. B. Dachrinnenreinigung, Wartung von Rauchmeldern oder Feuerlöschern, Legionellenprüfung.";
+"katalog.sonstige.falle" = "Nur umlagefähig, wenn die konkrete Kostenart im Mietvertrag EINZELN benannt ist — die bloße Klausel „sonstige Betriebskosten“ reicht nicht (BGH). Miete/Anschaffung von Rauchmeldern ist laut BGH nicht umlagefähig, ihre Wartung schon.";
+
+"katalog.verwaltung.titel" = "Verwaltungskosten";
+"katalog.verwaltung.erklaerung" = "Hausverwaltung, Geschäftsführung, Aufsicht — die Kosten, das Haus zu managen.";
+"katalog.verwaltung.falle" = "Gesetzlich ausdrücklich keine Betriebskosten (§ 1 Abs. 2 BetrKV). Auch eine gesondert ausgewiesene „Verwaltungskostenpauschale“ hat der BGH im Formularmietvertrag nicht gelten lassen. Taucht der Posten auf: fällt auf — klären.";
+
+"katalog.instandhaltung.titel" = "Instandhaltung / Reparaturen";
+"katalog.instandhaltung.erklaerung" = "Beheben von Mängeln durch Abnutzung, Alterung und Witterung — vom kaputten Brenner bis zur Fassadensanierung.";
+"katalog.instandhaltung.falle" = "Vermietersache — dafür zahlst du bereits die Grundmiete. Achtung: Reparaturanteile verstecken sich oft in Vollwartungsverträgen (Aufzug, Heizung) und sind herauszurechnen.";
+
+"katalog.bankgebuehren.titel" = "Bankgebühren / Kontoführung";
+"katalog.bankgebuehren.erklaerung" = "Kontoführungsgebühren und Zahlungsverkehrskosten des Vermieters.";
+"katalog.bankgebuehren.falle" = "Teil der Verwaltungskosten — nicht umlagefähig. Taucht trotzdem regelmäßig in Abrechnungen auf.";
+
+"katalog.portoBuero.titel" = "Porto / Büro / Abrechnungserstellung";
+"katalog.portoBuero.erklaerung" = "Porto, Telefon, Büromaterial und die Kosten, die Abrechnung selbst zu erstellen.";
+"katalog.portoBuero.falle" = "Verwaltungskosten — nicht umlagefähig. Ausnahme: die gesetzlich vorgesehene Verbrauchsabrechnung für Heizung/Wasser (Ablesedienst) läuft über die jeweilige Kostenart.";
+
+"katalog.leerstand.titel" = "Leerstandskosten";
+"katalog.leerstand.erklaerung" = "Der Betriebskostenanteil, der auf leerstehende Wohnungen entfällt.";
+"katalog.leerstand.falle" = "Den trägt der VERMIETER — die Fläche leerer Wohnungen muss im Verteilerschlüssel bleiben (BGH). Indiz: Die Gesamtfläche im Schlüssel ist kleiner als das Gebäude.";
+
+"katalog.mietausfallwagnis.titel" = "Mietausfallwagnis";
+"katalog.mietausfallwagnis.erklaerung" = "Ein kalkulatorischer Posten für das Risiko uneinbringlicher Mieten.";
+"katalog.mietausfallwagnis.falle" = "Ausdrücklich keine Betriebskosten. Eine eng begrenzte Ausnahme gibt es nur bei preisgebundenem Wohnraum.";
+
+"katalog.anschaffung.titel" = "Anschaffung / Gerätemiete";
+"katalog.anschaffung.erklaerung" = "Kauf oder Anmietung von Geräten: Rauchmelder-Miete, Zähler-Kauf, Müllcontainer-Kauf.";
+"katalog.anschaffung.falle" = "Anschaffungskosten sind keine Betriebskosten; auch die MIETE von Rauchmeldern ist laut BGH nicht umlagefähig. Die laufende Wartung derselben Geräte kann dagegen umlagefähig sein.";
+
+"katalog.versicherungPersoenlich.titel" = "Rechtsschutz- / Hausratversicherung";
+"katalog.versicherungPersoenlich.erklaerung" = "Versicherungen, die den Vermieter persönlich schützen: Rechtsschutz, Hausrat, eigenständige Mietausfallversicherung.";
+"katalog.versicherungPersoenlich.falle" = "Von § 2 Nr. 13 BetrKV nicht erfasst — nur Sach- und Haftpflichtversicherung des GEBÄUDES sind umlagefähig.";
+
+"katalog.einmalleistungen.titel" = "Einmalige Maßnahmen";
+"katalog.einmalleistungen.erklaerung" = "Entrümpelung, akuter Kammerjäger-Einsatz, einmalige Verstopfungsbeseitigung, Graffitientfernung.";
+"katalog.einmalleistungen.falle" = "Betriebskosten müssen LAUFEND entstehen (§ 1 BetrKV) — Einmalkosten sind fast nie umlagefähig und meist zugleich Instandsetzung.";
+
+"katalog.wachdienst.titel" = "Wachdienst / Concierge";
+"katalog.wachdienst.erklaerung" = "Sicherheits- oder Pförtnerdienste fürs Gebäude.";
+"katalog.wachdienst.falle" = "Keine Katalogposition; überwiegend Schutz des Eigentums. Nur wenn der Dienst konkret den Mietern dient UND als „sonstige Betriebskosten“ einzeln vereinbart ist, wird er teils anerkannt — häufig strittig.";
+
+/* ============================ Screenshot-Angebot (nur -uiScreenshots, StudioKit) ============================ */
+"Monthly" = "Monatlich";
+"Yearly" = "Jährlich";
+"1 month" = "1 Monat";
+"1 year" = "1 Jahr";
+"7 days free" = "7 Tage gratis";
+
+/* ============================ Cross-Promo (StudioKit) ============================ */
+"Warranty Vault" = "Warranty Vault";
+"Absetzbar" = "Absetzbar";
+"Envelopes: Budget Planner" = "Envelopes: Budget Planner";
+"Receipts & warranty deadlines" = "Belege & Garantie-Fristen";
+"Tax deductions, collected all year" = "Absetzbares, das ganze Jahr gesammelt";
+"Cash-style envelope budgeting" = "Budgetieren im Umschlag-Prinzip";
+
+/* ============================ Demo-Daten (nur -uiScreenshots) ============================ */
+"demo.titel" = "Musterstraße 12 · 2024";
+"demo.pos.grundsteuer" = "Grundsteuer";
+"demo.pos.wasser" = "Wasser / Abwasser";
+"demo.pos.heizung" = "Heizung & Warmwasser";
+"demo.pos.heizungswartung" = "Heizungswartung";
+"demo.pos.aufzug" = "Aufzug (Vollwartung)";
+"demo.pos.muell" = "Müllbeseitigung";
+"demo.pos.reinigung" = "Treppenhausreinigung";
+"demo.pos.garten" = "Gartenpflege";
+"demo.pos.strom" = "Allgemeinstrom";
+"demo.pos.schornstein" = "Schornsteinfeger";
+"demo.pos.versicherung" = "Gebäudeversicherung";
+"demo.pos.hauswart" = "Hauswart";
+"demo.pos.kabel" = "Kabel-TV";
+"demo.pos.verwaltung" = "Verwaltungskosten";
+
+/* Werbung (ab 1.2): Banner nur in der Gratisversion, nur auf der Wissens-Übersicht */
+"paywall.benefit.werbefrei" = "Werbefrei — kein Banner, kein Werbe-SDK";
+"werbung.aufklaerung.titel" = "Kurz zur Werbung";
+"werbung.aufklaerung.text" = "Der Wissens-Katalog bleibt gratis, weil hier unten ein kleines Banner läuft. Deine Abrechnungen, Beträge und Scans sieht der Werbepartner nie. Ob er dafür deine Werbe-ID nutzen darf, entscheidest du danach im Dialog von iOS.";
+"werbung.aufklaerung.weiter" = "Weiter";
+"werbung.attrappe" = "Werbefläche (Test)";
+"werbung.einstellung.titel" = "Werbung";
+"werbung.einstellung.freigabe" = "Werbe-ID (iOS)";
+"werbung.einstellung.freigabe.erteilt" = "Freigegeben";
+"werbung.einstellung.freigabe.verweigert" = "Nicht freigegeben";
+"werbung.einstellung.freigabe.ungefragt" = "Noch nicht gefragt";
+"werbung.einstellung.ios" = "In den iOS-Einstellungen ändern";
+"werbung.einstellung.hinweis" = "Die Gratisversion zeigt unten im Wissens-Tab ein Banner von Unity LevelPlay. Ob die Werbe-ID genutzt werden darf, legst du in iOS fest (Einstellungen > Datenschutz & Sicherheit > Tracking); ohne Freigabe bleibt die Werbung neutral. Abrechnungsdaten gehen nie an den Werbepartner. Mit Pro ist die App werbefrei.";

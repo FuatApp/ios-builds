@@ -1,0 +1,4 @@
+/* Localized system texts (EN) */
+"CFBundleDisplayName" = "Nebenkosten-Check";
+"NSCameraUsageDescription" = "Nebenkosten-Check uses the camera to scan your utility bill so cost lines can be pre-filled for you.";
+"NSUserTrackingUsageDescription" = "Only for the banner in the free version: your advertising ID lets Unity LevelPlay show more relevant ads. Without it, ads stay neutral. Your bills stay on your iPhone. Pro has no ads.";
