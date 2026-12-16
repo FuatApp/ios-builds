@@ -22,7 +22,7 @@ final class RecordingMarginNetwork: MarginNetwork {
 /// Simuliertes iOS: hält den ATT-Stand, zählt Dialoge und setzt nach dem Dialog die Antwort
 /// (Klasse statt `var`, damit der Stand in Swift 6 in den Abschlüssen änderbar bleibt).
 @MainActor
-final class FakeATT {
+final class ShelfATTStub {
     var access: MarginIDAccess
     /// Was die Person im iOS-Dialog wählt.
     var dialogOutcome: MarginIDAccess
@@ -132,7 +132,7 @@ struct MarginDeskTests {
         return store
     }
 
-    private func desk(_ network: RecordingMarginNetwork?, store: UserDefaults, att: FakeATT = FakeATT(),
+    private func desk(_ network: RecordingMarginNetwork?, store: UserDefaults, att: ShelfATTStub = ShelfATTStub(),
                       config: MarginConfig?? = nil, automation: Bool = false) -> MarginDesk {
         MarginDesk(config: config ?? self.config, automation: automation, placeholder: false,
                    store: store, network: network,
@@ -152,7 +152,7 @@ struct MarginDeskTests {
 
     @Test func flyleafThenIOSDialogThenGenericBanner() async {
         let network = RecordingMarginNetwork()
-        let att = FakeATT(.unanswered, dialogOutcome: .notShared)
+        let att = ShelfATTStub(.unanswered, dialogOutcome: .notShared)
         let sut = desk(network, store: isolatedStore(), att: att)
         sut.purchasesVerified(ownsPro: false)
         #expect(sut.decision == .flyleaf)
@@ -171,7 +171,7 @@ struct MarginDeskTests {
 
     @Test func iosPermissionMakesAdsTailored() async {
         let network = RecordingMarginNetwork()
-        let att = FakeATT(.unanswered, dialogOutcome: .shared)
+        let att = ShelfATTStub(.unanswered, dialogOutcome: .shared)
         let sut = desk(network, store: isolatedStore(), att: att)
         sut.purchasesVerified(ownsPro: false)
         await sut.turnFlyleaf()
@@ -182,7 +182,7 @@ struct MarginDeskTests {
     @Test func iosAlreadyDecidedMeansNoSecondDialog() async {
         for decided in [MarginIDAccess.shared, .notShared] {
             let network = RecordingMarginNetwork()
-            let att = FakeATT(decided)
+            let att = ShelfATTStub(decided)
             let sut = desk(network, store: isolatedStore(), att: att)
             sut.purchasesVerified(ownsPro: false)
             await sut.turnFlyleaf()
@@ -193,7 +193,7 @@ struct MarginDeskTests {
 
     @Test func changeInIOSSettingsReachesRunningSDKWithoutRelaunch() async {
         let network = RecordingMarginNetwork()
-        let att = FakeATT(.unanswered, dialogOutcome: .shared)
+        let att = ShelfATTStub(.unanswered, dialogOutcome: .shared)
         let sut = desk(network, store: isolatedStore(), att: att)
         sut.purchasesVerified(ownsPro: false)
         await sut.turnFlyleaf()
@@ -210,7 +210,7 @@ struct MarginDeskTests {
 
     @Test func proOwnerNeverLaunchesOrIsAsked() async {
         let network = RecordingMarginNetwork()
-        let att = FakeATT()
+        let att = ShelfATTStub()
         let sut = desk(network, store: isolatedStore(), att: att)
         sut.purchasesVerified(ownsPro: true)
         await sut.turnFlyleaf()
@@ -246,7 +246,7 @@ struct MarginDeskTests {
         let store = isolatedStore()
         store.set(true, forKey: MarginDesk.flyleafKey)
         let network = RecordingMarginNetwork()
-        let att = FakeATT(.notShared)
+        let att = ShelfATTStub(.notShared)
         let sut = desk(network, store: store, att: att)
         sut.purchasesVerified(ownsPro: false)
         #expect(network.launches.count == 1)
@@ -256,7 +256,7 @@ struct MarginDeskTests {
 
     @Test func automationOrMissingSetupNeverLaunchesOrAsks() async {
         let network = RecordingMarginNetwork()
-        let att = FakeATT()
+        let att = ShelfATTStub()
         let automated = desk(network, store: isolatedStore(), att: att, automation: true)
         automated.purchasesVerified(ownsPro: false)
         await automated.turnFlyleaf()
