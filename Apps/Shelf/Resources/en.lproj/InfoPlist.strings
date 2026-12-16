@@ -1,0 +1,4 @@
+/* Localized system-permission texts (EN) */
+"NSCameraUsageDescription" = "Shelf uses the camera to scan book barcodes so you can add them in one tap.";
+"NSPhotoLibraryAddUsageDescription" = "Shelf saves your reading card to your photo library only when you choose Save Image in the share sheet.";
+"NSUserTrackingUsageDescription" = "For the banner in the free version: your advertising ID lets Unity LevelPlay show ads that fit you better. Without permission, ads stay generic. Your books and reading times are never shared. Shelf Pro has no ads.";

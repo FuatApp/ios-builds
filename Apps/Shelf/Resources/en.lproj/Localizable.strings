@@ -1,0 +1,135 @@
+/* ============================ StudioKit base (EN) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"paywall.cta" = "Continue";
+"paywall.restore" = "Restore";
+"paywall.terms" = "Terms";
+"paywall.privacy" = "Privacy";
+"paywall.duration.oneTime" = "one-time";
+"paywall.intro.freeTrial %@" = "%@ free trial";
+"paywall.autorenew.disclosure" = "Any free trial converts to a paid subscription unless cancelled at least 24 hours before it ends. The subscription auto-renews until cancelled; cancel anytime in Settings. Payment is charged to your Apple Account.";
+
+"length.day" = "1 day";
+"length.days %lld" = "%lld days";
+"length.week" = "1 week";
+"length.weeks %lld" = "%lld weeks";
+"length.month" = "1 month";
+"length.months %lld" = "%lld months";
+"length.year" = "1 year";
+"length.years %lld" = "%lld years";
+"paywall.restore.failed.title" = "Nothing to restore";
+"paywall.restore.failed.message" = "We couldn't find an active subscription for this Apple Account.";
+"paywall.purchase.failed.title" = "Purchase failed";
+"paywall.purchase.failed.message" = "Your purchase couldn't be completed. Please try again.";
+"paywall.load.failed" = "Couldn't load offers. Please check your internet connection.";
+"paywall.retry" = "Try again";
+
+"period.day" = "per day";
+"period.days %lld" = "every %lld days";
+"period.week" = "per week";
+"period.weeks %lld" = "every %lld weeks";
+"period.month" = "per month";
+"period.months %lld" = "every %lld months";
+"period.year" = "per year";
+"period.years %lld" = "every %lld years";
+
+"settings.title" = "Settings";
+"settings.section.subscription" = "Subscription";
+"settings.section.about" = "About";
+"settings.pro.active" = "Pro is active";
+"settings.unlockPro" = "Unlock Pro";
+"settings.restore" = "Restore purchases";
+"settings.manage" = "Manage subscription";
+"settings.rate" = "Rate the app";
+"settings.contact" = "Contact support";
+"settings.terms" = "Terms of Use";
+"settings.privacy" = "Privacy Policy";
+"settings.version" = "Version";
+
+"share.button" = "Share";
+
+/* ============================ Shelf app (EN) ============================ */
+"tab.library" = "Library";
+"tab.stats" = "Stats";
+"tab.settings" = "Settings";
+
+"library.empty.title" = "No books yet";
+"library.empty.message" = "Scan a barcode or add a book to start tracking your reading.";
+"library.add" = "Add your first book";
+"library.section.reading" = "Currently reading";
+"library.section.want" = "Want to read";
+"library.section.finished" = "Finished";
+
+"addbook.scan" = "Scan barcode";
+"addbook.isbn" = "ISBN";
+"addbook.details" = "Details";
+"addbook.title" = "Title";
+"addbook.author" = "Author";
+"addbook.pages" = "Total pages";
+"addbook.status" = "Status";
+"addbook.title.nav" = "Add book";
+
+"status.reading" = "Reading";
+"status.want" = "Want to read";
+"status.finished" = "Finished";
+
+"scanner.unavailable.title" = "Scanning not available";
+"scanner.unavailable.message" = "Your device doesn't support live barcode scanning. Add the book manually instead.";
+"scanner.denied.title" = "Camera access needed";
+"scanner.denied.message" = "Allow camera access in Settings to scan book barcodes.";
+"scanner.openSettings" = "Open Settings";
+
+"detail.progress" = "Progress";
+"detail.pages %lld %lld" = "Page %lld of %lld";
+"detail.currentPage %lld" = "Current page: %lld";
+"detail.sessions" = "Reading sessions";
+"detail.logSession" = "Log a session";
+"detail.session.summary %lld %lld" = "%lld pages · %lld min";
+
+"session.pages" = "Pages read";
+"session.minutes" = "Minutes";
+
+"card.year %@" = "My Year in Books %@";
+"card.books" = "books";
+"card.pages" = "pages";
+"card.streak" = "day streak";
+"card.hours %lld" = "%lld hours of reading";
+
+"stats.booksThisYear" = "Books finished this year";
+"stats.pagesThisYear" = "Pages read this year";
+"stats.currentStreak" = "Current day streak";
+"stats.minutesThisYear" = "Minutes read this year";
+"stats.activeDays" = "Active reading days";
+"stats.avgPagesPerDay" = "Pages per reading day";
+"stats.detail.locked" = "Unlock detailed stats with Pro";
+
+/* AppConfig content (English = key) */
+"Track every book. Show off your year." = "Track every book. Show off your year.";
+"Track every book you read." = "Track every book you read.";
+"Scan a barcode to add a book in one tap. Log pages and minutes as you go." = "Scan a barcode to add a book in one tap. Log pages and minutes as you go.";
+"Build a reading streak." = "Build a reading streak.";
+"A gentle daily streak keeps you turning pages — without the pressure." = "A gentle daily streak keeps you turning pages — without the pressure.";
+"Show off your year in books." = "Show off your year in books.";
+"Generate a beautiful, shareable card of your reading stats." = "Generate a beautiful, shareable card of your reading stats.";
+"Read without ads: Pro has none" = "Read without ads: Pro has none";
+"Unlimited shareable card styles & themes" = "Unlimited shareable card styles & themes";
+"Detailed stats: minutes, active days & pace" = "Detailed stats: minutes, active days & pace";
+"Every future Pro feature included" = "Every future Pro feature included";
+
+/* Ads in the free version (from 1.1) */
+"margin.flyleaf.title" = "Ads keep Shelf free";
+"margin.flyleaf.message" = "The free version shows a small banner down here. Your books and reading times stay on your iPhone. Whether the ads may use your advertising ID is something iOS will ask you next. Shelf Pro shows no ads at all.";
+"margin.flyleaf.next" = "Continue";
+"margin.settings.header" = "Ads";
+"margin.settings.idAccess" = "Advertising ID (iOS)";
+"margin.settings.idAccess.shared" = "Allowed";
+"margin.settings.idAccess.notShared" = "Not allowed";
+"margin.settings.idAccess.unanswered" = "Not asked yet";
+"margin.settings.openSystem" = "Change in iOS Settings";
+"margin.settings.footer" = "You decide this in iOS under Settings > Privacy & Security > Tracking. Without permission, Shelf shows generic ads only. Your books and reading times never go to the ad partner. Shelf Pro has no ads.";
+"margin.placeholder" = "Ad space";

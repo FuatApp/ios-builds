@@ -1,0 +1,146 @@
+name: Shelf
+options:
+  bundleIdPrefix: de.appsjedewoche
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+
+# Ab 1.1: Banner in der Gratisversion ueber Unity LevelPlay 9.5.0 (levelplay.yml). Das Paket wird NUR
+# verlinkt, wenn SHELF_LEVELPLAY=true (Release `shelf`, generate.sh). shelf-ci und shelf-screenshots bauen
+# ohne SDK. Der Swift-Code steht hinter `#if canImport(IronSource)`; ohne SDK ist die App werbefrei.
+include:
+  - path: levelplay.yml
+    enable: ${SHELF_LEVELPLAY}
+
+packages:
+  StudioKit:
+    path: ../../StudioKit
+
+targets:
+  # ---------------------------------------------------------------- App
+  Shelf:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Shelf.entitlements"
+          - "Info.plist"
+      - Resources
+    dependencies:
+      - package: StudioKit
+        product: StudioKit
+      - target: ShelfWidget
+        embed: true
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Shelf
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "4"
+        UILaunchScreen: {}
+        # Pflicht für den App-Store-Upload (Fehler 90713), da das Info.plist statisch ist.
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: "Shelf uses the camera to scan book barcodes so you can add them in one tap."
+        # Share-Sheet der Year-in-Books-Karte bietet „Bild sichern" an — ohne diesen Key crasht der Tap (TCC).
+        NSPhotoLibraryAddUsageDescription: "Shelf saves your reading card to your photo library only when you choose Save Image in the share sheet."
+        # Werbung (ab 1.1). ShelfMargin = levelplay | off. "off", leere Werte oder Platzhalter = werbefrei,
+        # kein SDK-Start (MarginConfig.clean). LevelPlay-App "Shelf: Reading Tracker" (iOS, COPPA 0),
+        # per Platform-API angelegt am 13.11.2026; Banner-Unit = Standard-Unit "Banner".
+        ShelfMargin: "levelplay"
+        ShelfMarginAppKey: "2987d9195"
+        ShelfMarginUnit: "vj8kjlxpz18p0pv7"
+        # ATT kommt nach "Weiter" am Vorsatzblatt, sofern iOS noch nicht gefragt hat (MarginDesk.turnFlyleaf).
+        NSUserTrackingUsageDescription: "For the banner in the free version: your advertising ID lets Unity LevelPlay show ads that fit you better. Without permission, ads stay generic. Your books and reading times are never shared. Shelf Pro has no ads."
+        # LevelPlay-Doku: Werbemittel kommen teils per HTTP. Shelf selbst laedt nichts aus dem Netz.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # ironSource Ads, einziges aktives Netzwerk der LevelPlay-App.
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.shelf
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "4"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Sources/Shelf.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        # DEVELOPMENT_TEAM: XXXXXXXXXX   # <- via Codemagic env / Xcode automatisch
+
+  # ------------------------------------------------------------- Widget
+  ShelfWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget/ShelfWidget.swift
+      - Widget/ShelfWidgetBundle.swift
+      - Widget/Resources
+      - Widget/PrivacyInfo.xcprivacy
+      - Sources/Shared/WidgetData.swift   # geteilt mit der App
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Shelf
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "4"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.shelf.widget
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "4"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Widget/ShelfWidget.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+  # -------------------------------------------------------------- Tests
+  ShelfTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Shelf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.shelf.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+  # ---------------------------------------------------- UI-Smoke-Tests
+  # Startet die App im Simulator und klickt die Kern-Flows durch —
+  # fängt Runtime-Crashes in CI, weil niemand manuell testet.
+  ShelfUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Shelf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.shelf.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Shelf
+
+schemes:
+  Shelf:
+    build:
+      targets:
+        Shelf: all
+        ShelfWidget: all
+    run:
+      config: Debug
+    test:
+      targets:
+        - ShelfTests
+        - ShelfUITests

@@ -1,0 +1,5 @@
+"widget.streak" = "day streak";
+"widget.booksThisYear %lld" = "%lld books this year";
+"widget.pagesThisYear %lld" = "%lld pages";
+"widget.reading" = "Reading";
+"widget.description" = "Your reading streak and books at a glance.";

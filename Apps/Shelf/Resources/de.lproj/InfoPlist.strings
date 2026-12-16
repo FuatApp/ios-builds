@@ -1,0 +1,4 @@
+/* Lokalisierte System-Permission-Texte (DE) */
+"NSCameraUsageDescription" = "Shelf nutzt die Kamera, um Buch-Barcodes zu scannen und Bücher mit einem Tipp hinzuzufügen.";
+"NSPhotoLibraryAddUsageDescription" = "Shelf speichert deine Lese-Karte nur dann in deiner Fotomediathek, wenn du im Teilen-Menü „Bild sichern“ wählst.";
+"NSUserTrackingUsageDescription" = "Für das Banner der Gratisversion: Mit deiner Werbe-ID kann Unity LevelPlay Anzeigen zeigen, die besser zu dir passen. Ohne Erlaubnis bleiben die Anzeigen allgemein. Bücher und Lesezeiten werden nie weitergegeben. Shelf Pro hat keine Werbung.";

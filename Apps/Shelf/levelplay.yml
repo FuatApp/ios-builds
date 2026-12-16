@@ -1,0 +1,17 @@
+# Werbe-SDK der Shelf-Gratisversion. Wird nur eingebunden, wenn SHELF_LEVELPLAY=true gesetzt ist
+# (Release-Workflow und generate.sh). CI- und Screenshot-Laeufe setzen false: dort ist kein
+# Werbe-Code im Prozess. XcodeGen haengt Paket, Abhaengigkeit und Linker-Flag an project.yml an.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Shelf:
+    dependencies:
+      # Produkt UnityMediationSDK liefert das Swift-Modul IronSource (statische Bibliothek).
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Statische ObjC-Kategorien des SDK brauchen -ObjC; SPM setzt das nicht selbst.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

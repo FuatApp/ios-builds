@@ -1,0 +1,142 @@
+/* ============================ StudioKit base (DE) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Abbrechen";
+"common.save" = "Sichern";
+
+"onboarding.next" = "Weiter";
+"onboarding.start" = "Los geht's";
+
+"paywall.cta" = "Weiter";
+"paywall.restore" = "Wiederherstellen";
+"paywall.terms" = "AGB";
+"paywall.privacy" = "Datenschutz";
+"paywall.duration.oneTime" = "einmalig";
+"paywall.intro.freeTrial %@" = "%@ gratis";
+"paywall.autorenew.disclosure" = "Eine Gratis-Testphase geht automatisch in ein kostenpflichtiges Abo über, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Das Abo verlängert sich automatisch, bis es gekündigt wird; jederzeit in den Einstellungen kündbar. Die Zahlung erfolgt über dein Apple-Konto.";
+
+"length.day" = "1 Tag";
+"length.days %lld" = "%lld Tage";
+"length.week" = "1 Woche";
+"length.weeks %lld" = "%lld Wochen";
+"length.month" = "1 Monat";
+"length.months %lld" = "%lld Monate";
+"length.year" = "1 Jahr";
+"length.years %lld" = "%lld Jahre";
+"paywall.restore.failed.title" = "Nichts wiederherzustellen";
+"paywall.restore.failed.message" = "Wir konnten kein aktives Abo für dieses Apple-Konto finden.";
+"paywall.purchase.failed.title" = "Kauf nicht möglich";
+"paywall.purchase.failed.message" = "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es erneut.";
+"paywall.load.failed" = "Angebote konnten nicht geladen werden. Bitte prüfe deine Internetverbindung.";
+"paywall.retry" = "Erneut versuchen";
+
+"period.day" = "pro Tag";
+"period.days %lld" = "alle %lld Tage";
+"period.week" = "pro Woche";
+"period.weeks %lld" = "alle %lld Wochen";
+"period.month" = "pro Monat";
+"period.months %lld" = "alle %lld Monate";
+"period.year" = "pro Jahr";
+"period.years %lld" = "alle %lld Jahre";
+
+"settings.title" = "Einstellungen";
+"settings.section.subscription" = "Abo";
+"settings.section.about" = "Info";
+"settings.pro.active" = "Pro ist aktiv";
+"settings.unlockPro" = "Pro freischalten";
+"settings.restore" = "Käufe wiederherstellen";
+"settings.manage" = "Abo verwalten";
+"settings.rate" = "App bewerten";
+"settings.contact" = "Support kontaktieren";
+"settings.terms" = "Nutzungsbedingungen";
+"settings.privacy" = "Datenschutzerklärung";
+"settings.version" = "Version";
+
+"share.button" = "Teilen";
+
+/* ============================ Shelf app (DE) ============================ */
+"tab.library" = "Bibliothek";
+"tab.stats" = "Statistik";
+"tab.settings" = "Einstellungen";
+
+"library.empty.title" = "Noch keine Bücher";
+"library.empty.message" = "Scanne einen Barcode oder füge ein Buch hinzu, um dein Lesen zu verfolgen.";
+"library.add" = "Erstes Buch hinzufügen";
+"library.section.reading" = "Lese ich gerade";
+"library.section.want" = "Möchte ich lesen";
+"library.section.finished" = "Gelesen";
+
+"addbook.scan" = "Barcode scannen";
+"addbook.isbn" = "ISBN";
+"addbook.details" = "Details";
+"addbook.title" = "Titel";
+"addbook.author" = "Autor";
+"addbook.pages" = "Seiten gesamt";
+"addbook.status" = "Status";
+"addbook.title.nav" = "Buch hinzufügen";
+
+"status.reading" = "Lese ich";
+"status.want" = "Möchte ich lesen";
+"status.finished" = "Gelesen";
+
+"scanner.unavailable.title" = "Scannen nicht verfügbar";
+"scanner.unavailable.message" = "Dein Gerät unterstützt kein Live-Barcode-Scannen. Füge das Buch stattdessen manuell hinzu.";
+"scanner.denied.title" = "Kamerazugriff benötigt";
+"scanner.denied.message" = "Erlaube den Kamerazugriff in den Einstellungen, um Buch-Barcodes zu scannen.";
+"scanner.openSettings" = "Einstellungen öffnen";
+
+"detail.progress" = "Fortschritt";
+"detail.pages %lld %lld" = "Seite %lld von %lld";
+"detail.currentPage %lld" = "Aktuelle Seite: %lld";
+"detail.sessions" = "Lese-Sessions";
+"detail.logSession" = "Session erfassen";
+"detail.session.summary %lld %lld" = "%lld Seiten · %lld Min";
+
+"session.pages" = "Gelesene Seiten";
+"session.minutes" = "Minuten";
+
+"card.year %@" = "Mein Lesejahr %@";
+"card.books" = "Bücher";
+"card.pages" = "Seiten";
+"card.streak" = "Tage-Streak";
+"card.hours %lld" = "%lld Stunden gelesen";
+
+"stats.booksThisYear" = "Bücher dieses Jahr beendet";
+"stats.pagesThisYear" = "Seiten dieses Jahr gelesen";
+"stats.currentStreak" = "Aktuelle Tages-Streak";
+"stats.minutesThisYear" = "Minuten dieses Jahr gelesen";
+"stats.activeDays" = "Aktive Lesetage";
+"stats.avgPagesPerDay" = "Seiten pro Lesetag";
+"stats.detail.locked" = "Detail-Statistik mit Pro freischalten";
+
+/* AppConfig-Inhalt (englischer Satz = Schlüssel) */
+"Track every book. Show off your year." = "Verfolge jedes Buch. Zeig dein Lesejahr.";
+"Track every book you read." = "Verfolge jedes Buch, das du liest.";
+"Scan a barcode to add a book in one tap. Log pages and minutes as you go." = "Scanne einen Barcode und füge ein Buch mit einem Tipp hinzu. Erfasse Seiten und Minuten nebenbei.";
+"Build a reading streak." = "Bau dir eine Lese-Streak auf.";
+"A gentle daily streak keeps you turning pages — without the pressure." = "Eine sanfte Tages-Streak hält dich am Lesen — ganz ohne Druck.";
+"Show off your year in books." = "Zeig dein Lesejahr her.";
+"Generate a beautiful, shareable card of your reading stats." = "Erzeuge eine schöne, teilbare Karte deiner Lese-Statistik.";
+"Read without ads: Pro has none" = "Lesen ohne Werbung: Pro hat keine";
+"Unlimited shareable card styles & themes" = "Unbegrenzte teilbare Karten-Stile & Themes";
+"Detailed stats: minutes, active days & pace" = "Detail-Statistik: Minuten, Lesetage & Tempo";
+"Every future Pro feature included" = "Alle zukünftigen Pro-Features inklusive";
+
+// Screenshot-Offer (StudioKit PaywallView, -uiScreenshots)
+"Monthly" = "Monatlich";
+"Yearly" = "Jährlich";
+"1 month" = "1 Monat";
+"1 year" = "1 Jahr";
+"7 days free" = "7 Tage gratis";
+
+/* Werbung in der Gratisversion (ab 1.1) */
+"margin.flyleaf.title" = "Werbung hält Shelf kostenlos";
+"margin.flyleaf.message" = "Hier unten läuft in der Gratisversion ein kleines Banner. Deine Bücher und Lesezeiten bleiben auf deinem iPhone. Ob die Anzeigen deine Werbe-ID nutzen dürfen, fragt dich gleich iOS selbst. Shelf Pro zeigt gar keine Werbung.";
+"margin.flyleaf.next" = "Weiter";
+"margin.settings.header" = "Werbung";
+"margin.settings.idAccess" = "Werbe-ID (iOS)";
+"margin.settings.idAccess.shared" = "Erlaubt";
+"margin.settings.idAccess.notShared" = "Nicht erlaubt";
+"margin.settings.idAccess.unanswered" = "Noch nicht gefragt";
+"margin.settings.openSystem" = "In den iOS-Einstellungen ändern";
+"margin.settings.footer" = "Das entscheidest du in iOS unter Einstellungen > Datenschutz & Sicherheit > Tracking. Ohne Erlaubnis zeigt Shelf nur allgemeine Anzeigen. Deine Bücher und Lesezeiten gehen nie an den Werbepartner. Shelf Pro hat keine Werbung.";
+"margin.placeholder" = "Werbeplatz";
