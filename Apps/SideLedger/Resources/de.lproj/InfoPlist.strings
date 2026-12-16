@@ -1,0 +1,3 @@
+/* Lokalisierte System-Permission-Texte (DE) */
+"NSPhotoLibraryAddUsageDescription" = "SideLedger speichert deine Rücklagen-Karte nur dann in deiner Fotomediathek, wenn du im Teilen-Menü „Bild sichern“ wählst.";
+"NSUserTrackingUsageDescription" = "Nur für das Banner der Gratisversion: Mit der Werbe-ID dieses Geräts kann der Werbepartner Unity LevelPlay Anzeigen zeigen, die besser zu dir passen. Ohne sie bleiben die Anzeigen allgemein. Einnahmen und Steuerzahlen werden nie weitergegeben, Pro ist werbefrei.";

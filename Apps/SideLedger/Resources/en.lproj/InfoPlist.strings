@@ -1,0 +1,3 @@
+/* Localized system-permission texts (EN) */
+"NSPhotoLibraryAddUsageDescription" = "SideLedger saves your set-aside card to your photo library only when you choose Save Image in the share sheet.";
+"NSUserTrackingUsageDescription" = "Only for the banner in the free version: this device's advertising ID lets the ad partner Unity LevelPlay show ads that fit you better. Without it, ads stay generic. Income and tax figures are never shared, and Pro has no ads.";

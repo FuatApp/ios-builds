@@ -1,0 +1,18 @@
+# SideLedger: Werbe-SDK nur fuer den Release-Build. Eingebunden aus project.yml, wenn
+# SIDELEDGER_LEVELPLAY=true. XcodeGen fuegt Paket und Abhaengigkeit hinzu und fuehrt die
+# Settings mit project.yml zusammen.
+# Unity LevelPlay 9.5.0 (Tag 9.5.0 des offiziellen Swift-Package-Repos), nur Banner.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  SideLedger:
+    dependencies:
+      # Produkt UnityMediationSDK liefert das Swift-Modul IronSource (statisch gelinkt).
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Statische ObjC-Kategorien des SDK brauchen -ObjC; SPM setzt das Flag nicht selbst.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

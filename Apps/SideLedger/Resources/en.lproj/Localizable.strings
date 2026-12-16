@@ -1,0 +1,150 @@
+/* ============================ StudioKit base (EN) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"paywall.cta" = "Continue";
+"paywall.restore" = "Restore";
+"paywall.terms" = "Terms";
+"paywall.privacy" = "Privacy";
+"paywall.duration.oneTime" = "one-time";
+"paywall.intro.freeTrial %@" = "%@ free trial";
+"paywall.autorenew.disclosure" = "Any free trial converts to a paid subscription unless cancelled at least 24 hours before it ends. The subscription auto-renews until cancelled; cancel anytime in Settings. Payment is charged to your Apple Account.";
+
+"length.day" = "1 day";
+"length.days %lld" = "%lld days";
+"length.week" = "1 week";
+"length.weeks %lld" = "%lld weeks";
+"length.month" = "1 month";
+"length.months %lld" = "%lld months";
+"length.year" = "1 year";
+"length.years %lld" = "%lld years";
+"paywall.restore.failed.title" = "Nothing to restore";
+"paywall.restore.failed.message" = "We couldn't find an active subscription for this Apple Account.";
+"paywall.purchase.failed.title" = "Purchase failed";
+"paywall.purchase.failed.message" = "Your purchase couldn't be completed. Please try again.";
+"paywall.load.failed" = "Couldn't load offers. Please check your internet connection.";
+"paywall.retry" = "Try again";
+"paywall.comparison.free" = "Free";
+"paywall.comparison.pro" = "Pro";
+"Income logging with set-aside estimate" = "Income logging with set-aside estimate";
+"Income figures stay on your device" = "Income figures stay on your device";
+
+"period.day" = "per day";
+"period.days %lld" = "every %lld days";
+"period.week" = "per week";
+"period.weeks %lld" = "every %lld weeks";
+"period.month" = "per month";
+"period.months %lld" = "every %lld months";
+"period.year" = "per year";
+"period.years %lld" = "every %lld years";
+
+"settings.title" = "Settings";
+"settings.section.subscription" = "Subscription";
+"settings.section.about" = "About";
+"settings.pro.active" = "Pro is active";
+"settings.unlockPro" = "Unlock Pro";
+"settings.restore" = "Restore purchases";
+"settings.manage" = "Manage subscription";
+"settings.rate" = "Rate the app";
+"settings.contact" = "Contact support";
+"settings.terms" = "Terms of Use";
+"settings.privacy" = "Privacy Policy";
+"settings.version" = "Version";
+
+"share.button" = "Share";
+
+/* ============================ SideLedger app (EN) ============================ */
+"tab.income" = "Income";
+"tab.reserve" = "Set-Aside";
+"tab.settings" = "Settings";
+
+"income.empty.title" = "No income yet";
+"income.empty.subtitle" = "Add your first payment to see your set-aside.";
+"income.empty.cta" = "Add first income";
+"income.freeLimit.hint %lld" = "%lld of 10 free entries this month";
+"income.add.title" = "New income";
+"income.edit.title" = "Edit income";
+"income.field.amount" = "Amount";
+"income.field.date" = "Date";
+"income.field.vat" = "VAT rate";
+"income.field.client" = "Client (optional)";
+"income.field.note" = "Note (optional)";
+
+"common.delete" = "Delete";
+
+"reserve.period.month" = "This month";
+"reserve.period.year" = "Year";
+"reserve.gross" = "Income (gross)";
+"reserve.setAside" = "Set aside";
+"reserve.yours" = "Yours to keep";
+"reserve.breakdown.incomeTax" = "Income tax (est.)";
+"reserve.breakdown.vat" = "VAT";
+"reserve.breakdown.tradeTax" = "Trade tax (est.)";
+"reserve.breakdown.flat %@" = "Set-aside (%@)";
+"reserve.projection.title" = "Full-year projection";
+"reserve.projection.profit" = "Projected profit";
+"reserve.projection.total" = "Projected set-aside";
+"reserve.projection.unlock" = "Unlock with Pro";
+"reserve.projection.vatHint" = "VAT shown as year-to-date (annual profit set manually).";
+"reserve.empty.hint" = "Add income to see your set-aside.";
+"reserve.report.button" = "Set-aside report";
+
+"disclaimer.short" = "Simplified estimate — not tax advice.";
+
+"report.title" = "Set-Aside Report";
+"report.period.quarter" = "This quarter";
+"report.period.year" = "This year";
+"report.entries %lld" = "%lld income entries";
+"report.style.classic" = "Classic";
+"report.style.minimal" = "Minimal";
+"report.style.bold" = "Bold";
+"report.exportPDF" = "Export as PDF";
+"report.exportFailed" = "Export failed.";
+
+"settings.section.tax" = "Tax estimate";
+"settings.mode" = "Calculation mode";
+"settings.mode.german" = "German tariff";
+"settings.mode.flat" = "Flat rate";
+"settings.expectedProfit" = "Expected annual profit";
+"settings.expectedProfit.footer" = "Leave empty and SideLedger projects it from your entries.";
+"settings.costRatio" = "Cost ratio";
+"settings.kleinunternehmer" = "Small business (§19 UStG, no VAT)";
+"settings.defaultVat" = "Default VAT rate";
+"settings.tradeTax" = "Include trade tax";
+"settings.tradeTax.rate" = "Municipal multiplier";
+"settings.tradeTax.footer" = "The §35 EStG credit against income tax is intentionally not deducted — the estimate stays on the safe side.";
+"settings.flatRate" = "Set-aside rate";
+"settings.section.notice" = "Notice";
+"settings.notice.privacy" = "Your income entries stay on your device. The free version shows one ad banner; the ad partner never sees your figures.";
+
+/* AppConfig content (English = key) */
+"Know what's yours. Set the rest aside." = "Know what's yours. Set the rest aside.";
+"Log what you earn." = "Log what you earn.";
+"Add each payment in seconds — amount, date, done." = "Add each payment in seconds — amount, date, done.";
+"See what's really yours." = "See what's really yours.";
+"SideLedger estimates how much to set aside for taxes — so the tax bill never surprises you." = "SideLedger estimates how much to set aside for taxes — so the tax bill never surprises you.";
+"Share a clean report." = "Share a clean report.";
+"Export a tidy set-aside report for yourself or your tax advisor. Estimates only — not tax advice." = "Export a tidy set-aside report for yourself or your tax advisor. Estimates only — not tax advice.";
+"Unlimited income entries" = "Unlimited income entries";
+"No ads, not even a small banner" = "No ads, not even a small banner";
+"Full-year tax projection" = "Full-year tax projection";
+"PDF report for your tax advisor" = "PDF report for your tax advisor";
+"All report card designs" = "All report card designs";
+
+/* Ads in the free version (1.1) */
+"adslot.header" = "Ad";
+"adslot.footer.pro" = "Pro removes every ad.";
+"adslot.stub" = "Ad space";
+"adslot.primer.title" = "One small banner keeps the free version going";
+"adslot.primer.body" = "What you earn, who pays you and what you set aside never reach the ad partner. Whether it may use your device's advertising ID is up to you alone, through iOS.";
+"adslot.primer.next" = "Continue";
+"adslot.adid" = "Advertising ID for ads";
+"adslot.adid.shared" = "Allowed";
+"adslot.adid.notShared" = "Not allowed";
+"adslot.adid.pending" = "iOS has not asked yet";
+"adslot.openTracking" = "Change in iOS Settings";
+"adslot.settings.footer" = "You set this in iOS: Settings > Privacy & Security > Tracking. Without permission, ads stay generic. Income and tax figures never go to the ad partner. Pro removes every ad.";

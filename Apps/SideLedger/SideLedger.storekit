@@ -1,0 +1,87 @@
+{
+  "identifier" : "B2C3D4E5-0001-0000-0000-000000000001",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_applicationInternalID" : "0000000002",
+    "_developerTeamID" : "0000000000",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "B2C3D4E5-0002-0000-0000-000000000001",
+      "localizations" : [],
+      "name" : "SideLedger Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "B2C3D4E5-0003-0000-0000-000000000001",
+          "introductoryOffer" : {
+            "internalID" : "B2C3D4E5-0004-0000-0000-000000000001",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Unlimited entries, full-year projection and PDF reports.",
+              "displayName" : "SideLedger Pro (Monthly)",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Unbegrenzte Einnahmen, Jahresprognose und PDF-Reports.",
+              "displayName" : "SideLedger Pro (Monatlich)",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "de.appsjedewoche.sideledger.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "SideLedger Pro Monthly",
+          "subscriptionGroupID" : "B2C3D4E5-0002-0000-0000-000000000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "29.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "B2C3D4E5-0003-0000-0000-000000000002",
+          "introductoryOffer" : {
+            "internalID" : "B2C3D4E5-0004-0000-0000-000000000002",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Everything in Pro, billed yearly — best value.",
+              "displayName" : "SideLedger Pro (Yearly)",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Alles in Pro, jährlich abgerechnet — bester Preis.",
+              "displayName" : "SideLedger Pro (Jährlich)",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "de.appsjedewoche.sideledger.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "SideLedger Pro Yearly",
+          "subscriptionGroupID" : "B2C3D4E5-0002-0000-0000-000000000001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

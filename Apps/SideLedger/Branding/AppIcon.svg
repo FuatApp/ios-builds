@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A6B57"/>
+      <stop offset="1" stop-color="#0E3F32"/>
+    </linearGradient>
+  </defs>
+  <!-- Vollflächiger, opaker Hintergrund (App-Store-Icons: keine Transparenz, keine Rundung —
+       iOS maskiert die Ecken selbst). Seriöses Tannengrün, passend zur Akzentfarbe der App. -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Münzstapel (weiß, flat, seriös): drei liegende Münzen + sichtbare Deckfläche oben -->
+  <g fill="#FFFFFF">
+    <rect x="232" y="668" width="440" height="84" rx="42" fill-opacity="0.85"/>
+    <rect x="232" y="564" width="440" height="84" rx="42" fill-opacity="0.93"/>
+    <rect x="232" y="460" width="440" height="84" rx="42"/>
+  </g>
+  <ellipse cx="452" cy="460" rx="220" ry="60" fill="#FFFFFF"/>
+  <ellipse cx="452" cy="460" rx="152" ry="38" fill="#14523F" opacity="0.16"/>
+
+  <!-- Kleiner Paragraf-Akzent in gedämpftem Gold (Steuer-Bezug, dezent) -->
+  <text x="768" y="430" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="330" font-weight="700"
+        fill="#C29933">§</text>
+</svg>

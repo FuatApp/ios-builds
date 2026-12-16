@@ -1,0 +1,157 @@
+/* ============================ StudioKit base (DE) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Abbrechen";
+"common.save" = "Sichern";
+
+"onboarding.next" = "Weiter";
+"onboarding.start" = "Los geht's";
+
+"paywall.cta" = "Weiter";
+"paywall.restore" = "Wiederherstellen";
+"paywall.terms" = "AGB";
+"paywall.privacy" = "Datenschutz";
+"paywall.duration.oneTime" = "einmalig";
+"paywall.intro.freeTrial %@" = "%@ gratis";
+"paywall.autorenew.disclosure" = "Eine Gratis-Testphase geht automatisch in ein kostenpflichtiges Abo über, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Das Abo verlängert sich automatisch, bis es gekündigt wird; jederzeit in den Einstellungen kündbar. Die Zahlung erfolgt über dein Apple-Konto.";
+
+"length.day" = "1 Tag";
+"length.days %lld" = "%lld Tage";
+"length.week" = "1 Woche";
+"length.weeks %lld" = "%lld Wochen";
+"length.month" = "1 Monat";
+"length.months %lld" = "%lld Monate";
+"length.year" = "1 Jahr";
+"length.years %lld" = "%lld Jahre";
+"paywall.restore.failed.title" = "Nichts wiederherzustellen";
+"paywall.restore.failed.message" = "Wir konnten kein aktives Abo für dieses Apple-Konto finden.";
+"paywall.purchase.failed.title" = "Kauf nicht möglich";
+"paywall.purchase.failed.message" = "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es erneut.";
+"paywall.load.failed" = "Angebote konnten nicht geladen werden. Bitte prüfe deine Internetverbindung.";
+"paywall.retry" = "Erneut versuchen";
+"paywall.comparison.free" = "Gratis";
+"paywall.comparison.pro" = "Pro";
+"Income logging with set-aside estimate" = "Einnahmen erfassen mit Rücklagen-Schätzung";
+"Income figures stay on your device" = "Einnahmen bleiben auf deinem Gerät";
+
+"period.day" = "pro Tag";
+"period.days %lld" = "alle %lld Tage";
+"period.week" = "pro Woche";
+"period.weeks %lld" = "alle %lld Wochen";
+"period.month" = "pro Monat";
+"period.months %lld" = "alle %lld Monate";
+"period.year" = "pro Jahr";
+"period.years %lld" = "alle %lld Jahre";
+
+"settings.title" = "Einstellungen";
+"settings.section.subscription" = "Abo";
+"settings.section.about" = "Info";
+"settings.pro.active" = "Pro ist aktiv";
+"settings.unlockPro" = "Pro freischalten";
+"settings.restore" = "Käufe wiederherstellen";
+"settings.manage" = "Abo verwalten";
+"settings.rate" = "App bewerten";
+"settings.contact" = "Support kontaktieren";
+"settings.terms" = "Nutzungsbedingungen";
+"settings.privacy" = "Datenschutzerklärung";
+"settings.version" = "Version";
+
+"share.button" = "Teilen";
+
+/* ============================ SideLedger app (DE) ============================ */
+"tab.income" = "Einnahmen";
+"tab.reserve" = "Rücklage";
+"tab.settings" = "Einstellungen";
+
+"income.empty.title" = "Noch keine Einnahmen";
+"income.empty.subtitle" = "Erfasse deine erste Zahlung, um deine Rücklage zu sehen.";
+"income.empty.cta" = "Erste Einnahme erfassen";
+"income.freeLimit.hint %lld" = "%lld von 10 kostenlosen Einnahmen diesen Monat";
+"income.add.title" = "Neue Einnahme";
+"income.edit.title" = "Einnahme bearbeiten";
+"income.field.amount" = "Betrag";
+"income.field.date" = "Datum";
+"income.field.vat" = "USt-Satz";
+"income.field.client" = "Kunde (optional)";
+"income.field.note" = "Notiz (optional)";
+
+"common.delete" = "Löschen";
+
+"reserve.period.month" = "Dieser Monat";
+"reserve.period.year" = "Jahr";
+"reserve.gross" = "Einnahmen (brutto)";
+"reserve.setAside" = "Davon zurücklegen";
+"reserve.yours" = "Gehören dir";
+"reserve.breakdown.incomeTax" = "Einkommensteuer (geschätzt)";
+"reserve.breakdown.vat" = "Umsatzsteuer";
+"reserve.breakdown.tradeTax" = "Gewerbesteuer (geschätzt)";
+"reserve.breakdown.flat %@" = "Rücklage (%@)";
+"reserve.projection.title" = "Jahresprognose";
+"reserve.projection.profit" = "Prognostizierter Gewinn";
+"reserve.projection.total" = "Prognostizierte Rücklage";
+"reserve.projection.unlock" = "Mit Pro freischalten";
+"reserve.projection.vatHint" = "USt als bisheriger Jahreswert (Jahresgewinn manuell gesetzt).";
+"reserve.empty.hint" = "Erfasse Einnahmen, um deine Rücklage zu sehen.";
+"reserve.report.button" = "Rücklagen-Report";
+
+"disclaimer.short" = "Vereinfachte Schätzung — ersetzt keine Steuerberatung.";
+
+"report.title" = "Rücklagen-Report";
+"report.period.quarter" = "Dieses Quartal";
+"report.period.year" = "Dieses Jahr";
+"report.entries %lld" = "%lld Einnahmen";
+"report.style.classic" = "Klassisch";
+"report.style.minimal" = "Minimal";
+"report.style.bold" = "Markant";
+"report.exportPDF" = "Als PDF exportieren";
+"report.exportFailed" = "Export fehlgeschlagen.";
+
+"settings.section.tax" = "Steuer-Schätzung";
+"settings.mode" = "Berechnungsmodus";
+"settings.mode.german" = "Deutscher Tarif";
+"settings.mode.flat" = "Fester Satz";
+"settings.expectedProfit" = "Erwarteter Jahresgewinn";
+"settings.expectedProfit.footer" = "Leer lassen — SideLedger rechnet aus deinen Einnahmen hoch.";
+"settings.costRatio" = "Kostenquote";
+"settings.kleinunternehmer" = "Kleinunternehmer (§19 UStG, keine USt)";
+"settings.defaultVat" = "Standard-USt-Satz";
+"settings.tradeTax" = "Gewerbesteuer einbeziehen";
+"settings.tradeTax.rate" = "Hebesatz";
+"settings.tradeTax.footer" = "Die Anrechnung auf die Einkommensteuer (§35 EStG) wird bewusst nicht abgezogen — die Schätzung bleibt auf der sicheren Seite.";
+"settings.flatRate" = "Rücklagen-Satz";
+"settings.section.notice" = "Hinweis";
+"settings.notice.privacy" = "Deine Einnahmen bleiben auf deinem Gerät. Die Gratisversion zeigt ein Werbebanner; der Werbepartner sieht deine Zahlen nie.";
+
+/* AppConfig-Inhalt (englischer Satz = Schlüssel) */
+"Know what's yours. Set the rest aside." = "Wissen, was dir gehört. Den Rest zurücklegen.";
+"Log what you earn." = "Halte fest, was du einnimmst.";
+"Add each payment in seconds — amount, date, done." = "Erfasse jede Zahlung in Sekunden — Betrag, Datum, fertig.";
+"See what's really yours." = "Sieh, was dir wirklich gehört.";
+"SideLedger estimates how much to set aside for taxes — so the tax bill never surprises you." = "SideLedger schätzt, wie viel du für Steuern zurücklegen solltest — damit dich der Steuerbescheid nie überrascht.";
+"Share a clean report." = "Teile einen sauberen Report.";
+"Export a tidy set-aside report for yourself or your tax advisor. Estimates only — not tax advice." = "Exportiere einen ordentlichen Rücklagen-Report für dich oder deine Steuerberatung. Nur Schätzwerte — keine Steuerberatung.";
+"Unlimited income entries" = "Unbegrenzte Einnahmen";
+"No ads, not even a small banner" = "Keine Werbung, auch kein kleines Banner";
+"Full-year tax projection" = "Jahresprognose deiner Steuerlast";
+"PDF report for your tax advisor" = "PDF-Report für deine Steuerberatung";
+"All report card designs" = "Alle Report-Karten-Designs";
+
+// Screenshot-Offer (StudioKit PaywallView, -uiScreenshots)
+"Monthly" = "Monatlich";
+"Yearly" = "Jährlich";
+"1 month" = "1 Monat";
+"1 year" = "1 Jahr";
+"7 days free" = "7 Tage gratis";
+
+/* Werbung in der Gratisversion (1.1) */
+"adslot.header" = "Anzeige";
+"adslot.footer.pro" = "Mit Pro verschwindet jede Anzeige.";
+"adslot.stub" = "Werbefläche";
+"adslot.primer.title" = "Ein kleines Banner hält die Gratisversion am Laufen";
+"adslot.primer.body" = "Was du verdienst, wer dich bezahlt und was du zurücklegst, erfährt der Werbepartner nie. Ob er die Werbe-ID deines Geräts verwenden darf, entscheidest allein du, und zwar über iOS.";
+"adslot.primer.next" = "Weiter";
+"adslot.adid" = "Werbe-ID für Anzeigen";
+"adslot.adid.shared" = "Erlaubt";
+"adslot.adid.notShared" = "Nicht erlaubt";
+"adslot.adid.pending" = "iOS hat noch nicht gefragt";
+"adslot.openTracking" = "In den iOS-Einstellungen ändern";
+"adslot.settings.footer" = "Das legst du in iOS fest: Einstellungen > Datenschutz & Sicherheit > Tracking. Ohne Erlaubnis bleiben die Anzeigen allgemein. Einnahmen und Steuerzahlen gehen nie an den Werbepartner. Mit Pro verschwindet jede Anzeige.";
