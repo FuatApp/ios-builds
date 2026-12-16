@@ -17,6 +17,7 @@ final class ScreenshotTests: XCTestCase {
             }
             return false
         }
+    }
 
     @MainActor
     func testCaptureStoreScreenshots() throws {
