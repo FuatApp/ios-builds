@@ -7,9 +7,10 @@ import Foundation
 // Fangbuch nutzt keinen Standort. Die Schnittstelle `JettyAdSource` nimmt nur den appKey und
 // ein Ja/Nein für passende Werbung entgegen; es gibt schlicht keinen Weg, App-Daten durchzureichen.
 //
-// Ab Build 7: Fangbuch stellt KEINE eigene Ja/Nein-Frage mehr. Am Werbeplatz steht ein Hinweis
-// mit einem einzigen Knopf „Weiter“; danach entscheidet allein der iOS-Dialog
-// (App-Tracking-Transparenz). Passende Werbung gibt es nur, wenn iOS „erlaubt“ meldet.
+// Ab Build 7: Fangbuch stellt KEINE eigene Ja/Nein-Frage mehr; es entscheidet allein der
+// iOS-Dialog (App-Tracking-Transparenz). Ab 1.3 kommt dieser Dialog direkt beim ersten Start nach
+// dem Onboarding; der Hinweis mit „Weiter“ am Werbeplatz bleibt nur als Ausweg, falls iOS ihn
+// still unterdrückt hat. Passende Werbung gibt es nur, wenn iOS „erlaubt“ meldet.
 
 /// Was iOS zur App-Tracking-Transparenz für Fangbuch gerade meldet.
 enum JettyTrackingAnswer: Sendable, Equatable {
@@ -85,10 +86,11 @@ enum JettyBoardRules {
     }
 
     /// Wann das Werbenetz aufwachen darf. Alles muss gleichzeitig gelten:
-    /// Käufe geprüft, kein Pro, keine Automation, vollständige Einrichtung, Hinweis gesehen.
+    /// Käufe geprüft, kein Pro, keine Automation, vollständige Einrichtung, Hinweis erledigt
+    /// und (ab 1.3) eine Antwort von iOS auf die Tracking-Frage.
     static func canWakeNetwork(storeChecked: Bool, paid: Bool, underTest: Bool,
-                               setup: JettyBoardSetup?, noticeSeen: Bool) -> Bool {
-        storeChecked && !paid && !underTest && setup != nil && noticeSeen
+                               setup: JettyBoardSetup?, noticeSeen: Bool, iosAnswered: Bool) -> Bool {
+        storeChecked && !paid && !underTest && setup != nil && noticeSeen && iosAnswered
     }
 
     /// Ob überhaupt ein Werbeplatz (Hinweis oder Banner) existiert.

@@ -62,6 +62,16 @@ Fangbuch dokumentiert deine Fänge nach deinen eigenen Angaben.
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
+**Neuheiten** (v1.3):
+```
+Kleiner Feinschliff für Angler in der Gratisversion:
+• Die iOS-Frage zur Werbe-ID kommt jetzt direkt nach der Einführung statt erst am Werbebanner
+• Das Banner lädt erst, nachdem du im iOS-Dialog entschieden hast
+• Dein Kaufstatus wird sofort auf dem iPhone erkannt, Fangbuch Pro bleibt ohne Werbung und ohne Nachfrage
+• Nach einigen eingetragenen Fängen bittet Fangbuch ab und zu um eine Bewertung, nie mitten in der Eingabe
+Petri Heil!
+```
+
 **Neuheiten** (v1.2):
 ```
 Fangbuch bleibt gratis — mit einem kleinen Banner:
@@ -146,6 +156,16 @@ Fangbuch keeps your records — self-reported, on your device.
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
+**What's New** (v1.3):
+```
+A little polish for anglers on the free version:
+• The iOS question about the ad identifier now appears right after the intro, not only at the banner
+• The banner loads only after you have answered the iOS prompt
+• Your purchase status is recognised on your iPhone right away; Fangbuch Pro stays ad-free and never asks
+• After you have logged a few catches, Fangbuch may occasionally ask for a rating, never while you are typing
+Tight lines!
+```
+
 **What's New** (v1.2):
 ```
 Fangbuch stays free — with one small banner:
@@ -177,18 +197,22 @@ Tight lines — we'd love your feedback!
 
 ---
 
-## App-Review-Notiz (v1.2, App Review Information > Notes)
+## App-Review-Notiz (v1.3, App Review Information > Notes)
 
 ```
-Version 1.2 adds a single 320x50 banner ad (Unity LevelPlay SDK 9.5.0, network: ironSource Ads) to the FREE version only. It appears at the bottom of the Catches list and the Statistics tab. There are no ads in onboarding, on the paywall, during purchase, in any sheet, or in Settings.
+WHERE TO FIND THE APP TRACKING TRANSPARENCY PROMPT (version 1.3): install the app fresh, swipe through the three onboarding pages and tap the start button. The system ATT prompt appears immediately on the first screen after onboarding (Catches tab), while the ad SDK is still uninitialized. No tab change and no button is needed. If the app goes to the background before you answer, the prompt is shown again the next time the app becomes active.
 
-Before the ad SDK starts, the banner space shows a short informational note with a single "Continue" button (no choice is offered in the app). Tapping it always shows the system App Tracking Transparency prompt if iOS has not asked yet. Personalized ads are used only if ATT is "Allow"; otherwise the SDK serves non-personalized ads. Settings > "Ads in the free version" shows the current ATT status and links to iOS Settings to change it. If "Allow Apps to Request to Track" is turned off on the review device, iOS suppresses the ATT prompt by design; the app then shows non-personalized ads only. NSAllowsArbitraryLoads is set because the LevelPlay documentation requires it for ad creatives served over HTTP; Fangbuch itself loads nothing from the network.
+The FREE version shows a single 320x50 banner ad (Unity LevelPlay SDK 9.5.0, network: ironSource Ads) at the bottom of the Catches list and the Statistics tab. There are no ads in onboarding, on the paywall, during purchase, in any sheet, or in Settings.
 
-Fangbuch Pro subscribers (monthly or yearly), including after Restore Purchases, never see ads: the ad SDK is not initialized for them. Entitlements are checked with StoreKit 2 before the SDK may start.
+The ad SDK starts only after iOS has returned an answer to the ATT prompt. Only as a fallback (if iOS did not display the prompt), the banner space shows a short informational note with a single "Continue" button (no choice is offered in the app) that requests the system prompt again. Personalized ads are used only if ATT is "Allow"; otherwise the SDK serves non-personalized ads. Settings > "Ads in the free version" shows the current ATT status and links to iOS Settings to change it. If "Allow Apps to Request to Track" is turned off on the review device, iOS suppresses the ATT prompt by design; the app then shows non-personalized ads only. NSAllowsArbitraryLoads is set because the LevelPlay documentation requires it for ad creatives served over HTTP; Fangbuch itself loads nothing from the network.
+
+Fangbuch Pro subscribers (monthly or yearly), including after Restore Purchases, never see ads or the ATT prompt: the ad SDK is not initialized for them. Entitlements are read locally from StoreKit 2 (Transaction.currentEntitlements) before the prompt or the SDK, without waiting for product prices to load.
+
+The rating request (SKStoreReviewController / requestReview) is shown only after a newly saved catch, from the third one on, at most once per app version and no more than every 120 days.
 
 The ad SDK receives no app content: catches, waters, trips, rules, photos and angler/club details stay on the device. The app does not use location.
 
-To see the ad: install, finish onboarding, open the Catches tab. To see the ad-free version: subscribe with the sandbox account and return to the Catches tab.
+To see the ad: install, finish onboarding, answer the ATT prompt; the banner appears at the bottom of the Catches tab. To see the ad-free version: subscribe with the sandbox account and return to the Catches tab.
 ```
 
 ## Screenshot-Plan (6,7" iPhone, je DE + EN)

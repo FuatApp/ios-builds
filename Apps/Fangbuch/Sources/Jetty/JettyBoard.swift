@@ -87,15 +87,23 @@ struct JettyBoardActivation: ViewModifier {
     func body(content: Content) -> some View {
         content
             .task {
+                // Kaufstatus kommt lokal aus StoreKit (Transaction.currentEntitlements); Produktpreise
+                // laden parallel in StudioRoot und halten weder Werbeplatz noch iOS-Dialog auf.
                 let owned = await CatchLogPurchaseCheck.holdsPro(
                     productIDs: AppConfig.fangbuch.subscriptionProductIDs)
                 await desk.purchasesVerified(isPro: owned || subs.isPro)
+                // Ab 1.3: iOS fragt gleich hier, direkt nach dem Onboarding (RootTabView erscheint erst dann).
+                await desk.promptAtLaunch(sceneActive: phase == .active)
             }
             .onChange(of: subs.isPro) { _, nowPro in
                 Task { await desk.proStatusChanged(nowPro) }
             }
             .onChange(of: phase) { _, now in
-                if now == .active { desk.appBecameActive() }
+                guard now == .active else { return }
+                desk.appBecameActive()
+                // Lief der Start-Task, bevor die App aktiv war, oder hat iOS still nicht gefragt:
+                // jetzt erneut. Ohne offene Frage passiert nichts.
+                Task { await desk.promptAtLaunch(sceneActive: true) }
             }
     }
 }

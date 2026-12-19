@@ -504,6 +504,7 @@ struct AddEditCatchView: View {
         // Wird bei jedem Speichern neu ermittelt (Datum/Gewässer könnten sich geändert haben).
         let matchedTrip = matchingTrip(for: water, on: date)
 
+        let isNewCatch = existingEntry == nil
         if let entry = existingEntry {
             entry.speciesName = trimmedSpecies
             entry.count = count
@@ -534,9 +535,9 @@ struct AddEditCatchView: View {
         }
         lastWaterID = water.id.uuidString
         Haptics.success()
-        // Glücksmoment: Fang erfolgreich gespeichert → zählt Richtung Review-Prompt.
-        ReviewMoment.celebrate()
         dismiss()
+        // Erfolgsmoment: ein neuer Fang ist im Buch (Bearbeiten zählt nicht). Regel: LandingReviewRule.
+        if isNewCatch { LandingReview.shared.landed() }
     }
 
     /// Jüngster Ausflug am selben Kalendertag + Gewässer; nil ohne Treffer.

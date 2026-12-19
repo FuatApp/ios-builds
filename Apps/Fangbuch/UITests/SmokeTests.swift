@@ -202,6 +202,12 @@ final class SmokeTests: XCTestCase {
         // Gratis: zuerst der Hinweis am Werbeplatz (nur „Weiter“, keine eigene Wahl), danach der Platz.
         XCTAssertTrue(any(app, "jetty.strip").waitForExistence(timeout: 10),
                       "Werbeplatz (Hinweis) fehlt in der Gratisversion.")
+        // Ab 1.3 fragt iOS in der echten App gleich beim Start. Unter UI-Test nie: kein Systemdialog,
+        // der Hinweis bleibt stehen (der Start-Aufruf darf ihn nicht still wegräumen).
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        XCTAssertFalse(springboard.alerts.firstMatch.waitForExistence(timeout: 2),
+                       "Tracking-Dialog unter UI-Test.")
+        XCTAssertTrue(app.buttons["jetty.notice.next"].exists, "Hinweis wurde ohne Antwort weggeräumt.")
         XCTAssertFalse(app.buttons["jetty.ask.no"].exists, "Eigene Ja/Nein-Frage vor ATT ist entfernt.")
         app.buttons["jetty.notice.next"].tap()
         XCTAssertTrue(any(app, "jetty.banner").waitForExistence(timeout: 10),

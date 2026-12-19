@@ -18,10 +18,13 @@ protocol JettyAdSource: AnyObject {
 /// Steuert den Werbeplatz der Gratisversion.
 ///
 /// Reihenfolge, die nie umgangen wird:
-///  1. `purchasesVerified(isPro:)` — erst wenn StoreKit geantwortet hat, gibt es überhaupt einen Platz.
-///  2. Gratisnutzer sieht am Werbeplatz einen Hinweis mit nur einem Knopf „Weiter“.
-///  3. Danach fragt iOS (ATT), sofern noch offen. Passende Werbung nur bei „erlaubt“.
-///  4. Erst dann startet das SDK.
+///  1. `purchasesVerified(isPro:)` — erst wenn der lokale Kaufstatus feststeht, gibt es einen Platz.
+///  2. Ab 1.3: `promptAtLaunch(sceneActive:)` lässt iOS (ATT) gleich beim ersten aktiven Start nach
+///     dem Onboarding fragen. Nur wenn das nicht greift, bleibt am Werbeplatz der Hinweis mit dem
+///     einen Knopf „Weiter“ als Ausweg. Passende Werbung nur bei „erlaubt“.
+///  3. Erst wenn iOS geantwortet hat, startet das SDK. Zeigt iOS den Dialog still nicht
+///     (Stand bleibt „noch nicht gefragt“), gilt nichts als erledigt; beim nächsten Aktivwerden
+///     fragt Fangbuch erneut.
 /// Pro (auch nach Wiederherstellen) räumt den Platz sofort; beim nächsten Start bootet nichts.
 @MainActor
 @Observable
@@ -59,6 +62,8 @@ final class JettyBoardKeeper {
     private var verified = false
     private var isPro = false
     @ObservationIgnored private var net: NetState = .asleep
+    /// Verhindert, dass Start-Task und Rückkehr in die App gleichzeitig einen Dialog anstoßen.
+    @ObservationIgnored private var promptRunning = false
 
     init(config: JettyBoardSetup?,
          automated: Bool,
@@ -148,12 +153,35 @@ final class JettyBoardKeeper {
     /// Einziger Knopf am Hinweis. Danach fragt iOS selbst, sofern es noch nicht gefragt hat.
     func continueFromNotice() async {
         guard offersAdSettings else { return }
+        await askIOSAndSettle()
+    }
+
+    /// Ab 1.3: beim Start (und bei jeder Rückkehr in den Vordergrund) fragt iOS sofort, solange es
+    /// noch keine Antwort gibt — ohne dass jemand erst den Werbeplatz finden muss. Nur bei aktiver
+    /// App (sonst unterdrückt iOS den Dialog), nie unter Automation, nie für Pro. Idempotent:
+    /// steht die iOS-Antwort fest, passiert nichts.
+    func promptAtLaunch(sceneActive: Bool) async {
+        guard sceneActive, !automated, !promptRunning, offersAdSettings else { return }
+        reloadTracking()
+        guard awaitingIOS else { return }
+        promptRunning = true
+        defer { promptRunning = false }
+        await askIOSAndSettle()
+    }
+
+    private func askIOSAndSettle() async {
+        let asked = JettyBoardRules.showsSystemDialog(for: tracking, underTest: automated || dummy, paid: isPro)
+        if asked { await requestTracking() }
+        reloadTracking()
+        if asked, tracking == .open {
+            // iOS hat den Dialog nicht gezeigt (z. B. App gerade nicht aktiv): nichts merken, kein SDK.
+            noticeSeen = false
+            store.removeObject(forKey: Self.noticeKey)
+            await settle()
+            return
+        }
         noticeSeen = true
         store.set(true, forKey: Self.noticeKey)
-        if JettyBoardRules.showsSystemDialog(for: tracking, underTest: automated || dummy, paid: isPro) {
-            await requestTracking()
-        }
-        reloadTracking()
         await settle()
     }
 
@@ -171,12 +199,19 @@ final class JettyBoardKeeper {
 
     // MARK: Zustand
 
+    /// iOS hat noch nicht gefragt und dürfte es (echte App, kein Pro).
+    private var awaitingIOS: Bool {
+        JettyBoardRules.showsSystemDialog(for: tracking, underTest: automated || dummy, paid: isPro)
+    }
+
     private func settle() async {
         guard offersAdSettings else {
             slot = .none
             return
         }
-        guard noticeSeen else {
+        // Ohne iOS-Antwort kein Banner: der Hinweis bleibt als Ausweg stehen (auch für alle,
+        // die unter 1.2 „Weiter“ getippt haben, bei denen iOS aber nie gefragt hat).
+        guard noticeSeen, !awaitingIOS else {
             slot = .notice
             return
         }
@@ -193,7 +228,8 @@ final class JettyBoardKeeper {
             slot = .pending
         case .asleep:
             guard JettyBoardRules.canWakeNetwork(storeChecked: verified, paid: isPro, underTest: automated,
-                                                 setup: config, noticeSeen: noticeSeen),
+                                                 setup: config, noticeSeen: noticeSeen,
+                                                 iosAnswered: !awaitingIOS),
                   let config, let feed else {
                 slot = .none
                 return

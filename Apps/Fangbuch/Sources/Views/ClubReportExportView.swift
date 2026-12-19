@@ -115,11 +115,8 @@ struct ClubReportExportView: View {
                         ShareLink(item: exportURL) {
                             Label("report.export", systemImage: "square.and.arrow.up")
                         }
-                        // Glücksmoment: fertige Fangliste wird geteilt (PDF lag
-                        // zu diesem Zeitpunkt bereits erfolgreich auf der Platte).
-                        .simultaneousGesture(TapGesture().onEnded {
-                            ReviewMoment.celebrate()
-                        })
+                        // Ab 1.3 keine Bewertungsfrage mehr beim Teilen: sie läge unter dem
+                        // Teilen-Blatt. Gefragt wird nur nach einem neuen Fang (LandingReview).
                         .accessibilityIdentifier("report.export")
                     } else {
                         ProgressView()

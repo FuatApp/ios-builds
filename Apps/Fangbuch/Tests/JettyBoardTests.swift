@@ -26,7 +26,8 @@ private final class RecordingAdSource: JettyAdSource {
 @MainActor
 private final class FakeTracking {
     var answer: JettyTrackingAnswer
-    private let reply: JettyTrackingAnswer
+    /// Antwort des Dialogs; `.open` spielt „iOS hat den Dialog still nicht gezeigt“.
+    var reply: JettyTrackingAnswer
     private(set) var asked = 0
 
     init(start: JettyTrackingAnswer = .open, reply: JettyTrackingAnswer = .declined) {
@@ -69,17 +70,20 @@ struct JettyBoardRulesTests {
 
     @Test func networkWakesOnlyWhenEverythingHolds() {
         #expect(JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
-                                               setup: setup, noticeSeen: true))
+                                               setup: setup, noticeSeen: true, iosAnswered: true))
         #expect(!JettyBoardRules.canWakeNetwork(storeChecked: false, paid: false, underTest: false,
-                                                setup: setup, noticeSeen: true))
+                                                setup: setup, noticeSeen: true, iosAnswered: true))
         #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: true, underTest: false,
-                                                setup: setup, noticeSeen: true))
+                                                setup: setup, noticeSeen: true, iosAnswered: true))
         #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: true,
-                                                setup: setup, noticeSeen: true))
+                                                setup: setup, noticeSeen: true, iosAnswered: true))
         #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
-                                                setup: nil, noticeSeen: true))
+                                                setup: nil, noticeSeen: true, iosAnswered: true))
         #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
-                                                setup: setup, noticeSeen: false))
+                                                setup: setup, noticeSeen: false, iosAnswered: true))
+        // Ab 1.3: ohne iOS-Antwort auf die Tracking-Frage startet kein SDK.
+        #expect(!JettyBoardRules.canWakeNetwork(storeChecked: true, paid: false, underTest: false,
+                                                setup: setup, noticeSeen: true, iosAnswered: false))
     }
 
     @Test func slotRule() {
@@ -240,7 +244,7 @@ struct JettyBoardKeeperTests {
         let store = freshStore()
         store.set(true, forKey: JettyBoardKeeper.noticeKey)
         let source = RecordingAdSource()
-        let board = keeper(source, store: store)
+        let board = keeper(source, store: store, ios: FakeTracking(start: .declined))
         await board.purchasesVerified(isPro: false)
         #expect(board.slot == .live(unitID: "unit1"))
         #expect(source.startedKeys == ["key1"])
@@ -302,6 +306,117 @@ struct JettyBoardKeeperTests {
         let live = JettyBoardKeeper.live()
         await live.purchasesVerified(isPro: false)
         #expect(live.slot == .none)
+    }
+
+    // MARK: 1.3 — iOS fragt beim Start (App Review 19.12.2026, Guideline 2.1)
+
+    @Test func launchPromptAsksIOSBeforeAnySdkStartAndOnlyOnce() async {
+        let ios = FakeTracking(reply: .declined)
+        let source = RecordingAdSource()
+        let board = keeper(source, store: freshStore(), ios: ios)
+        await board.purchasesVerified(isPro: false)
+        #expect(source.startedKeys.isEmpty, "Vor der iOS-Antwort darf das SDK nicht laufen.")
+        await board.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 1)
+        #expect(source.startedKeys == ["key1"])
+        #expect(source.startedMatched == [false])
+        #expect(board.slot == .live(unitID: "unit1"))
+        // Rückkehr in die App: Antwort steht fest, kein zweiter Dialog, kein zweiter Start.
+        await board.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 1)
+        #expect(source.startedKeys.count == 1)
+    }
+
+    @Test func launchPromptAllowedGivesMatchedAds() async {
+        let ios = FakeTracking(reply: .allowed)
+        let source = RecordingAdSource()
+        let board = keeper(source, store: freshStore(), ios: ios)
+        await board.purchasesVerified(isPro: false)
+        await board.promptAtLaunch(sceneActive: true)
+        #expect(source.startedMatched == [true])
+    }
+
+    @Test func launchPromptStaysQuietWhenInactiveProOrAutomated() async {
+        let ios = FakeTracking(reply: .allowed)
+        let inactive = keeper(RecordingAdSource(), store: freshStore(), ios: ios)
+        await inactive.purchasesVerified(isPro: false)
+        await inactive.promptAtLaunch(sceneActive: false)
+        #expect(ios.asked == 0)
+        #expect(inactive.slot == .notice)
+
+        let paid = keeper(RecordingAdSource(), store: freshStore(), ios: ios)
+        await paid.purchasesVerified(isPro: true)
+        await paid.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 0)
+
+        let before = keeper(RecordingAdSource(), store: freshStore(), ios: ios)
+        await before.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 0, "Ohne Kaufprüfung keine Frage.")
+
+        let ui = keeper(RecordingAdSource(), store: freshStore(), automated: true, ios: ios)
+        await ui.purchasesVerified(isPro: false)
+        await ui.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 0)
+
+        let shots = JettyBoardKeeper(config: setup, automated: true, dummy: true, store: freshStore(),
+                                     feed: nil, readTracking: { ios.answer }, requestTracking: { ios.ask() })
+        await shots.purchasesVerified(isPro: false)
+        await shots.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 0)
+        #expect(shots.slot == .notice)
+    }
+
+    @Test func silentDialogLeavesNothingDoneAndAsksAgain() async {
+        let ios = FakeTracking(reply: .open)
+        let source = RecordingAdSource()
+        let store = freshStore()
+        let board = keeper(source, store: store, ios: ios)
+        await board.purchasesVerified(isPro: false)
+        await board.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 1)
+        #expect(source.startedKeys.isEmpty, "Ohne iOS-Antwort startet kein SDK.")
+        #expect(board.slot == .notice)
+        #expect(!board.noticeSeen)
+        #expect(store.bool(forKey: JettyBoardKeeper.noticeKey) == false)
+        // Nächstes Aktivwerden: iOS zeigt den Dialog jetzt.
+        ios.reply = .declined
+        await board.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 2)
+        #expect(source.startedMatched == [false])
+        #expect(store.bool(forKey: JettyBoardKeeper.noticeKey))
+    }
+
+    @Test func silentDialogAfterNoticeButtonAlsoKeepsSdkAsleep() async {
+        let ios = FakeTracking(reply: .open)
+        let source = RecordingAdSource()
+        let board = keeper(source, store: freshStore(), ios: ios)
+        await board.purchasesVerified(isPro: false)
+        await board.continueFromNotice()
+        #expect(ios.asked == 1)
+        #expect(source.startedKeys.isEmpty)
+        #expect(board.slot == .notice)
+    }
+
+    @Test func updateFromOneTwoWithoutIOSAnswerAsksBeforeBanner() async {
+        // Unter 1.2 „Weiter“ getippt, iOS hat aber nie gefragt: kein Banner ohne Antwort.
+        let store = freshStore()
+        store.set(true, forKey: JettyBoardKeeper.noticeKey)
+        let ios = FakeTracking(reply: .allowed)
+        let source = RecordingAdSource()
+        let board = keeper(source, store: store, ios: ios)
+        await board.purchasesVerified(isPro: false)
+        #expect(source.startedKeys.isEmpty)
+        #expect(board.slot == .notice)
+        await board.promptAtLaunch(sceneActive: true)
+        #expect(ios.asked == 1)
+        #expect(source.startedMatched == [true])
+    }
+
+    @Test func localPurchaseCheckAnswersWithoutProducts() async {
+        // Kaufstatus kommt aus Transaction.currentEntitlements, nicht aus Product.products:
+        // im Test-Host ohne StoreKit-Konfiguration gibt es keine Berechtigung, und die Prüfung endet.
+        let owned = await CatchLogPurchaseCheck.holdsPro(productIDs: ["fangbuch.test.none"])
+        #expect(!owned)
     }
 
     @Test func onlyAppKeyAndMatchedFlagReachTheSdk() async {
