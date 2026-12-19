@@ -176,6 +176,40 @@ struct WerbeSteuerungTests {
         #expect(s.anzeige == .banner(einheit: "unit"))
     }
 
+    /// App Review 19.12.2026 (2.1): Der iOS-Dialog muss beim ersten Start kommen, ohne Reiterwechsel.
+    @Test func beimStartFragtIOSSofortUndNurEinmal() async {
+        let netz = ProbeNetz()
+        let ios = IOSFreigabeProbe()
+        let s = steuerung(netz: netz, speicher: frischerSpeicher(), ios: ios)
+        await s.kaeufeGeprueft(vollversion: false)
+        await s.beimStartFragen(appAktiv: true)
+        #expect(ios.dialoge == 1)
+        #expect(ios.startsBeimDialog == 0, "iOS-Dialog muss vor dem SDK-Start kommen.")
+        #expect(s.anzeige == .banner(einheit: "unit"))
+        await s.beimStartFragen(appAktiv: true)
+        #expect(ios.dialoge == 1, "Kein zweiter Dialog bei Rückkehr in die App.")
+    }
+
+    @Test func beimStartFragtNieInaktivAboOderAutomation() async {
+        let ios = IOSFreigabeProbe()
+        let inaktiv = steuerung(netz: ProbeNetz(), speicher: frischerSpeicher(), ios: ios)
+        await inaktiv.kaeufeGeprueft(vollversion: false)
+        await inaktiv.beimStartFragen(appAktiv: false)
+        #expect(ios.dialoge == 0)
+
+        let abo = steuerung(netz: ProbeNetz(), speicher: frischerSpeicher(), ios: ios)
+        await abo.kaeufeGeprueft(vollversion: true)
+        await abo.beimStartFragen(appAktiv: true)
+        #expect(ios.dialoge == 0)
+
+        let test = steuerung(netz: nil, speicher: frischerSpeicher(), ios: ios,
+                             automation: true, attrappe: true)
+        await test.kaeufeGeprueft(vollversion: false)
+        await test.beimStartFragen(appAktiv: true)
+        #expect(ios.dialoge == 0)
+        #expect(test.anzeige == .aufklaerung)
+    }
+
     @Test func abgelehntStartetNeutral() async {
         let netz = ProbeNetz()
         let ios = IOSFreigabeProbe()

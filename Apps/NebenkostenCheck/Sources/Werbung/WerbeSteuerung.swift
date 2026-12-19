@@ -12,8 +12,9 @@ protocol Werbenetz: AnyObject {
 
 /// Hält den Zustand des einen Werbeplatzes. Ablauf:
 /// 1. `kaeufeGeprueft(vollversion:)` nach `SubscriptionManager.refresh()`; vorher bleibt alles leer.
-/// 2. Gratisnutzer sehen am Platz eine Aufklärung mit genau einem Knopf („Weiter“), kein SDK läuft.
-/// 3. Nach „Weiter“ fragt iOS per App-Tracking-Transparenz, falls iOS noch nicht gefragt hat.
+/// 2. Gratisnutzer: `beimStartFragen` löst beim ersten aktiven Start sofort den iOS-Dialog aus (Build 7).
+///    Nur falls das nicht greifen konnte, steht am Platz die Aufklärung mit genau einem Knopf („Weiter“).
+/// 3. Danach bzw. nach „Weiter“ fragt iOS per App-Tracking-Transparenz, falls iOS noch nicht gefragt hat.
 ///    Zugeschnitten nur bei Freigabe durch iOS. Erst danach startet das SDK einmal; scheitert es,
 ///    bleibt der Platz bis zum nächsten App-Start leer, ohne Wiederholungsschleife.
 /// 4. Abo oder Wiederherstellen: Platz sofort leer; beim nächsten Start wird das SDK nie initialisiert.
@@ -89,6 +90,15 @@ final class WerbeSteuerung {
     func aboGeaendert(vollversion: Bool) async {
         lage.vollversion = vollversion || vollversionErzwungen
         await neuBewerten()
+    }
+
+    /// Ab Build 7 (App Review 19.12.2026, 2.1: ATT-Dialog nicht gefunden): Beim ersten Start einer
+    /// Gratisversion fragt iOS sofort, ohne Umweg über den Wissen-Reiter. Nur wenn die App aktiv
+    /// ist (sonst zeigt iOS den Dialog nicht), nie unter Automation, nie für Abonnenten, nur solange
+    /// die Aufklärung noch offen ist. Das SDK startet weiter erst nach der iOS-Antwort.
+    func beimStartFragen(appAktiv: Bool) async {
+        guard appAktiv, !lage.automation, WerbeRegel.platz(lage) == .aufklaerung else { return }
+        await aufklaerungAbschliessen()
     }
 
     /// Einziger Knopf der Aufklärung am Werbeplatz („Weiter“). Danach fragt iOS selbst, falls
