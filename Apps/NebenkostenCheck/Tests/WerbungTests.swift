@@ -190,6 +190,26 @@ struct WerbeSteuerungTests {
         #expect(ios.dialoge == 1, "Kein zweiter Dialog bei Rückkehr in die App.")
     }
 
+    /// Prüfer-Befund 19.12.2026: Zeigt iOS den Dialog still nicht, darf weder das SDK starten
+    /// noch die Aufklärung als erledigt gelten; beim nächsten Aktivwerden wird erneut gefragt.
+    @Test func stillerDialogStartetKeinSDKUndFragtErneut() async {
+        let netz = ProbeNetz()
+        let ios = IOSFreigabeProbe()
+        ios.dialogAntwort = .ungefragt
+        let speicher = frischerSpeicher()
+        let s = steuerung(netz: netz, speicher: speicher, ios: ios)
+        await s.kaeufeGeprueft(vollversion: false)
+        await s.beimStartFragen(appAktiv: true)
+        #expect(ios.dialoge == 1)
+        #expect(netz.starts.isEmpty, "Ohne iOS-Antwort startet kein SDK.")
+        #expect(s.anzeige == .aufklaerung)
+        #expect(speicher.bool(forKey: WerbeSteuerung.aufklaerungSchluessel) == false)
+        ios.dialogAntwort = .verweigert
+        await s.beimStartFragen(appAktiv: true)
+        #expect(ios.dialoge == 2)
+        #expect(netz.starts.first?.zugeschnitten == false)
+    }
+
     @Test func beimStartFragtNieInaktivAboOderAutomation() async {
         let ios = IOSFreigabeProbe()
         let inaktiv = steuerung(netz: ProbeNetz(), speicher: frischerSpeicher(), ios: ios)

@@ -109,6 +109,14 @@ final class WerbeSteuerung {
         speicher.set(true, forKey: Self.aufklaerungSchluessel)
         if WerbeRegel.systemDialogFaellig(lage) {
             await trackingAnfragen()
+            // iOS hat den Dialog still nicht gezeigt (Stand bleibt „ungefragt“, z. B. App nicht aktiv):
+            // nicht als erledigt merken, kein SDK-Start; beim nächsten Aktivwerden fragt iOS erneut.
+            if !lage.automation, freigabeLesen() == .ungefragt {
+                lage.aufklaerungGelesen = false
+                speicher.removeObject(forKey: Self.aufklaerungSchluessel)
+                await neuBewerten()
+                return
+            }
         }
         freigabeAbgleichen()
         await neuBewerten()

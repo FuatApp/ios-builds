@@ -35,7 +35,7 @@ targets:
       properties:
         CFBundleDisplayName: Nebenkosten-Check
         CFBundleShortVersionString: "1.2"
-        CFBundleVersion: "8"
+        CFBundleVersion: "9"
         UILaunchScreen: {}
         # Pflicht für den App-Store-Upload (Fehler 90713), da das Info.plist statisch ist.
         CFBundleIconName: AppIcon
@@ -62,7 +62,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.nebenkostencheck
         MARKETING_VERSION: "1.2"
-        CURRENT_PROJECT_VERSION: "8"
+        CURRENT_PROJECT_VERSION: "9"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
