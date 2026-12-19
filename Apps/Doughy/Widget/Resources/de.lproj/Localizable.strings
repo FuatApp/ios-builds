@@ -1,0 +1,17 @@
+"widget.name" = "Doughy";
+"widget.description" = "Zeigt, wie es deinem Starter geht und wann die nächste Fütterung fällig ist.";
+"widget.feedIn %@" = "Fütterung: %@";
+"widget.hungry" = "HUNGRIG!";
+"widget.sleeping" = "Schläft im Kühlschrank";
+"widget.empty" = "Noch kein Starter — öffne Doughy";
+
+"location.counter" = "Arbeitsplatte";
+"location.fridge" = "Kühlschrank";
+
+"mood.bubbly" = "Blubbrig & glücklich";
+"mood.content" = "Zufrieden";
+"mood.peckish" = "Leicht hungrig";
+"mood.hungry" = "Hungrig";
+"mood.starving" = "Am Verhungern!";
+"mood.sleeping" = "Schläft";
+"mood.birthday" = "Geburtstag!";

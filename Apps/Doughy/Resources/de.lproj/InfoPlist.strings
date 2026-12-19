@@ -1,0 +1,6 @@
+/* Lokalisierter App-Name (DE) */
+"CFBundleDisplayName" = "Doughy";
+/* Lokalisierte System-Permission-Texte (DE) — Kamera nur nach expliziter Nutzer-Wahl */
+"NSCameraUsageDescription" = "Doughy nutzt die Kamera nur, um ein Foto deines Brots aufzunehmen.";
+"NSPhotoLibraryAddUsageDescription" = "Doughy sichert deine Share-Card nur dann in deiner Fotomediathek, wenn du im Teilen-Menü „Bild sichern“ wählst.";
+"NSUserTrackingUsageDescription" = "Die Gratisversion von Doughy zeigt ein kleines Banner. Erlaubst du Tracking, darf Unity LevelPlay deine Werbe-ID nutzen, um passende Werbung auszuwählen. Doughy backt so oder so gleich, und Doughy Pro hat keine Werbung.";

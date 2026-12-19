@@ -1,0 +1,16 @@
+# Wird nur eingebunden, wenn DOUGHY_LEVELPLAY=true ist (include in project.yml).
+# XcodeGen fuegt Paket, Abhaengigkeit und Linker-Flag dann dem App-Target hinzu.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+targets:
+  Doughy:
+    dependencies:
+      # Produkt UnityMediationSDK liefert das Swift-Modul IronSource (statische Bibliothek).
+      - package: LevelPlay
+        product: UnityMediationSDK
+    settings:
+      base:
+        # Statisches ObjC-SDK: ohne -ObjC fehlen Kategorien zur Laufzeit (SPM setzt das nicht selbst).
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]

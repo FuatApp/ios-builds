@@ -1,0 +1,333 @@
+/* ============================ StudioKit base (EN) ============================ */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.delete" = "Delete";
+
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"paywall.cta" = "Continue";
+"paywall.restore" = "Restore";
+"paywall.terms" = "Terms";
+"paywall.privacy" = "Privacy";
+"paywall.duration.oneTime" = "one-time";
+"paywall.intro.freeTrial %@" = "%@ free trial";
+"paywall.autorenew.disclosure" = "Any free trial converts to a paid subscription unless cancelled at least 24 hours before it ends. The subscription auto-renews until cancelled; cancel anytime in Settings. Payment is charged to your Apple Account.";
+
+"length.day" = "1 day";
+"length.days %lld" = "%lld days";
+"length.week" = "1 week";
+"length.weeks %lld" = "%lld weeks";
+"length.month" = "1 month";
+"length.months %lld" = "%lld months";
+"length.year" = "1 year";
+"length.years %lld" = "%lld years";
+"paywall.restore.failed.title" = "Nothing to restore";
+"paywall.restore.failed.message" = "We couldn't find an active subscription for this Apple Account.";
+"paywall.purchase.failed.title" = "Purchase failed";
+"paywall.purchase.failed.message" = "Your purchase couldn't be completed. Please try again.";
+"paywall.load.failed" = "Couldn't load offers. Please check your internet connection.";
+"paywall.retry" = "Try again";
+
+"period.day" = "per day";
+"period.days %lld" = "every %lld days";
+"period.week" = "per week";
+"period.weeks %lld" = "every %lld weeks";
+"period.month" = "per month";
+"period.months %lld" = "every %lld months";
+"period.year" = "per year";
+"period.years %lld" = "every %lld years";
+
+"settings.title" = "Settings";
+"settings.section.subscription" = "Subscription";
+"settings.section.about" = "About";
+"settings.pro.active" = "Pro is active";
+"settings.unlockPro" = "Unlock Pro";
+"settings.restore" = "Restore purchases";
+"settings.manage" = "Manage subscription";
+"settings.rate" = "Rate the app";
+"settings.contact" = "Contact support";
+"settings.terms" = "Terms of Use";
+"settings.privacy" = "Privacy Policy";
+"settings.version" = "Version";
+
+"share.button" = "Share";
+
+/* Cross-Promo (StudioKit) */
+"settings.section.moreFromUs" = "More from us";
+"settings.moreFromUs.footer" = "More apps from our small studio.";
+
+/* ============================ Doughy app (EN) ============================ */
+
+/* Tabs */
+"tab.starter" = "Starter";
+"tab.bakes" = "Bakes";
+"tab.calculator" = "Calculator";
+"tab.settings" = "Settings";
+
+/* Moods */
+"mood.bubbly" = "Bubbly & happy";
+"mood.content" = "Content";
+"mood.peckish" = "A little peckish";
+"mood.hungry" = "Hungry";
+"mood.starving" = "Starving!";
+"mood.sleeping" = "Sleeping in the fridge";
+"mood.birthday" = "It's my birthday!";
+
+/* Jar / character */
+"jar.speech.feedMe" = "Feed me!";
+"a11y.mood %@ %@" = "%1$@ is %2$@";
+
+/* Starter home */
+"starter.empty.title" = "No starter yet";
+"starter.empty.subtitle" = "Bring your sourdough starter to life — give it a name and Doughy takes care of the rest.";
+"starter.empty.cta" = "Create your starter";
+"starter.add" = "New starter";
+"starter.feed.button" = "Feed";
+"starter.nextFeed %@" = "Next feeding %@";
+"starter.overdue %@" = "Feeding was due %@";
+"starter.history.title" = "Feeding log";
+"starter.location.title" = "Home";
+"location.counter" = "Counter";
+"location.fridge" = "Fridge";
+"starter.location.counter.footer" = "On the counter your starter wants food about once a day.";
+"starter.location.fridge.footer" = "In the fridge your starter naps and only needs food about once a week.";
+
+/* Feeding sheet */
+"feed.form.title" = "Feeding time";
+"feed.form.section.ratio" = "Ratio";
+"feed.form.ratio" = "Starter : Flour : Water";
+"feed.form.ratioStarter" = "Starter";
+"feed.form.ratioFlour" = "Flour";
+"feed.form.ratioWater" = "Water";
+"feed.form.ratio.footer" = "1:5:5 means 1 part starter, 5 parts flour, 5 parts water — by weight.";
+"feed.form.flour" = "Flour";
+"feed.form.rise" = "It doubled!";
+"feed.form.rise.footer" = "Did your starter double since the last feeding? That's the sign of a happy culture.";
+"feed.form.note" = "Note";
+"feed.rise.observed" = "Doubled";
+
+/* New starter */
+"starter.form.title" = "New starter";
+"starter.form.section.name" = "Name";
+"starter.form.name" = "Name";
+"starter.form.name.footer" = "Every starter deserves a proper name. Tap a suggestion or invent your own.";
+"starter.nameSuggestions" = "Herbert, Brunhilde, Kevin, Doughnald, Clint Yeastwood, Bread Pitt, Crusty, Luna";
+"starter.form.birthday" = "Birthday";
+"starter.form.birthday.footer" = "When was your starter born? Backdating is fine — Doughy will celebrate every anniversary.";
+"starter.form.flour" = "Flour";
+"starter.form.location" = "Home";
+
+/* Flours */
+"flour.rye" = "Rye";
+"flour.wheat" = "Wheat";
+"flour.spelt" = "Spelt";
+"flour.wholegrain" = "Whole grain";
+"flour.other" = "Other";
+
+/* Customize (cosmetics) */
+"customize.title" = "Wardrobe";
+"customize.section.jar" = "Jar style";
+"customize.section.accessory" = "Accessory";
+"customize.preview" = "Preview";
+"jarStyle.classic" = "Classic lid";
+"jarStyle.cloth" = "Cloth & rubber band";
+"jarStyle.modern" = "Swing top";
+"accessory.none" = "None";
+"accessory.partyHat" = "Party hat";
+"accessory.bowTie" = "Bow tie";
+"accessory.glasses" = "Glasses";
+"accessory.chefHat" = "Chef's hat";
+
+/* Age */
+"age.year.one" = "1 year";
+"age.years %lld" = "%lld years";
+"age.month.one" = "1 month";
+"age.months %lld" = "%lld months";
+"age.week.one" = "1 week";
+"age.weeks %lld" = "%lld weeks";
+"age.day.one" = "1 day";
+"age.days %lld" = "%lld days";
+"age.today" = "born today";
+
+/* Milestones */
+"milestone.age.week" = "One week old!";
+"milestone.age.months %lld" = "%lld months old!";
+"milestone.age.years %lld" = "Turns %lld today!";
+"milestone.feedings %lld" = "Feeding no. %lld!";
+"milestone.bakes %lld" = "Bread no. %lld!";
+"milestone.streak %lld" = "%lld feedings on time in a row!";
+"milestone.card.subtitle %@" = "%@ is proud of you. Really.";
+"share.milestone.pro" = "Share cards for milestones are Pro";
+
+/* Bakes */
+"bake.empty.title" = "No bakes yet";
+"bake.empty.subtitle" = "Bake something with your starter and give it a spot in the journal — photo, stars, crumb notes.";
+"bake.empty.cta" = "Log a bake";
+"bake.add.title" = "New bake";
+"bake.edit.title" = "Edit bake";
+"bake.form.section.bread" = "Bread";
+"bake.form.titleField" = "Title";
+"bake.form.date" = "Date";
+"bake.form.rating" = "Rating";
+"bake.form.section.photo" = "Photo";
+"bake.form.section.notes" = "Details";
+"bake.form.hydration" = "Hydration (%)";
+"bake.form.crumbNotes" = "Crumb & taste notes";
+"bake.photo.camera" = "Take photo";
+"bake.photo.library" = "Choose from Photos";
+"bake.photo.remove" = "Remove photo";
+"bake.delete" = "Delete bake";
+"bake.delete.confirm" = "Delete this bake?";
+"bake.freeLimit.hint %lld %lld" = "%1$lld of %2$lld free bakes used";
+
+/* Camera */
+"camera.denied.title" = "Camera access is off";
+"camera.denied" = "Camera access is off. Enable it in Settings or pick a photo from your library.";
+"camera.openSettings" = "Open Settings";
+"camera.chooseLibrary" = "Choose from Photos";
+"camera.unavailable.title" = "No camera available";
+"camera.unavailable.message" = "This device has no camera. Pick a photo from your library instead.";
+
+/* Calculator */
+"calc.mode" = "Mode";
+"calc.mode.target" = "Target dough";
+"calc.mode.leftover" = "Leftover starter";
+"calc.targetDough" = "Dough weight";
+"calc.leftoverStarter" = "Starter on hand";
+"calc.hydration" = "Hydration";
+"calc.starterShare" = "Starter (of flour)";
+"calc.salt" = "Salt (of flour)";
+"calc.invalid" = "These numbers don't make a dough — lower the starter share or raise the hydration.";
+"calc.result.title" = "Your recipe";
+"calc.result.flour" = "Flour";
+"calc.result.water" = "Water";
+"calc.result.starter" = "Starter";
+"calc.result.salt" = "Salt";
+"calc.result.total" = "Total dough";
+"calc.result.footer" = "Baker's percentages — the starter counts as half flour, half water (100 % hydration).";
+"calc.saveAsBake" = "Save as bake";
+"unit.grams %lld" = "%lld g";
+"calc.preset.country" = "Country loaf";
+"calc.preset.baguette" = "Baguette";
+"calc.preset.ciabatta" = "Ciabatta";
+"calc.preset.wholegrain" = "Whole grain";
+"calc.preset.rye" = "Rye";
+
+/* Share cards */
+"share.title" = "Share cards";
+"share.design" = "Design";
+"share.design.birthday" = "Birthday";
+"share.design.milestone" = "Milestone";
+"share.design.bake" = "Bread";
+"share.birthday.title %@ %lld" = "%1$@ turns %2$lld 🎂";
+"share.birthday.subtitle" = "Alive, bubbly and family for years.";
+"share.milestone.subtitle %@" = "Achieved together with %@";
+"share.bake.with %@ %@" = "baked with %1$@, %2$@ old";
+"share.bake.empty.title" = "No bread to show off yet";
+"share.bake.empty.subtitle" = "Log a bake first — then brag about it here.";
+"share.unlock.pro" = "All designs with Pro";
+
+/* Settings */
+"settings.section.reminders" = "Reminders";
+"settings.reminders.toggle" = "Feeding reminders";
+"settings.reminders.footer" = "A friendly nudge shortly before feeding time and a second one once your starter is really hungry. Quiet hours 10 pm – 8 am are respected.";
+"settings.reminders.denied" = "Notifications are off — tap to open Settings";
+"settings.section.backup" = "Backup";
+"settings.backup.includePhotos" = "Include photos";
+"settings.backup.export" = "Create backup";
+"settings.backup.import" = "Restore backup";
+"settings.backup.footer" = "Saves your starters, feedings and bakes as one file — for a new phone or reinstall. Your data belongs to you.";
+"backup.result.title" = "Backup restored";
+"backup.result.message %lld %lld" = "%1$lld entries imported, %2$lld already present.";
+"backup.failed.title" = "Couldn't read backup";
+"backup.failed.message" = "The file is not a valid Doughy backup or comes from a newer version.";
+"settings.section.starters" = "Starters";
+"settings.starters.empty" = "No starters yet.";
+"settings.starters.archived" = "Archived";
+"settings.starters.archive" = "Archive";
+"settings.starters.unarchive" = "Wake up";
+"settings.starters.footer" = "Archived starters keep their history but leave the home screen and the free limit.";
+
+/* Notifications */
+"notification.upcoming.title" = "Feeding time soon";
+"notification.upcoming.body %@" = "%@ is getting peckish — a feeding is coming up.";
+"notification.overdue.title" = "Your starter is hungry!";
+"notification.overdue.body %@" = "%@ is overdue for a feeding. A quick 1:5:5 and all is well.";
+
+/* AppConfig content (English = key) */
+"Your sourdough starter, alive and happy." = "Your sourdough starter, alive and happy.";
+"Your starter is alive." = "Your starter is alive.";
+"Doughy turns your sourdough starter into a little companion with a face — bubbly when fed, grumpy when hungry. Your starters and bakes stay on your iPhone." = "Doughy turns your sourdough starter into a little companion with a face — bubbly when fed, grumpy when hungry. Your starters and bakes stay on your iPhone.";
+"Never forget a feeding." = "Never forget a feeding.";
+"Doughy reminds you before your starter gets hungry — tuned to counter or fridge, and never in the middle of the night." = "Doughy reminds you before your starter gets hungry — tuned to counter or fridge, and never in the middle of the night.";
+"Celebrate birthdays & bake bread." = "Celebrate birthdays & bake bread.";
+"Log feedings and bakes, watch milestones roll in, and share your starter's big days with friends." = "Log feedings and bakes, watch milestones roll in, and share your starter's big days with friends.";
+"Unlimited starters" = "Unlimited starters";
+"Unlimited bake journal" = "Unlimited bake journal";
+"All share card designs" = "All share card designs";
+"Jar outfits & accessories" = "Jar outfits & accessories";
+"Advanced dough calculator presets" = "Advanced dough calculator presets";
+
+/* Screenshot offering */
+"Monthly" = "Monthly";
+"Yearly" = "Yearly";
+"1 month" = "1 month";
+"1 year" = "1 year";
+"7 days free" = "7 days free";
+
+/* Cross-promo apps */
+"Hive Log — Beekeeping" = "Hive Log — Beekeeping";
+"Inspections, treatments, harvest" = "Inspections, treatments, harvest";
+"Fangbuch — Catch Log" = "Fangbuch — Catch Log";
+"Your catch log, club report as PDF" = "Your catch log, club report as PDF";
+"Shelf: Reading Tracker" = "Shelf: Reading Tracker";
+"Reading log, TBR & stats" = "Reading log, TBR & stats";
+
+/* Feed amounts calculator (v1.0 audit fix) */
+"feed.calc.section" = "Amounts calculator";
+"feed.calc.mode" = "Calculation mode";
+"feed.calc.mode.target" = "Target amount";
+"feed.calc.mode.available" = "Starter on hand";
+"feed.calc.grams" = "Amount";
+"feed.calc.keep" = "Keep starter";
+"feed.calc.flour" = "Add flour";
+"feed.calc.water" = "Add water";
+"feed.calc.total" = "Total afterwards";
+"feed.calc.footer" = "Doughy turns your ratio into grams — no mental math before coffee.";
+
+/* Feeding rhythm editor (v1.0 audit fix) */
+"customize.section.rhythm" = "Feeding rhythm";
+"customize.rhythm.counter" = "At room temperature";
+"customize.rhythm.fridge" = "In the fridge";
+"customize.rhythm.h12" = "Every 12 hours";
+"customize.rhythm.h24" = "Daily";
+"customize.rhythm.h48" = "Every 2 days";
+"customize.rhythm.d3" = "Every 3 days";
+"customize.rhythm.d5" = "Every 5 days";
+"customize.rhythm.d7" = "Weekly";
+"customize.rhythm.d10" = "Every 10 days";
+"customize.rhythm.footer" = "The mood, countdown and reminders follow this rhythm. Young starters like it daily; in the fridge weekly is fine.";
+
+/* Starter deletion confirmation */
+"settings.starters.delete.title" = "Delete starter?";
+"settings.starters.delete.message %@" = "%@ will be gone for good, including all feedings. Your bakes stay in the journal. This cannot be undone.";
+
+/* Comparison paywall free rows */
+"One starter with feedings & reminders" = "One starter with feedings & reminders";
+"Bake journal (up to 10 bakes)" = "Bake journal (up to 10 bakes)";
+"Dough calculator" = "Dough calculator";
+"Full JSON backup" = "Full JSON backup";
+"bake.form.rating.star %lld" = "%lld stars";
+"paywall.comparison.free" = "Free";
+"paywall.comparison.pro" = "Pro";
+
+/* Werbestreifen der Gratisversion (ab 1.1) */
+"crumb.mock" = "Ad space";
+"settings.section.crumb" = "Ads";
+"settings.crumb.personal" = "Ads based on my interests";
+"settings.crumb.footer" = "Only in the free version. Off means general ads only. Doughy Pro has no ads.";
+"settings.crumb.footer.locked" = "Only in the free version. Without “Allow” for tracking in iOS, the ads stay general. Doughy Pro has no ads.";
+"settings.crumb.system" = "Tracking permission in iOS Settings";
+"Completely ad-free" = "Completely ad-free";

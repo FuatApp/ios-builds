@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Satter, warmer Hintergrund: Bernstein -> Terracotta (fällt im Store-Grid auf) -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F09A48"/>
+      <stop offset="1" stop-color="#C7502B"/>
+    </linearGradient>
+    <!-- Teig: warmes Creme/Beige, deutlich dunkler als der Glas-Freiraum -->
+    <linearGradient id="dough" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1D29A"/>
+      <stop offset="1" stop-color="#D6A360"/>
+    </linearGradient>
+    <!-- Stoffdeckel: gedecktes Blaugrün -->
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4E958A"/>
+      <stop offset="1" stop-color="#2F6B60"/>
+    </linearGradient>
+    <!-- Glas-Innenraum: sehr hell, damit der Teig-Füllstand klar liest -->
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FEF7E8"/>
+      <stop offset="1" stop-color="#FAEDD4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Vollflächiger, opaker Hintergrund (keine Transparenz, keine Rundung — iOS maskiert selbst) -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Bodenschatten -->
+  <ellipse cx="512" cy="902" rx="330" ry="34" fill="#8F3A1D" fill-opacity="0.35"/>
+
+  <!-- Stoffdeckel (Dome) -->
+  <path d="M 262 330
+           C 262 208, 366 146, 512 146
+           C 658 146, 762 208, 762 330
+           L 762 340 L 262 340 Z" fill="url(#cloth)"/>
+  <!-- Pünktchen auf dem Stoff -->
+  <circle cx="420" cy="216" r="15" fill="#FFFFFF" fill-opacity="0.30"/>
+  <circle cx="540" cy="184" r="13" fill="#FFFFFF" fill-opacity="0.30"/>
+  <circle cx="628" cy="248" r="15" fill="#FFFFFF" fill-opacity="0.30"/>
+  <circle cx="366" cy="278" r="13" fill="#FFFFFF" fill-opacity="0.30"/>
+
+  <!-- Gummiband in Creme (etwas satter, damit es sich vom Glas absetzt) -->
+  <rect x="244" y="300" width="536" height="56" rx="28" fill="#F2CF8C"/>
+
+  <!-- Glaskörper -->
+  <path d="M 260 352
+           L 260 792
+           Q 260 884, 352 884
+           L 672 884
+           Q 764 884, 764 792
+           L 764 352 Z" fill="url(#glass)"/>
+
+  <!-- Aufsteigende Bläschen im Glas-Freiraum (Teig-Ton, sonst unsichtbar auf hellem Glas) -->
+  <circle cx="372" cy="440" r="27" fill="#E4BC7E"/>
+  <circle cx="548" cy="406" r="17" fill="#E4BC7E"/>
+  <circle cx="654" cy="456" r="22" fill="#E4BC7E"/>
+
+  <!-- Teig mit blubberigem, bumpigem Rand -->
+  <path d="M 280 572
+           C 292 512, 356 500, 384 528
+           C 404 490, 470 484, 496 522
+           C 520 480, 590 478, 616 520
+           C 640 492, 712 500, 744 556
+           L 744 812
+           Q 744 864, 692 864
+           L 332 864
+           Q 280 864, 280 812
+           Z" fill="url(#dough)"/>
+
+  <!-- Bläschen-Textur auf dem Teig -->
+  <circle cx="348" cy="588" r="18" fill="#F9E8C4"/>
+  <circle cx="586" cy="556" r="14" fill="#F9E8C4"/>
+  <circle cx="694" cy="602" r="16" fill="#F9E8C4"/>
+
+  <!-- Gesicht: große Kulleraugen, warmes Lächeln, Wangen -->
+  <circle cx="422" cy="662" r="54" fill="#4A2C15"/>
+  <circle cx="602" cy="662" r="54" fill="#4A2C15"/>
+  <circle cx="406" cy="644" r="19" fill="#FFFFFF"/>
+  <circle cx="586" cy="644" r="19" fill="#FFFFFF"/>
+  <ellipse cx="336" cy="716" rx="38" ry="26" fill="#EC9463" fill-opacity="0.8"/>
+  <ellipse cx="688" cy="716" rx="38" ry="26" fill="#EC9463" fill-opacity="0.8"/>
+  <path d="M 442 742 Q 512 802, 582 742" fill="none" stroke="#4A2C15"
+        stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Glas-Lichtkante links -->
+  <rect x="292" y="396" width="34" height="400" rx="17" fill="#FFFFFF" fill-opacity="0.40"/>
+</svg>

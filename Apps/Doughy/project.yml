@@ -1,0 +1,185 @@
+name: Doughy
+options:
+  bundleIdPrefix: de.appsjedewoche
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+
+# Drei Konfigurationen: Debug (Entwicklung/CI), Release (App Store), Marketing (NUR
+# Reel-Aufnahmen im Simulator, Workflow doughy-reels). Marketing ist Debug-artig und
+# setzt DOUGHY_MARKETING — Release enthält den Aufnahme-Modus nicht (Guideline 2.3.1).
+configs:
+  Debug: debug
+  Marketing: debug
+  Release: release
+
+packages:
+  StudioKit:
+    path: ../../StudioKit
+
+# Werbestreifen der Gratisversion (ab 1.1): Unity LevelPlay 9.5.0, nur Banner 320x50.
+# Das Paket steckt in levelplay.yml und wird NUR bei DOUGHY_LEVELPLAY=true verlinkt (Release-Workflow
+# `doughy`, generate.sh). doughy-ci, doughy-screenshots und doughy-reels bauen ohne SDK, damit in
+# Testprozessen kein Werbe-Code laeuft. Ohne SDK greift `#if canImport(IronSource)`: App werbefrei.
+include:
+  - path: levelplay.yml
+    enable: ${DOUGHY_LEVELPLAY}
+
+targets:
+  # ---------------------------------------------------------------- App
+  Doughy:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Doughy.entitlements"
+          - "Info.plist"
+      - Resources
+    dependencies:
+      - package: StudioKit
+        product: StudioKit
+      - target: DoughyWidget
+        embed: true
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Doughy
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "4"
+        UILaunchScreen: {}
+        # Pflicht für den App-Store-Upload (Fehler 90713), da das Info.plist statisch ist.
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
+        # Kamera nur, wenn der Nutzer sie als Foto-Quelle für ein Brot wählt.
+        NSCameraUsageDescription: "Doughy uses the camera only to take a photo of your bread."
+        # Share-Sheet der Share-Cards bietet „Bild sichern" an — ohne diesen Key crasht der Tap (TCC).
+        NSPhotoLibraryAddUsageDescription: "Doughy saves your share card to your photo library only when you choose Save Image in the share sheet."
+        # Werbestreifen: DoughyCrumb = levelplay | off. "off", leerer Wert oder Platzhalter = werbefrei,
+        # das SDK startet nie (CrumbConfig/CrumbPolicy.usable).
+        # LevelPlay-App "Doughy: Sourdough Starter" (iOS, COPPA 0), per Platform-API angelegt 13.11.2026.
+        DoughyCrumb: "levelplay"
+        DoughyCrumbKey: "2987d1e85"
+        DoughyCrumbUnit: "51dzp5s674adlapc"
+        # Ab 1.2: iOS fragt in der Gratisversion direkt nach dem Onboarding (CrumbController.ovenWarm).
+        NSUserTrackingUsageDescription: "The free version of Doughy shows one small banner. If you allow tracking, Unity LevelPlay may use your advertising ID to pick ads that suit you. Doughy bakes the same either way, and Doughy Pro has no ads."
+        # LevelPlay-Doku: Werbemittel kommen teils ueber HTTP. Doughy selbst laedt nichts aus dem Netz.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # ironSource Ads, das einzige aktive Netzwerk der LevelPlay-App.
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.doughy
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "4"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Sources/Doughy.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        # DEVELOPMENT_TEAM: XXXXXXXXXX   # <- via Codemagic env / Xcode automatisch
+      configs:
+        Marketing:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG DOUGHY_MARKETING"
+
+  # ------------------------------------------------------------- Widget
+  DoughyWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget/DoughyWidget.swift
+      - Widget/DoughyWidgetBundle.swift
+      - Widget/Resources
+      - Widget/PrivacyInfo.xcprivacy
+      - Sources/Shared/WidgetData.swift      # geteilt mit der App
+      - Sources/Features/StarterMood.swift   # Widget rechnet die Stimmung selbst
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Doughy
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "4"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.doughy.widget
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "4"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Widget/DoughyWidget.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+  # -------------------------------------------------------------- Tests
+  DoughyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Doughy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.doughy.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+  # ---------------------------------------------------- UI-Smoke-Tests
+  # Startet die App im Simulator und klickt die Kern-Flows durch —
+  # fängt Runtime-Crashes in CI, weil niemand manuell testet.
+  DoughyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Doughy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.doughy.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Doughy
+      configs:
+        Marketing:
+          # ReelCaptureTests existiert nur hier (Datei ist in #if DOUGHY_MARKETING).
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG DOUGHY_MARKETING"
+
+schemes:
+  Doughy:
+    build:
+      targets:
+        Doughy: all
+        DoughyWidget: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - DoughyTests
+        - DoughyUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+  # Reel-Aufnahmen (Workflow doughy-reels): Marketing-Konfiguration, nur UI-Tests.
+  # Nie archivieren/hochladen — der Store-Build läuft ausschließlich über das Schema „Doughy".
+  DoughyReels:
+    build:
+      targets:
+        Doughy: all
+        DoughyWidget: all
+    run:
+      config: Marketing
+    test:
+      config: Marketing
+      targets:
+        - DoughyUITests
