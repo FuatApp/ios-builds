@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Dashlight";
+"NSLocationWhenInUseUsageDescription" = "Dashlight sichert, wo du geparkt hast, und zeigt das Wetter an deinem Ort. Dein Standort bleibt auf deinem iPhone.";
+"NSMotionUsageDescription" = "Dashlight zählt deine Fahrten anhand der Bewegungsdaten des iPhones. Nichts verlässt dein iPhone.";
+"NSPhotoLibraryUsageDescription" = "Dashlight zeigt die Fotos, die du auswählst, in deinem Foto-Widget.";
+"NSUserTrackingUsageDescription" = "Nur für die Werbung in der Gratis-Version: Unsere Werbepartner (Unity LevelPlay bzw. Start.io) können dir damit passendere Werbung zeigen. Dashlight funktioniert in beiden Fällen gleich, Dashlight Pro ist werbefrei.";

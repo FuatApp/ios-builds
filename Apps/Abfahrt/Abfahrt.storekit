@@ -1,0 +1,113 @@
+{
+  "identifier" : "D4A5F1B2-6C3E-4F70-9A21-5B8E0C7D3A41",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "39.99",
+      "familyShareable" : true,
+      "internalID" : "8F3C2A19-1D4B-4E6F-B7A0-2C9D5E81F604",
+      "localizations" : [
+        {
+          "description" : "All Pro features, ad-free. Pay once, yours forever.",
+          "displayName" : "Dashlight Pro Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Alle Pro-Funktionen, werbefrei. Einmal zahlen, gehört dir.",
+          "displayName" : "Dashlight Pro dauerhaft",
+          "locale" : "de_DE"
+        }
+      ],
+      "productID" : "de.appsjedewoche.abfahrt.pro",
+      "referenceName" : "Abfahrt Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "0000000041",
+    "_developerTeamID" : "0000000000",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "5B1E7C30-9A44-4D2F-8E61-3F0A2B9C7D15",
+      "localizations" : [
+        {
+          "description" : "Dashlight Pro",
+          "displayName" : "Dashlight Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Dashlight Pro",
+          "displayName" : "Dashlight Pro",
+          "locale" : "de_DE"
+        }
+      ],
+      "name" : "Dashlight Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "34.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "2E9D4A61-7B3C-4F08-A5E2-91C6D0B8F473",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "All Pro features, ad-free. Renews yearly.",
+              "displayName" : "Dashlight Pro yearly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Alle Pro-Funktionen, werbefrei. Verlängert sich jährlich.",
+              "displayName" : "Dashlight Pro jährlich",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "de.appsjedewoche.abfahrt.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Abfahrt Pro Yearly",
+          "subscriptionGroupID" : "5B1E7C30-9A44-4D2F-8E61-3F0A2B9C7D15",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "5.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "C7A10F2B-3D58-4E96-B0C4-6A2E81D95F3E",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "All Pro features, ad-free. Renews monthly.",
+              "displayName" : "Dashlight Pro monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Alle Pro-Funktionen, werbefrei. Verlängert sich monatlich.",
+              "displayName" : "Dashlight Pro monatlich",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "de.appsjedewoche.abfahrt.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Abfahrt Pro Monthly",
+          "subscriptionGroupID" : "5B1E7C30-9A44-4D2F-8E61-3F0A2B9C7D15",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,14 @@
+# Nur eingebunden, wenn ABFAHRT_STARTIO=true (tools/fetch-startio.sh erfolgreich, Vendor/ geprueft).
+# Arrays werden von XcodeGen an die Abhaengigkeiten aus project.yml angehaengt.
+targets:
+  Abfahrt:
+    dependencies:
+      # Start.io iOS SDK 4.15.0 (dynamisches xcframework, kein SPM).
+      - framework: Vendor/StartApp.xcframework
+        embed: true
+        codeSign: true
+  AbfahrtTests:
+    dependencies:
+      # `@testable import Abfahrt` muss das StartApp-Modul finden (nicht einbetten, laedt der Host).
+      - framework: Vendor/StartApp.xcframework
+        embed: false

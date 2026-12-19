@@ -21,6 +21,10 @@ on:
         description: "Widget-Extension mitsignieren (<bundle>.widget)"
         type: boolean
         default: false
+      widget_bundle_id:
+        description: "Bundle-ID der Widget-Extension, falls nicht <bundle>.widget (z. B. de.appsjedewoche.abfahrt.widgets)"
+        required: false
+        default: ""
       metal:
         description: "Metal-Toolchain laden (SceneKit/Metal-Apps)"
         type: boolean
@@ -77,7 +81,9 @@ jobs:
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
           if [ "${{ inputs.widget }}" = "true" ]; then
-            app-store-connect fetch-signing-files "$BUNDLE_ID.widget" --type IOS_APP_STORE --create
+            WIDGET_ID="${{ inputs.widget_bundle_id }}"
+            [ -n "$WIDGET_ID" ] || WIDGET_ID="$BUNDLE_ID.widget"
+            app-store-connect fetch-signing-files "$WIDGET_ID" --type IOS_APP_STORE --create
           fi
           keychain add-certificates
           cd "$APP_DIR"

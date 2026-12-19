@@ -1,0 +1,89 @@
+/* Dashlight widgets (English, base) */
+
+/* Widget gallery */
+"widget.clock.name" = "Clock";
+"widget.clock.description" = "Time and date, large and calm. 12 or 24 hours.";
+"widget.photo.name" = "Photo";
+"widget.photo.description" = "A photo of your choice. With Pro, several photos take turns.";
+"widget.parking.name" = "Parking";
+"widget.parking.description" = "Where you parked and how long ago.";
+"widget.trips.name" = "Drives Today";
+"widget.trips.description" = "Time at the wheel and number of drives today.";
+"widget.weather.name" = "Weather";
+"widget.weather.description" = "Current weather where you are.";
+"widget.countdown.name" = "Countdown";
+"widget.countdown.description" = "Days left until a date you choose.";
+
+/* Pro */
+"pro.locked.title" = "Part of Dashlight Pro";
+"pro.locked.body" = "Tap to see what Pro includes.";
+"pro.locked.short" = "Part of Pro. Tap for details.";
+"pro.inline" = "%@: part of Pro";
+
+/* Photo */
+"photo.label" = "Photo";
+"photo.a11y" = "Your photo";
+"photo.empty" = "Pick a photo in Dashlight.";
+"photo.missing" = "This photo is no longer available. Pick it again in Dashlight.";
+
+/* Parking */
+"parking.label" = "Parked";
+"parking.none" = "No parking spot saved yet.";
+"parking.tapToSave" = "Tap to save your parking spot.";
+"parking.saved" = "Location saved";
+"parking.since" = "since %@";
+
+/* Drives */
+"trips.label" = "Today";
+"trips.count.one" = "1 drive";
+"trips.count.other" = "%ld drives";
+"trips.driving" = "Driving now";
+
+/* Weather */
+"weather.label" = "Weather";
+"weather.asOf" = "as of %@";
+"weather.sample.condition" = "Partly cloudy";
+"weather.empty" = "Open Dashlight once so the weather knows where you are.";
+"weather.empty.short" = "Open Dashlight once";
+
+/* Countdown */
+"countdown.label" = "Countdown";
+"countdown.sample.title" = "Vacation";
+"countdown.passed" = "Passed";
+"countdown.today" = "Today";
+"countdown.day.one" = "day";
+"countdown.day.other" = "days";
+"countdown.empty" = "Set a date in Dashlight.";
+"countdown.empty.short" = "Set a date in Dashlight";
+
+/* Live Activity */
+"activity.driving" = "Driving";
+
+"parking.reminder.until" = "until %@";
+"parking.reminder.expired" = "Expired";
+
+/* Zifferblätter (Shared, in App UND Widget verwendet) */
+"face.unit.min" = "min";
+"face.unit.h" = "h";
+"face.unit.d" = "days";
+"face.parking.caption" = "Parked";
+"face.parking.none" = "No parking spot saved";
+"face.parking.tap" = "Tap to save your spot";
+"face.parking.since" = "since %@";
+"face.parking.until" = "until %@";
+"face.parking.expired" = "Time expired";
+"face.trips.caption" = "Trips";
+"face.trips.count.one" = "1 trip";
+"face.trips.count.other" = "%d trips";
+"face.weather.caption" = "Weather";
+"face.weather.empty" = "Open the app once to load the weather";
+"face.weather.asOf" = "As of %@";
+"face.countdown.caption" = "Countdown";
+"face.countdown.empty" = "Set a date in the app";
+"face.countdown.today" = "Today";
+"face.countdown.passed" = "Past";
+"face.countdown.day.one" = "day";
+"face.countdown.day.other" = "days";
+"face.photo.caption" = "Photo";
+"face.photo.empty" = "Choose a photo in the app";
+"face.photo.missing" = "Photo not available";

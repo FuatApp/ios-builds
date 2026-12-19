@@ -1,0 +1,7 @@
+/* App-Shortcut-Phrasen (jede Phrase enthält ${applicationName}) */
+"Start a drive with ${applicationName}" = "Fahrt starten mit ${applicationName}";
+"${applicationName} drive begins" = "${applicationName} Fahrt beginnt";
+"End the drive with ${applicationName}" = "Fahrt beenden mit ${applicationName}";
+"${applicationName} drive ends" = "${applicationName} Fahrt endet";
+"Save my parking spot with ${applicationName}" = "Parkplatz sichern mit ${applicationName}";
+"${applicationName} save parking" = "${applicationName} Parkplatz sichern";

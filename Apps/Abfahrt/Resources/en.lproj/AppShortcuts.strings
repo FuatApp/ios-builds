@@ -1,0 +1,7 @@
+/* App Shortcut phrases (every phrase contains ${applicationName}) */
+"Start a drive with ${applicationName}" = "Start a drive with ${applicationName}";
+"${applicationName} drive begins" = "${applicationName} drive begins";
+"End the drive with ${applicationName}" = "End the drive with ${applicationName}";
+"${applicationName} drive ends" = "${applicationName} drive ends";
+"Save my parking spot with ${applicationName}" = "Save my parking spot with ${applicationName}";
+"${applicationName} save parking" = "${applicationName} save parking";

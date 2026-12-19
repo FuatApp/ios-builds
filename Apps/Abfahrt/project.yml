@@ -1,0 +1,261 @@
+name: Abfahrt
+options:
+  bundleIdPrefix: de.appsjedewoche
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+
+# Start.io (Reserve-Anbieter) nur, wenn tools/fetch-startio.sh das xcframework geprueft geladen hat:
+# generate.sh/Codemagic setzen dann ABFAHRT_STARTIO=true. Unset/leer/false = ohne Start.io bauen
+# (StartioProvider ist per `#if canImport(StartApp)` geschuetzt).
+include:
+  - path: startio.yml
+    enable: ${ABFAHRT_STARTIO}
+
+# Unity LevelPlay (Hauptanbieter, nur Nicht-Google-Netze). Tag 9.5.0 existiert (GitHub-Tags 07.11.2026),
+# Binary IronSource9.5.0.zip, Checksum 925ec91a...aa3b laut Package.swift und lokal nachgerechnet.
+packages:
+  LevelPlay:
+    url: https://github.com/ironsource-mobile/LevelPlay-Swift-Package
+    exactVersion: 9.5.0
+
+# Bewusst OHNE StudioKit (4.3-Schutz): eigener Code, eigene Paywall, eigenes Design.
+# CarPlay-Widgets gibt es erst ab iOS 26 (systemSmall, ohne Entitlement).
+# Store-Name kommt nur über CFBundleDisplayName + Listing (Arbeitsname bleibt "Abfahrt").
+targets:
+  # ---------------------------------------------------------------- App
+  Abfahrt:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Info.plist"
+          - "Abfahrt.entitlements"
+      - Shared
+      - Resources
+    dependencies:
+      - target: AbfahrtWidgets
+        embed: true
+      # Unity LevelPlay SDK (SPM-Produkt UnityMediationSDK, Swift-Modul IronSource, statisch).
+      - package: LevelPlay
+        product: UnityMediationSDK
+      # Start.io-xcframework: siehe startio.yml (nur mit erfolgreichem Fetch).
+      # System-Frameworks laut Start.io-Doku/Podspec 4.15.0 (LevelPlay linkt seine selbst).
+      - sdk: AdSupport.framework
+      - sdk: AppTrackingTransparency.framework
+      - sdk: AVFoundation.framework
+      - sdk: CoreAudio.framework
+      - sdk: CoreFoundation.framework
+      - sdk: CoreGraphics.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreTelephony.framework
+      - sdk: JavaScriptCore.framework
+      - sdk: NetworkExtension.framework
+      - sdk: QuartzCore.framework
+      - sdk: StoreKit.framework
+      - sdk: SystemConfiguration.framework
+      - sdk: WebKit.framework
+      - sdk: libz.tbd
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: "Dashlight"
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "2"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
+        # LevelPlay-Doku: Werbemittel kommen teils per HTTP. Die App selbst spricht nur WeatherKit.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSSupportsLiveActivities: true
+        # Deep-Links der Widgets: abfahrt://pro, abfahrt://parking[/save], abfahrt://setup …
+        CFBundleURLTypes:
+          - CFBundleURLName: de.appsjedewoche.abfahrt
+            CFBundleURLSchemes: [abfahrt]
+        # Begrüßungs-/Ankunftston aus der Kurzbefehle-Automation (App läuft dabei im
+        # Hintergrund; ohne diesen Modus lässt iOS die Audio-Session nicht aktivieren).
+        UIBackgroundModes: [audio]
+        # Purpose Strings: Basis EN hier, Übersetzung in Resources/*.lproj/InfoPlist.strings.
+        NSLocationWhenInUseUsageDescription: "Dashlight saves where you parked and shows the weather where you are. Your location stays on your iPhone."
+        NSMotionUsageDescription: "Dashlight counts your drives today from the iPhone's motion data. Nothing leaves your iPhone."
+        NSPhotoLibraryUsageDescription: "Dashlight shows the photos you pick in your photo widget."
+        # Werbung Gratis-Version. Anbieter-Schalter wie Android-Spalte `anbieter`:
+        # levelplay | startio | none. "none", unbekannt oder fehlende IDs = Werbung komplett aus
+        # (AdGate startet kein SDK). Pro startet nie ein SDK.
+        AbfahrtAdProvider: "levelplay"
+        AbfahrtLevelPlayAppKey: "295cc8ac5"
+        AbfahrtLevelPlayBannerUnit: "fpnc5l6muhazvb7f"
+        AbfahrtLevelPlayInterUnit: "qeecwsll5j5yhqgx"
+        # Start.io (Reserve). Leer = Start.io aus, auch wenn AbfahrtAdProvider = startio.
+        AbfahrtStartioAppID: "210300779"
+        NSUserTrackingUsageDescription: "Only for ads in the free version: allows our ad partners (Unity LevelPlay or Start.io) to show you more relevant ads. Dashlight works the same either way, and Dashlight Pro has no ads."
+        # SKAdNetwork-IDs: LevelPlay/ironSource (su67r6k2v3, LevelPlay-iOS-Doku) + offizielle Start.io-Liste https://www.start.io/skadnetworkids.json
+        # (verlinkt in support.start.io „iOS 14+ Readiness"), Stand 07.11.2026, 57 Eintraege.
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+          - SKAdNetworkIdentifier: 5l3tpt7t6e.skadnetwork
+          - SKAdNetworkIdentifier: pwa73g5rt2.skadnetwork
+          - SKAdNetworkIdentifier: k674qkevps.skadnetwork
+          - SKAdNetworkIdentifier: hs6bdukanm.skadnetwork
+          - SKAdNetworkIdentifier: 8s468mfl3y.skadnetwork
+          - SKAdNetworkIdentifier: tl55sbb4fm.skadnetwork
+          - SKAdNetworkIdentifier: 9rd848q2bz.skadnetwork
+          - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
+          - SKAdNetworkIdentifier: ydx93a7ass.skadnetwork
+          - SKAdNetworkIdentifier: v72qych5uu.skadnetwork
+          - SKAdNetworkIdentifier: mqn7fxpca7.skadnetwork
+          - SKAdNetworkIdentifier: 5lm9lj6jb7.skadnetwork
+          - SKAdNetworkIdentifier: zq492l623r.skadnetwork
+          - SKAdNetworkIdentifier: n9x2a789qt.skadnetwork
+          - SKAdNetworkIdentifier: 5a6flpkh64.skadnetwork
+          - SKAdNetworkIdentifier: wzmmz9fp6w.skadnetwork
+          - SKAdNetworkIdentifier: 32z4fx6l9h.skadnetwork
+          - SKAdNetworkIdentifier: 5tjdwbrq8w.skadnetwork
+          - SKAdNetworkIdentifier: c6k4g5qg8m.skadnetwork
+          - SKAdNetworkIdentifier: uw77j35x4d.skadnetwork
+          - SKAdNetworkIdentifier: e5fvkxwrpn.skadnetwork
+          - SKAdNetworkIdentifier: 4468km3ulz.skadnetwork
+          - SKAdNetworkIdentifier: 7ug5zh24hu.skadnetwork
+          - SKAdNetworkIdentifier: kbmxgpxpgc.skadnetwork
+          - SKAdNetworkIdentifier: p78axxw29g.skadnetwork
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+          - SKAdNetworkIdentifier: 2u9pt9hc89.skadnetwork
+          - SKAdNetworkIdentifier: 9t245vhmpl.skadnetwork
+          - SKAdNetworkIdentifier: g28c52eehv.skadnetwork
+          - SKAdNetworkIdentifier: 22mmun2rn5.skadnetwork
+          - SKAdNetworkIdentifier: a2p9lx4jpn.skadnetwork
+          - SKAdNetworkIdentifier: 6g9af3uyq4.skadnetwork
+          - SKAdNetworkIdentifier: kbd757ywx3.skadnetwork
+          - SKAdNetworkIdentifier: wg4vff78zm.skadnetwork
+          - SKAdNetworkIdentifier: f38h382jlk.skadnetwork
+          - SKAdNetworkIdentifier: 424m5254lk.skadnetwork
+          - SKAdNetworkIdentifier: gta9lk7p23.skadnetwork
+          - SKAdNetworkIdentifier: xga6mpmplv.skadnetwork
+          - SKAdNetworkIdentifier: a8cz6cu7e5.skadnetwork
+          - SKAdNetworkIdentifier: s39g8k73mm.skadnetwork
+          - SKAdNetworkIdentifier: w9q455wk68.skadnetwork
+          - SKAdNetworkIdentifier: 44jx6755aq.skadnetwork
+          - SKAdNetworkIdentifier: yclnxrl5pm.skadnetwork
+          - SKAdNetworkIdentifier: 3rd42ekr43.skadnetwork
+          - SKAdNetworkIdentifier: vhf287vqwu.skadnetwork
+          - SKAdNetworkIdentifier: 3sh42y64q3.skadnetwork
+          - SKAdNetworkIdentifier: klf5c3l5u5.skadnetwork
+          - SKAdNetworkIdentifier: 7rz58n8ntl.skadnetwork
+          - SKAdNetworkIdentifier: ppxm28t8ap.skadnetwork
+          - SKAdNetworkIdentifier: mtkv5xtk9e.skadnetwork
+          - SKAdNetworkIdentifier: cg4yq2srnc.skadnetwork
+          - SKAdNetworkIdentifier: 2fnua5tdw4.skadnetwork
+          - SKAdNetworkIdentifier: n6fk4nfna4.skadnetwork
+          - SKAdNetworkIdentifier: 294l99pt4k.skadnetwork
+          - SKAdNetworkIdentifier: c3frkrj4fj.skadnetwork
+          - SKAdNetworkIdentifier: 578prtvx9j.skadnetwork
+          - SKAdNetworkIdentifier: hjevpa356n.skadnetwork
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.abfahrt
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        GENERATE_INFOPLIST_FILE: NO
+        # Swift-5-Sprachmodus: unter Windows kann niemand Strict-Concurrency-Fehler vorab sehen.
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Sources/Abfahrt.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        # LevelPlay verlangt -ObjC (SPM kann das Flag nicht selbst setzen, siehe Package.swift).
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
+      configs:
+        # Optionale Screenshot-Fotos (Resources/Demo/demo_photo_*.jpg) nicht ins Release packen.
+        Release:
+          EXCLUDED_SOURCE_FILE_NAMES: "demo_photo_*"
+
+  # ------------------------------------------------------------- Widgets
+  # Home-/Sperrbildschirm-/CarPlay-Widgets + Live Activity „Fahrt läuft".
+  AbfahrtWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes:
+          - "Info.plist"
+          - "AbfahrtWidgets.entitlements"
+      - Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: "Dashlight"
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "2"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.abfahrt.widgets
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Widget/AbfahrtWidgets.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+  # -------------------------------------------------------------- Tests
+  AbfahrtTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Abfahrt
+      # StartApp-Modul fuer `@testable import Abfahrt`: siehe startio.yml.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.abfahrt.tests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+  # ---------------------------------------------------- UI-Smoke-Tests
+  AbfahrtUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Abfahrt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.abfahrt.uitests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Abfahrt
+
+schemes:
+  Abfahrt:
+    build:
+      targets:
+        Abfahrt: all
+        AbfahrtWidgets: all
+    run:
+      config: Debug
+      storeKitConfiguration: Abfahrt.storekit
+    test:
+      config: Debug
+      targets:
+        - AbfahrtTests
+        - AbfahrtUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
