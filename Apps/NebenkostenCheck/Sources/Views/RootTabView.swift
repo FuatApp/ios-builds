@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import StoreKit
 import StudioKit
 
 struct RootTabView: View {
@@ -39,11 +40,15 @@ struct RootTabView: View {
             // Abo ausgelaufen → Pro-Flächen fallen sauber auf Free zurück:
             // bestehende Abrechnungen bleiben vollständig erhalten und lesbar,
             // nur Ampel/§35a/PDF sind wieder gesperrt (Daten nie anfassen).
-            await subs.refresh()
+            // Produkte/Preise laden übers Netz und dürfen Werbeplatz und ATT-Dialog nicht aufhalten
+            // (CI 19.12.2026: Platz kam > 20 s nicht). Der Kaufstatus kommt lokal aus StoreKit.
+            async let vollstaendig: Void = subs.refresh()
+            let abo = await Self.aboAktivLokal()
             // Werbung erst NACH der Kaufprüfung: ein Abonnent gilt nie, auch nicht kurz, als Gratisnutzer.
-            await werbung.kaeufeGeprueft(vollversion: subs.isPro)
+            await werbung.kaeufeGeprueft(vollversion: abo || subs.isPro)
             // Gratisversion: iOS fragt nach der Tracking-Erlaubnis gleich beim ersten Start.
             await werbung.beimStartFragen(appAktiv: phase == .active)
+            await vollstaendig
         }
         .onChange(of: subs.isPro) { _, pro in
             // Kauf oder Wiederherstellen: Werbeplatz sofort weg; Abo-Ende: Gratisregeln gelten wieder.
@@ -57,5 +62,17 @@ struct RootTabView: View {
                 Task { await werbung.beimStartFragen(appAktiv: true) }
             }
         }
+    }
+
+    /// Aktives Abo laut lokal gespeicherten StoreKit-Transaktionen, ohne Netzabfrage.
+    /// Dieselbe Prüfung wie `SubscriptionManager.updateEntitlement`, nur ohne Produkte zu laden.
+    private static func aboAktivLokal() async -> Bool {
+        let ids = Set(AppConfig.nebenkostenCheck.subscriptionProductIDs)
+        for await ergebnis in Transaction.currentEntitlements {
+            if case .verified(let t) = ergebnis, ids.contains(t.productID), t.revocationDate == nil {
+                return true
+            }
+        }
+        return false
     }
 }
