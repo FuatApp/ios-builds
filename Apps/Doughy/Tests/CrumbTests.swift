@@ -338,9 +338,9 @@ private final class Rig {
             },
             trackingNow: { [unowned self] in self.tracking },
             requestTracking: { [unowned self] in
-                prompts += 1
-                events.append("prompt")
-                if tracking == .undecided { tracking = systemAnswer }
+                self.prompts += 1
+                self.events.append("prompt")
+                if self.tracking == .undecided { self.tracking = self.systemAnswer }
             })
     }
 }
