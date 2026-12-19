@@ -78,10 +78,21 @@ enum ShowcaseRules {
 
     /// Darf das echte Werbe-SDK starten? Nie für Käufer, nie unter Automation (UI-Tests,
     /// Screenshots), nie vor der Kaufprüfung, nie ohne Einrichtung und nie, bevor iOS
-    /// geantwortet hat (`introDone` wird erst nach der iOS-Antwort gesetzt).
+    /// geantwortet hat: `introDone` allein reicht nicht, iOS muss den Stand auch tatsächlich
+    /// entschieden melden (Altnutzer aus 1.2 können „Weiter“ gemerkt haben, ohne dass iOS fragte).
     static func sdkLaunchAllowed(ownershipKnown: Bool, owner: Bool, automated: Bool,
-                                 keys: ShowcaseSetup?, introDone: Bool) -> Bool {
-        ownershipKnown && !owner && !automated && keys != nil && introDone
+                                 keys: ShowcaseSetup?, introDone: Bool,
+                                 permission: VaultAdIDPermission) -> Bool {
+        ownershipKnown && !owner && !automated && keys != nil && introDone && permission != .notAskedYet
+    }
+
+    /// Gilt ein gespeichertes „Weiter“ beim Start noch? Nur, wenn iOS inzwischen entschieden hat.
+    /// Meldet iOS weiter „noch nicht gefragt“, wird das Merkzeichen verworfen, damit der
+    /// Start-Dialog greift. Unter Automation bleibt der gespeicherte Stand unangetastet.
+    static func keepsStoredIntro(_ stored: Bool, permission: VaultAdIDPermission, automated: Bool) -> Bool {
+        guard stored else { return false }
+        if automated { return true }
+        return permission != .notAskedYet
     }
 
     /// Nach der Erklärung fragt immer iOS selbst, solange iOS noch nicht gefragt hat.

@@ -86,11 +86,12 @@ Neu in 1.2:
 
 **Neuheiten** (v1.3):
 ```
-Neu in 1.3:
-• Gratisversion: Die Frage von iOS zur Werbe-ID kommt jetzt gleich beim ersten Start, nicht erst am Werbeplatz
-• Solange iOS nicht geantwortet hat, startet keine Werbung
-• Wer schon ein paar Käufe gesichert hat, wird selten und höchstens alle paar Monate um eine Bewertung gebeten
-• Klarerer Hinweistext am Werbeplatz
+Belegtresor 1.3, ruhiger und klarer:
+• Deine Kassenzettel, Garantiefristen und Erinnerungen bleiben wie gewohnt und liegen weiterhin ohne Konto auf deinem iPhone
+• Hast du schon einige Käufe abgelegt, bittet die App höchstens alle paar Monate kurz um eine Bewertung
+• Nur in der Gratisversion: Hat iOS noch nicht nach dem Tracking gefragt, erscheint der Dialog jetzt beim ersten Öffnen nach der Einrichtung, auch wenn du Belegtresor schon länger nutzt
+• Ein Banner wird grundsätzlich erst geladen, wenn du dort geantwortet hast
+• Verständlicherer Text an der Stelle, an der das Banner sitzt
 ```
 
 ---
@@ -172,11 +173,12 @@ New in 1.2:
 
 **What's New** (v1.3):
 ```
-New in 1.3:
-• Free version: iOS now asks about the advertising ID right at first launch instead of at the ad spot
-• No ad loads before iOS has an answer
-• Once you have saved a few purchases, the app may rarely ask for a rating, at most every few months
-• Clearer note at the ad spot
+Warranty Vault 1.3, calmer and clearer:
+• Your receipts, warranty deadlines and reminders work as before and still stay on your iPhone, no account needed
+• Once you have filed a few purchases, the app asks for a quick rating at most every few months
+• Free version only: if iOS has not asked about tracking yet, its dialog now appears the first time you open the app after setup, even if you have used Warranty Vault for a while
+• A banner is only ever loaded after you have answered it
+• Easier-to-read text where the banner sits
 ```
 
 ---

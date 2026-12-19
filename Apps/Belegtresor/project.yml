@@ -38,7 +38,7 @@ targets:
       properties:
         CFBundleDisplayName: Warranty Vault
         CFBundleShortVersionString: "1.3"
-        CFBundleVersion: "11"
+        CFBundleVersion: "12"
         UILaunchScreen: {}
         # Pflicht für den App-Store-Upload (Fehler 90713), da das Info.plist statisch ist.
         CFBundleIconName: AppIcon
@@ -64,7 +64,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.belegtresor
         MARKETING_VERSION: "1.3"
-        CURRENT_PROJECT_VERSION: "11"
+        CURRENT_PROJECT_VERSION: "12"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
@@ -88,14 +88,14 @@ targets:
       properties:
         CFBundleDisplayName: Warranty Vault
         CFBundleShortVersionString: "1.3"
-        CFBundleVersion: "11"
+        CFBundleVersion: "12"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.belegtresor.widget
         MARKETING_VERSION: "1.3"
-        CURRENT_PROJECT_VERSION: "11"
+        CURRENT_PROJECT_VERSION: "12"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"

@@ -72,17 +72,28 @@ final class ShowcaseRulesTests: XCTestCase {
     func testSDKNeverBootsForOwnersAutomationBeforeCheckOrIntro() {
         let keys = ShowcaseSetup(mode: "levelplay", appKey: "k", bannerID: "b")
         XCTAssertTrue(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
-                                                           keys: keys, introDone: true))
+                                                           keys: keys, introDone: true, permission: .withheld))
         XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: false, owner: false, automated: false,
-                                                      keys: keys, introDone: true))
+                                                      keys: keys, introDone: true, permission: .withheld))
         XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: true, automated: false,
-                                                      keys: keys, introDone: true))
+                                                      keys: keys, introDone: true, permission: .withheld))
         XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: true,
-                                                      keys: keys, introDone: true))
+                                                      keys: keys, introDone: true, permission: .withheld))
         XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
-                                                      keys: nil, introDone: true))
+                                                      keys: nil, introDone: true, permission: .withheld))
         XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
-                                                      keys: keys, introDone: false))
+                                                      keys: keys, introDone: false, permission: .withheld))
+        // Gemerktes „Weiter“ ohne iOS-Antwort reicht nie für einen SDK-Start.
+        XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
+                                                      keys: keys, introDone: true, permission: .notAskedYet))
+    }
+
+    func testStoredIntroOnlyKeptOnceIOSHasDecided() {
+        XCTAssertFalse(ShowcaseRules.keepsStoredIntro(true, permission: .notAskedYet, automated: false))
+        XCTAssertTrue(ShowcaseRules.keepsStoredIntro(true, permission: .withheld, automated: false))
+        XCTAssertTrue(ShowcaseRules.keepsStoredIntro(true, permission: .granted, automated: false))
+        XCTAssertFalse(ShowcaseRules.keepsStoredIntro(false, permission: .granted, automated: false))
+        XCTAssertTrue(ShowcaseRules.keepsStoredIntro(true, permission: .notAskedYet, automated: true))
     }
 
     func testSystemPromptOnlyWhileUndecidedAndNeverForOwnersOrAutomation() {
@@ -394,6 +405,45 @@ final class ShowcaseCoordinatorTests: XCTestCase {
         await flow.bootTask?.value
         XCTAssertEqual(att.dialogs, 2)
         XCTAssertEqual(backend.boots.count, 1)
+        XCTAssertEqual(backend.boots.first?.personalised, true)
+    }
+
+    /// Altnutzer aus 1.2: „Weiter“ gemerkt, iOS meldet aber weiter „noch nicht gefragt“.
+    /// Das Merkzeichen gilt nicht; der Start-Dialog greift, und das SDK startet erst nach iOS.
+    @MainActor
+    func testLegacyIntroWithoutIOSAnswerIsResetAndAsksBeforeSDK() async {
+        let backend = TallyShowcaseSDK()
+        let att = FakeATT(state: .notAskedYet, dialogAnswer: .withheld)
+        let defaults = Self.freshDefaults()
+        defaults.set(true, forKey: ShowcaseCoordinator.introDefaultsKey)
+        let flow = makeFlow(backend: backend, defaults: defaults, att: att)
+        XCTAssertFalse(flow.introDone, "Gemerktes „Weiter“ ohne iOS-Antwort zählt nicht")
+        XCTAssertFalse(defaults.bool(forKey: ShowcaseCoordinator.introDefaultsKey))
+        await flow.ownershipChecked()
+        XCTAssertEqual(flow.stage, .intro)
+        XCTAssertNil(flow.bootTask, "Kein SDK-Start ohne iOS-Antwort")
+        XCTAssertTrue(backend.boots.isEmpty)
+
+        await flow.greetOnForeground(sceneActive: true)
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 1, "Der Start-Dialog greift auch für Altnutzer")
+        XCTAssertEqual(att.bootsSeenAtDialog, [0])
+        XCTAssertEqual(flow.stage, .live(bannerID: "q20mdbba1rgbik08"))
+        XCTAssertTrue(defaults.bool(forKey: ShowcaseCoordinator.introDefaultsKey))
+    }
+
+    /// Altnutzer, bei dem iOS schon entschieden hat: Merkzeichen bleibt, kein neuer Dialog.
+    @MainActor
+    func testLegacyIntroWithIOSAnswerStaysDone() async {
+        let backend = TallyShowcaseSDK()
+        let att = FakeATT(state: .granted)
+        let defaults = Self.freshDefaults()
+        defaults.set(true, forKey: ShowcaseCoordinator.introDefaultsKey)
+        let flow = makeFlow(backend: backend, defaults: defaults, att: att)
+        XCTAssertTrue(flow.introDone)
+        await flow.ownershipChecked()
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 0)
         XCTAssertEqual(backend.boots.first?.personalised, true)
     }
 

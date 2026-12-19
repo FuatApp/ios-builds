@@ -79,8 +79,14 @@ final class ShowcaseCoordinator {
         self.checkOwnership = checkOwnership
         self.readPermission = readPermission
         self.requestTracking = requestTracking
-        self.introDone = defaults.bool(forKey: Self.introDefaultsKey)
-        self.permission = readPermission()
+        let current = readPermission()
+        let stored = defaults.bool(forKey: Self.introDefaultsKey)
+        // Altnutzer aus 1.2: „Weiter“ gemerkt, iOS meldet aber weiter „noch nicht gefragt“ →
+        // Merkzeichen verwerfen, damit der Start-Dialog greift (kein SDK ohne iOS-Antwort).
+        let keep = ShowcaseRules.keepsStoredIntro(stored, permission: current, automated: automated)
+        if stored && !keep { defaults.removeObject(forKey: Self.introDefaultsKey) }
+        self.introDone = keep
+        self.permission = current
     }
 
     /// Ob Werbeplatz und Werbe-Einstellungen überhaupt in Frage kommen.
@@ -190,7 +196,7 @@ final class ShowcaseCoordinator {
 
     private func bootIfAllowed() {
         guard ShowcaseRules.sdkLaunchAllowed(ownershipKnown: ownershipKnown, owner: owner, automated: automated,
-                                             keys: keys, introDone: introDone),
+                                             keys: keys, introDone: introDone, permission: permission),
               !booting, !sdkReady, !sdkBroken, let keys, let backend else { return }
         booting = true
         let personalised = ShowcaseRules.allowsPersonalisedAds(permission)
