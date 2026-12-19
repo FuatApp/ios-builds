@@ -57,6 +57,10 @@ final class ShowcaseSlotUITests: XCTestCase {
         XCTAssertTrue(slot(app).waitForExistence(timeout: 10), "Gratis: Werbeplatz fehlt auf der Tresor-Übersicht")
         let next = app.buttons["showcase.intro.continue"]
         XCTAssertTrue(next.waitForExistence(timeout: 5), "Erklärung mit „Weiter“ fehlt")
+        // 1.3: Der automatische iOS-Dialog beim Start ist unter Automation abgeschaltet.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        XCTAssertFalse(springboard.alerts.firstMatch.waitForExistence(timeout: 2), "Systemdialog im UI-Test")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "Dialog im UI-Test")
         // 5.1.1(iv): keine eigene Ja/Nein-Wahl vor dem iOS-Dialog.
         XCTAssertFalse(app.buttons["showcase.answer.neutral"].exists, "Alte Ja/Nein-Frage ist noch da")
         XCTAssertFalse(app.buttons["showcase.answer.interests"].exists, "Alte Ja/Nein-Frage ist noch da")

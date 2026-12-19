@@ -49,9 +49,15 @@ extension ShowcaseCoordinator {
             },
             // Tests und Screenshot-Läufe fragen iOS nie; dort gilt „noch nicht gefragt“.
             readPermission: { automated ? .notAskedYet : Self.currentAdIDPermission() },
+            // Kurz nach dem Aktivwerden kann iOS den Dialog still verwerfen; dann genau ein zweiter
+            // Versuch eine Sekunde später. Bleibt es still, fragt der Coordinator beim nächsten Aktivwerden.
             requestTracking: {
-                guard !automated, ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
-                _ = await ATTrackingManager.requestTrackingAuthorization()
+                guard !automated else { return }
+                for attempt in 0..<2 {
+                    guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
+                    if attempt > 0 { try? await Task.sleep(for: .seconds(1)) }
+                    _ = await ATTrackingManager.requestTrackingAuthorization()
+                }
             })
     }
 

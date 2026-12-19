@@ -5,7 +5,8 @@ import UIKit
 /// Werbeleiste unten auf den Übersichten „Tresor“ und „Ablaufend“ (über der Tab-Leiste).
 /// Nie auf Beleg-Details, Scans, Formularen, Paywall oder Onboarding: Diese Ansichten werden
 /// gepusht oder als Sheet gezeigt und liegen damit außerhalb dieser Leiste.
-/// Zuerst steht hier eine kurze Erklärung mit „Weiter“, danach fragt iOS, dann kommt das Banner.
+/// Ab 1.3 fragt iOS schon beim ersten aktiven Start; die Erklärung mit „Weiter“ steht hier nur noch,
+/// falls iOS dabei still blieb. Danach kommt das Banner.
 /// Pro: nichts.
 struct ShowcaseWindow: View {
     @Environment(ShowcaseCoordinator.self) private var flow

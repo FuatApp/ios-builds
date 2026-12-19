@@ -7,9 +7,10 @@ import Foundation
 // Grundsatz: Belege, Beträge, Fotos, Händler und Notizen gehen nie an das SDK. Der Werbe-Code
 // bekommt ausschließlich appKey, Banner-ID und ein Ja/Nein für personalisierte Werbung.
 //
-// Seit Build 10 stellt Belegtresor keine eigene Ja/Nein-Frage zur Werbung. Am Werbeplatz steht
-// eine Erklärung mit genau einem Knopf; danach entscheidet allein der iOS-Dialog
-// (App-Tracking-Transparenz). Personalisiert wird nur, wenn iOS die Werbe-ID freigibt.
+// Seit Build 10 stellt Belegtresor keine eigene Ja/Nein-Frage zur Werbung; es entscheidet allein
+// der iOS-Dialog (App-Tracking-Transparenz). Ab 1.3 kommt er beim ersten aktiven Start nach dem
+// Onboarding von selbst; die Erklärung am Werbeplatz bleibt nur als Rückfall, falls iOS still bleibt.
+// Personalisiert wird nur, wenn iOS die Werbe-ID freigibt.
 
 /// Stand der App-Tracking-Transparenz, so wie iOS ihn für Belegtresor meldet.
 enum VaultAdIDPermission: Sendable, Equatable {
@@ -76,10 +77,10 @@ enum ShowcaseRules {
     }
 
     /// Darf das echte Werbe-SDK starten? Nie für Käufer, nie unter Automation (UI-Tests,
-    /// Screenshots), nie vor der Kaufprüfung, nie ohne Einrichtung und nie, bevor die
-    /// Erklärung am Werbeplatz bestätigt wurde.
-    static func mayBootSDK(ownershipKnown: Bool, owner: Bool, automated: Bool,
-                           keys: ShowcaseSetup?, introDone: Bool) -> Bool {
+    /// Screenshots), nie vor der Kaufprüfung, nie ohne Einrichtung und nie, bevor iOS
+    /// geantwortet hat (`introDone` wird erst nach der iOS-Antwort gesetzt).
+    static func sdkLaunchAllowed(ownershipKnown: Bool, owner: Bool, automated: Bool,
+                                 keys: ShowcaseSetup?, introDone: Bool) -> Bool {
         ownershipKnown && !owner && !automated && keys != nil && introDone
     }
 

@@ -235,8 +235,7 @@ struct PurchaseDetailView: View {
         do {
             try data.write(to: url, options: .atomic)
             pdfShareItem = FileShareItem(url: url)
-            // Glücksmoment: Reklamations-PDF fertig → Review-Prompt-Zähler (StudioKit).
-            ReviewMoment.celebrate()
+            // Keine Bewertungsbitte hier: Wer reklamiert, hat gerade Ärger mit einem Gerät (RatingInvite).
         } catch {
             // Temp-Verzeichnis nicht beschreibbar — extrem unwahrscheinlich; kein Crash.
         }

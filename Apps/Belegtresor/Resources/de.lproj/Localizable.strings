@@ -248,7 +248,7 @@
 
 /* Werbung in der Gratisversion (ab 1.2) */
 "showcase.intro.title" = "Gratisversion, finanziert durch ein kleines Banner";
-"showcase.intro.body" = "Belege, Beträge und Fotos bekommt der Werbepartner nie zu sehen. Ob er für die Werbung deine Werbe-ID nutzen darf, entscheidest du anschließend im Dialog von iOS.";
+"showcase.intro.body" = "Belege, Beträge und Fotos bekommt der Werbepartner nie zu sehen. Ob er deine Werbe-ID nutzen darf, liegt allein bei iOS; ohne Freigabe bleibt die Werbung neutral.";
 "showcase.intro.continue" = "Weiter";
 "showcase.mock" = "Werbeplatz (Test)";
 "showcase.settings.header" = "Werbung";

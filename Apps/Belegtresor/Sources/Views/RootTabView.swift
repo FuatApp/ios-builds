@@ -25,7 +25,11 @@ struct RootTabView: View {
         .task { await refreshAll() }
         // Werbung: erst die eigene Kaufprüfung, dann (nur Gratis) Erklärung bzw. Banner. RootTabView
         // erscheint erst nach dem Onboarding, dort gibt es also nie Werbung.
-        .task { await showcase.ownershipChecked() }
+        // Ab 1.3 fragt iOS (App-Tracking-Transparenz) gleich danach, sobald die App aktiv ist.
+        .task {
+            await showcase.ownershipChecked()
+            await showcase.greetOnForeground(sceneActive: scenePhase == .active)
+        }
         .onChange(of: subs.isPro) { _, isPro in
             showcase.storeSignal(isPro: isPro)
         }
@@ -33,6 +37,9 @@ struct RootTabView: View {
             if phase == .active {
                 // Werbe-ID-Freigabe kann in den iOS-Einstellungen geändert worden sein.
                 showcase.resyncPermission()
+                // Lief der Start-Task, bevor die App aktiv war, oder blieb iOS still: jetzt fragen
+                // (tut nichts, wenn schon erledigt).
+                Task { await showcase.greetOnForeground(sceneActive: true) }
                 Task { await refreshAll() }
             }
         }

@@ -13,10 +13,12 @@ protocol ShowcaseSDK: AnyObject, Sendable {
 
 /// Ablauf des einen Werbeplatzes:
 ///  1. Nichts, bis die eigene Kaufprüfung durch ist (`ownershipChecked`).
-///  2. Gratisnutzer sehen am Werbeplatz eine Erklärung mit genau einem Knopf („Weiter“).
-///  3. Danach fragt iOS per App-Tracking-Transparenz, sofern iOS noch nicht gefragt hat.
-///     Personalisierte Werbung nur bei Freigabe durch iOS.
-///  4. Erst dann startet das SDK, danach das Banner.
+///  2. Ab 1.3: Sobald die App nach dem Onboarding aktiv ist, fragt iOS per App-Tracking-Transparenz
+///     von selbst (`greetOnForeground`), ohne dass jemand erst den Werbeplatz finden muss.
+///     Nur falls iOS dabei still bleibt, steht am Werbeplatz die Erklärung mit einem Knopf („Weiter“),
+///     und beim nächsten Aktivwerden fragt die App erneut.
+///  3. Personalisierte Werbung nur bei Freigabe durch iOS.
+///  4. Erst nach der Antwort von iOS startet das SDK, danach das Banner.
 ///  5. Kauf oder Wiederherstellen lässt den Platz sofort verschwinden. Beim nächsten Start sieht
 ///     die Kaufprüfung den Kauf, und das SDK wird gar nicht mehr gestartet.
 @MainActor
@@ -56,6 +58,8 @@ final class ShowcaseCoordinator {
     private var booting = false
     private var sdkReady = false
     private var sdkBroken = false
+    /// Der iOS-Dialog ist gerade offen; ein zweiter Aufruf (Start-Task + Rückkehr in die App) wartet nicht doppelt.
+    private var askingSystem = false
     /// Laufender SDK-Start (Tests warten darauf).
     private(set) var bootTask: Task<Void, Never>?
 
@@ -105,17 +109,20 @@ final class ShowcaseCoordinator {
         recompute()
     }
 
+    /// Ab 1.3 (Anlass: App Review fand den iOS-Dialog nicht, weil er erst nach „Weiter“ kam):
+    /// Die App ist im Vordergrund, die Kaufprüfung ist durch, und die Erklärung steht noch aus →
+    /// iOS fragt sofort. Idempotent: Ist alles erledigt, passiert nichts. Nie inaktiv (dort zeigt
+    /// iOS keinen Dialog), nie unter Automation, nie für Pro.
+    func greetOnForeground(sceneActive: Bool) async {
+        guard sceneActive, !automated, offersControls, !introDone else { return }
+        await finishIntro()
+    }
+
     /// Einziger Knopf der Erklärung am Werbeplatz. Danach fragt iOS selbst, falls noch offen.
     /// Es gibt keinen Weg, den iOS-Dialog über die App zu überspringen.
     func introAccepted() async {
         guard offersControls else { return }
-        introDone = true
-        defaults.set(true, forKey: Self.introDefaultsKey)
-        if ShowcaseRules.needsSystemPrompt(permission, automated: automated, owner: owner) {
-            await requestTracking()
-        }
-        resyncPermission()
-        recompute()
+        await finishIntro()
     }
 
     /// App wieder im Vordergrund: Die Freigabe kann in den iOS-Einstellungen geändert worden sein.
@@ -124,6 +131,33 @@ final class ShowcaseCoordinator {
         guard now != permission else { return }
         permission = now
         if sdkReady { backend?.applyPrivacy(personalised: ShowcaseRules.allowsPersonalisedAds(now)) }
+    }
+
+    /// Gemeinsamer Abschluss für Start und „Weiter“: erst iOS fragen, dann merken, dann starten.
+    /// `introDone` wird erst NACH der iOS-Antwort gesetzt; so kann auch ein Kaufsignal während des
+    /// Dialogs das SDK nicht vorzeitig anstoßen.
+    private func finishIntro() async {
+        guard !askingSystem else { return }
+        askingSystem = true
+        resyncPermission()
+        if ShowcaseRules.needsSystemPrompt(permission, automated: automated, owner: owner) {
+            await requestTracking()
+            resyncPermission()
+        }
+        askingSystem = false
+        // iOS hat still nichts gezeigt (Stand weiter „noch nicht gefragt“): nicht als erledigt
+        // merken, kein SDK. Beim nächsten Aktivwerden fragt die App erneut.
+        if !automated, permission == .notAskedYet {
+            recompute()
+            return
+        }
+        guard offersControls else {
+            recompute()
+            return
+        }
+        introDone = true
+        defaults.set(true, forKey: Self.introDefaultsKey)
+        recompute()
     }
 
     // MARK: Zustand
@@ -155,8 +189,8 @@ final class ShowcaseCoordinator {
     }
 
     private func bootIfAllowed() {
-        guard ShowcaseRules.mayBootSDK(ownershipKnown: ownershipKnown, owner: owner, automated: automated,
-                                       keys: keys, introDone: introDone),
+        guard ShowcaseRules.sdkLaunchAllowed(ownershipKnown: ownershipKnown, owner: owner, automated: automated,
+                                             keys: keys, introDone: introDone),
               !booting, !sdkReady, !sdkBroken, let keys, let backend else { return }
         booting = true
         let personalised = ShowcaseRules.allowsPersonalisedAds(permission)

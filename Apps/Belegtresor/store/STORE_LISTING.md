@@ -44,11 +44,11 @@ REKLAMIEREN LEICHT GEMACHT
 • Fertig zum Mailen an den Händler — direkt aus der App
 
 DEINE BELEGE GEHÖREN DIR
-• Belege, Beträge und Fotos bleiben auf deinem Gerät — kein Server, kein Konto
+• Belege, Beträge und Fotos speichert Belegtresor nur auf deinem Gerät — ohne Konto, und kein Werbepartner bekommt sie zu sehen
 • Voll-Backup mit allen Fotos als eine Datei — auch für einen Gerätewechsel
-• Die Gratisversion zeigt ein kleines Banner, nur in den Übersichten und nie über deinen Belegen
+• Die Gratisversion zeigt ein kleines Banner unten in den Übersichten, nie über deinen Belegen
 
-Belegtresor Pro (Abo) ist werbefrei und schaltet unbegrenzte Einträge, mehrere Beleg-Fotos pro Kauf, das Reklamations-PDF sowie Kategorien-Statistik und CSV-Archiv-Export frei. 7 Tage gratis testen.
+Belegtresor Pro (Monats- oder Jahresabo) ist werbefrei und schaltet unbegrenzte Einträge, mehrere Beleg-Fotos pro Kauf, das Reklamations-PDF sowie Kategorien-Statistik und CSV-Archiv-Export frei. 7 Tage gratis testen.
 
 Ablegen. Erinnern lassen. Reklamieren.
 
@@ -79,15 +79,25 @@ Neu in 1.2:
 • Die Gratisversion bleibt gratis und zeigt dafür ein kleines Banner unten in den Übersichten „Tresor“ und „Ablaufend“
 • Nie über einem Beleg, einem Scan, einer Detailansicht oder beim Kauf
 • Deine Belege, Beträge und Fotos bekommt kein Werbepartner zu sehen
-• Du entscheidest einmal, ob sich die Werbung nach deinen Interessen richten darf, änderbar unter Einstellungen > Werbung
+• Vor dem ersten Banner ein kurzer Hinweis, danach entscheidest du im Tracking-Dialog von iOS, ob die Werbe-ID genutzt werden darf; ohne Freigabe gibt es nur neutrale Werbung
+• Den aktuellen Stand zeigt Einstellungen > Werbung, ändern lässt er sich in den iOS-Einstellungen
 • Belegtresor Pro ist komplett werbefrei
+```
+
+**Neuheiten** (v1.3):
+```
+Neu in 1.3:
+• Gratisversion: Die Frage von iOS zur Werbe-ID kommt jetzt gleich beim ersten Start, nicht erst am Werbeplatz
+• Solange iOS nicht geantwortet hat, startet keine Werbung
+• Wer schon ein paar Käufe gesichert hat, wird selten und höchstens alle paar Monate um eine Bewertung gebeten
+• Klarerer Hinweistext am Werbeplatz
 ```
 
 ---
 
 ## 🇬🇧 English
 
-**App Name** (≤30): `Warranty Tracker & Receipts` — exakt 30 Zeichen ✓
+**App Name** (≤30): `Warranty Vault: Receipt Keeper` — 30 Zeichen ✓ (15.12.2026: `Warranty Tracker & Receipts` gibt in ASC 409 DUPLICATE.DIFFERENT_ACCOUNT, gehört einer fremden App)
 (Fallback, falls ASC anders zählt: `Warranty Vault — Receipts` = 25)
 
 **Subtitle** (≤30): `Receipt organizer for refunds` — 27 chars ✓
@@ -120,11 +130,11 @@ CLAIM WITH CONFIDENCE
 • Ready to email the seller — straight from the app
 
 YOUR RECEIPTS ARE YOURS
-• Receipts, amounts and photos stay on your device — no server, no account
+• Warranty Vault keeps receipts, amounts and photos on your device only — no account, and no ad partner ever sees them
 • Full backup with every photo in one file — ready for a new phone
-• The free version shows a small banner, only on overview screens and never over your receipts
+• The free version shows a small banner at the bottom of the overview screens, never over your receipts
 
-Warranty Vault Pro (subscription) is ad-free and unlocks unlimited items, multiple receipt photos per purchase, the claim PDF, plus category stats and CSV archive export. Free 7-day trial.
+Warranty Vault Pro (monthly or yearly subscription) is ad-free and unlocks unlimited items, multiple receipt photos per purchase, the claim PDF, plus category stats and CSV archive export. Free 7-day trial.
 
 File it. Get reminded. Claim it.
 
@@ -155,8 +165,18 @@ New in 1.2:
 • The free version stays free and now shows a small banner at the bottom of the Vault and Expiring overviews
 • Never over a receipt, a scan, a detail view or during a purchase
 • No ad partner ever sees your receipts, amounts or photos
-• You decide once whether ads may follow your interests; change it any time under Settings > Ads
+• A short note comes before the first banner; then the iOS tracking dialog decides whether the advertising ID may be used, and without permission you only get neutral ads
+• Settings > Ads shows the current status; you change it in iOS Settings
 • Warranty Vault Pro has no ads at all
+```
+
+**What's New** (v1.3):
+```
+New in 1.3:
+• Free version: iOS now asks about the advertising ID right at first launch instead of at the ad spot
+• No ad loads before iOS has an answer
+• Once you have saved a few purchases, the app may rarely ask for a rating, at most every few months
+• Clearer note at the ad spot
 ```
 
 ---
@@ -175,16 +195,20 @@ Captions entstehen aus dem laufenden Build (Statusleiste sauber, Demo-Daten):
 
 ---
 
-## App-Review-Notiz (Notes for App Review, EN — in ASC unter „App Review Information → Notes", Version 1.2)
+## App-Review-Notiz (Notes for App Review, EN — in ASC unter „App Review Information → Notes", Version 1.3)
 
 ```
 Advertising (new in 1.2): the free version of Warranty Vault shows one 320x50 banner ad (Unity LevelPlay SDK 9.5.0, the only active ad network is ironSource Ads). It appears only at the bottom of the two overview screens "Vault" and "Expiring", above the tab bar. It is never shown on a receipt detail, a receipt scan or photo, the add/edit form, the paywall, during a purchase or in onboarding.
 
-No app content is ever passed to the ad SDK: receipts, amounts, photos, retailers and notes stay on the device. The SDK only receives the app key, the banner ID and the consent signals.
+No app content is ever passed to the ad SDK: receipts, amounts, photos, retailers and notes stay on the device. The SDK only receives the app key, the banner ID and the privacy signals derived from the ATT status.
 
-Consent: before the ad SDK starts, the banner spot shows a short question: "Ad partners never see your receipts, amounts or photos. May the ads follow your interests?" with "Yes, by interests" / "No, keep them neutral". Without an answer the SDK does not start. "Yes" = interest-based ads, and only then iOS shows the App Tracking Transparency prompt. "No" = non-personalized ads only, no ATT prompt, no IDFA. The choice can be changed at any time under Settings > Ads ("Interest-based ads").
+Tracking permission (changed in 1.3): once onboarding is finished and the app is in the foreground, the free version requests App Tracking Transparency by itself; the system prompt is the first thing a reviewer sees on the Vault tab. Nothing has to be tapped to reach it, and Warranty Vault asks no question of its own beforehand. The ad SDK starts only after iOS has answered. Personalized ads are used only if ATT is "Allow". Otherwise the SDK gets GDPR consent = false and CCPA do-not-sell = true and serves non-personalized ads only. If iOS does not show the prompt at that moment, nothing is recorded, no ad loads, the banner spot shows a short informational note with one "Continue" button that triggers the same system prompt, and the app asks again the next time it becomes active. If "Allow Apps to Request to Track" is turned off on the review device, or iOS has already answered for this app, iOS shows no prompt by design and the app shows non-personalized ads only. Settings > Ads shows the current ATT status and a "Change in iOS" button that opens the app's page in iOS Settings; there is no in-app toggle. Changes are picked up when the app becomes active again. Pro subscribers never see the prompt.
 
-Warranty Vault Pro (auto-renewable subscription, monthly or yearly) is ad-free: for subscribers, including after Restore Purchases, the ad SDK is never started and no ad space is shown. The app checks the purchase status before the ad SDK could start. To test: subscribe in the sandbox or tap Restore on the paywall (Settings > Unlock Pro).
+NSAllowsArbitraryLoads is set only because the Unity LevelPlay integration documentation requires it for ad creatives that may be served over HTTP. Warranty Vault itself loads no content from the network.
+
+Warranty Vault Pro (auto-renewable subscription, monthly or yearly) is ad-free: for subscribers, including after Restore Purchases, the ad SDK is never started and no ad space is shown. The app checks the purchase status with StoreKit before the ad SDK could start. To test: subscribe in the sandbox or tap Restore on the paywall (Settings > Unlock Pro).
+
+To see the prompt and the ad: delete any earlier install, install, finish onboarding; the ATT prompt appears right away. After answering, the banner appears at the bottom of the Vault and Expiring tabs. Banner fill depends on ad inventory; an empty strip means no ad was served at that moment. Rating request: after the third newly saved purchase the app may call the system rating prompt (SKStoreReviewController / AppStore.requestReview); iOS decides whether it is shown.
 
 Privacy policy (section "Advertising"): https://fuatapp.github.io/appsjedewoche-legal/belegtresor/privacy.html
 Contact: info@saracai.de

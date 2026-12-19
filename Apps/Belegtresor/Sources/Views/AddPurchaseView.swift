@@ -507,8 +507,9 @@ struct AddPurchaseView: View {
         }
 
         Haptics.success()
-        // Glücksmoment: Kauf im Tresor gesichert → Review-Prompt-Zähler (StudioKit).
-        ReviewMoment.celebrate()
+        // Erfolgsmoment: ein NEUER Kauf liegt sicher im Tresor → seltene Bitte um eine Bewertung
+        // (RatingInvite: ab dem 3. neuen Eintrag, dann frühestens nach 120 Tagen; nie in Tests).
+        if item == nil { RatingInvite.newEntrySecured() }
         if photoSaveFailed {
             showPhotoSaveFailed = true   // Alert; dismiss folgt auf OK
         } else {

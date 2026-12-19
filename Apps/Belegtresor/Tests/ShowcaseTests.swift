@@ -24,6 +24,11 @@ private final class FakeATT {
     var state: VaultAdIDPermission
     var dialogAnswer: VaultAdIDPermission
     private(set) var dialogs = 0
+    /// Läuft, während der Dialog offen ist (z. B. Kauf in genau diesem Moment).
+    var duringDialog: (@MainActor () -> Void)?
+    /// Wie viele SDK-Starts es beim Öffnen des Dialogs schon gab (muss 0 sein).
+    var bootsSoFar: @MainActor () -> Int = { 0 }
+    private(set) var bootsSeenAtDialog: [Int] = []
 
     init(state: VaultAdIDPermission = .notAskedYet, dialogAnswer: VaultAdIDPermission = .withheld) {
         self.state = state
@@ -32,6 +37,8 @@ private final class FakeATT {
 
     func present() {
         dialogs += 1
+        bootsSeenAtDialog.append(bootsSoFar())
+        duringDialog?()
         // iOS zeigt den Dialog nur, solange es noch nicht gefragt hat.
         if state == .notAskedYet { state = dialogAnswer }
     }
@@ -64,18 +71,18 @@ final class ShowcaseRulesTests: XCTestCase {
 
     func testSDKNeverBootsForOwnersAutomationBeforeCheckOrIntro() {
         let keys = ShowcaseSetup(mode: "levelplay", appKey: "k", bannerID: "b")
-        XCTAssertTrue(ShowcaseRules.mayBootSDK(ownershipKnown: true, owner: false, automated: false,
-                                               keys: keys, introDone: true))
-        XCTAssertFalse(ShowcaseRules.mayBootSDK(ownershipKnown: false, owner: false, automated: false,
-                                                keys: keys, introDone: true))
-        XCTAssertFalse(ShowcaseRules.mayBootSDK(ownershipKnown: true, owner: true, automated: false,
-                                                keys: keys, introDone: true))
-        XCTAssertFalse(ShowcaseRules.mayBootSDK(ownershipKnown: true, owner: false, automated: true,
-                                                keys: keys, introDone: true))
-        XCTAssertFalse(ShowcaseRules.mayBootSDK(ownershipKnown: true, owner: false, automated: false,
-                                                keys: nil, introDone: true))
-        XCTAssertFalse(ShowcaseRules.mayBootSDK(ownershipKnown: true, owner: false, automated: false,
-                                                keys: keys, introDone: false))
+        XCTAssertTrue(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
+                                                           keys: keys, introDone: true))
+        XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: false, owner: false, automated: false,
+                                                      keys: keys, introDone: true))
+        XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: true, automated: false,
+                                                      keys: keys, introDone: true))
+        XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: true,
+                                                      keys: keys, introDone: true))
+        XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
+                                                      keys: nil, introDone: true))
+        XCTAssertFalse(ShowcaseRules.sdkLaunchAllowed(ownershipKnown: true, owner: false, automated: false,
+                                                      keys: keys, introDone: false))
     }
 
     func testSystemPromptOnlyWhileUndecidedAndNeverForOwnersOrAutomation() {
@@ -119,6 +126,7 @@ final class ShowcaseCoordinatorTests: XCTestCase {
                           defaults: UserDefaults? = nil,
                           att: FakeATT = FakeATT()) -> ShowcaseCoordinator {
         let store = defaults ?? Self.freshDefaults()
+        if let backend { att.bootsSoFar = { backend.boots.count } }
         return ShowcaseCoordinator(keys: keys, automated: automated, mock: mock, defaults: store, backend: backend,
                                    checkOwnership: { owner },
                                    readPermission: { att.state },
@@ -307,6 +315,128 @@ final class ShowcaseCoordinatorTests: XCTestCase {
         let plain = makeFlow(automated: true, mock: false, backend: backend)
         await plain.ownershipChecked()
         XCTAssertEqual(plain.stage, .off)
+    }
+
+    // MARK: 1.3 – iOS fragt beim ersten aktiven Start (App Review 19.12.2026, Guideline 2.1)
+
+    @MainActor
+    func testLaunchAsksIOSRightAwayBeforeAnySDKStartAndOnlyOnce() async {
+        let backend = TallyShowcaseSDK()
+        let att = FakeATT(dialogAnswer: .withheld)
+        let defaults = Self.freshDefaults()
+        let flow = makeFlow(backend: backend, defaults: defaults, att: att)
+        await flow.ownershipChecked()
+        await flow.greetOnForeground(sceneActive: true)
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 1, "Ohne Umweg über den Werbeplatz fragt iOS sofort")
+        XCTAssertEqual(att.bootsSeenAtDialog, [0], "Der iOS-Dialog kommt vor jedem SDK-Start")
+        XCTAssertEqual(flow.stage, .live(bannerID: "q20mdbba1rgbik08"))
+        XCTAssertEqual(backend.boots.first?.personalised, false)
+        XCTAssertTrue(defaults.bool(forKey: ShowcaseCoordinator.introDefaultsKey))
+
+        // Rückkehr in die App: nichts Neues.
+        await flow.greetOnForeground(sceneActive: true)
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 1)
+        XCTAssertEqual(backend.boots.count, 1)
+    }
+
+    @MainActor
+    func testLaunchWaitsForPurchaseCheckAndActiveScene() async {
+        let att = FakeATT()
+        let flow = makeFlow(att: att)
+        await flow.greetOnForeground(sceneActive: true)
+        XCTAssertEqual(att.dialogs, 0, "Vor der Kaufprüfung keine Frage")
+        await flow.ownershipChecked()
+        await flow.greetOnForeground(sceneActive: false)
+        XCTAssertEqual(att.dialogs, 0, "Inaktiv zeigt iOS nichts, also auch kein Versuch")
+        XCTAssertEqual(flow.stage, .intro)
+        await flow.greetOnForeground(sceneActive: true)
+        XCTAssertEqual(att.dialogs, 1)
+    }
+
+    @MainActor
+    func testLaunchNeverAsksForProOrUnderAutomation() async {
+        let att = FakeATT()
+        let pro = makeFlow(owner: true, att: att)
+        await pro.ownershipChecked()
+        await pro.greetOnForeground(sceneActive: true)
+        XCTAssertEqual(att.dialogs, 0)
+        XCTAssertEqual(pro.stage, .off)
+
+        let backend = TallyShowcaseSDK()
+        let automated = makeFlow(automated: true, mock: true, backend: backend, att: att)
+        await automated.ownershipChecked()
+        await automated.greetOnForeground(sceneActive: true)
+        XCTAssertEqual(att.dialogs, 0, "UI-Tests und Screenshots sehen nie einen Systemdialog")
+        XCTAssertEqual(automated.stage, .intro, "UI-Tests finden weiter die Erklärung am Platz")
+        XCTAssertTrue(backend.boots.isEmpty)
+    }
+
+    /// Bleibt iOS still (Stand danach weiter „noch nicht gefragt“), gilt nichts als erledigt:
+    /// kein SDK, Erklärung bleibt, beim nächsten Aktivwerden wird erneut gefragt.
+    @MainActor
+    func testSilentSystemDialogStartsNothingAndAsksAgainNextTime() async {
+        let backend = TallyShowcaseSDK()
+        let att = FakeATT(dialogAnswer: .notAskedYet)
+        let defaults = Self.freshDefaults()
+        let flow = makeFlow(backend: backend, defaults: defaults, att: att)
+        await flow.ownershipChecked()
+        await flow.greetOnForeground(sceneActive: true)
+        XCTAssertEqual(att.dialogs, 1)
+        XCTAssertTrue(backend.boots.isEmpty, "Ohne iOS-Antwort kein SDK")
+        XCTAssertEqual(flow.stage, .intro)
+        XCTAssertFalse(flow.introDone)
+        XCTAssertFalse(defaults.bool(forKey: ShowcaseCoordinator.introDefaultsKey))
+
+        att.dialogAnswer = .granted
+        await flow.greetOnForeground(sceneActive: true)
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 2)
+        XCTAssertEqual(backend.boots.count, 1)
+        XCTAssertEqual(backend.boots.first?.personalised, true)
+    }
+
+    /// Kauf, während der iOS-Dialog offen ist: Das SDK darf danach nicht mehr anlaufen.
+    @MainActor
+    func testPurchaseWhileDialogIsOpenKeepsSDKOff() async {
+        let backend = TallyShowcaseSDK()
+        let att = FakeATT(dialogAnswer: .granted)
+        let flow = makeFlow(backend: backend, att: att)
+        await flow.ownershipChecked()
+        att.duringDialog = { flow.storeSignal(isPro: true) }
+        await flow.greetOnForeground(sceneActive: true)
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 1)
+        XCTAssertEqual(flow.stage, .off)
+        XCTAssertTrue(backend.boots.isEmpty)
+    }
+
+    /// Schon auf dem Gerät entschieden (z. B. Tracking-Anfragen gesperrt): kein Dialog, Banner neutral.
+    @MainActor
+    func testLaunchWithDecidedDeviceSkipsDialogAndShowsNeutralBanner() async {
+        let backend = TallyShowcaseSDK()
+        let att = FakeATT(state: .withheld)
+        let flow = makeFlow(backend: backend, att: att)
+        await flow.ownershipChecked()
+        await flow.greetOnForeground(sceneActive: true)
+        await flow.bootTask?.value
+        XCTAssertEqual(att.dialogs, 0)
+        XCTAssertEqual(flow.stage, .live(bannerID: "q20mdbba1rgbik08"))
+        XCTAssertEqual(backend.boots.first?.personalised, false)
+    }
+
+    /// Kaufstatus kommt allein aus der eigenen, lokalen Prüfung (Transaction.currentEntitlements),
+    /// nicht aus dem Laden der Produkte: Ohne jedes StudioKit-Signal entscheidet sie den Platz.
+    @MainActor
+    func testLocalEntitlementCheckAloneDecidesWithoutStoreSignal() async {
+        let att = FakeATT()
+        let free = makeFlow(owner: false, att: att)
+        await free.ownershipChecked()
+        XCTAssertEqual(free.stage, .intro)
+        let pro = makeFlow(owner: true, att: att)
+        await pro.ownershipChecked()
+        XCTAssertEqual(pro.stage, .off)
     }
 
     @MainActor

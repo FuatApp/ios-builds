@@ -241,7 +241,7 @@
 
 /* Werbung in der Gratisversion (ab 1.2) */
 "showcase.intro.title" = "Free version, paid for by a small ad";
-"showcase.intro.body" = "The ad partner never gets to see your receipts, amounts or photos. Whether it may use your advertising ID is your call in the iOS dialog that follows.";
+"showcase.intro.body" = "The ad partner never gets to see your receipts, amounts or photos. Whether it may use your advertising ID is up to iOS alone; without permission, ads stay neutral.";
 "showcase.intro.continue" = "Continue";
 "showcase.mock" = "Ad space (test)";
 "showcase.settings.header" = "Ads";
