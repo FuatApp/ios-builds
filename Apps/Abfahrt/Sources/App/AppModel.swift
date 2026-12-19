@@ -235,7 +235,7 @@ final class AppModel: ObservableObject {
         store.designBook = book
         designBook = book
         WidgetCenter.shared.reloadTimelines(ofKind: kind)
-        RatingInvite().noteWidgetDesigned()
+        StudioReviewNudge().noteWidgetDesigned()
     }
 
     /// Widget-Studio verlassen: Erfolgsmoment für die (seltene) Bewertungsbitte, sobald der Nutzer
@@ -245,8 +245,8 @@ final class AppModel: ObservableObject {
             try? await Task.sleep(nanoseconds: 1_000_000_000)
             let blocking = !self.path.isEmpty || self.showPaywall || self.pro.activity != nil
                 || self.ads.needsConsentAnswer
-            guard RatingInvite().claim(automation: LaunchFlags.isAutomation, blockingUI: blocking) else { return }
-            RatingInvite.present()
+            guard StudioReviewNudge().claim(automation: LaunchFlags.isAutomation, blockingUI: blocking) else { return }
+            StudioReviewNudge.present()
         }
     }
 

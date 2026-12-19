@@ -62,7 +62,7 @@ targets:
       properties:
         CFBundleDisplayName: "Dashlight"
         CFBundleShortVersionString: "1.1"
-        CFBundleVersion: "2"
+        CFBundleVersion: "3"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         UILaunchScreen:
@@ -96,7 +96,7 @@ targets:
         AbfahrtLevelPlayInterUnit: "qeecwsll5j5yhqgx"
         # Start.io (Reserve). Leer = Start.io aus, auch wenn AbfahrtAdProvider = startio.
         AbfahrtStartioAppID: "210300779"
-        NSUserTrackingUsageDescription: "Only for ads in the free version: allows our ad partners (Unity LevelPlay or Start.io) to show you more relevant ads. Dashlight works the same either way, and Dashlight Pro has no ads."
+        NSUserTrackingUsageDescription: "Dashlight's free edition is paid for by ads from Unity LevelPlay. Saying yes lets that ad network use your device's ad identifier to pick ads closer to what you like. Saying no changes nothing about your dashboard and widgets. Dashlight Pro removes ads entirely."
         # SKAdNetwork-IDs: LevelPlay/ironSource (su67r6k2v3, LevelPlay-iOS-Doku) + offizielle Start.io-Liste https://www.start.io/skadnetworkids.json
         # (verlinkt in support.start.io „iOS 14+ Readiness"), Stand 07.11.2026, 57 Eintraege.
         SKAdNetworkItems:
@@ -162,7 +162,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.abfahrt
         MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: NO
         # Swift-5-Sprachmodus: unter Windows kann niemand Strict-Concurrency-Fehler vorab sehen.
         SWIFT_VERSION: "5.0"
@@ -193,7 +193,7 @@ targets:
       properties:
         CFBundleDisplayName: "Dashlight"
         CFBundleShortVersionString: "1.1"
-        CFBundleVersion: "2"
+        CFBundleVersion: "3"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, de]
         NSExtension:
@@ -202,7 +202,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.appsjedewoche.abfahrt.widgets
         MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"

@@ -251,15 +251,15 @@ final class LaunchOrderTests: XCTestCase {
 
 // MARK: - Bewertungsbitte
 
-final class RatingInviteTests: XCTestCase {
+final class StudioReviewNudgeTests: XCTestCase {
 
     private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
-    private func fresh() -> (RatingInvite, String) {
+    private func fresh() -> (StudioReviewNudge, String) {
         let suite = "abfahrt.tests.rating.\(UUID().uuidString)"
         let d = UserDefaults(suiteName: suite)!
         d.removePersistentDomain(forName: suite)
-        return (RatingInvite(defaults: d), suite)
+        return (StudioReviewNudge(defaults: d), suite)
     }
 
     func testOnlyAfterFirstDesignedWidget() {
@@ -281,11 +281,11 @@ final class RatingInviteTests: XCTestCase {
     }
 
     func testNeverInTestsOrOverOtherUI() {
-        XCTAssertFalse(RatingInvite.isDue(hasDesignedWidget: true, lastAsked: nil, now: t0,
+        XCTAssertFalse(StudioReviewNudge.isDue(hasDesignedWidget: true, lastAsked: nil, now: t0,
                                           automation: true, blockingUI: false))
-        XCTAssertFalse(RatingInvite.isDue(hasDesignedWidget: true, lastAsked: nil, now: t0,
+        XCTAssertFalse(StudioReviewNudge.isDue(hasDesignedWidget: true, lastAsked: nil, now: t0,
                                           automation: false, blockingUI: true))
-        XCTAssertFalse(RatingInvite.isDue(hasDesignedWidget: true, lastAsked: t0, now: t0.addingTimeInterval(-60),
+        XCTAssertFalse(StudioReviewNudge.isDue(hasDesignedWidget: true, lastAsked: t0, now: t0.addingTimeInterval(-60),
                                           automation: false, blockingUI: false), "Uhr zurückgestellt")
     }
 

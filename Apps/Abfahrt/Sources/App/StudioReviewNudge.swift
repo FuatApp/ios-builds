@@ -5,7 +5,7 @@ import UIKit
 /// Bewertungsbitte (ab 1.1) im Erfolgsmoment: Das erste eigene Widget ist im Widget-Studio
 /// gestaltet und der Nutzer ist zurück auf dem Dashboard. Selten (höchstens alle 120 Tage, iOS
 /// begrenzt zusätzlich), nie in UI-Tests/Screenshots, nie über Paywall, Kauf oder Werbe-Abfrage.
-struct RatingInvite {
+struct StudioReviewNudge {
     static let pauseDays: Double = 120
 
     private enum Key {
