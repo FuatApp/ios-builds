@@ -81,8 +81,9 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue((waterName.value as? String)?.contains("Vereinssee") == true,
                       "Gewässer-Namensfeld nimmt keinen Text an.")
         app.buttons["water.form.save"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["water.row"].firstMatch
-                        .waitForExistence(timeout: 5),
+        // Schlanke Abfrage über den Zeilentext: `descendants(matching: .any)` lief in CI-Lauf
+        // 50513119553 in „Timed out while evaluating UI query“, obwohl die Zeile laut Video sichtbar war.
+        XCTAssertTrue(app.staticTexts["Vereinssee"].firstMatch.waitForExistence(timeout: 10),
                       "Angelegtes Gewässer erscheint nicht in der Liste.")
 
         // Zurück zu den Fängen → Add-Sheet öffnen (kein Alert mehr, Gewässer existiert).
